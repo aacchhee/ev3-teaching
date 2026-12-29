@@ -7,6 +7,9 @@ from opptak import hent
 def stopp(d, motorer, sensor):
     vinkler = np.column_stack([d[m] for m in motorer])
     flytting = np.any(np.diff(vinkler, axis=0) != 0, axis=1)
+    if "v_ready" in d:
+        klar = d["v_ready"] == 1
+        flytting |= klar[1:] != klar[:-1]
     grupper = np.split(np.arange(len(vinkler)), np.flatnonzero(flytting) + 1)
     valgt = []
     for gruppe in grupper:

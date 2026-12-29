@@ -5,7 +5,7 @@
 ## Første kjøring på egen maskin
 
 1. Last ned [prosjektene som ZIP](https://github.com/aacchhee/ev3-teaching/archive/refs/heads/spring27-dev.zip) og pakk ut. I VS Code velger dere **Fil → Åpne mappe** og finner `spring27/kode`. Behold hele mappa, også undermappa `raadata`. Lenken «Startprogram» i kapitlet viser koden på GitHub. Dere kjører kopien dere pakket ut.
-2. Installer Python 3 (for eksempel 3.12) og utvidelsen Python fra Microsoft i VS Code. Åpne kommandopaletten med **Ctrl+Shift+P** (Mac **⌘⇧P**), velg **Python: Select Interpreter** og velg Python 3. Åpne en ny terminal i VS Code og kjør `python -m pip install numpy matplotlib` én gang med nett. Nå kan dere arbeide uten nett.
+2. Installer Python 3 (for eksempel 3.12) og utvidelsen Python fra Microsoft i VS Code. Åpne kommandopaletten med **Ctrl+Shift+P** (Mac **⌘⇧P**), velg **Python: Select Interpreter** og velg Python 3. Åpne en ny terminal i VS Code og sjekk at den står i `kode`. Med [Git](https://git-scm.com/downloads) installert, kjør `python -m pip install -r requirements.txt` én gang med nett. Dette installerer NumPy, Matplotlib og måleleseren fra CTM. Nå kan dere arbeide uten nett. Har dere bare NumPy og Matplotlib, velg `kilde = "sim"` for de ferdige tabellene.
 3. Åpne fila med prosjektkoden, for eksempel `A1.py`. La standardvalget for `kilde` og `kontroll = False` stå. Velg **Terminal → Ny terminal**. Skriv `python A1.py` og trykk Enter. Bytt A1 med deres egen kode, for eksempel `python B1a.py`. På noen maskiner heter kommandoen `python3` eller `py`.
 4. Se etter **SIMULERT OPPTAK** eller **SIMULERTE DATA** og filnavnet i terminalen. I A–C åpnes også figurer. Se bak det første vinduet hvis dere savner en figur. I D begynner dere med en tabell. Finn igjen én rad fra CSV-fila. **Lagre** figuren med diskettknappen før dere lukker alle figurvinduene.
 5. Prøv endringen i kapitlet. Endre bare verdien til høyre for likhetstegnet. Behold anførselstegn rundt tekst. Skriv desimaltall med punktum i Python, for eksempel `0.25`. Lagre med **Ctrl+S** eller **⌘S**. I terminalen gjentar dere siste kommando med pil opp og Enter. Ta vare på kopier med navn som `A1_uke1.py` og merk figurer med forsøk og kilde.
@@ -34,6 +34,8 @@ Bruk **Run Python File** i VS Code eller terminalen. La originalene ligge urørt
 - `"egen"` bruker opptakene dere angir. Lokalt regnes filnavn fra mappa `kode`, også hvis terminalen står et annet sted. Prøv for eksempel `tur1 = r"mine målinger/tur 1.csv"` eller hele stien som `tur1 = r"C:\Forsøk\tur 1.csv"`. På Mac kan dere bruke `r"/Users/ola/Downloads/tur 1.csv"`. I nettleseren bruker dere bare filnavnet.
 - `"sim"` leser ferdige tabeller med semikolon. Disse er en reserve hvis en måling mangler. Skriv hva dere fortsatt vil måle. Ikke bland egne og simulerte resultater.
 
+Mangler Git? Last ned [måleleseren som ZIP](https://github.com/Erasmus-CTM/ctm-libs/archive/8a3248888db91391d6a67f3fbe9c34b79871030f.zip), pakk ut og åpne en terminal i mappa med `pyproject.toml`. Bruk samme Python som i VS Code og kjør `python -m pip install . matplotlib`. Gå tilbake til `kode` før dere starter.
+
 ## Fra EV3 til graf eller tabell
 
 1. Bruk bare frigitt utstyr med godkjent program, klare bevegelsesgrenser og stoppfunksjon. Sjekk portene mot skissen og prøv et kjent mål. Ved fare, stopp straks. Uten godkjent utstyr bruker dere simuleringen.
@@ -58,7 +60,7 @@ I originalen står `elapsed_ms` for tiden i millisekunder ved slutten av hver av
 
 ## Hvilket opptak kan jeg bruke?
 
-Velg vanlige sensor- og motorkanaler. Den testede utgaven leser disse i lokal Python og i CTM. Støtte for CSV med programvariabler og hendelser venter på felles leser. Ta vare på slike filer separat. Bruk vanlige opptak og forsøksnotater til oppgavene nå.
+Start med vanlige sensor- og motorkanaler og egne notater. Med CTMs måleleser (`ctm_data`) kan dere også bruke opptak med programvariabler og hendelser. Muligheten til å registrere dem avhenger av versjonen av Brick Studio. Mangler leseren i nettleseren, bruk lokal Python med `requirements.txt` eller velg `"sim"` for ferdige tabeller.
 
 Under står mulige navn til utprøving. Sjekk navnet og betydningen i stasjonsprogrammet før bruk. Et tomt felt er ukjent, også når 0 er et gyldig svar. Et merke har tid og tilstand, men ingen sensorverdier. Ved samme tid må rekkefølgen mellom merkene bevares. Sjekk mot en entydig avlesning i nærheten.
 

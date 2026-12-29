@@ -29,10 +29,17 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 
 [Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i [Fra EV3 til graf](ev3.qmd). Denne serien egner seg til feilsøking. Bruk B1b for en hel tur.
 
-## Bygg siden
+## Bygg prosjektutgaven med CTM
 
-Bruk Quarto med CTM-utvidelsen `pyodide-interaktiv` med filstøtte. Siden er prøvd med Quarto 1.8.27 og [denne versjonen av CTM](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/90f78688fbecd906bf087e42e6fcc7c985559b05). I et Quarto-prosjekt med utvidelsen installert kan dere kjøre `quarto preview ev3.qmd`. Bare den første synlige cellen slår på CTMs filvelger. Den skjulte oppstartscellen definerer leseren. Ved innbygging i et prosjekt som allerede laster CTM Assessment, bruk innholdet uten å registrere filteret to ganger. Kjør `python test_ev3.py` med NumPy og Matplotlib for en lokal kontroll.
+Vanlig `quarto render` i `spring27` virker uten utvidelsen og viser veien til lokal Python. For interaktive sider trenger dere Quarto (prøvd med 1.8.27) og [pyodide-interaktiv med måleleser](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/5d14dfb81ba38c02715c546326383e716dcfae33). Fra `spring27` kan dere installere den prøvde utgaven slik i en ny kopi av prosjektet.
 
-## Interaktiv prosjektutgave
+```sh
+git clone https://github.com/Erasmus-CTM/pyodide-interaktiv.git ../../pyodide-interaktiv
+git -C ../../pyodide-interaktiv switch --detach 5d14dfb81ba38c02715c546326383e716dcfae33
+quarto add ../../pyodide-interaktiv
+quarto preview --profile ctm
+```
 
-Fra `spring27`, installer [pyodide-interaktiv](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/release/1.10) med `quarto add Erasmus-CTM/pyodide-interaktiv@release/1.10` og kjør `quarto preview --profile ctm`. Bruk Quarto 1.8.27. Profilen bygger kodevinduene i `nett/` fra startprogrammene, hjelperne og eksempeldataene i `kode/`. Vanlig `quarto render` virker uten utvidelsen og viser veien til lokal kjøring. Test lokalt med `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.
+Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og vis det over HTTP. For den separate øvingssiden i `maalinger`, installer utvidelsen i den mappa også med `quarto add ../../../pyodide-interaktiv` og kjør `quarto preview ev3.qmd`.
+
+Installer [pakkene til Python](../data.md) før lokal kontroll. Fra `spring27`, kjør `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.

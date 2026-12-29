@@ -7,6 +7,7 @@ project:
   resources:
     - "ark/*.pdf"
     - "kode/*.py"
+    - "kode/requirements.txt"
     - "kode/sim_*.csv"
     - "kode/raadata/*.csv"
 

@@ -5,6 +5,17 @@ from les import les
 from opptak import bil, hent, maal, vinkler
 
 
+def innstilling(d, felt, notat):
+    if felt in d:
+        kjent = d[felt][np.isfinite(d[felt])]
+        if len(kjent):
+            if notat is None:
+                notat = kjent[0]
+            if not np.allclose(kjent, notat):
+                raise ValueError(f"Sjekk {felt} mot forsøksnotatet.")
+    return notat
+
+
 def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
     if kilde == "raa":
         notat = les("sim", "A3_notat_kontroll" if kontroll else "A3_notat")
@@ -15,14 +26,11 @@ def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
     for navn, p, tid, baand in oppsett:
         d = hent(kilde, "A3_" + navn, navn, "p4_range_mm", "B_deg", "C_deg")
         tur = bil(d, omkrets, fortegn)
+        p = innstilling(d, "v_power_pct", p)
+        tid = innstilling(d, "v_duration_s", tid)
         maal(tid, "planlagt varighet i sekunder")
         if tur["tid_s"][-1] - tur["tid_s"][0] < tid:
             raise ValueError("Opptaket er kortere enn den planlagte kjøretiden.")
-        for felt, verdi in [("v_power_pct", p), ("v_duration_s", tid)]:
-            if felt in d:
-                kjent = d[felt][np.isfinite(d[felt])]
-                if not len(kjent) or not np.allclose(kjent, verdi):
-                    raise ValueError(f"Sjekk {felt} mot forsøksnotatet.")
         if maal(p, "pådrag i prosent") > 100:
             raise ValueError("Sjekk pådraget.")
         maal(baand, "målebånd i mm")

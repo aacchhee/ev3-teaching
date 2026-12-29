@@ -1,0 +1,3 @@
+numpy
+matplotlib
+erasmus-ctm-data @ git+https://github.com/Erasmus-CTM/ctm-libs.git@8a3248888db91391d6a67f3fbe9c34b79871030f

@@ -24,7 +24,7 @@ class Opptak(unittest.TestCase):
                 d["v_row"][-1] = np.nan
                 with self.assertRaisesRegex(ValueError, "v_row"):
                     skann("raa", "A1", "ark1", "", None, None, False)
-                d["v_ready"][-1] = 0
+                d["v_ready"][-3:] = 0
                 with self.assertRaisesRegex(ValueError, "121"):
                     skann("raa", "A1", "ark1", "", None, None, False)
 

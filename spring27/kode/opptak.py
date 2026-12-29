@@ -17,21 +17,26 @@ def filsti(fil):
     return sti
 
 
-# Enkel sensorleser fra Fra EV3 til graf.
 def les_opptak(fil):
-    with fil.open(encoding="utf-8-sig") as kilde:
-        navn = kilde.readline().strip().split(",")
-        if (navn[0] != "elapsed_ms" or not 2 <= len(navn) <= 21 or "" in navn
-                or len(set(navn)) != len(navn)):
-            raise ValueError("Velg original CSV fra Brick Studio med elapsed_ms først.")
-        if "event" in navn or "event_seq" in navn or any(k.startswith("v_") for k in navn):
-            raise ValueError("Velg et opptak med bare sensorer og motorer.")
-        tall = np.loadtxt(kilde, delimiter=",", comments=None, ndmin=2)
-    if tall.size == 0 or tall.shape[1] != len(navn) or not np.isfinite(tall).all():
-        raise ValueError("Sjekk om det mangler målinger. Prøv å lagre CSV på nytt.")
-    if tall[0, 0] < 0 or np.any(tall[:, 0] % 1) or np.any(np.diff(tall[:, 0]) <= 0):
-        raise ValueError("Bruk stigende, hele millisekunder.")
-    return dict(zip(navn, tall.T))
+    """Behold CTMs prøver og tidsordnede markører hver for seg."""
+    try:
+        from ctm_data import recording
+    except ModuleNotFoundError as feil:
+        if feil.name != "ctm_data":
+            raise
+        raise ImportError(
+            'Opptak krever CTMs måleleser. Se Python og målinger, eller velg kilde = "sim".'
+        ) from feil
+    tur = recording(fil)
+    data = {navn: tur[navn] for navn in (*tur.channels, *tur.states)}
+    data["elapsed_ms"] = tur.elapsed_ms
+    data["tid_s"] = tur.time
+    hendelser = tur.events
+    data["merker"] = [
+        (ms, kode, {navn: hendelser[navn][i] for navn in tur.states})
+        for i, (ms, kode) in enumerate(zip(hendelser.elapsed_ms, hendelser.code))
+    ]
+    return data
 
 
 def hent(kilde, eksempel, fil, *kanaler):
@@ -53,7 +58,6 @@ def hent(kilde, eksempel, fil, *kanaler):
         if kanal.endswith(("_light_pct", "_ambient_pct")) and not np.all(
                 (data[kanal] >= 0) & (data[kanal] <= 100)):
             raise ValueError(f"Sjekk {kanal}. Prosentverdier må ligge mellom 0 og 100.")
-    data["tid_s"] = data["elapsed_ms"] / 1000
     return data
 
 
