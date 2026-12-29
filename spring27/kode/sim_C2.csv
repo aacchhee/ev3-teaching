@@ -1,0 +1,5 @@
+kilde;forsok;tid_s;bilde;fps;x_px;utslag_px;px_per_m;lengde_m
+sim;puls;0.2;24;120;200;10;1000;1.1
+sim;puls;0.25;30;120;300;11;1000;1.1
+sim;puls;0.3;36;120;400;10;1000;1.1
+sim;puls;0.35;42;120;500;11;1000;1.1

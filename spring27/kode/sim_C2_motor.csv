@@ -1,0 +1,10 @@
+kilde;forsok;tid_s;motor_grad;veiv_per_motorrunde;veivrunder_video
+sim;staa;0.0;81;3;0
+sim;staa;0.25;200;3;1
+sim;staa;0.5;321;3;2
+sim;staa;0.75;441;3;3
+sim;staa;1.0;559;3;4
+sim;staa;1.25;680;3;5
+sim;staa;1.5;801;3;6
+sim;staa;1.75;918;3;7
+sim;staa;2.0;1040;3;8
