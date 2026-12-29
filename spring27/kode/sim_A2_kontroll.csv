@@ -1,0 +1,11 @@
+kilde;forsok;tid_s;alfa_grad;beta_grad;lys_pct
+sim;steg1;0;0;0;58
+sim;steg1;1;5;0;62
+sim;steg2;0;0;0;59
+sim;steg2;1;0;5;63
+sim;steg3;0;0;0;57
+sim;steg3;1;5;5;68
+sim;steg4;0;0;0;58
+sim;steg4;1;-5;0;53
+sim;steg5;0;0;0;58
+sim;steg5;1;0;-5;49
