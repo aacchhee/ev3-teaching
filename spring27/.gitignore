@@ -1,0 +1,4 @@
+__pycache__/
+.quarto/
+_site/
+kode/egen_*.csv
