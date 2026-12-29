@@ -1,0 +1,27 @@
+project:
+  type: website
+  render:
+    - "*.md"
+    - "utstyr/*.md"
+  resources:
+    - "ark/*.pdf"
+    - "kode/*.py"
+    - "kode/sim_*.csv"
+
+website:
+  title: IMAG2024
+  navbar:
+    left:
+      - text: Start
+        href: index.md
+      - text: Velg prosjekt
+        href: valg.md
+      - text: Python og målinger
+        href: data.md
+
+format:
+  html:
+    lang: nb
+    html-math-method: mathml
+    toc: true
+    toc-title: På denne siden

@@ -1,11 +1,15 @@
 # EV3 · Ingeniørmatematikk 2 D
 
+**[Studentprosjekter våren 2027 · Start her](spring27/index.md)** · [Velg blant ti prosjekter](spring27/valg.md)
+
 **Våren 2027** · [Prosjektplan for IMAG2024](PLAN.md) · [Foreløpige forslag til mekanismer (engelsk)](MECHANISMS.md)
 
-To selvstendige forslag til robotprosjekter i IMAG2024.
+To tidligere forslag til robotprosjekter i IMAG2024 ligger her som referanse.
 
 - **Versjon 1:** [oversikt over prosjektene](g2024/IMAG2024.md)
 - **Versjon 2:** [oversikt over prosjektene](g2024-v2/README.md)
+
+For en lokal HTML-utgave av studentprosjektene kan du kjøre `quarto render spring27` fra rotmappa. Åpne `spring27/_site/index.html`.
 
 ## Versjon 1
 

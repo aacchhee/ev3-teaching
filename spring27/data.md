@@ -1,6 +1,6 @@
 # Fra målefil til figur
 
-[Start](README.md) · [Velg prosjekt](valg.md) · [Notatark](ark/Notat.pdf)
+[Start](index.md) · [Velg prosjekt](valg.md) · [Notatark](ark/Notat.pdf)
 
 ## Kjør det første eksemplet
 
@@ -9,7 +9,7 @@
 3. Finn filnavnet og kilden i utskriften. Sjekk én rad mot figuren eller tabellen. Lagre en kopi av programmet. Endre én ting, lagre og kjør igjen. Gi figuren et navn med forsøk og kilde når dere lagrer den.
 4. Skriv ned anslaget før dere setter `kontroll = True`. Da først leser programmet fila med `_kontroll`. Legg bort kontrollmålingene også når dere lager egne filer.
 
-**I emnets nettleser** kan dere bruke Matematikkverksted → «Jeg har måledata. Hvordan …?» → «Hvordan leser jeg en CSV-fil?». I et vindu med **Filer**, velg **Åpne filer** og hent prosjektets CSV-filer fra [kode](kode/). Tøm eksempelkoden. Lim inn [les.py](kode/les.py), deretter [varme.py](kode/varme.py) for B1a og B1b, så startprogrammet. Utelat linjene som begynner med `from les import` og `from varme import`. Kjør alt med **Shift + Enter**. Kopier koden tilbake til en egen fil og last ned data før dere går. Sjekk eventuelle nye filnavn ved gjentatt opplasting. Bruk lokal Python hvis filvalget mangler.
+**I emnets nettleser** kan dere bruke Matematikkverksted → «Jeg har måledata. Hvordan …?» → «Hvordan leser jeg en CSV-fil?». I et vindu med **Filer**, velg **Åpne filer** og hent prosjektets CSV-filer fra mappa `kode`. Tøm eksempelkoden. Lim inn [les.py](kode/les.py), deretter [varme.py](kode/varme.py) for B1a og B1b, så startprogrammet. Utelat linjene som begynner med `from les import` og `from varme import`. Kjør alt med **Shift + Enter**. Kopier koden tilbake til en egen fil og last ned data før dere går. Sjekk eventuelle nye filnavn ved gjentatt opplasting. Bruk lokal Python hvis filvalget mangler.
 
 ## Egne målinger og reserve
 
