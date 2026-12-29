@@ -12,25 +12,31 @@ class Utvidet(unittest.TestCase):
     def test_tur_uten_falske_maalinger(self):
         for nr in (1, 2):
             linjer = (KODE / f"raadata/sim_B1b_{nr}.csv").read_text().splitlines()
-            tekst = ["elapsed_ms,event,event_seq,p4_range_mm,B_deg,C_deg,v_phase"]
+            tekst = ["elapsed_ms,event,event_seq,p4_range_mm,B_deg,C_deg,v_fase"]
             for i, rad in enumerate(linjer[1:]):
                 tid, verdier = rad.split(",", 1)
                 fase = "" if i == 0 else "0"
                 tekst.append(f"{tid},0,0,{verdier},{fase}")
                 if i == 1:
-                    tekst += [f"{tid},7,1,,,,0", f"{tid},8,2,,,,1"]
+                    tekst += [f"{tid},7,1,,,,0", f"{tid},4,2,,,,4"]
             with TemporaryDirectory() as mappe:
                 fil = Path(mappe) / "ny tur.csv"
                 fil.write_text("\n".join(tekst))
                 d = les_opptak(fil)
-                self.assertTrue(np.isnan(d["v_phase"][0]))
-                self.assertEqual(d["v_phase"][1], 0)
-                self.assertEqual([m[1] for m in d["merker"]], [7, 8])
-                a, _ = start("B1b", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
+                self.assertTrue(np.isnan(d["v_fase"][0]))
+                self.assertEqual(d["v_fase"][1], 0)
+                self.assertEqual([m[1] for m in d["merker"]], [7, 4])
+                a, logg = start("B1b", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
                              **{f"tur{nr}": str(fil)})
+                self.assertIn("Bremsekommando (s) 0.05", logg)
                 b, _ = start("B1b", kontroll=nr == 2)
                 for navn in ("t", "sh", "v", "vh", "feil"):
                     np.testing.assert_equal(a[navn], b[navn])
+
+                tekst[-1] = tekst[-1][:-1] + "9"
+                fil.write_text("\n".join(tekst))
+                with self.assertRaisesRegex(ValueError, "Avbrutt tur"):
+                    start("B1b", kilde="egen", omkrets_mm=176, tur1=str(fil))
 
     def test_samtidige_hendelser(self):
         tekst = """elapsed_ms,event,event_seq,p1_pressed,p2_pressed,p3_color_id,v_b,v_u,v_g,v_k,v_cargo

@@ -26,6 +26,11 @@ else:
     if kontroll and kilde == "egen" and tur1 == tur2:
         raise ValueError("Bruk en annen tur til kontrollen.")
     opptak = hent(kilde, f"B1b_{nr}", fil, "p4_range_mm", "B_deg", "C_deg")
+    if "v_fase" in opptak and np.any(opptak["v_fase"] == 9):
+        raise ValueError("Avbrutt tur. Behold fila og bruk et komplett opptak.")
+    for ms, kode, tilstand in opptak["merker"]:
+        if kode == 4:
+            print("Bremsekommando (s)", ms / 1000, "Sjekk når hjulene faktisk stopper.")
     if kilde == "raa":
         d = bil(opptak, 176, del_s=del_s)
     else:

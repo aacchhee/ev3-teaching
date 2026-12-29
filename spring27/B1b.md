@@ -6,6 +6,8 @@
 
 **Fra to opptak til én sammenligning.** Sjekk ekkoet i ro ved to avstander med 100 mm forskjell. Mål hjulomkretsen som i [hjulprøven](utstyr/bil.md). I Brick Studio velger dere avstand på 4 (mm) og grader på B og C. Prøv 50 ms. La det være tid til ro før start, hele bremsingen og ro etterpå. Lagre én CSV for hver tur. Ingen programvariabler eller hendelser trengs.
 
+**Valgfri sjekk.** I et foreslått oppsett betyr `v_fase` lik 0 venting, 1–3 ulike fartsnivåer, 4 bremsing og 9 avbrutt tur. Hendelse 4 markerer bremsekommandoen. Sjekk betydningen mot programmet på stasjonen. Velg et utsnitt rundt bremsingen og finn siste endring i hjulvinklene. Hvor lenge rullet bilen etter kommandoen?
+
 Sett `tur1` og `tur2` til filnavnene, `omkrets_mm` til eget mål og `kilde = "egen"`. Sjekk endring i grader fra første rad på hvert hjul. Bruk −1 for en teller som avtar ved rygging og +1 for en som øker. Viser første rad 150° og 130° og neste 110° og 92°, bruker vi 40° og 38°. Med 175 mm omkrets får vi $175(40+38)/720$ mm. Sjekk ett slikt intervall i deres egen fil.
 
 Se etter like avlesninger og ujevne tidssteg. Sett `periode_ms` lik ønsket intervall. Ved mulig ekkotap (2550 mm) eller gap over 1,75 ganger perioden, se på de oppgitte tidene i originalen. Velg et sammenhengende område med `del_s` i sekunder uten slike feil. Mangler selve bremsingen, rett opp sensoren og mål på nytt. Behold originalene. Velg `"raa"` for [simulert opptak](kode/raadata/sim_B1b_1.csv) eller `"sim"` for ferdig tabell ved samme steg.
