@@ -1,0 +1,34 @@
+# Målinger fra Brick Studio
+
+Bruk én original CSV per forsøk. Gi den gjerne et navn som `B1b-tur-03.csv` når dere lagrer. Skriv ned hva dere endret og hvilken port som hører til hvilken sensor. Ta vare på originalen sammen med forsøksnotatene.
+
+## Fra opptak til graf
+
+1. Koble til i [Brick Studio](https://aacchhee.github.io/brickstudio/). Velg **Registrer data**. Slå på de kanalene dere trenger. Bruk samme sensormodus i programmet og opptaket.
+2. **Bare registrer** måler uten å kjøre elevprogrammet. **Kjør kode og registrer** kjører også programmet. Bruk bare godkjente oppsett. Tidsgrensen avslutter også programmet.
+3. La EV3 bli ferdig. Velg **Oppdater → Lagre CSV**. Ved brutt forbindelse kan dere koble til igjen og hente et ferdig opptak. Et avbrutt opptak kan være ufullstendig. Unngå å åpne og lagre originalen i et regneark.
+4. I den bygde siden [Fra EV3 til graf](ev3.qmd) velger dere **Filer → Åpne filer** og kjører den første koden. Dere får en graf per kanal og tidssteg i millisekunder. For å jobbe videre i et annet kapittel åpner dere den samme CSV-filen der. Arbeidskopiene i nettleseren tilhører den enkelte siden.
+
+## Hva må vi måle selv?
+
+| Prosjekt | Velg i opptaket | Suppler i forsøket |
+| --- | --- | --- |
+| A1 og B2 | Reflektert lys, vogn- og matevinkel, eventuell nullbryter | Kalibrer posisjonene. Finn stabile stopp, skanneretning og radskift før dere lager rutenettet. Bruk høydekalibrering i A1. |
+| A2 | Omgivelseslys, begge motorvinklene, eventuell nullbryter | Finn nullpunkter og utveksling. Les av mens hodet står stille. |
+| A3 | Ultralydavstand og begge hjulvinklene | Noter pådrag, kjøretid, stoppmåte og målebåndavstand for hver tur. |
+| B1a | Reflektert lys og begge hjulvinklene | Knytt lyset til kjørelengde og lag jevne avstandsintervaller. |
+| B1b | Ultralydavstand og begge hjulvinklene | Mål hjulomkrets. Undersøk manglende ekko og tidssteg før dere beregner fart. |
+| C1 | Reflektert lys fra begge sensorene i samme opptak, matevinkel | Mål avstand mellom sensorene og test om nok avlesninger treffer hvert merke. |
+| C2 | Motorvinkel | Bruk også video, opptaksfrekvens, lengdeskala og målt utveksling. |
+| D1 | Fargekode og motorvinkel | Noter startfelt, sperrede stopp og godkjent eller avvist valg. |
+| D3 | Begge trykksensorene, fargekode og eventuelt hjulvinklene | Noter last, side og beslutning. Tell én ankomst når riktig bryter går fra 0 til 1. Skill mellom tomt og ukjent. |
+
+[Opptaksformatet](https://github.com/aacchhee/ev3-libs/blob/38ce01c76bef76bb4656650c05bfa3a154b5de54/CAPTURE.md) bruker komma mellom kolonnene. `elapsed_ms` angir slutten på en avlesningsrunde. Et valgt intervall er et ønske. Sensorene avleses etter tur. Endring i motorvinkel regnes fra første måling. Loggen lagrer avlesninger. Valg i et program, avviste trekk og forsøksbetingelser krever egne notater.
+
+## Prøv uten utstyr
+
+[Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i grafen. Bytt så til egne data og kontroller filnavnet.
+
+## Bygg siden
+
+Bruk Quarto med CTM-utvidelsen `pyodide-interaktiv` med filstøtte. Siden er prøvd med Quarto 1.8.27 og [denne versjonen av CTM](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/90f78688fbecd906bf087e42e6fcc7c985559b05). I et Quarto-prosjekt med utvidelsen installert kan dere kjøre `quarto preview ev3.qmd`. Bare den første synlige cellen slår på CTMs filvelger. Den skjulte oppstartscellen definerer leseren. Ved innbygging i et prosjekt som allerede laster CTM Assessment, bruk innholdet uten å registrere filteret to ganger. Kjør `python test_ev3.py` med NumPy og Matplotlib for en lokal kontroll.

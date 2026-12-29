@@ -1,0 +1,105 @@
+---
+title: "Fra EV3 til graf"
+lang: nb
+filters:
+  - pyodide-interaktiv
+pyodide:
+  allowed-extensions: [csv]
+  persist-files: false
+  max-file-size: 10
+  max-total-size: 50
+---
+
+1. **Lagre.** Koble til EV3 i [Brick Studio](https://aacchhee.github.io/brickstudio/) og velg **Registrer data**. Velg porter, måletyper og tid. Prøv **Bare registrer** med en sensor. Vent til opptaket er ferdig. Velg **Oppdater → Lagre CSV** og behold originalen.
+2. **Her i nettleseren.** Åpne **Filer → Åpne filer** over koden og velg CSV-filen fra Nedlastinger. Vent til navnet vises. Kjør koden med **Shift + Enter**.
+3. **Sjekk opptaket.** Stemmer navnene på portene med det dere koblet til? Se på tidsstegene. Hvilke kurver endrer seg samtidig?
+
+Åpner dere flere filer, viser vi dem i alfabetisk rekkefølge. Velg en annen fil ved å endre `nummer` og kjøre på nytt. Sjekk filnavnet over grafen. Last inn filene på nytt etter omstart.
+
+```{.pyodide-python}
+#| label: robot-csv-leser
+#| context: setup
+
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+def les_opptak(fil):
+    with fil.open(encoding="utf-8-sig") as kilde:
+        navn = kilde.readline().strip().split(",")
+        if (navn[0] != "elapsed_ms" or not 2 <= len(navn) <= 21 or "" in navn
+                or len(set(navn)) != len(navn)):
+            raise ValueError("Velg original CSV fra Brick Studio med elapsed_ms først.")
+        tall = np.loadtxt(kilde, delimiter=",", comments=None, ndmin=2)
+    if tall.size == 0 or tall.shape[1] != len(navn) or not np.isfinite(tall).all():
+        raise ValueError("Sjekk om det mangler målinger. Prøv å lagre CSV på nytt.")
+    if tall[0, 0] < 0 or np.any(np.diff(tall[:, 0]) <= 0):
+        raise ValueError("Tidsstemplene må være stigende.")
+    return dict(zip(navn, tall.T))
+
+def vis_opptak(nummer):
+    opptak = {}
+    for fil in sorted(Path(".").iterdir()):
+        if fil.is_file() and fil.suffix.lower() == ".csv":
+            try:
+                data = les_opptak(fil)
+            except (ValueError, OSError) as feil:
+                print(fil.name, "ble hoppet over. Sjekk CSV-filen.", str(feil)[:100])
+                continue
+            opptak[fil.name] = data
+            print(len(opptak), fil.name, len(data["elapsed_ms"]), "rader")
+    if not opptak:
+        print("Velg Filer → Åpne filer og kjør på nytt.")
+        return None, {}
+    if type(nummer) is not int or not 1 <= nummer <= len(opptak):
+        print("Velg et heltall fra 1 til", len(opptak))
+        return None, {}
+    filnavn = list(opptak)[nummer - 1]
+    data = opptak[filnavn]
+    tid = data["elapsed_ms"] / 1000
+    print(filnavn, "•", len(tid), "rader")
+    if len(tid) > 1:
+        steg = np.diff(data["elapsed_ms"])
+        print("Tidssteg i ms, median og største:", np.median(steg), max(steg))
+    kanaler = list(data)[1:]
+    fig, akser = plt.subplots(len(kanaler), 1, sharex=True, squeeze=False,
+                              figsize=(8, 1.9 * len(kanaler) + 0.6))
+    for akse, navn in zip(akser[:, 0], kanaler):
+        verdi = data[navn]
+        if navn.endswith("_range_mm") and np.any(verdi == 2550):
+            print(navn, "• 2550 mm kan bety at ekkoet mangler.")
+        trinn = navn.endswith(("_pressed", "_color_id"))
+        stil = ".-" if len(tid) < 200 else "-"
+        akse.plot(tid, verdi, stil, drawstyle="steps-post" if trinn else "default")
+        akse.set_title(navn, loc="left")
+        akse.grid(alpha=0.25)
+    akser[-1, 0].set_xlabel("Tid (s)")
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+    return tid, data
+```
+
+```{.pyodide-python}
+#| label: robot-csv-opptak
+#| files: true
+nummer = 1
+tid, data = vis_opptak(nummer)
+```
+
+### Bruk tallene videre
+
+Tiden i fila er i millisekunder. Her deler vi på 1000 for å få sekunder. Hver kanal har sin egen skala. Første rad er en referansemåling.
+
+Bruk det nøyaktige navnet over en kurve. For eksempel gir `data["p3_light_pct"]` reflektert lys fra port 3 hvis dere valgte den kanalen. `data["B_deg"] - data["B_deg"][0]` gir endring i motorvinkel fra første rad. `speed_pct` er motorens rapporterte prosentverdi. Fart langs gulvet må dere beregne fra avstand og tid.
+
+Et tidsstempel gjelder slutten av en hel avlesningsrunde. Sensorene leses etter tur. Bruk de faktiske tidsstemplene og undersøk store sprang før dere beregner fart eller tidsforskyvning.
+
+```{.pyodide-python}
+#| label: robot-csv-forste
+if globals().get("data"):
+    for navn, serie in data.items():
+        print(navn, serie[:5])
+else:
+    print("Les inn et opptak i vinduet over først.")
+```
