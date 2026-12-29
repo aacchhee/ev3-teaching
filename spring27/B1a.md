@@ -1,0 +1,23 @@
+# B1a · Merker og smuss
+
+**Hvor mye smuss klarer dere å fjerne uten å miste et ekte merke?** Bilen leser papir med en fargesensor. Dere lager en regel som skal finne hvert bredt merke én gang på et nytt ark.
+
+[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md)
+
+Bruk `kilde = "egen"` for egne striper. Ved hull i signalet eller manglende bil, behold råfila og fortsett med `"sim"` i B1a.py.
+
+## Uke 4 · Hva ser øyet?
+
+Mål først det rene sporet og deretter sporet med smuss fra samme start. I [eksempeldataene](kode/sim_B1a.csv) er hjulvinklene allerede gjort om til mm. Bruk «Hvordan lager jeg et jevnt rutenett?» i Matematikkverksted. Tegn lys mot sted. Marker hvor én smal strek og to brede nabomerker vises. Sjekk at det finnes lyst papir på begge sider av merkene. Lagre de to kurvene og midtene til de brede merkene målt med linjal.
+
+## Uke 5 · Hvor mange treff?
+
+1. Følg [varmemalen](varme.md). Regn ett steg for hånd på tre målepunkter ved en smal strek. Sammenlign steglengder ved lik diffusjonstid.
+2. Et treff er en sammenhengende rekke verdier **under** terskelen. Midten ligger halvveis mellom første og siste punkt. Velg terskel mellom mørkt og lyst. Bytt `steg` i Python fra 0 til for eksempel 2, 8 og 32. Hva skjer ved de to nærmeste merkene?
+3. Bruk ren stripe som referanse. Avtal en toleranse i mm ut fra hvor presist dere finner midten, mindre enn halve minste avstand mellom merkene. Koble nærmeste treff innenfor toleransen til ett merke. Bruk hvert treff og hvert merke bare én gang. Uten treff blir merket tapt. Uten merke er treffet falskt. Lagre en tabell med begge feiltall og begrunn valget av terskel og antall steg.
+
+## Uke 6 · Nytt papir
+
+Lås valgene. Bruk [nytt ark](ark/B1a-ny.pdf) og anslå hvilke merker dere vil skille. Skriv antall forventede tap og falske treff før dere tar nye målinger eller velger `kontroll = True` for [den nye serien](kode/sim_B1a_kontroll.csv). Tell på samme måte. Lagre avvik i mm for treffparene og forskjellen fra begge forventede feiltall.
+
+**Videre** · Dobbel avstanden mellom målepunktene. Hvordan må $Δτ$ endres for å beholde samme $r$? **Vis fram** kilde, kurver, valgt regel, anslag og kontrolltabell. **Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?
