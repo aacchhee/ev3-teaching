@@ -173,12 +173,12 @@ Bygg en motordrevet skive med tolv plasser nummerert fra 0 til 11. Legg fargede 
 
 ### D3 · Hvordan får bonden alle over elva?
 
-Bygg en ferje på hjul som kjører fram og tilbake uten å snu. Legg en 60–80 cm bred elv av blått papir mellom to kaier. Bruk rette sideføringer og en trykksensor i hver ende av ferja. Bonden er alltid om bord. Det er plass til høyst én passasjer i tillegg.
+Bruk kjørebasen fra Robot Educator (45544) som ferje. Den kjører fram og tilbake uten å snu. Legg en 60–80 cm bred elv av blått papir mellom to kaier. Bruk rette sideføringer og begge EV3-trykksensorene fra settet, én foran og én bak. Bonden er alltid om bord. Det er plass til høyst én passasjer i tillegg.
 
 **Gruppa laster og losser for hånd.** Ved kai setter en student ulven, geita eller kålhodet i lasterommet, eller lar det stå tomt for en tur med bonden alene. En fargesensor leser en farge på passasjeren. Bruk en egen, gjenkjennelig farge i bunnen av det tomme rommet. Ved usikker avlesning blir ferja liggende til gruppa har kontrollert lasten.
 
 1. Bekreft turen med midtknappen. Sjekk at passasjeren finnes på avgangssiden. Ulven og geita kan ikke være sammen uten bonden. Det samme gjelder geita og kålhodet.
-2. La ferja vise hvorfor et ulovlig trekk blir avvist. Ved lovlig trekk kjører den automatisk fram eller tilbake. Den stopper når trykksensoren på ankomstsiden treffer kaia.
+2. La ferja vise hvorfor et ulovlig trekk blir avvist. Ved lovlig trekk kjører den automatisk fram eller tilbake. Bare trykksensoren på ankomstsiden skal utløse stopp ved kai.
 3. Oppdater tilstanden først ved bekreftet ankomst. Hvis ferja bruker for lang tid, skal den stoppe og vente på kontroll. Ta ut eventuell last ved kai og vent på at sensoren registrerer tomt lasterom før neste valg.
 
 | Uke | Arbeid |
@@ -189,10 +189,10 @@ Bygg en ferje på hjul som kjører fram og tilbake uten å snu. Legg en 60–80 
 
 #### Byggeveiledninger for ferja
 
-Bruk ett EV3 Education-sett 45544 som utgangspunkt. [Robot Educator i modellbiblioteket](https://github.com/aacchhee/ev3-models/tree/main/robots/driving-base) har illustrerte trinn og en redigerbar modell.
+[Robot Educator i modellbiblioteket](https://github.com/aacchhee/ev3-models/tree/main/robots/driving-base) har illustrerte trinn og en redigerbar modell.
 
 - [Kjørebasen med to store motorer](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) gir ferja hjul og framdrift.
-- [Trykksensor foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md) gir utgangspunktet for stopp ved kai.
+- [Trykksensor foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md) brukes ved kjøring framover. Monter den andre trykksensoren bak for rygging.
 - [Feste for framovervendt fargesensor](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md) viser hvordan sensoren kan festes. Tilpass plasseringen så den leser brikken i lasterommet.
 
 Bakre sensorfeste, lasterom og kaier trenger egne byggetrinn. Før bruk i grupper må vi kontrollere delelista, sikre at begge kaiene treffer riktig trykksensor og prøve gjentatte turer med og uten last.

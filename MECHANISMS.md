@@ -1,11 +1,12 @@
 # IMAG2024 · Mechanisms for spring 2027
 
-Preliminary briefs for approval. Based on the [semester plan](https://github.com/aacchhee/ev3-teaching/blob/6310e19/PLAN.md) and the [model inventory](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/MODEL-INVENTORY.md). The tests below are proposals. Physical performance and completion times remain open.
+These briefs are preliminary unless a design choice is marked as agreed. Based on the [semester plan](https://github.com/aacchhee/ev3-teaching/blob/6310e19/PLAN.md) and the [model inventory](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/MODEL-INVENTORY.md). The tests below are proposals. Physical performance and completion times remain open.
 
 ## 1. Robot Educator · A3 motion and D3 ferry
 
 - **A3.** Keep the [45544 base](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) and [front ultrasonic attachment](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/ultrasonic/BUILD.md) intact. Face the wall and reverse away from it. Give the robot clear space behind it. Compare repeated stopped distances with a tape and wheel rotations at two power settings.
-- **D3.** Keep the chassis. Fit the [front touch module](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md), a rear switch, two dock stops, side guides and a single cargo pocket. Adapt the [colour sensor mount](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md). Students load and unload. Test each passenger and the empty pocket, then ten alternating crossings. Stop on timeout without changing banks in software.
+- **D3. Agreed design, pending physical tests.** Keep the Robot Educator chassis from one 45544 set. Use both EV3 touch sensors, one in the [standard front mount](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md) and one in a new rear mount. Fit side guides and a stop at each dock. Drive back and forth without turning. Only the destination switch confirms arrival. On timeout, stop and leave the recorded bank unchanged.
+- **D3 build and test.** Adapt the [colour sensor mount](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md) to read one passenger pocket. Students load and unload by hand. Check each passenger and the empty pocket, then test ten alternating crossings with and without cargo.
 
 ## 2. Paper transport · A1 terrain, B2 image restoration and C1 conveyor
 
