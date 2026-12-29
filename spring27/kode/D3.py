@@ -1,7 +1,13 @@
 """D3 · Papirprøver og rutetider. Ingen styring eller søkealgoritme."""
 from les import les, np, plt
 
-kilde = "sim"
+from diskret import ferje, kai
+
+kilde = "raa"
+farger = {}
+proever = []           # (fil, liste med hendelser)
+kontrollproever = []
+tomtur = ""
 uke = 10
 kontroll = False    # prøvelogg i uke 11
 kode = "1100"       # uke 10 og 12, rekkefølge BUGK
@@ -16,7 +22,10 @@ def forslag(p, q):
 
 
 def vis_logg(navn):
-    d = les(kilde, navn)
+    if kilde == "sim":
+        d = les(kilde, navn)
+    else:
+        d = ferje(kilde, kontroll, kontrollproever if kontroll else proever, farger)
     print("Forsøk   Tid (s)   Hendelse   Før   Last   Foran   Bak")
     for i, forrige in enumerate(d["tilstand"]):
         if len(forrige) != 4 or not set(forrige) <= {"0", "1"}:
@@ -39,7 +48,10 @@ elif uke == 11:
     if kontroll:
         vis_logg("D3_kontroll")
 elif uke == 13:
-    d = les(kilde, "D3_kai")
+    if kilde == "sim":
+        d = les(kilde, "D3_kai")
+    else:
+        d = kai(kilde, tomtur, farger)
     print("Tid (s)   Kai   Hendelse")
     for rad in zip(d["tid_s"], d["kai"], d["hendelse"]):
         print(*rad)

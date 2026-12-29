@@ -1,7 +1,14 @@
 """D1 · Papirforsøk. Feilregelen skal aldri styre en motor."""
 from les import les
 
-kilde = "sim"
+from diskret import skive
+
+kilde = "raa"
+farger = {}
+grader = None
+runder = [("", []), ("", [])]  # (fil, liste med avleste plasser)
+rutefil = ""
+observerte = []
 uke = 10
 kontroll = False  # ny kalibreringsrunde i uke 11
 hopp = 2          # uke 13
@@ -18,7 +25,12 @@ def forslag(farge, plass):
 
 
 if uke in (10, 11):
-    d = les(kilde, "D1_kontroll" if kontroll else "D1")
+    if kilde == "sim":
+        d = les(kilde, "D1_kontroll" if kontroll else "D1")
+    else:
+        if kilde == "egen" and kontroll and runder[0][0] == runder[1][0]:
+            raise ValueError("Bruk en ny kalibreringsrunde.")
+        d = skive(kilde, kontroll, runder[int(kontroll)], farger, grader)
     print("Rad   Motorgrader   Plass   Farge")
     for i, farge in enumerate(d["farge"]):
         plass = int(d["plass"][i])
@@ -36,6 +48,9 @@ elif uke == 13:
 elif uke == 14:
     plass = 0
     print("Start", plass, "Sperrede plasser", sperret)
+    if kilde == "egen" and rutefil:
+        logg = skive(kilde, False, (rutefil, observerte), farger, grader, hel=False)
+        print("Avleste plasser", logg["plass"], "Motorgrader", logg["motor_grad"])
     for lengde in rute:
         neste = (plass + lengde) % 12
         if lengde not in (2, 5) or neste in sperret:

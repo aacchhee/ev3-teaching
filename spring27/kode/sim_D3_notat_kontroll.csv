@@ -1,0 +1,11 @@
+kilde;forsok;tid_s;tilstand;last;hendelse
+sim;proeve1;0.2;0000;geit;1
+sim;proeve1;0.4;0000;geit;3
+sim;proeve1;4.0;0000;geit;5
+sim;proeve2;0.2;0000;geit;1
+sim;proeve2;0.4;0000;geit;3
+sim;proeve2;3.8;0000;geit;4
+sim;proeve3;0.2;1010;ulv;1
+sim;proeve3;0.2;1010;ulv;2
+sim;proeve4;0.2;1010;ukjent;1
+sim;proeve4;0.2;1010;ukjent;2

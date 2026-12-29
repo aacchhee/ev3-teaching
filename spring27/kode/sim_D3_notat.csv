@@ -1,0 +1,7 @@
+kilde;forsok;tid_s;tilstand;last;hendelse
+sim;test0;0.2;0000;tom;1
+sim;test1;0.2;0000;geit;1
+sim;test2;0.2;0000;ukjent;1
+sim;test3;0.2;0000;ulv;1
+sim;test4;0.2;0000;kaal;1
+sim;test5;0.2;1111;tom;1
