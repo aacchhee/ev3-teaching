@@ -1,20 +1,13 @@
-"""D3 · Tabeller og rutetider. Ingen styring eller søkealgoritme."""
+"""D3 · Papirprøver og rutetider. Ingen styring eller søkealgoritme."""
 from les import les, np, plt
 
 kilde = "sim"
-kontroll = False
-d = les(kilde, "D3_kontroll" if kontroll else "D3")
-for i, kode in enumerate(d["tilstand"]):
-    if len(kode) != 4 or not set(kode) <= {"0", "1"}:
-        raise ValueError("Behold alle fire biter, også nuller foran.")
-    print(d["forsok"][i], d["hendelse"][i], kode, d["last"][i],
-          "Brytere foran og bak", d["front"][i], d["bak"][i])
-
-
-# Uke 10. Bytt rad og undersøk én brikke om gangen.
-kode = d["tilstand"][0]
-bonde, ulv, geit, kaal = kode
-print("Bonde og ulv på samme side?", bonde == ulv)
+uke = 10
+kontroll = False    # prøvelogg i uke 11
+kode = "1100"       # uke 10 og 12, rekkefølge BUGK
+p, q = True, False  # én rad i sannhetstabellen i uke 11
+periode_v = 12      # uke 13, ruteminutter
+start = 10          # uke 13, første ankomst for ferje 2
 
 
 def forslag(p, q):
@@ -22,22 +15,52 @@ def forslag(p, q):
     return p or q
 
 
-p, q = True, False
-print("Forslag til avgang", forslag(p, q))
+def vis_logg(navn):
+    d = les(kilde, navn)
+    print("Forsøk   Tid (s)   Hendelse   Før   Last   Foran   Bak")
+    for i, forrige in enumerate(d["tilstand"]):
+        if len(forrige) != 4 or not set(forrige) <= {"0", "1"}:
+            raise ValueError("Behold alle fire biter, også nuller foran.")
+        print(d["forsok"][i], d["tid_s"][i], d["hendelse"][i], forrige,
+              d["last"][i], int(d["front"][i]), int(d["bak"][i]))
 
-# Uke 13. En egen prøverute uten passasjerer.
-vis_kai = False
-if vis_kai:
+
+if uke in (10, 12):
+    if uke == 10:
+        vis_logg("D3")
+    if len(kode) != 4 or not set(kode) <= {"0", "1"}:
+        raise ValueError("Skriv fire biter i anførselstegn.")
+    bonde, ulv, geit, kaal = kode
+    print("Kode", kode, "Bonde og ulv på samme side?", bonde == ulv)
+    if uke == 12:
+        print("Bondens bit etter en tur", 1 - int(bonde))
+elif uke == 11:
+    print("Papirprøve", p, q, "Forslag", forslag(p, q))
+    if kontroll:
+        vis_logg("D3_kontroll")
+elif uke == 13:
     d = les(kilde, "D3_kai")
+    print("Tid (s)   Kai   Hendelse")
+    for rad in zip(d["tid_s"], d["kai"], d["hendelse"]):
+        print(*rad)
     velg = (d["kai"] == "V") & (d["hendelse"] == "ankomst")
     print("Mellom ankomster til V (s)", np.diff(d["tid_s"][velg]))
-    start = 10
-    slutt = 75
-    for rad, forste, periode in [(1, 4, 12), (2, start, 18)]:
-        for minutt in range(forste, slutt, periode):
+
+    if periode_v <= 0 or start < 0:
+        raise ValueError("Bruk positiv periode og start fra minutt 0 eller senere.")
+    for rad, forste, periode in [(1, 4, periode_v), (2, start, 18)]:
+        for minutt in range(forste, 76, periode):
+            plt.barh(rad, 2, left=minutt, height=0.25, color="teal")
             plt.plot(minutt, rad, "ko")
-            plt.plot([minutt, minutt+2], [rad, rad], linewidth=6, color="teal")
+            plt.text(minutt, rad+0.18, str(minutt), ha="center")
     plt.yticks([1, 2], ["Ferje 1", "Ferje 2"])
+    plt.ylim(0.5, 2.6)
     plt.xlabel("Ruteminutter")
+    plt.title("Planlagt ankomst (prikk) og tid ved kai (stolpe)")
     plt.grid(axis="x")
+    plt.tight_layout()
     plt.show()
+elif uke == 14:
+    print("Bruk grafen fra uke 12. Tegn søketrærne på papir.")
+else:
+    raise ValueError("Velg uke 10 til 14.")
