@@ -9,7 +9,9 @@ Her samler vi nye prosjektideer på grenen `spring27-dev`. [Versjon 1](g2024/IMA
 | 1–3 | [Flervariabelanalyse](#flervariabelanalyse) | A1 Fjellkartlegging, A2 Lysfølger eller A3 Kjørelengde |
 | 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1a Merker og smuss, B1b Robotens fart eller B2 Bilderekonstruksjon |
 | 7–9 | [Transport og bølger](#transport-og-bølger) | C1 Transportbånd eller C2 Bølgepuls og stående bølger |
-| 10–12 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
+| 10–14 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
+
+Vi har én hel matematikkdag i uka. I fellesdelen, PDE og diskret matematikk starter dagen med omtrent én time felles innføring. Resten av dagen arbeider gruppene med prosjektet. Studentene gjør vanlige øvingsoppgaver hjemme eller når de er ferdige med dagens prosjektarbeid.
 
 Målet er to eller tre valgmuligheter per tema. Hvert prosjekt skal ha en illustrert byggeveiledning og en aktivitet hver uke. Først bygger gruppa og prøver måleutstyret. Så samler den data og regner på dem. Til slutt prøver den en forutsigelse og viser hva som skjedde. Grupper som deler utstyr, kan veksle mellom forsøk og analyse i puljer på to eller tre grupper.
 
@@ -177,19 +179,29 @@ Hold lengde og strekk uendret mellom forsøkene. Før undervisning må vi finne 
 
 ## Diskret matematikk
 
-I uke 10–12 velger gruppene mellom **D1 sorteringskarusell** og **D3 ferje**. Begge prosjektene kombinerer logikk og grafer. På karusellen er hvert hjørne en posisjon. På ferja beskriver et hjørne hvor alle befinner seg. I begge tilfeller viser pilene hvilke trekk som er tillatt.
+Gruppa velger **D1 sorteringskarusell** eller **D3 ferje** og beholder samme modell gjennom alle fem matematikkdagene i uke 10–14.
 
-Vi planlegger ferdig kode for motorstyring og sensoravlesning. Gruppa formulerer reglene, tegner grafen og prøver en forutsigelse på modellen. Bruk en Python-mal til å kontrollere beregningene.
+| Dag | Felles innføring | D1 · Karusell | D3 · Ferje |
+| --- | --- | --- | --- |
+| 1 | Mengder, mengdeoperasjoner, Venn-diagrammer, kartesiske produkt og potensmengder | Klassifiser brikker og plasser | Finn trygge tilstander |
+| 2 | Utsagnslogikk, sannhetstabeller, disjunktiv normalform og gyldige argumenter | Rett en feil i sorteringsregelen | Rett en feil i reglene for avgang |
+| 3 | Predikater, kvantorer, moteksempler og bevis | Finnes det alltid et lovlig hopp? | Finnes det alltid en lovlig overfart? |
+| 4 | Delelighet, Euklids algoritme, kongruenser og lineære diofantiske ligninger | Hvilke plasser kan vi nå? | Kan to ferjer dele én kai? |
+| 5 | Grafer, sammenheng, trær, bredde-først-søk (BFS) og dybde-først-søk (DFS) | Finn en rute med færrest hopp | Finn en løsning med færrest turer |
+
+Vi planlegger ferdig kode for motorstyring og sensoravlesning. Gruppa bruker en Python-mal på datamaskinen til å undersøke regler og kontrollere beregninger. På dag 5 tegner gruppa grafen, utfører BFS og DFS for hånd og sammenligner søketrærne. Begrunn hvorfor BFS gir en korteste vei når alle trekk teller likt. Roboten utfører den valgte ruta og logger hva som skjer. Ingen av søkene skal programmeres på roboten.
 
 ### D1 · Hvilke plasser besøker karusellen?
 
 Bygg en motordrevet skive med tolv plasser nummerert fra 0 til 11. Legg fargede brikker på skiva for hånd. En fast fargesensor leser brikken som stopper foran den. Bruk lyset på EV3 til å vise om brikken godkjennes. Ta brikkene av for hånd når skiva står stille.
 
-| Uke | Arbeid |
+| Dag | Arbeid |
 | --- | --- |
-| 10 | Finn nullstillingen. Kjør ett felt om gangen og sammenlign motorvinkel, plassnummer og avlest farge. Lag en sannhetstabell for regelen «godkjenn bare hvis fargen er tillatt og plassen er åpen». Prøv også en ukjent farge. |
-| 11 | Velg én fast hopplengde om gangen. Prøv for eksempel 2, 3 og 5 plasser. Tegn pilene, regn modulo 12 og forutsi når skiva kommer tilbake til start. Undersøk sammenhengen med største felles divisor. |
-| 12 | Tillat to ulike hopplengder. Sperr én plass som stoppested og fjern pilene til og fra den i grafen. Finn en vei med færrest hopp til en valgt plass, eller forklar hvorfor den er utilgjengelig. Prøv ruta og sammenlign med loggen. |
+| 1 | Finn nullstillingen. Kjør ett felt om gangen og sammenlign motorvinkel, plassnummer og avlest farge. Beskriv observasjonene som par av farge og plass. Tegn mengdene «tillatt farge» og «åpen plass» i et Venn-diagram. |
+| 2 | En brikke skal godkjennes hvis og bare hvis fargen er tillatt og plassen er åpen. Finn et moteksempel til den utdelte regelen. Lag en sannhetstabell, skriv regelen på disjunktiv normalform og prøv rettelsen. Ta med en ukjent farge. |
+| 3 | Tillat hopp på 2 eller 5 plasser framover. Sperr plass 10 som stoppested. Skiva kan passere den. Tegn pilene for lovlige hopp. Har hver åpen plass minst ett lovlig hopp? Finnes det én hopplengde som virker fra alle åpne plasser? Begrunn begge svarene. |
+| 4 | Åpne alle plassene. Velg én fast hopplengde om gangen og prøv 2, 3 og 5 plasser. Forutsi når skiva kommer tilbake til start. Bruk kongruenser modulo 12 og største felles divisor til å forklare hvilke plasser skiva besøker. |
+| 5 | Bruk hopp på 2 eller 5 fra plass 0 til plass 3. Finn en korteste vei først med alle plassene åpne og deretter med plass 10 sperret. Sammenlign med grafen fra dag 3. Prøv ruta og sammenlign med loggen. |
 
 **Byggegrunnlag.** Bruk [dreiefoten fra H25](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/cad/education/geometry/models/robot-arm/BUILD.md) som i A2, uten løfteleddet. Tilpass stopperen i trinn 27–30 slik at akselen fortsatt har støtte og skiva kan dreie fritt. Merk nullstillingen og prøv en hel omdreining for hånd med motoren avslått. Med utveksling 3:1 gir 90° på motoren 30° på skiva, altså én plass.
 
@@ -207,11 +219,22 @@ Bruk kjørebasen fra Robot Educator (45544) som ferje. Den kjører fram og tilba
 2. La ferja vise hvorfor et ulovlig trekk blir avvist. Ved lovlig trekk kjører den automatisk fram eller tilbake. Bare trykksensoren på ankomstsiden skal utløse stopp ved kai.
 3. Oppdater tilstanden først ved bekreftet ankomst. Hvis ferja bruker for lang tid, skal den stoppe og vente på kontroll. Ta ut eventuell last ved kai og vent på at sensoren registrerer tomt lasterom før neste valg.
 
-| Uke | Arbeid |
+| Dag | Arbeid |
 | --- | --- |
-| 10 | **Gjenkjenning.** Test de tre brikkene og tomt lasterom flere ganger. Prøv begge ankomststoppene med lav fart. Bruk fire sannhetsverdier for å angi hvilken bredd bonden, ulven, geita og kålhodet er på. Skriv opp de 16 mulige tilstandene. |
-| 11 | **Regelkontroll.** Formuler reglene som logiske uttrykk. Finn lovlige tilstander og tegn en pil for hver tillatte overfart. Vis ett godkjent og ett avvist trekk på ferja og forklar avgjørelsene. |
-| 12 | **Veiviser.** Bruk bredde-først-søk (BFS) til å finne en løsning med færrest turer. La skjermen foreslå neste last. Last og loss selv, gjennomfør turene og sammenlign loggen med veien i grafen. Begrunn hvorfor det ikke holder med færre turer. |
+| 1 | Test de tre brikkene, tomt lasterom og begge ankomststoppene ved lav fart. Beskriv de 16 mulige tilstandene med fire biter. Finn mengden av tilstander som bryter hver sikkerhetsregel. Hvilke tilstander er trygge? |
+| 2 | Finn et moteksempel til den utdelte avgangsregelen. Lag en sannhetstabell for én delregel og skriv den på disjunktiv normalform. Rett regelen og vis ett godkjent og ett avvist trekk på ferja. |
+| 3 | Tegn en pil for hver lovlige overfart mellom trygge tilstander. Har hver trygg tilstand minst ett lovlig trekk? Finnes det ett valg av last som virker i alle trygge tilstander? Ta med turer der bonden reiser alene. Begrunn begge svarene. |
+| 4 | Mål tidene på en egen prøverute. Undersøk om to ferjer kan dele én kai i forsøket nedenfor. |
+| 5 | Gå tilbake til grafen fra dag 3. Finn en løsning med færrest turer og begrunn hvorfor færre turer er umulig. Last og loss for hånd og sammenlign loggen med veien i grafen. Hva skjer hvis geita ikke får reise tilbake? |
+
+#### Dag 4 · To ferjer, én kai
+
+Bruk den samme ferja på en prøverute uten passasjerbrikkene. Den andre ferja følger en simulert rutetabell i Python på datamaskinen. Vi trenger bare én robot.
+
+1. **Mål.** Velg én av kaiene som felles kai. Logg flere rundturer med trykksensorene. Mål overfartstid og liggetid ved begge kaier. Hvor lang tid går det mellom to ankomster til den samme kaia?
+2. **Lag en rutetabell.** Velg en tidsskala og bruk målingene til å sette opp en fast rute i hele ruteminutter. Skill mellom variasjonen i målingene og den faste perioden i modellen. Legg til den simulerte ferja og se etter samtidige ankomster.
+3. **Regn og begrunn.** Prøv også felleseksemplet med ankomster ved $4+12n$ og $10+18m$ ruteminutter, der $n,m$ er ikke-negative heltall. Når møtes ferjene første gang, og hvor ofte gjentar møtet seg? Sett opp en diofantisk ligning og bruk Euklids algoritme til å avgjøre om ferjene kan møtes hvis den andre ferjas første ankomst flyttes fra minutt 10 til minutt 11.
+4. **Prøv en ny betingelse.** Hver ferje trenger kaia i to ruteminutter. Neste ferje kan legge til når den første går. Er det nok å unngå samtidige ankomster? Velg en første ankomst for den andre ferja som hindrer overlapp, og begrunn hvorfor rutetabellen holder for alle turer.
 
 #### Byggeveiledninger for ferja
 
