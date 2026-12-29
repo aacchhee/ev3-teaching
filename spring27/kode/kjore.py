@@ -15,6 +15,9 @@ def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
     for navn, p, tid, baand in oppsett:
         d = hent(kilde, "A3_" + navn, navn, "p4_range_mm", "B_deg", "C_deg")
         tur = bil(d, omkrets, fortegn)
+        maal(tid, "planlagt varighet i sekunder")
+        if tur["tid_s"][-1] - tur["tid_s"][0] < tid:
+            raise ValueError("Opptaket er kortere enn den planlagte kjøretiden.")
         for felt, verdi in [("v_power_pct", p), ("v_duration_s", tid)]:
             if felt in d:
                 kjent = d[felt][np.isfinite(d[felt])]
@@ -22,7 +25,6 @@ def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
                     raise ValueError(f"Sjekk {felt} mot forsøksnotatet.")
         if maal(p, "pådrag i prosent") > 100:
             raise ValueError("Sjekk pådraget.")
-        maal(tid, "planlagt varighet i sekunder")
         maal(baand, "målebånd i mm")
         for felt in ["B_grad", "C_grad"]:
             v = tur[felt]

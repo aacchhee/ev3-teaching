@@ -1,13 +1,13 @@
 # Målinger fra Brick Studio
 
-Bruk én original CSV per forsøk. Gi den gjerne et navn som `B1b-tur-03.csv` når dere lagrer. Skriv ned hva dere endret og hvilken port som hører til hvilken sensor. Ta vare på originalen sammen med forsøksnotatene.
+Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned hva dere endret og hvilken port som hører til hvilken sensor. Ta vare på originalen sammen med forsøksnotatene.
 
 ## Fra opptak til graf
 
 1. Koble til i [Brick Studio](https://aacchhee.github.io/brickstudio/). Velg **Registrer data**. Slå på de kanalene dere trenger. Bruk samme sensormodus i programmet og opptaket.
 2. **Bare registrer** måler uten å kjøre elevprogrammet. **Kjør kode og registrer** kjører også programmet. Bruk bare godkjente oppsett. Tidsgrensen avslutter også programmet.
 3. La EV3 bli ferdig. Velg **Oppdater → Lagre CSV**. Ved brutt forbindelse kan dere koble til igjen og hente et ferdig opptak. Et avbrutt opptak kan være ufullstendig. Unngå å åpne og lagre originalen i et regneark.
-4. I den bygde siden [Fra EV3 til graf](ev3.qmd) velger dere **Filer → Åpne filer** og kjører den første koden. Dere får en graf per kanal og tidssteg i millisekunder. For å jobbe videre i et annet kapittel åpner dere den samme CSV-filen der. Arbeidskopiene i nettleseren tilhører den enkelte siden.
+4. Åpne [prosjektet deres](../valg.md) og bruk [Python og målinger](../data.md). Startprogrammet velger riktige kanaler og skjuler kontrollen. Unngå en samlet visning av alle kanalene før dere har skrevet ned forutsigelsen. Bruk bare den simulerte prøveturen nedenfor på den generelle øvingssiden.
 
 ## Hva må vi måle selv?
 
@@ -27,7 +27,7 @@ Bruk én original CSV per forsøk. Gi den gjerne et navn som `B1b-tur-03.csv` n�
 
 ## Prøv uten utstyr
 
-[Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i grafen. Bytt så til egne data og kontroller filnavnet.
+[Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i [Fra EV3 til graf](ev3.qmd). Denne serien egner seg til feilsøking. Bruk B1b for en hel tur.
 
 ## Bygg siden
 

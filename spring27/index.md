@@ -7,7 +7,7 @@ Velg **ett prosjekt per modul** og behold det gjennom hele modulen. Dere trenger
 ## Første matematikkdag
 
 1. Gå fra fellesinnføringen til spørsmålet i kapitlet. Tegn hvordan dere tror målingene eller grafen vil se ut. Skriv ned hva som kan få dere til å skifte mening.
-2. Følg [oppskriften for Python](data.md). Prøv prosjektets simulerte eksempel uten utstyr. Finn igjen én verdi i tabellen og i figuren eller utskriften. Dere kan jobbe videre uten nett når filene og Python-pakkene er på plass.
+2. Åpne «Prøv … i nettleseren» i den interaktive utgaven eller følg [oppskriften for Python](data.md). Prøv prosjektets simulerte eksempel uten utstyr. Finn igjen én verdi i tabellen og i figuren eller utskriften. Dere kan jobbe videre uten nett når filene og Python-pakkene er på plass.
 3. **Mål selv når utstyret er ledig og godkjent.** Bruk skissen i kapitlet til å finne hva dere skal måle. Avtal hvem som følger utstyret, hvem som leser av og hvem som kontrollerer loggen. Bytt roller underveis. Uklart feste, uteblitt stopp eller feil måling betyr at dere stanser forsøket.
 
 ## Når flere deler utstyret

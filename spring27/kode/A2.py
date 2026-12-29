@@ -1,6 +1,5 @@
 """A2 · Sveip og lysflate. Alle vinkler er sensorvinkler."""
-from les import les, np, plt
-
+from les import les, np, plt, vis
 from stopp import lysflate
 
 kilde = "raa"
@@ -69,4 +68,4 @@ if nett.any():
         print("Sving (°), vipp (°) og lys (%) – først før, så etter")
         for rad in zip(k["alfa_grad"][valg], k["beta_grad"][valg], k["lys_pct"][valg]):
             print(*rad)
-plt.show()
+vis(kilde, "A2 · sveip")

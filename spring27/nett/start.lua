@@ -30,5 +30,12 @@ function Div(el)
       if file:match("^sim_" .. id .. ".*%.csv$") then add(folder .. file) end
     end
   end
-  return {cell(table.concat(setup, "\n")), cell("#| files: true\n" .. read(id .. ".py"))}
+  -- CTM beholder Python-variabler mellom kjøringer på samme side.
+  table.insert(setup, [[
+def ny_runde():
+    matplotlib.pyplot.close("all")
+    for navn in "d k K original opptak s2 tk motor f_motor logg".split():
+        globals().pop(navn, None)
+]])
+  return {cell(table.concat(setup, "\n")), cell("#| files: true\nny_runde()\n" .. read(id .. ".py"))}
 end

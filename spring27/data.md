@@ -4,7 +4,7 @@
 
 ## Første kjøring på egen maskin
 
-1. Last ned [prosjektene som ZIP](https://github.com/aacchhee/ev3-teaching/archive/refs/heads/spring27-dev.zip) og pakk ut. I VS Code velger dere **Fil → Åpne mappe** og finner `spring27/kode`. Behold programmene og CSV-filene i samme mappe. Lenken «Startprogram» i kapitlet viser koden på GitHub. Dere kjører kopien dere pakket ut.
+1. Last ned [prosjektene som ZIP](https://github.com/aacchhee/ev3-teaching/archive/refs/heads/spring27-dev.zip) og pakk ut. I VS Code velger dere **Fil → Åpne mappe** og finner `spring27/kode`. Behold hele mappa, også undermappa `raadata`. Lenken «Startprogram» i kapitlet viser koden på GitHub. Dere kjører kopien dere pakket ut.
 2. Installer Python 3 (for eksempel 3.12) og utvidelsen Python fra Microsoft i VS Code. Åpne kommandopaletten med **Ctrl+Shift+P** (Mac **⌘⇧P**), velg **Python: Select Interpreter** og velg Python 3. Åpne en ny terminal i VS Code og kjør `python -m pip install numpy matplotlib` én gang med nett. Nå kan dere arbeide uten nett.
 3. Åpne fila med prosjektkoden, for eksempel `A1.py`. La standardvalget for `kilde` og `kontroll = False` stå. Velg **Terminal → Ny terminal**. Skriv `python A1.py` og trykk Enter. Bytt A1 med deres egen kode, for eksempel `python B1a.py`. På noen maskiner heter kommandoen `python3` eller `py`.
 4. Se etter **SIMULERT OPPTAK** eller **SIMULERTE DATA** og filnavnet i terminalen. I A–C åpnes også figurer. Se bak det første vinduet hvis dere savner en figur. I D begynner dere med en tabell. Finn igjen én rad fra CSV-fila. **Lagre** figuren med diskettknappen før dere lukker alle figurvinduene.
@@ -28,34 +28,21 @@ Følg nettleserlenken i kapitlet i den bygde CTM-utgaven. På GitHub ser dere ba
 
 ## Velg datakilde
 
-Bruk **Run Python File** i VS Code eller terminalen. La originalene ligge urørt. I B1b kan dere velge mellom tre kilder.
+Bruk **Run Python File** i VS Code eller terminalen. La originalene ligge urørt. I alle ti prosjektene kan dere velge mellom tre kilder.
 
 - `"raa"` leser simulerte opptak på samme måte som egne filer.
 - `"egen"` bruker opptakene dere angir. Lokalt regnes filnavn fra mappa `kode`, også hvis terminalen står et annet sted. Prøv for eksempel `tur1 = r"mine målinger/tur 1.csv"` eller hele stien som `tur1 = r"C:\Forsøk\tur 1.csv"`. På Mac kan dere bruke `r"/Users/ola/Downloads/tur 1.csv"`. I nettleseren bruker dere bare filnavnet.
 - `"sim"` leser ferdige tabeller med semikolon. Disse er en reserve hvis en måling mangler. Skriv hva dere fortsatt vil måle. Ikke bland egne og simulerte resultater.
 
-## Egne tabeller for de øvrige prosjektene
+## Fra EV3 til graf eller tabell
 
-Mål selv når utstyret er tilgjengelig og godkjent. Opprett en egen mappe utenfor kode for råfiler. Behold også avbrutte forsøk, og merk dem. **Aldri overskriv en råfil.** Bruk eksempelfilene som mal for nye, tomme tabeller. Ta bare med overskriften. Bytt forstavelsen `sim_` i filnavnet til `egen_` og skriv `egen` i kildekolonnen på hver rad. Lagre prosjektfilene i `kode` eller last dem opp i samme kodevindu. Sett `kilde = "egen"` i programmet.
+1. Bruk bare frigitt utstyr med godkjent program, klare bevegelsesgrenser og stoppfunksjon. Sjekk portene mot skissen og prøv et kjent mål. Ved fare, stopp straks. Uten godkjent utstyr bruker dere simuleringen.
+2. I [Brick Studio](https://aacchhee.github.io/brickstudio/) velger dere **Registrer data**. Velg kanalene i kapitlet med samme sensormodus som i programmet. Bruk **Bare registrer** for passiv måling eller **Kjør kode og registrer** for et godkjent program. Tidsgrensen avslutter også programmet.
+3. Vent til opptaket er ferdig. Velg **Oppdater → Lagre CSV** én gang per forsøk. Ta vare på originalen med det navnet dere fikk. Ved brutt forbindelse, koble til igjen og hent ferdige opptak. Merk avbrutte forsøk separat.
+4. Sjekk én verdi mot en fysisk referanse. Skriv inn filnavn og mål fra notatene i startprogrammet. Kjør med `kilde = "egen"`. Koden regner om enhetene i minnet. La kommaene stå og unngå å lagre originalen fra et regneark.
+5. Kontroller kilden og forsøket i utskriften. Ved feil, les siste linje. Sjekk måletype, fortegn, tidshull og gjentatte verdier. Ta en ny måling eller velg simulering selv og fortsett fra samme oppgave. Lukk gamle figurer før dere bytter.
 
-| Felt | Slik fyller dere det ut |
-| --- | --- |
-| `kilde` | `egen` for målinger, `sim` for simulerte data |
-| `forsok` | Bruk forsøksnavnene i eksemplet, f.eks. `sveip1` og `sveip2`. Før koblingen til råfilene i notatet. |
-| `tid_s` | Sekunder fra forsøksstart, eventuelt tidspunktet for siste avlesning i en oppsummering |
-| Øvrige felt | Følg overskriften. `pct` betyr prosent, `grad` betyr grader. Bruk tekstformat for bitstrenger med null først. |
-
-Lagre som UTF-8 med semikolon og desimalkomma eller desimalpunkt. For eksempel kan en linje i en egen B1a-fil være `egen;ren;0,25;20;73`. Avstand i mm og lys i prosent må være gyldige før dere går videre. Skriv `nan` for et manglende tall og `ukjent` for uavklart farge eller last. Tomt lasterom har en egen kode. Leseren stopper ved manglende tall. Undersøk hullet og mål om igjen, velg et komplett forsøk eller gå over til simulering **ved samme oppgave**. Hold kildene i separate kjøringer. Oppgi hvilke kontroller som fortsatt mangler på utstyret.
-
-## Fra EV3 til tabellen
-
-B1b leser opptaket direkte. Hopp over omformingen i punkt 3 for B1b.
-
-Bruk bare frigitt utstyr med tilhørende godkjent program. Målestasjonen må ha riktig feste, bevegelsesgrenser og stoppfunksjon. Mangler dette, bruk datafilene. En skisse viser måleprinsippet og kan ikke erstatte en byggeveiledning.
-
-1. Følg [Målinger fra Brick Studio](https://github.com/aacchhee/ev3-teaching/blob/spring27-dev/spring27/maalinger/README.md) (lokalt i `maalinger/README.md`). Finn prosjektet i kanaltabellen. Sjekk portene og prøv et kjent mål før opptak. Ved fare, stopp straks.
-2. Sjekk filnavn, første og siste rad, hull og gjentatte verdier. Har dere tilgang til «Fra EV3 til graf» med CTMs filvelger, kan dere undersøke originalfila der. Denne ekstrasiden krever emnets utvidelse. Dere kan også lese fila som tekst uten nett.
-3. Åpne **en kopi** som kommaseparert tekst. Lag prosjekttabellen med semikolon. Del `elapsed_ms` på 1000. Dette er slutten av hver avlesningsrunde. Kanalene leses etter tur. Første rad kommer før programstart. Noter pådrag, planlagt varighet, faktisk stoppmåte, nullmerke og målebånd separat. Motorens rapporterte fart i prosent kan ikke gi pådraget.
+I originalen står `elapsed_ms` for tiden i millisekunder ved slutten av hver avlesningsrunde. Del på 1000 for sekunder. Sensorene leses etter tur. Den første raden kan være tatt før programstart. Ønsket intervall er ingen garanti. Motorens fart i prosent kan ikke gi pådraget. Skriv ned innstillingene separat.
 
 | Valg | Eksempel på råfelt | Før videre |
 | --- | --- | --- |
@@ -64,6 +51,23 @@ Bruk bare frigitt utstyr med tilhørende godkjent program. Målestasjonen må ha
 | degrees | `B_deg`, `C_deg` | trekk fra første verdi før omregning |
 | color / touch | `p3_color_id` / `p1_pressed` | oversett farge etter egen prøve, bryter 0 eller 1 |
 
-**Eksempel for B1b.** Ved 600 ms viser råfila 425 mm og motorvinklene 110° og 92°. Hvis startvinklene var 150° og 130°, er endringene −40° og −38°. Med målt omkrets 175 mm blir raden i prosjektfila `egen;tur1;0,6;425;-40;-38;175`. I A3 fører dere i stedet én rad per avsluttet tur.
+**Eksempel for B1b.** Ved 600 ms viser råfila 425 mm og motorvinklene 110° og 92°. Hvis startvinklene var 150° og 130°, er endringene −40° og −38°. Med målt omkrets 175 mm gir hjulene en forflytning på omtrent 19 mm etter 0,6 s. I A3 fører dere i stedet én rad per avsluttet tur.
 
-[Brick Studio · Record measurements](https://github.com/aacchhee/brickstudio/blob/main/classroom/README.md#record-measurements) · [EV3 · Recording](https://github.com/aacchhee/ev3-libs/blob/main/CAPTURE.md). Sjekk på selve enheten at opptak, kanalvalg, tidsoppløsning og eksport fungerer. Ingen automatisk omforming til prosjektfilene er forutsatt.
+[Brick Studio · Record measurements](https://github.com/aacchhee/brickstudio/blob/main/classroom/README.md#record-measurements) · [EV3 · Recording](https://github.com/aacchhee/ev3-libs/blob/main/CAPTURE.md). Sjekk på selve enheten at opptak, kanalvalg, tidsoppløsning og eksport fungerer.
+
+
+## Hvilket opptak kan jeg bruke?
+
+Velg vanlige sensor- og motorkanaler. Den testede utgaven leser disse i lokal Python og i CTM. Støtte for CSV med programvariabler og hendelser venter på felles leser. Ta vare på slike filer separat. Bruk vanlige opptak og forsøksnotater til oppgavene nå.
+
+Under står mulige navn til utprøving. Sjekk navnet og betydningen i stasjonsprogrammet før bruk. Et tomt felt er ukjent, også når 0 er et gyldig svar. Et merke har tid og tilstand, men ingen sensorverdier. Ved samme tid må rekkefølgen mellom merkene bevares. Sjekk mot en entydig avlesning i nærheten.
+
+| Prosjekt | Valgfrie felt eller merker til utprøving |
+| --- | --- |
+| A1, B2 | `v_row` og `v_col` er rad og fysisk kolonne 0–10. `v_ready` er 1 når vogna står klar. |
+| A3 | `v_power_pct` og `v_duration_s` er avtalt pådrag og planlagt tid. Behold målebånd og stoppmåte separat. |
+| B1a, B1b | Ingen nødvendige tilleggsfelt. Behold egne mål for hjul og startmerke. |
+| A2 | `v_ready` er 1 i ro. Kontroller retning mot vinkelplanen. |
+| C1, C2 | Ingen nødvendige tilleggsfelt. Et merke i et program kan ikke bekrefte tidspunktet i en video. |
+| D1 | `v_place` er plassen ved stopp. Kode 1 er stopp, 2 godkjent og 3 avvist. |
+| D3 | `v_b`, `v_u`, `v_g`, `v_k` er de fire bitene før hendelsen. For `v_cargo` betyr 0 tom, 1 ulv, 2 geit, 3 kål og 4 ukjent. Se [hendelsene i D3](D3.md). |

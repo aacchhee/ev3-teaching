@@ -1,6 +1,5 @@
 """C1 · Lag to anslag fra første sensor. Velg forsøk A eller B."""
-from les import les, np, plt
-
+from les import les, np, plt, vis
 from opptak import hent, maal
 
 kilde = "raa"
@@ -137,4 +136,4 @@ for akse in (innlop, utlop):
     akse.set_xlabel("Tid (s)")
     akse.set_ylabel("Mørkhet")
     akse.legend()
-plt.show()
+vis(kilde, "C1 · " + forsok)

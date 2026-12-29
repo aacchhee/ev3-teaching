@@ -1,5 +1,5 @@
 """A1 · Kart med to digitale stier. Hver rute er 100 m i terrenget."""
-from les import les, np, plt, ruter
+from les import les, np, plt, vis, ruter
 
 from stopp import skann
 
@@ -19,7 +19,7 @@ if kilde == "egen":
     skala = dict(lys_pct=graatrapp, moh=np.arange(5)*100)
 else:
     skala = les("sim", "A1_skala")
-if not np.all(np.diff(skala["lys_pct"]) > 0):
+if not (0 <= min(skala["lys_pct"]) < max(skala["lys_pct"]) <= 100 and np.all(np.diff(skala["lys_pct"]) > 0)):
     raise ValueError("Sorter etter høyde og sjekk gråtrappa.")
 
 
@@ -89,4 +89,4 @@ if kontroll:
         raise ValueError("Kontrollfila skal inneholde akkurat de tre skjulte punktene.")
     for x, y in sorted(hull):
         print("Kontroll (m) i", (x, y), round(K[y, x], 2))
-plt.show()
+vis(kilde, "A1 · ark 1")

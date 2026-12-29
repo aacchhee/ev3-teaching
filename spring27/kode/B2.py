@@ -1,5 +1,5 @@
 """B2 · Et utsnitt i hver av to skanninger. Rad før kolonne."""
-from les import les, np, plt, ruter
+from les import les, np, plt, vis, ruter
 
 from stopp import skann
 
@@ -66,4 +66,4 @@ for ax, (navn, bilde) in zip(akser.flat, bilder):
     ax.set_yticks(range(5), range(3, 8))
     ax.set_title(navn)
     fig.colorbar(p, ax=ax, shrink=0.6)
-plt.show()
+vis(kilde, "B2 · " + forsok)

@@ -1,6 +1,5 @@
 """C2 · Bildetelling. Bestem farten før dere viser modellen."""
-from les import les, np, plt
-
+from les import les, np, plt, vis
 from opptak import hent, maal
 
 kilde = "raa"
@@ -116,10 +115,14 @@ if vis_knuter:
     else:
         knuter = les("sim", "C2_knuter")
         steder = knuter["x_px"]/knuter["px_per_m"]
-        varighet, f_video = 2, 8/2
-        motortider, veiv_per_runde, bekreftet = (0, 2), 3, True
+        notat = les("sim", "C2_telling")
+        varighet = np.diff(notat["bilde"])[0] / notat["fps"][0]
+        f_video = np.diff(notat["veivrunder"])[0] / varighet
+        motortider = notat["tid_s"]
+        veiv_per_runde = notat["veiv_per_motorrunde"][0]
+        bekreftet = True
     print("Knuter (m)", steder, "Frekvens fra video (Hz)", f_video)
-    if kilde == "sim" or kilde == "raa" or motorfil:
+    if kilde != "egen" or motorfil:
         if not bekreftet or motortider is None:
             raise ValueError("Bekreft begge endepunkter mot video før sammenligning.")
         if kilde == "sim":
@@ -143,4 +146,4 @@ if vis_knuter:
         plt.plot(tm[valgt], v[valgt], "o-")
         plt.xlabel("Tid i vinkelopptaket (s)")
         plt.ylabel("Motorvinkel (grader)")
-plt.show()
+vis(kilde, "C2")

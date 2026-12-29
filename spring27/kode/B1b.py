@@ -1,7 +1,6 @@
 """B1b · Sammenlign endringene mellom de samme tidspunktene."""
-from les import les, np, plt
+from les import les, np, plt, vis
 from varme import jevnt, glatt, sammenlign
-
 from opptak import bil, hent
 
 kilde = "raa"   # "raa" = simulert opptak, "sim" = ferdig tabell, "egen" = egne filer
@@ -73,4 +72,4 @@ for akse in (pos, fart):
 fart.set_xlabel("Tid (s)")
 fart.set_ylabel("Fart bort fra veggen (mm/s)")
 fart.legend()
-plt.show()
+vis(kilde, f"B1b · tur {nr}")

@@ -1,6 +1,5 @@
 """D3 · Papirprøver og rutetider. Ingen styring eller søkealgoritme."""
-from les import les, np, plt
-
+from les import les, np, plt, vis
 from diskret import ferje, kai
 
 kilde = "raa"
@@ -25,7 +24,8 @@ def vis_logg(navn):
     if kilde == "sim":
         d = les(kilde, navn)
     else:
-        d = ferje(kilde, kontroll, kontrollproever if kontroll else proever, farger)
+        ny = navn == "D3_kontroll"
+        d = ferje(kilde, ny, kontrollproever if ny else proever, farger)
     print("Forsøk   Tid (s)   Hendelse   Før   Last   Foran   Bak")
     for i, forrige in enumerate(d["tilstand"]):
         if len(forrige) != 4 or not set(forrige) <= {"0", "1"}:
@@ -71,7 +71,7 @@ elif uke == 13:
     plt.title("Planlagt ankomst (prikk) og tid ved kai (stolpe)")
     plt.grid(axis="x")
     plt.tight_layout()
-    plt.show()
+    vis(kilde, "D3 · tomtur")
 elif uke == 14:
     print("Bruk grafen fra uke 12. Tegn søketrærne på papir.")
 else:

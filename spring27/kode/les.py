@@ -58,3 +58,13 @@ def ruter(data, forsok):
     ark = np.full((11, 11), np.nan)
     ark[j.astype(int), i.astype(int)] = data["lys_pct"][velg]
     return ark
+
+
+def vis(kilde, forsok):
+    """Ta med datakilden også når figuren lagres uten terminalutskriften."""
+    navn = {"raa": "Simulert opptak", "egen": "Egen måling", "sim": "Simulert tabell"}
+    for nr in plt.get_fignums():
+        figur = plt.figure(nr)
+        figur.text(0.99, 0.99, f"{navn[kilde]} · {forsok}", ha="right", va="top",
+                   fontsize=8, color="0.25", bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    plt.show()

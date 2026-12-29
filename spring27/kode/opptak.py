@@ -24,14 +24,15 @@ def les_opptak(fil):
         if (navn[0] != "elapsed_ms" or not 2 <= len(navn) <= 21 or "" in navn
                 or len(set(navn)) != len(navn)):
             raise ValueError("Velg original CSV fra Brick Studio med elapsed_ms først.")
-        if "event" in navn or any(k.startswith("v_") for k in navn):
+        if "event" in navn or "event_seq" in navn or any(k.startswith("v_") for k in navn):
             raise ValueError("Velg et opptak med bare sensorer og motorer.")
         tall = np.loadtxt(kilde, delimiter=",", comments=None, ndmin=2)
     if tall.size == 0 or tall.shape[1] != len(navn) or not np.isfinite(tall).all():
         raise ValueError("Sjekk om det mangler målinger. Prøv å lagre CSV på nytt.")
-    if tall[0, 0] < 0 or np.any(np.diff(tall[:, 0]) <= 0):
-        raise ValueError("Tidsstemplene må være stigende.")
+    if tall[0, 0] < 0 or np.any(tall[:, 0] % 1) or np.any(np.diff(tall[:, 0]) <= 0):
+        raise ValueError("Bruk stigende, hele millisekunder.")
     return dict(zip(navn, tall.T))
+
 
 def hent(kilde, eksempel, fil, *kanaler):
     if kilde == "raa":
@@ -49,6 +50,9 @@ def hent(kilde, eksempel, fil, *kanaler):
     for kanal in kanaler:
         if kanal not in data:
             raise ValueError(f"Mangler {kanal} i {sti.name}. Sjekk port, måletype og enhet.")
+        if kanal.endswith(("_light_pct", "_ambient_pct")) and not np.all(
+                (data[kanal] >= 0) & (data[kanal] <= 100)):
+            raise ValueError(f"Sjekk {kanal}. Prosentverdier må ligge mellom 0 og 100.")
     data["tid_s"] = data["elapsed_ms"] / 1000
     return data
 

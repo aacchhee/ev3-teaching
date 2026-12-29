@@ -64,6 +64,8 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
     if prove:
         if kilde == "raa":
             valg = dict(steg1=(5, 0), steg2=(0, 5), steg3=(5, 5), steg4=(-5, 0), steg5=(0, -5))
+            if prove not in valg:
+                raise ValueError("Velg steg1 til steg5.")
             maal = [(0, 0), valg[prove]]
         if maal is None or np.shape(maal) != (2, 2):
             raise ValueError("Skriv planlagt start og slutt som to vinkelpar.")

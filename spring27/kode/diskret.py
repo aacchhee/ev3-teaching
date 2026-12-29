@@ -74,14 +74,16 @@ def kai(kilde, fil, koder):
     ventet = 1
     for i in np.flatnonzero(np.diff(kontakt)) + 1:
         gammel, ny = kontakt[i-1], kontakt[i]
-        if gammel and ny or (ny and ny != ventet):
+        if (gammel and ny) or (ny and ny != ventet):
             raise ValueError("Sjekk rekkefølgen ved kaiene.")
         if ny:
             ventet *= -1
         tid.append(d["tid_s"][i])
         sted.append("V" if (gammel or ny) == 1 else "H")
         type_.append("ankomst" if ny else "avgang")
-    if kontakt[0] or type_.count("ankomst") < 5:
+    if len(d["tid_s"]) > 1 and np.max(np.diff(d["tid_s"])) > 0.1 + 1e-9:
+        raise ValueError("Tidshull på tomturen. Sjekk om en kontakt mangler.")
+    if not len(kontakt) or kontakt[0] or type_.count("ankomst") < 5:
         raise ValueError("Start før første kontakt med V og mål minst to rundturer.")
     return dict(tid_s=np.array(tid), kai=np.array(sted), hendelse=np.array(type_))
 
@@ -107,7 +109,7 @@ def logg(d, notat, koder):
     if not notat:
         raise ValueError("Oppgi hendelser. Bevegelse alene viser ikke et valg.")
     for ms, kode, forrige, passasjer in notat:
-        if kode not in HENDELSE or (rader and ms < rader[-1][0]):
+        if kode not in HENDELSE or not np.isfinite(ms) or ms < 0 or (rader and ms < rader[-1][0]):
             raise ValueError("Sjekk hendelseskoder og rekkefølge.")
         if not isinstance(forrige, str) or len(forrige) != 4 or set(forrige) - set("01"):
             raise ValueError("Bruk fire biter i rekkefølgen BUGK.")
@@ -128,7 +130,8 @@ def logg(d, notat, koder):
                 raise ValueError("Avvisning etter avgang.")
             last = None
         elif kode == 3:
-            if not fra[i] or last == "ukjent" or avgang is not None:
+            if (not fra[i] or last == "ukjent" or avgang is not None
+                    or farge(koder, d["p3_color_id"][i]) != last):
                 raise ValueError("Uavklart avgang.")
             avgang = i
         elif kode in (4, 5):
@@ -136,6 +139,8 @@ def logg(d, notat, koder):
                 raise ValueError("Mangler avgang.")
             if kode == 4:
                 kanter = np.flatnonzero(np.diff(til[avgang:i+1]) == 1) + avgang + 1
+                if np.any(np.diff(t[avgang:i+1]) > 100):
+                    raise ValueError("Tidshull. Kan ikke bekrefte ankomst.")
                 if (len(kanter) != 1 or not til[i] or abs(t[kanter[0]] - ms) > 75
                         or not np.any((fra[avgang:i] + til[avgang:i]) == 0)
                         or np.any(np.diff(fra[avgang:i+1]) > 0)):

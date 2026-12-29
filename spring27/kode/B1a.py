@@ -1,7 +1,6 @@
 """B1a · Et treff er en hel rekke punkter under terskelen."""
-from les import les, np, plt
+from les import les, np, plt, vis
 from varme import jevnt, glatt, sammenlign
-
 from kjore import stripe
 
 kilde = "raa"
@@ -61,4 +60,4 @@ plt.xlabel("Sted (mm)")
 plt.ylabel("Reflektert lys (%)")
 plt.title(f"{'Kontroll' if kontroll else 'Øving'} · {steg} steg · terskel {terskel} %")
 plt.legend()
-plt.show()
+vis(kilde, "B1a · nytt ark" if kontroll else "B1a · øving")

@@ -1,6 +1,5 @@
 """A3 · Hver rad beskriver én avsluttet tur."""
-from les import les, np, plt
-
+from les import les, np, plt, vis
 from kjore import turserie
 
 kilde = "raa"
@@ -28,6 +27,8 @@ for rad in zip(d["forsok"], p, t, s, np.round(hjul, 1), d["baand_mm"]):
 P, T = np.unique(p), np.unique(t)
 if len(P) != 3 or len(T) != 3:
     raise ValueError("Bruk tre pådrag og tre varigheter.")
+if np.sum((p == P[1]) & (t == T[1])) < 3:
+    raise ValueError("Gjenta midtkombinasjonen til dere har minst tre turer.")
 print("Kolonner er pådrag (%)", P, "og rader er tid (s)", T)
 S = np.zeros((len(T), len(P)))
 for j, tid in enumerate(T):
@@ -65,4 +66,4 @@ if kontroll:
     for rad in zip(k["forsok"], k["paadrag_pct"], k["varighet_s"],
                    k["slutt_mm"] - k["start_mm"], k["baand_mm"]):
         print(*rad)
-plt.show()
+vis(kilde, "A3 · turserie")
