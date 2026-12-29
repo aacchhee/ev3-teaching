@@ -3,10 +3,12 @@ project:
   render:
     - "*.md"
     - "utstyr/*.md"
+    - "nett/*.qmd"
   resources:
     - "ark/*.pdf"
     - "kode/*.py"
     - "kode/sim_*.csv"
+    - "kode/raadata/*.csv"
 
 website:
   title: IMAG2024

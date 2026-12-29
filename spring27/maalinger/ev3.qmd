@@ -2,6 +2,7 @@
 title: "Fra EV3 til graf"
 lang: nb
 filters:
+  - leser.lua
   - pyodide-interaktiv
 pyodide:
   allowed-extensions: [csv]
@@ -24,19 +25,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-def les_opptak(fil):
-    with fil.open(encoding="utf-8-sig") as kilde:
-        navn = kilde.readline().strip().split(",")
-        if (navn[0] != "elapsed_ms" or not 2 <= len(navn) <= 21 or "" in navn
-                or len(set(navn)) != len(navn)):
-            raise ValueError("Velg original CSV fra Brick Studio med elapsed_ms først.")
-        tall = np.loadtxt(kilde, delimiter=",", comments=None, ndmin=2)
-    if tall.size == 0 or tall.shape[1] != len(navn) or not np.isfinite(tall).all():
-        raise ValueError("Sjekk om det mangler målinger. Prøv å lagre CSV på nytt.")
-    if tall[0, 0] < 0 or np.any(np.diff(tall[:, 0]) <= 0):
-        raise ValueError("Tidsstemplene må være stigende.")
-    return dict(zip(navn, tall.T))
-
+# Leser fra kode/opptak.py
 def vis_opptak(nummer):
     opptak = {}
     for fil in sorted(Path(".").iterdir()):

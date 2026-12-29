@@ -32,3 +32,7 @@ Bruk én original CSV per forsøk. Gi den gjerne et navn som `B1b-tur-03.csv` n�
 ## Bygg siden
 
 Bruk Quarto med CTM-utvidelsen `pyodide-interaktiv` med filstøtte. Siden er prøvd med Quarto 1.8.27 og [denne versjonen av CTM](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/90f78688fbecd906bf087e42e6fcc7c985559b05). I et Quarto-prosjekt med utvidelsen installert kan dere kjøre `quarto preview ev3.qmd`. Bare den første synlige cellen slår på CTMs filvelger. Den skjulte oppstartscellen definerer leseren. Ved innbygging i et prosjekt som allerede laster CTM Assessment, bruk innholdet uten å registrere filteret to ganger. Kjør `python test_ev3.py` med NumPy og Matplotlib for en lokal kontroll.
+
+## Interaktiv prosjektutgave
+
+Fra `spring27`, installer [pyodide-interaktiv](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/release/1.10) med `quarto add Erasmus-CTM/pyodide-interaktiv@release/1.10` og kjør `quarto preview --profile ctm`. Bruk Quarto 1.8.27. Profilen bygger kodevinduene i `nett/` fra startprogrammene, hjelperne og eksempeldataene i `kode/`. Vanlig `quarto render` virker uten utvidelsen og viser veien til lokal kjøring. Test lokalt med `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.

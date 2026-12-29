@@ -1,0 +1,34 @@
+-- Legg samme program og simulerte filer i CTMs Python-mappe ved bygging.
+local root = quarto.project.directory .. "/kode/"
+local function read(path)
+  local f = assert(io.open(root .. path, "r"))
+  local text = f:read("*a")
+  f:close()
+  return text
+end
+
+local function cell(text)
+  return pandoc.CodeBlock(text, pandoc.Attr("", {"pyodide-python"}))
+end
+
+function Div(el)
+  local id = el.attributes.prosjekt
+  if not id then return end
+  local setup = {
+    "#| context: setup", "import sys, pathlib, numpy, matplotlib.pyplot",
+    "mappe = pathlib.Path('.prosjekt').resolve()",
+    "mappe.mkdir(exist_ok=True)", "(mappe / 'raadata').mkdir(exist_ok=True)",
+    "sys.path.insert(0, str(mappe))"
+  }
+  local function add(file)
+    table.insert(setup, "(mappe / '" .. file .. "').write_text(" ..
+      quarto.json.encode(read(file)) .. ", encoding='utf-8')")
+  end
+  for _, file in ipairs({"les.py", "varme.py", "opptak.py"}) do add(file) end
+  for _, folder in ipairs({"", "raadata/"}) do
+    for _, file in ipairs(pandoc.system.list_directory(root .. folder)) do
+      if file:match("^sim_" .. id .. ".*%.csv$") then add(folder .. file) end
+    end
+  end
+  return {cell(table.concat(setup, "\n")), cell("#| files: true\n" .. read(id .. ".py"))}
+end

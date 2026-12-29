@@ -1,0 +1,7 @@
+filters:
+  - nett/start.lua
+  - pyodide-interaktiv
+pyodide:
+  allowed-extensions: [csv]
+  persist-files: false
+  feedback: false

@@ -3,3 +3,4 @@ __pycache__/
 **/*.quarto_ipynb
 _site/
 kode/egen_*.csv
+_extensions

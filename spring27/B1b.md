@@ -2,11 +2,15 @@
 
 **Når blir farten fra ultralyd mest lik farten fra hjulene, også når bilen bremser?** Dere måler avstand over tid, glatter avstanden og tester et valgt antall steg på en annen tur.
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Startprogram](kode/B1b.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Startprogram](kode/B1b.py) · [Kjør og mål](data.md) · [Prøv B1b i nettleseren](nett/B1b.qmd)
 
-Bruk `kilde = "egen"` etter opptak. Hvis ekkoet faller ut eller bilen er opptatt, behold råfilene og bruk `"sim"` i B1b.py fra samme steg.
+**Fra to opptak til én sammenligning.** Sjekk ekkoet i ro ved to avstander med 100 mm forskjell. Mål hjulomkretsen som i [hjulprøven](utstyr/bil.md). I Brick Studio velger dere avstand på 4 (mm) og grader på B og C. Prøv 50 ms. La det være tid til ro før start, hele bremsingen og ro etterpå. Lagre én CSV for hver tur. Ingen programvariabler eller hendelser trengs.
 
-**Første kjøring** · Kjør `python B1b.py` med `"sim"`. Sett `steg = 0` og kjør igjen. Øverst ser dere avstanden, nederst farten. Det grå feltet er et tidsrom dere kan endre med `fra_s` og `til_s`.
+Sett `tur1` og `tur2` til filnavnene, `omkrets_mm` til eget mål og `kilde = "egen"`. Sjekk endring i grader fra første rad på hvert hjul. Bruk −1 for en teller som avtar ved rygging og +1 for en som øker. Viser første rad 150° og 130° og neste 110° og 92°, bruker vi 40° og 38°. Med 175 mm omkrets får vi $175(40+38)/720$ mm. Sjekk ett slikt intervall i deres egen fil.
+
+Se etter like avlesninger og ujevne tidssteg. Sett `periode_ms` lik ønsket intervall. Ved mulig ekkotap (2550 mm) eller gap over 1,75 ganger perioden, se på de oppgitte tidene i originalen. Velg et sammenhengende område med `del_s` i sekunder uten slike feil. Mangler selve bremsingen, rett opp sensoren og mål på nytt. Behold originalene. Velg `"raa"` for [simulert opptak](kode/raadata/sim_B1b_1.csv) eller `"sim"` for ferdig tabell ved samme steg.
+
+**Første kjøring** · Kjør `python B1b.py` med `"raa"`. Sett `steg = 0` og kjør igjen. Øverst ser dere avstanden, nederst farten. Det grå feltet er et tidsrom dere kan endre med `fra_s` og `til_s`.
 
 ## Uke 4 · Fra vegg til tidsserie
 

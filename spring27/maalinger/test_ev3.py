@@ -17,6 +17,10 @@ class ReaderTest(unittest.TestCase):
         source = (path / "ev3.qmd").read_text(encoding="utf-8")
         setup, read, inspect = re.findall(r"```\{\.pyodide-python\}\n(.*?)\n```", source, re.S)
         ns = {}
+        import sys
+        sys.path.insert(0, str(path.parent / "kode"))
+        from opptak import les_opptak
+        ns["les_opptak"] = les_opptak
         with TemporaryDirectory() as folder, chdir(folder), redirect_stdout(StringIO()) as log:
             exec(setup, ns)
             exec(read, ns)

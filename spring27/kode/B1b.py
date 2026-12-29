@@ -2,7 +2,15 @@
 from les import les, np, plt
 from varme import jevnt, glatt, sammenlign
 
-kilde = "sim"
+from opptak import bil, hent
+
+kilde = "raa"   # "raa" = simulert opptak, "sim" = ferdig tabell, "egen" = egne filer
+tur1 = ""       # f.eks. r"mine turer/første.csv"
+tur2 = ""
+omkrets_mm = None   # mål selv ved egne opptak
+fortegn = (-1, -1)  # B og C avtar ved rygging
+periode_ms = 50
+del_s = None        # hele fila, eller f.eks. (0.1, 3.8) uten hull
 kontroll = False
 steg = 3
 r = 0.25
@@ -10,13 +18,28 @@ h = 0.05  # sekunder
 fra_s = 2.9     # start på et utsnitt av turen
 til_s = 3.2     # slutt på utsnittet
 
-d = les(kilde, "B1b_kontroll" if kontroll else "B1b")
-if np.any(d["avstand_mm"] >= 2550):
-    raise ValueError("Kontroller ekkoet.")
-# Begge tellere avtar i eksemplet. Vinklene er endringer fra start.
-hjul = -d["omkrets_mm"]*(d["B_grad"] + d["C_grad"])/720
+nr = 2 if kontroll else 1
+if kilde == "sim":
+    d = les("sim", "B1b_kontroll" if kontroll else "B1b")
+    b, c = -d["B_grad"], -d["C_grad"]
+else:
+    fil = tur2 if kontroll else tur1
+    if kontroll and kilde == "egen" and tur1 == tur2:
+        raise ValueError("Bruk en annen tur til kontrollen.")
+    opptak = hent(kilde, f"B1b_{nr}", fil, "p4_range_mm", "B_deg", "C_deg")
+    if kilde == "raa":
+        d = bil(opptak, 176, del_s=del_s)
+    else:
+        d = bil(opptak, omkrets_mm, fortegn, periode_ms, del_s)
+    b, c = d["B_grad"], d["C_grad"]
+
+# Begge vinkler er nå positive bort fra veggen.
+hjul = d["omkrets_mm"] * (b + c) / 720
+print("Første punkt (s, mm, mm fra hjul)", d["tid_s"][0], d["avstand_mm"][0], hjul[0])
+i = (d["tid_s"] >= fra_s) & (d["tid_s"] < til_s)
+print("Målinger og ulike avstander i utsnittet", sum(i), len(np.unique(d["avstand_mm"][i])))
 t, s = jevnt(d["tid_s"], d["avstand_mm"], h)
-_, sh = jevnt(d["tid_s"], hjul, h)
+sh = np.interp(t, d["tid_s"], hjul)
 u = glatt(s, r, steg)
 midt = (t[1:] + t[:-1])/2
 v = np.diff(u)/h
@@ -36,10 +59,10 @@ else:
 sammenlign(s, r, steg, "mm")
 
 fig, (pos, fart) = plt.subplots(2, 1, sharex=True, figsize=(8, 7), constrained_layout=True)
-pos.plot(t, s, ".-", label="Avstand til veggen")
+pos.plot(d["tid_s"], d["avstand_mm"], ".", label="Målt ved veggen")
 pos.plot(t, u, label="Etter glatting")
 pos.set_ylabel("Avstand (mm)")
-pos.set_title(f"{'Kontrolltur' if kontroll else 'Første tur'} · {steg} steg")
+pos.set_title(f"{'Kontrolltur' if kontroll else 'Første tur'} · {kilde} · {steg} steg")
 pos.legend()
 fart.plot(midt, np.diff(s)/h, ".", label="Rå avstand")
 fart.plot(midt, v, label="Glattet avstand")
