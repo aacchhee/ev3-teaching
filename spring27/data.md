@@ -28,10 +28,9 @@ Lagre som UTF-8 med semikolon og desimalkomma eller desimalpunkt. For eksempel k
 
 Bruk bare frigitt utstyr med tilhørende godkjent program. Målestasjonen må ha riktig feste, bevegelsesgrenser og stoppfunksjon. Mangler dette, bruk datafilene. En skisse viser måleprinsippet og kan ikke erstatte en byggeveiledning.
 
-1. Sjekk portene mot veiledningen. Velg **Record data** i robotmenyen i Brick Studio. Velg kanaler, intervall og tidsgrense. Bruk én modus per sensor, den samme som i programmet. **Record only** gir en passiv prøve. Se etter riktig endring ved et kjent mål.
-2. Bruk **Run code and record** bare ved klarert forsøk. Opptaket slutter når programmet eller tidsgrensen er nådd. Ved fare, stopp straks. Et avbrudd kan gi en ufullstendig fil.
-3. Etter fullført forsøk, velg **Record data → Refresh → Save CSV**. Sjekk filnavn, første og siste rad, hull og gjentatte verdier. Ved overføringsfeil, koble til igjen og prøv å hente den samme fila.
-4. Åpne **en kopi** som kommaseparert tekst. Lag prosjekttabellen med semikolon. Del `elapsed_ms` på 1000. Dette er slutten av hver avlesningsrunde. Kanalene leses etter tur. Første rad kommer før programstart. Noter pådrag, planlagt varighet, faktisk stoppmåte, nullmerke og målebånd separat. Motorens rapporterte fart i prosent kan ikke gi pådraget.
+1. Følg [Målinger fra Brick Studio](https://github.com/aacchhee/ev3-teaching/blob/spring27-dev/spring27/maalinger/README.md) (lokalt i `maalinger/README.md`). Finn prosjektet i kanaltabellen. Sjekk portene og prøv et kjent mål før opptak. Ved fare, stopp straks.
+2. Sjekk filnavn, første og siste rad, hull og gjentatte verdier. Har dere tilgang til «Fra EV3 til graf» med CTMs filvelger, kan dere undersøke originalfila der. Denne ekstrasiden krever emnets utvidelse. Dere kan også lese fila som tekst uten nett.
+3. Åpne **en kopi** som kommaseparert tekst. Lag prosjekttabellen med semikolon. Del `elapsed_ms` på 1000. Dette er slutten av hver avlesningsrunde. Kanalene leses etter tur. Første rad kommer før programstart. Noter pådrag, planlagt varighet, faktisk stoppmåte, nullmerke og målebånd separat. Motorens rapporterte fart i prosent kan ikke gi pådraget.
 
 | Valg | Eksempel på råfelt | Før videre |
 | --- | --- | --- |
