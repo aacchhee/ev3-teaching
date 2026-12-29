@@ -6,7 +6,7 @@ Her samler vi nye prosjektideer på grenen `spring27-dev`. [Versjon 1](g2024/IMA
 
 | Uker | Tema | Prosjekter til utprøving |
 | --- | --- | --- |
-| 1–3 | [Flervariabelanalyse](#flervariabelanalyse) | A Lysfølger (A2.1), B Kjørelengde eller C Automatisk målestasjon |
+| 1–3 | [Flervariabelanalyse](#flervariabelanalyse) | A1 Fjellkartlegging, A2 Lysfølger eller A3 Kjørelengde |
 | 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1 Varmestav eller B2 Bilderekonstruksjon |
 | 7–9 | [Transport og bølger](#transport-og-bølger) | C1 Transportbånd eller C2 Bølgepuls og stående bølger |
 | 10–12 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
@@ -17,9 +17,21 @@ Forprosjektet er en øvelse i muntlig presentasjon. Ved muntlig eksamen presente
 
 ## Flervariabelanalyse
 
-I uke 1–3 har vi tre prosjektvalg. I A måler gruppa en lysflate, i B undersøker den hvor langt roboten kjører, og i C vurderer den hvor mye målefeil betyr for et beregnet volum. A2.1, A2.2 og A2.3 er ulike utforminger av lysfølgeren.
+I uke 1–3 velger gruppa mellom tre prosjekter. I alle tre undersøker den en funksjon av to variabler og prøver en forutsigelse mot egne målinger.
 
-### A · Lysfølger
+### A1 · Hvilken sti skal vi ta til hytta?
+
+Bruk [skanneren fra B2](#forenklet-skanner-for-imag2024) til å lese et trykt høydekart i gråtoner. En kalibreringsstripe viser hvordan reflektert lys svarer til høyde i det modellerte terrenget. Stiene og hytta tegnes inn digitalt etter skanningen, slik at de ikke påvirker målingene.
+
+| Uke | Arbeid |
+| --- | --- |
+| 1 | Kalibrer skanneren og skann kartet. Hold av noen målepunkter til kontroll. Tegn høydeflaten og nivåkurvene. |
+| 2 | Sammenlign to oppgitte stier til hytta. Anslå gradienten og bruk den retningsderiverte langs hver sti til å finne de bratteste partiene. Hvilken sti har lavest maksimal stigning? |
+| 3 | Bruk tangentplanet i et nabopunkt til å anslå høyden i et av kontrollpunktene. Sammenlign med målingen og med funksjonen som ble brukt til å lage kartet. |
+
+Grupper som senere velger B2, kan bruke kartet og målingene på nytt. Skjul et område rundt en fjelltopp og deretter et fjellpass. Hvor godt klarer Laplaces ligning å gjenskape hvert av dem?
+
+### A2 · Lysfølger
 
 **A2.1 er valgt for første utprøving av lysfølgeren.** Vi har foreløpig en plan. Byggetid, bevegelsesområde og målekvalitet gjenstår å prøve med utstyret.
 
@@ -51,7 +63,7 @@ Bruk grader for begge aksene og regn om motorvinklene hvis det er tannhjulsutvek
 
 [Laboratorieoppgaven fra Politecnico di Milano](https://colombo.faculty.polimi.it/EV3/LabSessions.pdf) viser prinsippet med én akse og en lyssensor som modell for et solcellepanel.
 
-### B · Hvor langt kjører roboten?
+### A3 · Hvor langt kjører roboten?
 
 Bygg en tohjulsrobot med ultralydsensoren vendt bakover mot en bred vegg. Bruk [kjørebasen](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) og [skissen i oppdraget om hjulspinn](g2024/ingmat2/_includes/robot/g2024/01-slip/01-lab.md). Roboten kjører rett bort fra veggen. Undersøk kjørelengden $s(p,t)$ som funksjon av motorpådraget $p$ og kjøretiden $t$.
 
@@ -62,18 +74,6 @@ Bygg en tohjulsrobot med ultralydsensoren vendt bakover mot en bred vegg. Bruk [
 | 3 | Bruk tangentplanet til å forutsi kjørelengden for en ny kombinasjon nær målepunktet. Kjør forsøket og sammenlign feilen med variasjonen mellom gjentatte turer. |
 
 Bruk samme stoppmåte hver gang og registrer pådrag og kjøretid sammen med målingene. Hvis hjulene og ultralyden gir ulike svar, kan gruppa undersøke hjulspinn og forsinkelse i sensoren. Hovedforsøket fungerer også når målingene stemmer godt overens.
-
-### C · Kan vi stole på volumet?
-
-Bygg en målestasjon med en fast plate og et bevegelig målehode. Bruk motorens vinkelmåler til å måle forskyvningen og en trykksensor til å registrere kontakt. [Skyvelæret i versjon 1](g2024/ingmat2/_includes/robot/g2024/04-gauge/01-lab.md) viser måleprinsippet. Den motoriserte varianten trenger en egen byggeveiledning og en prøve av hvordan målehodet stopper.
-
-| Uke | Arbeid |
-| --- | --- |
-| 1 | Kalibrer med gjenstander av kjent lengde. Mål diameter og høyde på flere sylinderformede bokser gjentatte ganger. Anslå feilgrenser fra kalibreringen og gjentakelsene. |
-| 2 | Bruk $V(d,h)=\pi d^2h/4$ og de partiellderiverte til å undersøke hva én millimeter feil i diameter eller høyde betyr for volumet. Sammenlign førsteordens Taylor-tilnærming med en direkte beregning. |
-| 3 | Vurder en ny sylinder med et oppgitt minstekrav til volum. Bruk feilgrensene til å velge mellom å godkjenne, avvise eller måle på nytt. Kontroller avgjørelsen med uavhengige mål. |
-
-Som fordypning kan gruppa finne en grense for restleddet i Taylor-tilnærmingen og sammenligne med det eksakte volumintervallet for de oppgitte målegrensene.
 
 ## Stasjonære partielle differensialligninger og varmeledning
 
@@ -196,3 +196,19 @@ Bruk ett EV3 Education-sett 45544 som utgangspunkt. [Robot Educator i modellbibl
 - [Feste for framovervendt fargesensor](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md) viser hvordan sensoren kan festes. Tilpass plasseringen så den leser brikken i lasterommet.
 
 Bakre sensorfeste, lasterom og kaier trenger egne byggetrinn. Før bruk i grupper må vi kontrollere delelista, sikre at begge kaiene treffer riktig trykksensor og prøve gjentatte turer med og uten last.
+
+## Parkerte ideer
+
+### Dimensjonskontroll · Kan vi stole på volumet?
+
+Vi tar vare på dette treukersprosjektet for et senere kull. Før vi tilbyr det, må vi prøve om målehodet gir stabile avlesninger og om gruppene rekker å kalibrere det i første økt.
+
+Bygg en målestasjon med en fast plate og et bevegelig målehode. Bruk motorens vinkelmåler til å måle forskyvningen og en trykksensor til å registrere kontakt. [Skyvelæret i versjon 1](g2024/ingmat2/_includes/robot/g2024/04-gauge/01-lab.md) viser måleprinsippet. Den motoriserte varianten trenger en egen byggeveiledning og en prøve av hvordan målehodet stopper.
+
+| Uke | Arbeid |
+| --- | --- |
+| 1 | Kalibrer med gjenstander av kjent lengde. Mål diameter og høyde på flere sylinderformede bokser gjentatte ganger. Anslå feilgrenser fra kalibreringen og gjentakelsene. |
+| 2 | Bruk $V(d,h)=\pi d^2h/4$ og de partiellderiverte til å undersøke hva én millimeter feil i diameter eller høyde betyr for volumet. Sammenlign førsteordens Taylor-tilnærming med en direkte beregning. |
+| 3 | Vurder en ny sylinder med et oppgitt minstekrav til volum. Bruk feilgrensene til å velge mellom å godkjenne, avvise eller måle på nytt. Kontroller avgjørelsen med uavhengige mål. |
+
+Som fordypning kan gruppa finne en grense for restleddet i Taylor-tilnærmingen og sammenligne med det eksakte volumintervallet for de oppgitte målegrensene.
