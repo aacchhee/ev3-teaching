@@ -40,6 +40,6 @@ quarto add ../../pyodide-interaktiv
 quarto preview --profile ctm
 ```
 
-Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og vis det over HTTP. For den separate øvingssiden i `maalinger`, installer utvidelsen i den mappa også med `quarto add ../../../pyodide-interaktiv` og kjør `quarto preview ev3.qmd`.
+Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og kjør deretter `python vis_nett.py`. Åpne adressen i terminalen. Serveren deler bare den bygde mappa på egen maskin. Nettleseren trenger tilgang til nettet for å hente Python og kodevinduet. For den separate øvingssiden i `maalinger`, installer utvidelsen i den mappa også med `quarto add ../../../pyodide-interaktiv` og kjør `quarto preview ev3.qmd`.
 
 Installer [pakkene til Python](../data.md) før lokal kontroll. Fra `spring27`, kjør `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.
