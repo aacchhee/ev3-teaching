@@ -1,5 +1,7 @@
 # EV3 · Ingeniørmatematikk 2 D
 
+**Våren 2027** · [Prosjektplan og første utprøving av lysfølgeren](PLAN.md)
+
 To selvstendige forslag til robotprosjekter i IMAG2024.
 
 - **Versjon 1:** [oversikt over prosjektene](g2024/IMAG2024.md)
