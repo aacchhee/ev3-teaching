@@ -25,9 +25,9 @@ The library’s [Pattern Board Scanner](https://github.com/aacchhee/ev3-models/b
 - **D1 carousel.** Adapt the stop assembly for continuous rotation, preserving axle support and spacing. Leave off the lift. Fit a light twelve-sector disc, a fixed colour sensor and a visible zero mark. Check a full turn by hand with power off. With the H25 gearing, 90° at the motor advances the disc 30°, or one position. Use [Color Sorter samples](https://github.com/aacchhee/ev3-models/blob/main/cad/rovers/geometry/models/color-sorter/BUILD.md#samples-and-console) for calibration. Verify all twelve positions and the return to zero over several turns.
 - **D1 alternative.** If the modified base binds or misses positions, try the [MindCub3r Home Edition turntable](https://mindcuber.com/mindcub3r/mindcub3r.html) from one 31313. The Education build also requires 45560. Check the gearing and disc mount separately.
 
-## 4. Heated rod · B1
+## 4. B1 · Mechanism open
 
-Use the [existing rod experiment](https://github.com/aacchhee/ev3-teaching/blob/spring27-dev/g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd). One shared station uses all three NXT probes. Confirm simultaneous logging for 20 minutes before drawing holders. Fit three identical clips at 6, 12 and 18 cm on a 24 cm aluminium rod. Check contact and cooling time between groups. Keep electronics and connectors clear of water.
+Each group should be able to collect its entire dataset with one 45544 set in a dry experiment at home or in a classroom. The heated rod needs a shared station and additional equipment.
 
 ## 5. Wave driver · C2
 
@@ -35,4 +35,8 @@ Try the drive motor from a securely supported Robot Educator with one wheel repl
 
 ## Release sequence after approval
 
-Prove the stock A3 build and paper feed first. Test light response, temperature logging and wave motion early, before detailed drawings. For each successful rig, retain the original illustrated steps and credits, identify any extra parts and draw the modifications. Check joints, collisions, assembly order and kit counts. Have a new group build from the guide and repeat the measurement before offering it in class.
+Prove the stock A3 build and paper feed first. Test light response and wave motion early, before detailed drawings. For each successful rig, retain the original illustrated steps and credits, identify any extra parts and draw the modifications. Check joints, collisions, assembly order and kit counts. Have a new group build from the guide and repeat the measurement before offering it in class.
+
+## Parked idea · Heated rod
+
+Use the [existing rod experiment](https://github.com/aacchhee/ev3-teaching/blob/spring27-dev/g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd). One shared station uses all three NXT probes. Confirm simultaneous logging for 20 minutes before drawing holders. Fit three identical clips at 6, 12 and 18 cm on a 24 cm aluminium rod. Check contact and cooling time between groups. Keep electronics and connectors clear of water.

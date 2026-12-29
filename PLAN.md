@@ -7,7 +7,7 @@ Her samler vi nye prosjektideer på grenen `spring27-dev`. [Versjon 1](g2024/IMA
 | Uker | Tema | Prosjekter til utprøving |
 | --- | --- | --- |
 | 1–3 | [Flervariabelanalyse](#flervariabelanalyse) | A1 Fjellkartlegging, A2 Lysfølger eller A3 Kjørelengde |
-| 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1 Varmestav eller B2 Bilderekonstruksjon |
+| 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1 under vurdering, B2 Bilderekonstruksjon |
 | 7–9 | [Transport og bølger](#transport-og-bølger) | C1 Transportbånd eller C2 Bølgepuls og stående bølger |
 | 10–12 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
 
@@ -77,21 +77,11 @@ Bruk samme stoppmåte hver gang og registrer pådrag og kjøretid sammen med må
 
 ## Stasjonære partielle differensialligninger og varmeledning
 
-Vi går videre med to valg for uke 4–6. I **B1** følger vi temperaturen i en stav over tid. I **B2** bruker vi Laplaces ligning til å fylle et hull i et skannet bilde. Begge gruppene skal kunne vise fram en forutsigelse og kontrollere den mot målinger de har holdt utenfor beregningen.
+I uke 4–6 skal gruppene kunne kontrollere en forutsigelse mot egne målinger som de har holdt utenfor beregningen. Vi planlegger ferdig kode for datainnsamling og en Python-mal for figurene.
 
-Målet er å tilby ferdig kode for datainnsamling og en Python-mal for figurene. Gruppene arbeider med selve regnesteget og undersøker hvor godt modellen treffer. Begge oppsettene må prøves med fysisk utstyr før undervisning.
+### B1 · Under vurdering
 
-### B1 · Kan vi forutsi temperaturen ved den tredje sensoren?
-
-Bygg et stativ som holder en 24 cm lang aluminiumsstav med tre NXT-temperatursensorer i god kontakt med staven. Mål 6, 12 og 18 cm fra den varme enden. Fest sensorene likt. Sett den ene enden i et stabilt vannbad med varmt vann, høyst 60 °C. Hold klossen og kontaktene unna vannet. Se [forsøk B og skissen i versjon 2](g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd).
-
-| Uke | Arbeid |
-| --- | --- |
-| 4 | Sammenlign sensorene ved romtemperatur. Logg alle tre i omtrent 20 minutter under oppvarming. Mål også vanntemperaturen ved start og slutt. Legg til side kurven fra 18 cm. |
-| 5 | Bruk oppgitte materialdata, starttemperatur og randbetingelser. Fyll inn ett tidssteg for varmeligningen i Python-malen. Sammenlign med målingene ved 6 og 12 cm. Hva skjer med resultatet når tidssteget endres? |
-| 6 | Lag en prognose for temperaturen ved 18 cm etter fem minutter. Hent fram den tredje kurven, beregn avviket og undersøk hvordan det endrer seg over tid. |
-
-Isolasjon er et valgfritt gjentaksforsøk med samme stav. La staven kjøle seg ned før neste forsøk. De tre sensorene gir én felles målestasjon. Grupper kan bestille hver sin økt eller dele en måleserie. Før første økt må vi prøve samtidig logging fra alle tre sensorene og lagre en komplett måleserie i reserve.
+Vi søker et tørt forsøk der hver gruppe kan samle alle målingene selv med ett 45544-sett, hjemme eller i et vanlig klasserom. [Varmestaven](#parkerte-ideer) er parkert.
 
 ### B2 · Kan vi rekonstruere et skadet bilde?
 
@@ -204,6 +194,20 @@ Bruk kjørebasen fra Robot Educator (45544) som ferje. Den kjører fram og tilba
 Bakre sensorfeste, lasterom og kaier trenger egne byggetrinn. Før bruk i grupper må vi kontrollere delelista, sikre at begge kaiene treffer riktig trykksensor og prøve gjentatte turer med og uten last.
 
 ## Parkerte ideer
+
+### Varmestav · Kan vi forutsi temperaturen ved den tredje sensoren?
+
+Vi har lagt bort det opprinnelige B1-forslaget for våren 2027. Det krever en aluminiumsstav, et vannbad og tre ekstra temperaturfølere på en felles målestasjon.
+
+Bygg et stativ som holder en 24 cm lang aluminiumsstav med tre NXT-temperatursensorer i god kontakt med staven. Mål 6, 12 og 18 cm fra den varme enden. Fest sensorene likt. Sett den ene enden i et stabilt vannbad med varmt vann, høyst 60 °C. Hold klossen og kontaktene unna vannet. Se [forsøk B og skissen i versjon 2](g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd).
+
+| Uke | Arbeid |
+| --- | --- |
+| 4 | Sammenlign sensorene ved romtemperatur. Logg alle tre i omtrent 20 minutter under oppvarming. Mål også vanntemperaturen ved start og slutt. Legg til side kurven fra 18 cm. |
+| 5 | Bruk oppgitte materialdata, starttemperatur og randbetingelser. Fyll inn ett tidssteg for varmeligningen i Python-malen. Sammenlign med målingene ved 6 og 12 cm. Hva skjer med resultatet når tidssteget endres? |
+| 6 | Lag en prognose for temperaturen ved 18 cm etter fem minutter. Hent fram den tredje kurven, beregn avviket og undersøk hvordan det endrer seg over tid. |
+
+Isolasjon er et valgfritt gjentaksforsøk med samme stav. La staven kjøle seg ned før neste forsøk. De tre sensorene gir én felles målestasjon. Grupper kan bestille hver sin økt eller dele en måleserie. Før første økt må vi prøve samtidig logging fra alle tre sensorene og lagre en komplett måleserie i reserve.
 
 ### Dimensjonskontroll · Kan vi stole på volumet?
 
