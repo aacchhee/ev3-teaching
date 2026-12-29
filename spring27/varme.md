@@ -11,7 +11,7 @@ $$
 M_{ny}=M+r(V-2M+H),\qquad 0\le r\le 1/2.
 $$
 
-Bruk venstre nabo $V$, midten $M$ og høyre nabo $H$ fra **forrige** steg. Kopier endeverdiene uendret. For 8, 20 og 12 med $r=0{,}25$ får vi $20+0{,}25(8-40+12)=15$. Finn linjen med `ny[i]` i malen. Hva betyr `i-1` og `i+1`? Prøv én oppdatering på andre tall ved å sette inn denne linjen rett under importene i **deres eget startprogram** og kjøre på nytt.
+Bruk venstre nabo $V$, midten $M$ og høyre nabo $H$ fra **forrige** steg. Kopier endeverdiene uendret. For 8, 20 og 12 med $r=0{,}25$ får vi $20+0{,}25(8-40+12)=15$. Finn linjen med `ny[i]` i malen. Hva betyr `i-1` og `i+1`? Prøv én oppdatering på andre tall ved å sette inn denne linjen rett under linjen med `kilde = "sim"` eller `kilde = "egen"` i **deres eget startprogram** og kjøre på nytt.
 
 ```python
 print(glatt([8, 20, 12], 0.25, 1))

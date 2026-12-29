@@ -22,4 +22,4 @@ Mål først det rene sporet og deretter sporet med smuss fra samme start. I [eks
 
 Lås valgene. Skriv ned verdiene til `steg`, `terskel` og toleransen i mm. Bruk [nytt ark](ark/B1a-ny.pdf) og anslå hvilke merker dere vil skille. Skriv antall forventede tap og falske treff før dere tar nye målinger eller velger `kontroll = True` for [den nye serien](kode/sim_B1a_kontroll.csv). Bruk nå det rene sporet på **det nye arket** som referanse. Tell på samme måte. Lagre avvik i mm for treffparene og forskjellen fra begge forventede feiltall.
 
-**Videre** · Dobbel avstanden mellom målepunktene. Hvordan må $Δτ$ endres for å beholde samme $r$? **Vis fram** kilde, kurver, valgt regel, anslag og kontrolltabell. **Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?
+**Videre** · Doble avstanden mellom målepunktene. Hvordan må $Δτ$ endres for å beholde samme $r$? **Vis fram** kilde, kurver, valgt regel, anslag og kontrolltabell. **Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?

@@ -41,6 +41,8 @@ for navn, sti in stier.items():
     x, y = np.array(sti).T * avstand
     plt.plot(x, y, "o-", label=navn)
 plt.scatter(900, 900, marker="s", label="Hytte")
+x, y = np.array(sorted(hull)).T * avstand
+plt.scatter(x, y, marker="x", color="black", label="Skjult punkt")
 plt.axis("equal")
 plt.xlabel("x (m)")
 plt.ylabel("y (m)")
