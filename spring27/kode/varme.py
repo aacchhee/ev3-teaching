@@ -24,3 +24,12 @@ def glatt(signal, r, steg):
             ny[i] = M + r*(V - 2*M + H)
         u = ny
     return u
+
+
+def sammenlign(signal, r, steg, enhet):
+    """Sammenlign ved samme diffusjonstid på samme gitter."""
+    if steg > 0:
+        vanlig = glatt(signal, r, steg)
+        finere = glatt(signal, r/2, 2*steg)
+        forskjell = np.max(abs(vanlig - finere))
+        print("Største forskjell med halvert tidssteg", round(forskjell, 4), enhet)

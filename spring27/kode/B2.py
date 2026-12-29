@@ -1,5 +1,5 @@
 """B2 · Et utsnitt i hver av to skanninger. Rad før kolonne."""
-from les import les, np, plt
+from les import les, np, plt, ruter
 
 kilde = "sim"
 kontroll = False
@@ -10,9 +10,7 @@ steg = 1
 
 def utsnitt(navn):
     d = les(kilde, navn)
-    velg = d["forsok"] == forsok
-    ark = np.full((11, 11), np.nan)
-    ark[d["rad"][velg].astype(int), d["kolonne"][velg].astype(int)] = d["lys_pct"][velg]
+    ark = ruter(d, forsok)
     return ark[3:8, venstre:venstre+5].copy()
 
 
@@ -32,6 +30,7 @@ for k in range(steg):
             ny[j, i] = (u[j, i-1] + u[j, i+1] + u[j-1, i] + u[j+1, i])/4
     endring = np.max(abs(ny-u))
     u = ny
+print("Etter", steg, "steg (%)", u.round(2), sep=" ")
 print("Største endring i siste steg (prosentpoeng)", endring)
 bilder = [("Kjent (%)", rand), ("Anslag (%)", u)]
 if kontroll:
@@ -39,13 +38,21 @@ if kontroll:
     original[indre] = utsnitt("B2_kontroll")[indre]
     if not np.isfinite(original).all():
         raise ValueError("Ufullstendig kontroll.")
+    print("Målt minus anslått i de ni rutene (prosentpoeng)")
+    print((original[indre] - u[indre]).round(2))
     bilder += [("Original (%)", original), ("Målt − anslag (pp)", original-u)]
-fig, akser = plt.subplots(1, len(bilder), figsize=(3.6*len(bilder), 3.5), layout="constrained")
-for ax, (navn, bilde) in zip(akser, bilder):
+rader = len(bilder)//2
+fig, akser = plt.subplots(rader, 2, figsize=(7, 3.5*rader), constrained_layout=True)
+fig.suptitle(f"{forsok} · kolonne {venstre}–{venstre+4} · {steg} steg")
+for ax, (navn, bilde) in zip(akser.flat, bilder):
     if "pp" in navn:
         p = ax.imshow(bilde, cmap="coolwarm", vmin=-50, vmax=50)
     else:
-        p = ax.imshow(bilde, cmap="gray", vmin=0, vmax=100)
+        graa = plt.get_cmap("gray").copy()
+        graa.set_bad("skyblue")
+        p = ax.imshow(bilde, cmap=graa, vmin=0, vmax=100)
+    ax.set_xticks(range(5), range(venstre, venstre+5))
+    ax.set_yticks(range(5), range(3, 8))
     ax.set_title(navn)
     fig.colorbar(p, ax=ax, shrink=0.6)
 plt.show()
