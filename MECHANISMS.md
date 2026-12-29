@@ -1,0 +1,32 @@
+# IMAG2024 · Mechanisms for spring 2027
+
+Preliminary briefs for approval. Based on the [semester plan](https://github.com/aacchhee/ev3-teaching/blob/6310e19/PLAN.md) and the [model inventory](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/MODEL-INVENTORY.md). The tests below are proposals. Physical performance and completion times remain open.
+
+## 1. Robot Educator · A3 motion and D3 ferry
+
+- **A3.** Keep the [45544 base](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) and [front ultrasonic attachment](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/ultrasonic/BUILD.md) intact. Face the wall and reverse away from it. Give the robot clear space behind it. Compare repeated stopped distances with a tape and wheel rotations at two power settings.
+- **D3.** Keep the chassis. Fit the [front touch module](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md), a rear switch, two dock stops, side guides and a single cargo pocket. Adapt the [colour sensor mount](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md). Students load and unload. Test each passenger and the empty pocket, then ten alternating crossings. Stop on timeout without changing banks in software.
+
+## 2. Paper transport · A1 terrain, B2 image restoration and C1 conveyor
+
+- **A1 and B2.** Use [Cordero Pérez’s scanner](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions) as the first mechanical reference. The author specifies an Education set plus a large wheel. Start with its feed and moving head. Change the scan to 11 × 11 in software first. Scan a grey staircase and registration marks twice. Check raw reflectance, row alignment and cable pull. Reinforce the rail only if needed. Keep one assembled unit available across both modules.
+- **C1.** Prefer the same feeder with two fixed colour sensors on the same track, borrowing one sensor. If the scanner must stay intact, use the [31313 PLOTT3R](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/cad/bonus/geometry/models/plott3r/BUILD.md) roller drive and guide. See steps 5–21, 93–97 and 118 with their supporting frame. Its paper limit is 55 mm wide. Confirm the same printed peak passes both sensors at a repeatable delay at two speeds.
+
+The library’s [Pattern Board Scanner](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/cad/licensed/geometry/models/jander-pattern-board-scanner/SOURCES.md) reads a rigid board and needs 455 extra pieces beyond one Core Set even with colour substitutions. Leave it out of the first build.
+
+## 3. Rotary mechanisms · A2 light tracker and D1 carousel
+
+- **A2.** Sweep one sensor on one motor first. Move the lamp and check that the measured peak moves with it. If successful, try the [H25](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/cad/education/geometry/models/robot-arm/BUILD.md) swivel through step 78 and the lift drive starting at 79. Mount the sensor on a short tilting link. Keep it close to the axes. Check clearance and homing before powered sweeps. A complete H25 can retain its elbow sensor if we borrow a second colour sensor for light.
+- **D1.** Try the same swivel without the arm. Check a complete revolution by hand with power off. A stop or cable limiting travel would favour a directly driven wheel hub and a light twelve-sector disc. Keep the sensor fixed. Use [Color Sorter samples](https://github.com/aacchhee/ev3-models/blob/main/cad/rovers/geometry/models/color-sorter/BUILD.md#samples-and-console) for calibration. Verify all twelve stops and the return to zero after several cycles.
+
+## 4. Heated rod · B1
+
+Use the [existing rod experiment](https://github.com/aacchhee/ev3-teaching/blob/spring27-dev/g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd). One shared station uses all three NXT probes. Confirm simultaneous logging for 20 minutes before drawing holders. Fit three identical clips at 6, 12 and 18 cm on a 24 cm aluminium rod. Check contact and cooling time between groups. Keep electronics and connectors clear of water.
+
+## 5. Wave driver · C2
+
+Try the drive motor from a securely supported Robot Educator with one wheel replaced by a short lever. Use a lightly tensioned spring or cord, a rigid far anchor and a fixed phone. Verify that a pulse and its reflection are visible in the same recording. Then check for a stable node at an attainable frequency. If oscillating the motor is too slow, try the PLOTT3R crank and link (steps 86–87 and 109–110) before designing a new drive.
+
+## Release sequence after approval
+
+Prove the stock A3 build and paper feed first. Test light response, temperature logging and wave motion early, before detailed drawings. For each successful rig, retain the original illustrated steps and credits, identify any extra parts and draw the modifications. Check joints, collisions, assembly order and kit counts. Have a new group build from the guide and repeat the measurement before offering it in class.

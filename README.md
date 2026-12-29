@@ -1,6 +1,6 @@
 # EV3 · Ingeniørmatematikk 2 D
 
-**Våren 2027** · [Prosjektplan for IMAG2024](PLAN.md)
+**Våren 2027** · [Prosjektplan for IMAG2024](PLAN.md) · [Foreløpige forslag til mekanismer (engelsk)](MECHANISMS.md)
 
 To selvstendige forslag til robotprosjekter i IMAG2024.
 
