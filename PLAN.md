@@ -7,7 +7,7 @@ Her samler vi nye prosjektideer på grenen `spring27-dev`. [Versjon 1](g2024/IMA
 | Uker | Tema | Prosjekter til utprøving |
 | --- | --- | --- |
 | 1–3 | [Flervariabelanalyse](#flervariabelanalyse) | A1 Fjellkartlegging, A2 Lysfølger eller A3 Kjørelengde |
-| 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1 under vurdering, B2 Bilderekonstruksjon |
+| 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1a Merker og smuss, B1b Robotens fart eller B2 Bilderekonstruksjon |
 | 7–9 | [Transport og bølger](#transport-og-bølger) | C1 Transportbånd eller C2 Bølgepuls og stående bølger |
 | 10–12 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
 
@@ -79,9 +79,35 @@ Bruk samme stoppmåte hver gang og registrer pådrag og kjøretid sammen med må
 
 I uke 4–6 skal gruppene kunne kontrollere en forutsigelse mot egne målinger som de har holdt utenfor beregningen. Vi planlegger ferdig kode for datainnsamling og en Python-mal for figurene.
 
-### B1 · Under vurdering
+### Felles metode for B1a og B1b
 
-Vi søker et tørt forsøk der hver gruppe kan samle alle målingene selv med ett 45544-sett, hjemme eller i et vanlig klasserom. [Varmestaven](#parkerte-ideer) er parkert.
+Hver gruppe kan samle alle målingene selv med én [Robot Educator fra 45544](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md). Begge prosjektene bruker [varmeligningen til å glatte måledata](https://links.uwaterloo.ca/amath353docs/set10.pdf). B2 bruker Laplaces ligning til å beregne verdier som mangler.
+
+Vi bruker samme Python-mal for B1a og B1b. Legg målingene på et jevnt gitter med avstand $h$. I B1a er gitteret langs papirstripa, i B1b langs tidsaksen i opptaket. Start med måleserien og løs $u_\tau=\kappa u_{xx}$. Her angir $\tau$ hvor lenge vi glatter signalet. Klokka på roboten måler kjøretiden.
+
+Regn ut ett Euler-steg for hånd og fyll inn samme regel i malen. Med venstre nabo $V$, midtverdi $M$ og høyre nabo $H$ fra forrige steg får vi
+
+$$
+M_{\text{ny}}=M+r(V-2M+H),\qquad r=\frac{\kappa\Delta\tau}{h^2}.
+$$
+
+Hold endeverdiene faste og vurder den midtre delen av signalet. Start med $r=0{,}25$. Undersøk stabilitetsgrensen $r\leq 1/2$ på en kort prøveserie. For å anslå tidsstegfeilen halverer vi $\Delta\tau$ og dobler antall steg. For å undersøke hvor mye glatting som hjelper, holder vi steglengden fast og varierer antall steg.
+
+### B1a · Klarer roboten å skille merker fra smuss?
+
+| Uke | Arbeid |
+| --- | --- |
+| 4 | Monter [fargesensoren vendt ned](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-down/BUILD.md). Kjør rett over brede, mørke merker på hvitt papir. Logg reflektert lys og hjulvinkler. Gjenta fra samme startmerke etter å ha tegnet inn smale streker og prikker. |
+| 5 | Glatt signalet med Euler-metoden. Velg en terskel mellom svart og hvitt. Sammenlign antall og plassering av registrerte merker med den rene stripa. Når forsvinner smusset? Når smelter to merker sammen? |
+| 6 | Velg terskel og antall steg før en ny prøve. Forutsi hvilke merker roboten vil skille. Kjør over en ny stripe og kontroller mot en ren utgave. Tell både falske treff og tapte merker. |
+
+### B1b · Hvor fort kjører roboten?
+
+| Uke | Arbeid |
+| --- | --- |
+| 4 | Bruk kjørebasen fra A3 med [ultralydsensoren foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/ultrasonic/BUILD.md). La roboten rygge rett fra en bred vegg med fri bane bak seg. Bytt fart og stopp. Logg tid, avstand og begge hjulvinklene gjennom hele turen. Hold av én tur til kontroll. |
+| 5 | Beregn fart fra endring i avstand delt på tid, både før og etter glatting av avstanden. Sammenlign med farten fra hjulenes omdreininger over de samme tidsintervallene. Hjulspinn kan påvirke sammenligningen. |
+| 6 | Forutsi hvor mye glatting som gir minst gjennomsnittlig absolutt avvik fra hjulmålingene på kontrollturen. Prøv valget mot rådata og sterkere glatting. Vis hva som skjer ved fartsendringer og bremsing. |
 
 ### B2 · Kan vi rekonstruere et skadet bilde?
 

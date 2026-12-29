@@ -25,9 +25,12 @@ The library’s [Pattern Board Scanner](https://github.com/aacchhee/ev3-models/b
 - **D1 carousel.** Adapt the stop assembly for continuous rotation, preserving axle support and spacing. Leave off the lift. Fit a light twelve-sector disc, a fixed colour sensor and a visible zero mark. Check a full turn by hand with power off. With the H25 gearing, 90° at the motor advances the disc 30°, or one position. Use [Color Sorter samples](https://github.com/aacchhee/ev3-models/blob/main/cad/rovers/geometry/models/color-sorter/BUILD.md#samples-and-console) for calibration. Verify all twelve positions and the return to zero over several turns.
 - **D1 alternative.** If the modified base binds or misses positions, try the [MindCub3r Home Edition turntable](https://mindcuber.com/mindcub3r/mindcub3r.html) from one 31313. The Education build also requires 45560. Check the gearing and disc mount separately.
 
-## 4. B1 · Mechanism open
+## 4. Robot Educator · B1a markings and B1b speed
 
-Each group should be able to collect its entire dataset with one 45544 set in a dry experiment at home or in a classroom. The heated rod needs a shared station and additional equipment.
+**Agreed options, pending physical tests.** Keep B1a, B1b and B2 as separate choices. B1a and B1b each need one 45544 and share a heat equation template. B2 keeps the Cordero scanner in section 2 for image restoration with Laplace’s equation.
+
+- **B1a.** Use the [downward colour sensor](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-down/BUILD.md) and [LEGO’s line detection exercise](https://education.lego.com/en-us/lessons/ev3-robot-trainer/4-colors-and-lines/). Log reflected light against wheel travel on clean and marked paper. Check that the sensor can see the narrow marks before smoothing and distinguish two nearby broad stripes. Test the chosen settings on a fresh strip.
+- **B1b.** Reuse the A3 base and front ultrasonic attachment. Reverse away from a wall with clear space behind the robot. Log distance, time and both wheel angles throughout each run. Check the sampling rate during changes of speed and braking. Compare speed from smoothed distances with wheel speed on a separate run. Watch for slip. See the [EV3 velocity lab](https://stemrobotics.cs.pdx.edu/node/8147.html).
 
 ## 5. Wave driver · C2
 
