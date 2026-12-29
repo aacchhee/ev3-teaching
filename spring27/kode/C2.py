@@ -9,10 +9,21 @@ d = les(kilde, "C2")
 fps = d["fps"][0]
 if fps <= 0 or not np.all(d["fps"] == fps) or np.any(np.diff(d["bilde"]) <= 0):
     raise ValueError("Sjekk opptaksfrekvens og bilderekkefølge.")
+if len(d["bilde"]) < 2 or np.any(d["px_per_m"] <= 0):
+    raise ValueError("Bruk minst to bilder og positiv lengdeskala.")
 x = d["x_px"]/d["px_per_m"]
 t = d["bilde"]/fps
 L = d["lengde_m"][0]
-print("Tid (s)", t, "Posisjon (m)", x)
+
+
+def vis_bilder(serie):
+    print("Bilde   Tid (s)   Sted (m)   Utslag (piksler)")
+    for bilde, sted, utslag in zip(serie["bilde"], serie["x_px"]/serie["px_per_m"], serie["utslag_px"]):
+        print(int(bilde), round(bilde/fps, 5), round(sted, 4), utslag)
+
+
+print("Ut · bilder/s", fps, "Snorlengde (m)", L)
+vis_bilder(d)
 plt.figure()
 plt.plot(t, x, "o-", label="Ut")
 if kontroll:
@@ -20,7 +31,8 @@ if kontroll:
     if not np.all(k["fps"] == fps):
         raise ValueError("Bruk samme opptak på vei ut og tilbake.")
     plt.plot(k["bilde"]/k["fps"], k["x_px"]/k["px_per_m"], "x", label="Retur")
-    print("Utslag på retur (piksler)", k["utslag_px"])
+    print("Retur")
+    vis_bilder(k)
 plt.xlabel("Tid i opptaket (s)")
 plt.ylabel("Sted langs snora (m)")
 plt.legend()
@@ -52,6 +64,8 @@ if vis_modell:
     tid, signal = puls(c, L, x[-1], 0.08)
     plt.figure()
     plt.plot(t[-1]+tid, signal)
+    plt.axhline(0, color="grey", linewidth=0.7)
+    plt.title("Modell · utslag ved B over tid")
     plt.xlabel("Tid i opptaket (s)")
     plt.ylabel("Relativt utslag ved siste merke")
 if vis_knuter:
@@ -59,7 +73,9 @@ if vis_knuter:
     knuter = les(kilde, "C2_knuter")
     print("Knuter (m)", knuter["x_px"]/knuter["px_per_m"])
     print("Veivrunder per motorrunde", motor["veiv_per_motorrunde"][0])
-    print("Hele veivrunder på video", motor["veivrunder_video"])
+    print("Tid (s), motorvinkel (°) og opptalte veivrunder")
+    for rad in zip(motor["tid_s"], motor["motor_grad"], motor["veivrunder_video"]):
+        print(*rad)
     plt.figure()
     plt.plot(motor["tid_s"], motor["motor_grad"], "o-")
     plt.xlabel("Tid i vinkelopptaket (s)")
