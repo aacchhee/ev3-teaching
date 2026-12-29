@@ -2,11 +2,13 @@
 
 **Hvor mye smuss klarer dere å fjerne uten å miste et ekte merke?** Bilen leser papir med en fargesensor. Dere lager en regel som skal finne hvert bredt merke én gang på et nytt ark.
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md) · [Prøv B1a i nettleseren](nett/B1a.qmd)
+
+**Fire opptak.** Velg reflektert lys på 3 og grader på B og C. Prøv 25 ms og kontroller avstanden mellom målingene. Fyll inn målt `omkrets_mm` og fortegn (+1 når telleren øker langs sporet). I `ark` skriver dere først paret for øvingsarket og så paret for det nye arket. Hvert par har ren stripe først. Bruk `("min fil.csv", 12)` hvis lysflekken passerte nullmerket etter 12 mm kjøring. Start før null og fortsett forbi 240 mm. Sjekk enden med linjal. Like steder slås sammen. Ved hopp over 4 mm, prøv langsommere mating. Med `"raa"` kan dere øve på simulerte opptak. Ingen programvariabler trengs.
 
 Bruk `kilde = "egen"` for egne striper. Ved hull i signalet eller manglende bil, behold råfila og fortsett med `"sim"` i B1a.py.
 
-**Første kjøring** · Kjør `python B1a.py` med `"sim"`. Sett `steg = 0` og kjør igjen. Prikkene viser målingene på stripa med smuss. Se etter steder der prikkene faller mens den stiplede kurven er høy.
+**Første kjøring** · Kjør `python B1a.py` med `"raa"`. Sett `steg = 0` og kjør igjen. Prikkene viser målingene på stripa med smuss. Se etter steder der prikkene faller mens den stiplede kurven er høy.
 
 ## Uke 4 · Hva ser øyet?
 

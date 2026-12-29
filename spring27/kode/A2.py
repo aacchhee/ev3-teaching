@@ -1,11 +1,22 @@
 """A2 · Sveip og lysflate. Alle vinkler er sensorvinkler."""
 from les import les, np, plt
 
-kilde = "sim"
+from stopp import lysflate
+
+kilde = "raa"
+filer = {"sveip1": "", "sveip2": "", "nett": "", "steg": ""}
+null = None     # tellerne ved 0°, først C, så B
+forhold = None  # motorgrader per grad med fortegn
+sving = range(-40, 41, 10)
+vipp = range(-30, 31, 10)
+maal = None     # f.eks. [(0, 0), (5, 0)]
 kontroll = False
 i, j = 4, 3         # kolonne og rad i nettet
 prove = "steg1"
-d = les(kilde, "A2")
+if kilde == "sim":
+    d = les(kilde, "A2")
+else:
+    d = lysflate(kilde, filer, null, forhold, sving, vipp)
 a, b, lys = d["alfa_grad"], d["beta_grad"], d["lys_pct"]
 plt.figure()
 for navn in ("sveip1", "sveip2"):
@@ -46,7 +57,10 @@ if nett.any():
     print("Naboer langs svingaksen", I[j, i-1], I[j, i+1])
     print("Naboer langs vippeaksen", I[j-1, i], I[j+1, i])
     if kontroll:
-        k = les(kilde, "A2_kontroll")
+        if kilde == "sim":
+            k = les(kilde, "A2_kontroll")
+        else:
+            k = lysflate(kilde, filer, null, forhold, sving, vipp, prove, maal)
         valg = k["forsok"] == prove
         if valg.sum() != 2:
             raise ValueError("Velg et steg med én rad før og én etter.")

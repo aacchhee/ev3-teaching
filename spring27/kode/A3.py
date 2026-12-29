@@ -1,10 +1,20 @@
 """A3 · Hver rad beskriver én avsluttet tur."""
 from les import les, np, plt
 
-kilde = "sim"
+from kjore import turserie
+
+kilde = "raa"
+omkrets_mm = None
+fortegn = (-1, -1)
+# (fil, pådrag i %, planlagt tid i s, målebånd i mm)
+turer = []
+nye_turer = []
 kontroll = False
 fast_tid = True  # False gir i stedet fast pådrag
-d = les(kilde, "A3")
+if kilde == "sim":
+    d = les(kilde, "A3")
+else:
+    d = turserie(kilde, False, turer, omkrets_mm, fortegn)
 p, t = d["paadrag_pct"], d["varighet_s"]
 if np.any(d["start_mm"] >= 2550) or np.any(d["slutt_mm"] >= 2550):
     raise ValueError("Kontroller ekkoet før beregning.")
@@ -43,7 +53,12 @@ else:
     plt.title(f"Pådrag {P[1]} %")
 plt.ylabel("Lengde (mm)")
 if kontroll:
-    k = les(kilde, "A3_kontroll")
+    if kilde == "sim":
+        k = les(kilde, "A3_kontroll")
+    else:
+        k = turserie(kilde, True, nye_turer, omkrets_mm, fortegn)
+    if len(k["forsok"]) < 2 or set(d["forsok"]) & set(k["forsok"]):
+        raise ValueError("Bruk to nye turer til kontroll.")
     if np.any(k["start_mm"] >= 2550) or np.any(k["slutt_mm"] >= 2550):
         raise ValueError("Kontroller ekkoet i den nye serien.")
     print("Ny tur, pådrag (%), tid (s), ultralyd og målebånd (mm)")

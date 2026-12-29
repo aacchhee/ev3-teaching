@@ -54,3 +54,40 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
     bilde = np.full((11, 11), np.nan)
     bilde[y[velg], x[velg]] = d["p3_light_pct"][indeks[velg]]
     return bilde
+
+
+def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
+    if kilde == "raa":
+        null, forhold = (30, 80), (3, -5)
+    if null is None or forhold is None or 0 in forhold or not np.isfinite([null, forhold]).all():
+        raise ValueError("Fyll inn null og utveksling for C og B.")
+    if prove:
+        if kilde == "raa":
+            valg = dict(steg1=(5, 0), steg2=(0, 5), steg3=(5, 5), steg4=(-5, 0), steg5=(0, -5))
+            maal = [(0, 0), valg[prove]]
+        if maal is None or np.shape(maal) != (2, 2):
+            raise ValueError("Skriv planlagt start og slutt som to vinkelpar.")
+        plan = {prove: maal}
+    else:
+        plan = {"sveip1": [(a, 0) for a in alfa], "sveip2": [(a, 0) for a in reversed(alfa)]}
+        if kilde == "raa" or filer["nett"]:
+            plan["nett"] = [(a, b) for b in beta for a in alfa]
+    rader = []
+    for navn, retninger in plan.items():
+        d = hent(kilde, "A2_" + navn, filer["steg" if prove else navn],
+                 "C_deg", "B_deg", "p3_ambient_pct")
+        valg = stopp(d, ["C_deg", "B_deg"], "p3_ambient_pct")
+        if len(valg) != len(retninger):
+            raise ValueError(f"{navn} har {len(valg)} stabile stopp. Sjekk planen.")
+        for nr, k in enumerate(valg):
+            a = (d["C_deg"][k] - null[0]) / forhold[0]
+            b = (d["B_deg"][k] - null[1]) / forhold[1]
+            treff = np.flatnonzero(np.max(abs(np.array(retninger) - [a, b]), axis=1) <= 1)
+            if len(treff) != 1:
+                raise ValueError(f"Sjekk mål og retning ved {a:.2f}°, {b:.2f}°.")
+            x, y = retninger[treff[0]]
+            if navn != "nett" and (x, y) != tuple(retninger[nr]):
+                raise ValueError("Sjekk retningen på sveipet eller steget.")
+            rader.append((navn, x, y, d["p3_ambient_pct"][k], max(abs(x-a), abs(y-b))))
+    print("Største vinkelavvik (°)", round(max(r[-1] for r in rader), 2))
+    return {k: np.array(v) for k, v in zip(["forsok", "alfa_grad", "beta_grad", "lys_pct"], zip(*rader))}

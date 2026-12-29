@@ -2,17 +2,31 @@
 from les import les, np, plt
 from varme import jevnt, glatt, sammenlign
 
-kilde = "sim"
+from kjore import stripe
+
+kilde = "raa"
+omkrets_mm = None
+fortegn = (1, 1)
+# Ett par per ark. For hvert spor oppgis (fil, mm til nullmerket).
+ark = [(("", None), ("", None)), (("", None), ("", None))]
 kontroll = False
 steg = 2
 terskel = 46  # prosent
 r = 0.25
 h = 2         # mm
 
-d = les(kilde, "B1a_kontroll" if kontroll else "B1a")
+if kilde == "sim":
+    d = les(kilde, "B1a_kontroll" if kontroll else "B1a")
+elif kilde == "egen":
+    filer = [fil for par in ark[:1+int(kontroll)] for fil, merke in par]
+    if len(set(filer)) != len(filer):
+        raise ValueError("Bruk et eget opptak per spor og ark.")
 
 
 def spor(navn):
+    if kilde != "sim":
+        fil, merke = ark[int(kontroll)][int(navn == "smuss")]
+        return stripe(kilde, kontroll, navn, fil, merke, omkrets_mm, fortegn, h)
     velg = d["forsok"] == navn
     return jevnt(d["x_mm"][velg], d["lys_pct"][velg], h)
 

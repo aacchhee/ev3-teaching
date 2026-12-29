@@ -24,7 +24,7 @@ function Div(el)
     table.insert(setup, "(mappe / '" .. file .. "').write_text(" ..
       quarto.json.encode(read(file)) .. ", encoding='utf-8')")
   end
-  for _, file in ipairs({"les.py", "varme.py", "opptak.py", "stopp.py"}) do add(file) end
+  for _, file in ipairs({"les.py", "varme.py", "opptak.py", "stopp.py", "kjore.py"}) do add(file) end
   for _, folder in ipairs({"", "raadata/"}) do
     for _, file in ipairs(pandoc.system.list_directory(root .. folder)) do
       if file:match("^sim_" .. id .. ".*%.csv$") then add(folder .. file) end
