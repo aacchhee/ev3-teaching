@@ -1,7 +1,12 @@
 """B2 · Et utsnitt i hver av to skanninger. Rad før kolonne."""
 from les import les, np, plt, ruter
 
-kilde = "sim"
+from stopp import skann
+
+kilde = "raa"
+filer = {"ark1": "", "ark2": ""}
+null = None     # (B, C) i første rute
+trinn = None    # (grader per kolonne, grader per rad)
 kontroll = False
 forsok = "ark1"
 venstre = 0  # 0 eller 6
@@ -9,8 +14,14 @@ steg = 1
 
 
 def utsnitt(navn):
-    d = les(kilde, navn)
-    ark = ruter(d, forsok)
+    if venstre not in (0, 6) or forsok not in ("ark1", "ark2"):
+        raise ValueError("Velg ark1 eller ark2 og venstre 0 eller 6.")
+    if kilde == "sim":
+        ark = ruter(les(kilde, navn), forsok)
+    else:
+        if kilde == "egen" and filer["ark1"] == filer["ark2"]:
+            raise ValueError("Velg to forskjellige skanninger.")
+        ark = skann(kilde, "B2", forsok, filer[forsok], null, trinn, navn == "B2_kontroll")
     return ark[3:8, venstre:venstre+5].copy()
 
 

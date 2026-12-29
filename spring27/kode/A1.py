@@ -1,24 +1,37 @@
 """A1 · Kart med to digitale stier. Hver rute er 100 m i terrenget."""
 from les import les, np, plt, ruter
 
-kilde = "sim"
+from stopp import skann
+
+kilde = "raa"
+fil = ""
+null = None       # (B, C) ved (0, 0)
+trinn = None      # (grader per kolonne, grader per rad)
+graatrapp = None  # fem lysverdier i prosent
 kontroll = False
 nivaaer = 9
 i, j = 2, 2      # kolonne, rad
 vis_stier = False
 avstand = 100
-skala = les(kilde, "A1_skala")
+if kilde == "egen":
+    if graatrapp is None or len(graatrapp) != 5 or not np.all(np.isfinite(graatrapp)):
+        raise ValueError("Skriv fem lysverdier fra gråtrappa.")
+    skala = dict(lys_pct=graatrapp, moh=np.arange(5)*100)
+else:
+    skala = les("sim", "A1_skala")
 if not np.all(np.diff(skala["lys_pct"]) > 0):
     raise ValueError("Sorter etter høyde og sjekk gråtrappa.")
 
 
 def kart(navn):
-    d = les(kilde, navn)
-    lys = ruter(d, "ark1")
-    trinn = skala["lys_pct"]
-    if np.nanmin(lys) < min(trinn) or np.nanmax(lys) > max(trinn):
+    if kilde == "sim":
+        lys = ruter(les(kilde, navn), "ark1")
+    else:
+        lys = skann(kilde, "A1", "ark1", fil, null, trinn, navn == "A1_kontroll")
+    lysverdier = skala["lys_pct"]
+    if np.nanmin(lys) < min(lysverdier) or np.nanmax(lys) > max(lysverdier):
         raise ValueError("Måling utenfor gråtrappa.")
-    return np.interp(lys, trinn, skala["moh"])
+    return np.interp(lys, lysverdier, skala["moh"])
 
 
 Z = kart("A1")
