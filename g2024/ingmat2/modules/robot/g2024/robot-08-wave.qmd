@@ -1,0 +1,20 @@
+---
+title: "8 – Hvor skal vibrasjonsvakten stå?"
+---
+
+**P4 · Partielle differensialligninger · Én EV3 · To økter à seks timer**
+
+En måler i midten viser null. Kan kabelen likevel svinge? Finn én god plass og vurder om det lønner seg å ha en reserve.
+
+::: {.panel-tabset}
+
+## 8.1 Bygg og prøv {#wave-lab}
+{{< include /_includes/robot/g2024/08-wave/01-lab.md >}}
+
+## 8.2 Python {#wave-code}
+{{< include /_includes/robot/g2024/08-wave/02-code.md >}}
+
+## 8.3 Ny prøve {#wave-research}
+{{< include /_includes/robot/g2024/08-wave/03-research.md >}}
+
+:::

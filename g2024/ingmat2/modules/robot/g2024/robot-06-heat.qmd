@@ -1,0 +1,20 @@
+---
+title: "6 – Når kan porten åpne?"
+---
+
+**P2 · Partielle differensialligninger · Én EV3 · To økter à seks timer**
+
+Porten skal lyse grønt straks hele delen er under 30 °C. Hva kan gå galt hvis vi bare sjekker midten?
+
+::: {.panel-tabset}
+
+## 6.1 Bygg og prøv {#heat-lab}
+{{< include /_includes/robot/g2024/06-heat/01-lab.md >}}
+
+## 6.2 Python {#heat-code}
+{{< include /_includes/robot/g2024/06-heat/02-code.md >}}
+
+## 6.3 Ny prøve {#heat-research}
+{{< include /_includes/robot/g2024/06-heat/03-research.md >}}
+
+:::

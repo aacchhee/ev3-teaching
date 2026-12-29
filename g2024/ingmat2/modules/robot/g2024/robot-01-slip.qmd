@@ -1,0 +1,20 @@
+---
+title: "1 – Skal vi bytte dekk?"
+---
+
+**F1 · Fellesmodul · Én EV3 · To økter à seks timer**
+
+Hjulene sier at pakken er framme. Ultralydmåleren sier at det mangler 2 cm. Spinner hjulene, eller kommer ekkoet for sent?
+
+::: {.panel-tabset}
+
+## 1.1 Bygg og prøv {#slip-lab}
+{{< include /_includes/robot/g2024/01-slip/01-lab.md >}}
+
+## 1.2 Python {#slip-code}
+{{< include /_includes/robot/g2024/01-slip/02-code.md >}}
+
+## 1.3 Ny prøve {#slip-research}
+{{< include /_includes/robot/g2024/01-slip/03-research.md >}}
+
+:::

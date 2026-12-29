@@ -1,0 +1,20 @@
+---
+title: "9 – Må støvsugeren både starte og stoppe?"
+---
+
+**D1 · Diskret matematikk · Én EV3 · To økter à seks timer**
+
+Beholderen er full, gulvet er skittent og rommet er tomt. To regler gir motsatt beskjed. Reparer styringen uten å svekke sikkerheten.
+
+::: {.panel-tabset}
+
+## 9.1 Bygg og prøv {#vacuum-lab}
+{{< include /_includes/robot/g2024/09-vacuum/01-lab.md >}}
+
+## 9.2 Python {#vacuum-code}
+{{< include /_includes/robot/g2024/09-vacuum/02-code.md >}}
+
+## 9.3 Ny prøve {#vacuum-research}
+{{< include /_includes/robot/g2024/09-vacuum/03-research.md >}}
+
+:::

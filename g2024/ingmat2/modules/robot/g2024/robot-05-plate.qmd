@@ -1,0 +1,20 @@
+---
+title: "5 – Hvilken luke skal vi åpne?"
+---
+
+**P1 · Partielle differensialligninger · Én EV3 · To økter à seks timer**
+
+En varmekilde ligger til venstre eller høyre under en plate. Dere får én avlesning. Velg luken som best kan avsløre kilden.
+
+::: {.panel-tabset}
+
+## 5.1 Bygg og prøv {#plate-lab}
+{{< include /_includes/robot/g2024/05-plate/01-lab.md >}}
+
+## 5.2 Python {#plate-code}
+{{< include /_includes/robot/g2024/05-plate/02-code.md >}}
+
+## 5.3 Ny prøve {#plate-research}
+{{< include /_includes/robot/g2024/05-plate/03-research.md >}}
+
+:::

@@ -1,0 +1,20 @@
+---
+title: "12 – Er korteste vei raskest?"
+---
+
+**D4 · Diskret matematikk · Én EV3 · To økter à seks timer**
+
+Lageret får én ny forbindelse. Velg mellom øvre og nedre rad. Kunden vil ha pakken fra 0 til 11. Drift vil holde flest mulig stasjoner sammen.
+
+::: {.panel-tabset}
+
+## 12.1 Bygg og prøv {#routes-lab}
+{{< include /_includes/robot/g2024/12-routes/01-lab.md >}}
+
+## 12.2 Python {#routes-code}
+{{< include /_includes/robot/g2024/12-routes/02-code.md >}}
+
+## 12.3 Ny prøve {#routes-research}
+{{< include /_includes/robot/g2024/12-routes/03-research.md >}}
+
+:::

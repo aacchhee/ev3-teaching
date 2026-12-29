@@ -1,0 +1,20 @@
+---
+title: "10 – Virker én innstilling i alle høyder?"
+---
+
+**D2 · Diskret matematikk · Én EV3 · To økter à seks timer**
+
+Kunden vil ha én innstilling for alle kortleserne. Kan dere love det, eller må montøren velge etter høyden?
+
+::: {.panel-tabset}
+
+## 10.1 Bygg og prøv {#threshold-lab}
+{{< include /_includes/robot/g2024/10-threshold/01-lab.md >}}
+
+## 10.2 Python {#threshold-code}
+{{< include /_includes/robot/g2024/10-threshold/02-code.md >}}
+
+## 10.3 Ny prøve {#threshold-research}
+{{< include /_includes/robot/g2024/10-threshold/03-research.md >}}
+
+:::

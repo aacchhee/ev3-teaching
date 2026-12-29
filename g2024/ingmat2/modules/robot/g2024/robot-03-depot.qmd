@@ -1,0 +1,20 @@
+---
+title: "3 – Hvor skal laderen stå?"
+---
+
+**F3 · Fellesmodul · Én EV3 · To økter à seks timer**
+
+Montøren får bore ett hull. Drift vil spare på de mange korte turene. Nattvakta vil slippe den lengste turen. Velg en ladeplass.
+
+::: {.panel-tabset}
+
+## 3.1 Bygg og prøv {#depot-lab}
+{{< include /_includes/robot/g2024/03-depot/01-lab.md >}}
+
+## 3.2 Python {#depot-code}
+{{< include /_includes/robot/g2024/03-depot/02-code.md >}}
+
+## 3.3 Ny prøve {#depot-research}
+{{< include /_includes/robot/g2024/03-depot/03-research.md >}}
+
+:::

@@ -1,0 +1,20 @@
+---
+title: "11 – Hvilke skuffer blir glemt?"
+---
+
+**D3 · Diskret matematikk · Én EV3 · To økter à seks timer**
+
+Karusellen hopper fire plasser av gangen. Dere får kjøpe ett hopp til, på fem eller seks plasser. Kan dere nå alle tolv skuffer?
+
+::: {.panel-tabset}
+
+## 11.1 Bygg og prøv {#carousel-lab}
+{{< include /_includes/robot/g2024/11-carousel/01-lab.md >}}
+
+## 11.2 Python {#carousel-code}
+{{< include /_includes/robot/g2024/11-carousel/02-code.md >}}
+
+## 11.3 Ny prøve {#carousel-research}
+{{< include /_includes/robot/g2024/11-carousel/03-research.md >}}
+
+:::

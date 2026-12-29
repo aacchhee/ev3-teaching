@@ -1,0 +1,20 @@
+---
+title: "7 – Skal vi stanse transportbåndet?"
+---
+
+**P3 · Partielle differensialligninger · Én EV3 · To økter à seks timer**
+
+En mørk etikett passerer uten alarm. Skyldes det blekt trykk, farten eller beregningen? Finn en test som kan skille årsakene.
+
+::: {.panel-tabset}
+
+## 7.1 Bygg og prøv {#belt-lab}
+{{< include /_includes/robot/g2024/07-belt/01-lab.md >}}
+
+## 7.2 Python {#belt-code}
+{{< include /_includes/robot/g2024/07-belt/02-code.md >}}
+
+## 7.3 Ny prøve {#belt-research}
+{{< include /_includes/robot/g2024/07-belt/03-research.md >}}
+
+:::

@@ -1,0 +1,20 @@
+---
+title: "4 – Kan vi godkjenne sylinderen?"
+---
+
+**F4 · Fellesmodul · Én EV3 · To økter à seks timer**
+
+En boks må ha ytre volum på minst 900 cm³. Det koster å måle på nytt. Det koster mer å godkjenne feil boks.
+
+::: {.panel-tabset}
+
+## 4.1 Bygg og prøv {#gauge-lab}
+{{< include /_includes/robot/g2024/04-gauge/01-lab.md >}}
+
+## 4.2 Python {#gauge-code}
+{{< include /_includes/robot/g2024/04-gauge/02-code.md >}}
+
+## 4.3 Ny prøve {#gauge-research}
+{{< include /_includes/robot/g2024/04-gauge/03-research.md >}}
+
+:::

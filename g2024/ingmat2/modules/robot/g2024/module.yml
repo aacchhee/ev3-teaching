@@ -1,0 +1,51 @@
+title: EV3 · Prosjektverksted
+chapters:
+- slip
+- drain
+- depot
+- gauge
+- plate
+- heat
+- belt
+- wave
+- vacuum
+- threshold
+- carousel
+- routes
+overview:
+  slip:
+    question: Skal vi bytte dekk?
+    summary: Beregn avvik som funksjon av tid og pådrag. Bruk snitt og partiellderiverte til å velge en kontrollmåling.
+  drain:
+    question: Holder én tank på sykkelveien?
+    summary: Anslå vannvolum fra en målt flate og velg fire nye punkter der en feil kan endre bestillingen.
+  depot:
+    question: Hvor skal laderen stå?
+    summary: Velg ladeplass med en vektet kostnadsflate. Klassifiser et kritisk punkt og kontroller hele randen.
+  gauge:
+    question: Kan vi godkjenne sylinderen?
+    summary: Undersøk hvordan to målefeil forplanter seg i en volumkontroll. Test et Tayloranslag med en restgrense.
+  plate:
+    question: Hvilken luke skal vi åpne?
+    summary: Bygg en modell av en plate med Laplaces og Poissons ligning. Velg ett målepunkt som kan skille to mulige kilder.
+  heat:
+    question: Når kan porten åpne?
+    summary: Utled et eksplisitt varmesteg. Bygg en tidsstyrt port og avgjør hvor tidlig hele delen kan frigis.
+  belt:
+    question: Skal vi stanse transportbåndet?
+    summary: Bruk en optisk puls til å skille ujevn bevegelse, tidsprøving og numerisk utjevning i adveksjon.
+  wave:
+    question: Hvor skal vibrasjonsvakten stå?
+    summary: Test bølgeligningen med startform og starthastighet. Finn en plassering som oppdager flere svingemønstre.
+  vacuum:
+    question: Må støvsugeren både starte og stoppe?
+    summary: Prøv en robotkontroller med sannhetstabell, logisk ekvivalens, disjunktiv normalform og moteksempel.
+  threshold:
+    question: Virker én innstilling i alle høyder?
+    summary: Finn mengder av terskler. Bruk snitt, union og kvantorer til å prøve en garanti for en kortleser.
+  carousel:
+    question: Hvilke skuffer blir glemt?
+    summary: Bruk modulær aritmetikk, Euklids algoritme og et bevis til å velge trinn i en karusell.
+  routes:
+    question: Er korteste vei raskest?
+    summary: Bygg en graf og to søketrær. Velg et tiltak mot blokkering og kontroller reisekostnaden med roboten.

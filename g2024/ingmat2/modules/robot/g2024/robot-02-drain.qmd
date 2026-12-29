@@ -1,0 +1,20 @@
+---
+title: "2 – Holder én tank på sykkelveien?"
+---
+
+**F2 · Fellesmodul · Én EV3 · To økter à seks timer**
+
+Vannsugeren kan ta med 8 liter. Dere får fire ekstra målinger før dere må bestille én eller flere turer.
+
+::: {.panel-tabset}
+
+## 2.1 Bygg og prøv {#drain-lab}
+{{< include /_includes/robot/g2024/02-drain/01-lab.md >}}
+
+## 2.2 Python {#drain-code}
+{{< include /_includes/robot/g2024/02-drain/02-code.md >}}
+
+## 2.3 Ny prøve {#drain-research}
+{{< include /_includes/robot/g2024/02-drain/03-research.md >}}
+
+:::
