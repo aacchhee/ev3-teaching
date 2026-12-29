@@ -1,8 +1,11 @@
 """A1 · Kart med to digitale stier. Hver rute er 100 m i terrenget."""
-from les import les, np, plt
+from les import les, np, plt, ruter
 
 kilde = "sim"
 kontroll = False
+nivaaer = 9
+i, j = 2, 2      # kolonne, rad
+vis_stier = False
 avstand = 100
 skala = les(kilde, "A1_skala")
 if not np.all(np.diff(skala["lys_pct"]) > 0):
@@ -11,16 +14,17 @@ if not np.all(np.diff(skala["lys_pct"]) > 0):
 
 def kart(navn):
     d = les(kilde, navn)
-    lys = d["lys_pct"]
+    lys = ruter(d, "ark1")
     trinn = skala["lys_pct"]
-    if min(lys) < min(trinn) or max(lys) > max(trinn):
+    if np.nanmin(lys) < min(trinn) or np.nanmax(lys) > max(trinn):
         raise ValueError("Måling utenfor gråtrappa.")
-    z = np.full((11, 11), np.nan)
-    z[d["rad"].astype(int), d["kolonne"].astype(int)] = np.interp(lys, trinn, skala["moh"])
-    return z
+    return np.interp(lys, trinn, skala["moh"])
 
 
 Z = kart("A1")
+hull = {(3, 7), (4, 8), (2, 9)}
+if {(x, y) for y, x in np.argwhere(np.isnan(Z))} != hull:
+    raise ValueError("Hold bare de tre avtalte kontrollpunktene utenfor ark1.")
 stier = {
     "A": [(1,1), (2,2), (3,3), (4,4), (5,5), (6,6), (7,7), (8,8), (9,9)],
     "B": [(1,1), (2,1), (3,1), (4,1), (5,1), (6,2), (7,3), (8,4),
@@ -32,7 +36,7 @@ flate = plt.figure().add_subplot(projection="3d")
 flate.plot_surface(X, Y, Z, cmap="terrain")
 flate.set(xlabel="x (m)", ylabel="y (m)", zlabel="Høyde (m)")
 plt.figure()
-plt.clabel(plt.contour(X, Y, Z, levels=9))
+plt.clabel(plt.contour(X, Y, Z, levels=nivaaer))
 for navn, sti in stier.items():
     x, y = np.array(sti).T * avstand
     plt.plot(x, y, "o-", label=navn)
@@ -42,13 +46,32 @@ plt.xlabel("x (m)")
 plt.ylabel("y (m)")
 plt.legend()
 
-i, j = 2, 2  # kolonne, rad
-gx = (Z[j, i+1] - Z[j, i-1]) / (2*avstand)
-gy = (Z[j+1, i] - Z[j-1, i]) / (2*avstand)
-print("Høyde (m) og gradient (m/m)", Z[j, i], gx, gy)
+
+def gradient(x, y):
+    gx = (Z[y, x+1] - Z[y, x-1]) / (2*avstand)
+    gy = (Z[y+1, x] - Z[y-1, x]) / (2*avstand)
+    return gx, gy
+
+
+if not (1 <= i <= 9 and 1 <= j <= 9) or not np.isfinite([Z[j, i], *gradient(i, j)]).all():
+    raise ValueError("Velg et indre punkt der vi kjenner både høyden og fire naboer.")
+print("Høyde i meter. Punktet deres ligger i midten av disse ni rutene.")
+print(Z[j-1:j+2, i-1:i+2].round(2))
+gx, gy = gradient(i, j)
+print("Gradient (m/m)", round(gx, 4), round(gy, 4))
+
+if vis_stier:
+    for navn, sti in stier.items():
+        print("Sti", navn, "fra (i, j)   a (m)   b (m)    gx      gy    høydeforskjell (m)")
+        for (x, y), (p, q) in zip(sti, sti[1:]):
+            a, b = (p-x)*avstand, (q-y)*avstand
+            sx, sy = gradient(x, y)
+            print((x, y), a, b, round(sx, 4), round(sy, 4), round(Z[q, p]-Z[y, x], 2))
+
 if kontroll:
     K = kart("A1_kontroll")
-    if np.any(np.isfinite(K) & np.isfinite(Z)):
-        raise ValueError("Et kontrollpunkt er brukt i kartet.")
-    print("Kontroll (m) i kolonne 3, rad 7", K[7, 3])
+    if not np.array_equal(np.isfinite(K), np.isnan(Z)):
+        raise ValueError("Kontrollfila skal inneholde akkurat de tre skjulte punktene.")
+    for x, y in sorted(hull):
+        print("Kontroll (m) i", (x, y), round(K[y, x], 2))
 plt.show()

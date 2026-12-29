@@ -1,4 +1,4 @@
-"""Les prosjektfiler i arbeidsmappen. Virker også i Matematikkverksted."""
+"""Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted."""
 import csv
 from pathlib import Path
 
@@ -9,13 +9,19 @@ import numpy as np
 def les(kilde, navn):
     if kilde not in ("sim", "egen"):
         raise ValueError("Velg sim eller egen")
-    fil = Path(kilde + "_" + navn + ".csv")
-    print("SIMULERTE DATA" if kilde == "sim" else "EGNE MÅLINGER", fil)
+    # I nettleseren ligger de opplastede filene i arbeidsmappen.
+    mappe = Path(__file__).parent if __name__ == "les" else Path.cwd()
+    fil = mappe / (kilde + "_" + navn + ".csv")
+    if not fil.is_file():
+        raise FileNotFoundError(f"Finner ikke {fil.name}. Sjekk kilde og mappe {mappe}.")
+    print("SIMULERTE DATA" if kilde == "sim" else "EGNE MÅLINGER", fil.name)
     with fil.open(encoding="utf-8-sig", newline="") as f:
         tabell = csv.DictReader(f, delimiter=";")
         rader = list(tabell)
     if not rader or not {"kilde", "forsok", "tid_s"} <= set(tabell.fieldnames):
         raise ValueError("Sjekk overskrift og semikolon i " + fil.name)
+    if len(set(tabell.fieldnames)) != len(tabell.fieldnames):
+        raise ValueError("To kolonner har samme navn i " + fil.name)
     for rad in rader:
         if None in rad or rad["kilde"] != kilde or not rad["forsok"]:
             raise ValueError("Sjekk kilde, forsøk og kolonner i " + fil.name)
@@ -27,8 +33,28 @@ def les(kilde, navn):
         if navn in ("kilde", "forsok", "farge", "last", "kai", "tilstand", "hendelse"):
             data[navn] = np.array(felt)
         else:
-            tall = np.array([x.replace(",", ".") for x in felt], dtype=float)
+            try:
+                tall = np.array([x.replace(",", ".") for x in felt], dtype=float)
+            except ValueError as feil:
+                raise ValueError(f"Sjekk tallene i {navn} i {fil.name}.") from feil
             if not np.isfinite(tall).all():
                 raise ValueError("Manglende måling i " + navn + ". Sjekk råfila.")
             data[navn] = tall
     return data
+
+
+def ruter(data, forsok):
+    """Plasser ett skannet ark i en tabell. Ubrukte ruter står tomme."""
+    velg = data["forsok"] == forsok
+    if not velg.any():
+        raise ValueError("Mangler forsøk " + forsok)
+    i = data["kolonne"][velg]
+    j = data["rad"][velg]
+    for akse in (i, j):
+        if not np.isin(akse, np.arange(11)).all():
+            raise ValueError("Rad og kolonne skal være heltall fra 0 til 10.")
+    if len(set(zip(i, j))) != len(i):
+        raise ValueError("Samme punkt er registrert to ganger i " + forsok)
+    ark = np.full((11, 11), np.nan)
+    ark[j.astype(int), i.astype(int)] = data["lys_pct"][velg]
+    return ark

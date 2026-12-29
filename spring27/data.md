@@ -2,23 +2,41 @@
 
 [Start](index.md) · [Velg prosjekt](valg.md) · [Notatark](ark/Notat.pdf)
 
-## Kjør det første eksemplet
+## Første kjøring på egen maskin
 
-1. Last ned [grenen som ZIP](https://github.com/aacchhee/ev3-teaching/archive/refs/heads/spring27-dev.zip), pakk ut og åpne mappa `spring27/kode` i VS Code. Behold filene samlet. Bruk Python 3 med NumPy og Matplotlib. Hvis de mangler, kan dere installere dem med `python -m pip install numpy matplotlib` mens dere har nett.
-2. Åpne terminalen i **kode**. Kjør `python A1.py` for A1, eller bytt ut A1 med prosjektkoden deres. På noen maskiner heter kommandoen `python3`. Lukk figurvinduet for å komme videre. Ingen av programmene styrer en robot.
-3. Finn filnavnet og kilden i utskriften. Sjekk én rad mot figuren eller tabellen. Lagre en kopi av programmet. Endre én ting, lagre og kjør igjen. Gi figuren et navn med forsøk og kilde når dere lagrer den.
-4. Skriv ned anslaget før dere setter `kontroll = True`. Da først leser programmet fila med `_kontroll`. Legg bort kontrollmålingene også når dere lager egne filer.
+1. Last ned [prosjektene som ZIP](https://github.com/aacchhee/ev3-teaching/archive/refs/heads/spring27-dev.zip) og pakk ut. I VS Code velger dere **Fil → Åpne mappe** og finner `spring27/kode`. Behold programmene og CSV-filene i samme mappe. Lenken «Startprogram» i kapitlet viser koden på GitHub. Dere kjører kopien dere pakket ut.
+2. Åpne fila med prosjektkoden, for eksempel `A1.py`. La `kilde = "sim"` og `kontroll = False` stå. Velg **Terminal → Ny terminal**. Skriv `python A1.py` og trykk Enter. Bytt A1 med deres egen kode, for eksempel `python B1a.py`. På noen maskiner heter kommandoen `python3` eller `py`.
+3. Se etter **SIMULERTE DATA** og filnavnet i terminalen. I A–C åpnes også figurer. Se bak det første vinduet hvis dere savner en figur. I D begynner dere med en tabell. Finn igjen én rad fra CSV-fila. **Lagre** figuren med diskettknappen før dere lukker alle figurvinduene.
+4. Prøv endringen i kapitlet. Endre bare verdien til høyre for likhetstegnet. Behold anførselstegn rundt tekst. Skriv desimaltall med punktum i Python, for eksempel `0.25`. Lagre med **Ctrl+S** eller **⌘S**. I terminalen gjentar dere siste kommando med pil opp og Enter. Ta vare på kopier med navn som `A1_uke1.py` og merk figurer med forsøk og kilde.
 
-**I emnets nettleser** kan dere bruke Matematikkverksted → «Jeg har måledata. Hvordan …?» → «Hvordan leser jeg en CSV-fil?». I et vindu med **Filer**, velg **Åpne filer** og hent prosjektets CSV-filer fra mappa `kode`. Tøm eksempelkoden. Lim inn [les.py](kode/les.py), deretter [varme.py](kode/varme.py) for B1a og B1b, så startprogrammet. Utelat linjene som begynner med `from les import` og `from varme import`. Kjør alt med **Shift + Enter**. Kopier koden tilbake til en egen fil og last ned data før dere går. Sjekk eventuelle nye filnavn ved gjentatt opplasting. Bruk lokal Python hvis filvalget mangler.
+**Vent med kontrollen.** Filene med `_kontroll` inneholder nye eller skjulte observasjoner. Skriv ned et tall med enhet eller et forventet utfall før dere bytter til `kontroll = True`. Sett tilbake til `False` når dere skal jobbe med den første serien igjen. Ikke bruk kontrollfila til å velge modellen.
+
+## Hvis dere står fast
+
+| Det dere ser | Prøv dette |
+| --- | --- |
+| `python` er ukjent | Prøv `python3` eller `py`. Mangler Python 3, bruk nettleseren nedenfor. |
+| `No module named 'numpy'` eller `'matplotlib'` | Med nett, kjør `python -m pip install numpy matplotlib` i terminalen. Bruk samme Python-kommando som når dere kjører programmet. |
+| `can't open file` eller `No module named 'les'` | Åpne den utpakkede **kode**-mappa. Se etter både prosjektfila og `les.py`. B1a og B1b trenger også `varme.py`. |
+| Manglende CSV eller `KeyError` | Les siste feillinje. Sjekk filnavn, store og små bokstaver, skilletegn og kolonnenavn mot eksemplet. |
+| Ingen endring i figuren | Sjekk at dere lagret samme fil som dere kjører, og lukk det gamle vinduet. |
+
+## I emnets nettleser
+
+Bruk Matematikkverksted → «Jeg har måledata. Hvordan …?» → «Hvordan leser jeg en CSV-fil?». Velg et kodevindu med **Filer**.
+
+1. Velg **Åpne filer**. Last opp alle CSV-filene som starter med `sim_` og prosjektkoden deres, for eksempel `sim_A1.csv`, `sim_A1_skala.csv` og `sim_A1_kontroll.csv`. Bruk de opprinnelige navnene. Koden leser kontrollfila først når dere ber om det.
+2. Tøm eksempelkoden. Lim inn hele [les.py](kode/les.py). For B1a og B1b, lim inn [varme.py](kode/varme.py) på neste linje. Lim så inn startprogrammet under, **i samme vindu**. Fjern linjene som begynner med `from les import` og `from varme import`.
+3. Kjør med **Shift + Enter**. Endre innstillingene i prosjektdelen og kjør alt igjen. Kopier arbeidet til en egen fil før dere går. Ved nye filnavn som `sim_A1-2.csv`, sjekk hvilken kopi programmet leser. Hvis filvalget mangler, bruk lokal Python.
 
 ## Egne målinger og reserve
 
-Mål selv når utstyret er tilgjengelig og godkjent. Opprett en egen mappe utenfor kode for råfiler. Behold også avbrutte forsøk, og merk dem. **Aldri overskriv en råfil.** Bruk eksempelfilene som mal for nye, tomme tabeller. Ta bare med overskriften. Bytt forstavelsen `sim_` i filnavnet til `egen_` og skriv `egen` i kildekolonnen på hver rad. Sett `kilde = "egen"` i programmet.
+Mål selv når utstyret er tilgjengelig og godkjent. Opprett en egen mappe utenfor kode for råfiler. Behold også avbrutte forsøk, og merk dem. **Aldri overskriv en råfil.** Bruk eksempelfilene som mal for nye, tomme tabeller. Ta bare med overskriften. Bytt forstavelsen `sim_` i filnavnet til `egen_` og skriv `egen` i kildekolonnen på hver rad. Lagre prosjektfilene i `kode` eller last dem opp i samme kodevindu. Sett `kilde = "egen"` i programmet.
 
 | Felt | Slik fyller dere det ut |
 | --- | --- |
 | `kilde` | `egen` for målinger, `sim` for simulerte data |
-| `forsok` | Bruk gruppenavnene i eksemplet, f.eks. `sveip1` og `sveip2`. Før koblingen til råfilene i notatet. |
+| `forsok` | Bruk forsøksnavnene i eksemplet, f.eks. `sveip1` og `sveip2`. Før koblingen til råfilene i notatet. |
 | `tid_s` | Sekunder fra forsøksstart, eventuelt tidspunktet for siste avlesning i en oppsummering |
 | Øvrige felt | Følg overskriften. `pct` betyr prosent, `grad` betyr grader. Bruk tekstformat for bitstrenger med null først. |
 
