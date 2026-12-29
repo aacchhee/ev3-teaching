@@ -99,7 +99,7 @@ La EV3 skanne et trykt gråtonebilde. Skjul et lite felt i måletabellen i Pytho
 
 | Uke | Arbeid |
 | --- | --- |
-| 4 | Bygg skanneren og prøv et ark med svarte, hvite og grå felt. Skann samme ark to ganger og sjekk om kantene havner på samme sted. Lagre reflektert lys som en tabell med én rad per skannelinje. |
+| 4 | Bruk skanneren fra A1 eller bygg den etter veiledningen. Prøv et ark med svarte, hvite og grå felt. Skann samme ark to ganger og sjekk om kantene havner på samme sted. Lagre reflektert lys som en tabell med én rad per skannelinje. |
 | 5 | Start med et utsnitt på 5 × 5 punkter. Behold de 16 verdiene langs kanten og skjul de 9 i midten. Regn ut ett nabogjennomsnitt for hånd og fyll inn samme regneoperasjon i en ferdig løkke. Hold kanten fast mens de indre verdiene oppdateres. |
 | 6 | Sammenlign rekonstruksjonen med de skjulte målingene. Vis originalen, rekonstruksjonen og avviket. Prøv både en jevn overgang og en skarp kant. Hvilken informasjon går tapt? |
 
@@ -113,7 +113,7 @@ Laplaces ligning er en modell for hvordan vi fyller hullet i bildet. Sensoren m�
 
 #### Forenklet skanner for IMAG2024
 
-Vi vil prøve en mindre skanner med 11 × 11 punkter på A4, ca. 10–12 mm mellom målepunktene og én trykksensor for nullstilling. Start med 45544 og lån ekstra hjul og deler til føringen ved behov. Bruk gummihjul til papirmatingen. Originalens konstruktør beskriver hvordan kabelen kan vippe sensorvogna. Prøv to parallelle skinner og sjekk at sensoren holder jevn høyde gjennom hele bevegelsen.
+**Vi har valgt skanneren til Cordero Pérez for A1 og B2.** Behold rammen, papirmatingen og sensorvogna fra originalen. La én skanner stå ferdigbygd gjennom begge modulene. Sjekk om papirføringen må tilpasses fra amerikansk Letter til A4. Start med 11 × 11 målepunkter med ca. 10–12 mm mellomrom og én trykksensor for nullstilling. Kontroller at sensoren holder jevn høyde. Hvis kabelen vipper vogna, lån deler fra et ekstra 45544-sett til en parallell skinne.
 
 Før utprøving i gruppene trenger vi en egen illustrert veiledning med deleliste for denne varianten. Kontroller at papiret går rett, at kabelen følger vogna fritt og at målingene kommer i riktig rekkefølge i CSV-filen. Utvid eventuelt til 15 × 15 punkter når den første skanningen kan gjentas.
 
@@ -123,7 +123,9 @@ I uke 7–9 velger gruppene mellom **C1 transportbånd** og **C2 bølgepuls og s
 
 ### C1 · Når kommer mønsteret til den andre sensoren?
 
-Bruk papirmatingen fra B2 som utgangspunkt. En motor trekker en papirstripe med et gråtonemønster forbi to faste fargesensorer. Lån en ekstra EV3-fargesensor fra et annet 45544-sett. Begge sensorene skal lese samme spor i samme høyde og logge reflektert lys med felles tidsakse. Se også [mønsteret og referansemerkene i versjon 1](g2024/ingmat2/_includes/robot/g2024/07-belt/01-lab.md).
+Prøv først papirmatingen fra Cordero-skanneren i B2. Lås sensorvogna i én posisjon og monter en lånt EV3-fargesensor lenger fram i papirets bevegelsesretning. La motoren trekke en papirstripe med et gråtonemønster i jevn fart forbi begge sensorene. Begge sensorene skal lese samme spor i samme høyde og logge reflektert lys med felles tidsakse. Se også [mønsteret og referansemerkene i versjon 1](g2024/ingmat2/_includes/robot/g2024/07-belt/01-lab.md).
+
+**Alternativ for C1.** Hvis det er trangt rundt skanneren eller vi trenger en separat papirmater, bruk valsene, motoren og papirføringen fra [BANNER PRINT3R (31313), kalt PLOTT3R i modellbiblioteket](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/cad/bonus/geometry/models/plott3r/BUILD.md). Se særlig trinn 5–21, 93–97 og 118. Bruk papirstriper på høyst 55 mm og monter to faste fargesensorer over samme spor.
 
 | Uke | Arbeid |
 | --- | --- |
