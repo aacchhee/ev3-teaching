@@ -4,12 +4,12 @@ Her samler vi nye prosjektideer på grenen `spring27-dev`. [Versjon 1](g2024/IMA
 
 ## Forslag til semester
 
-| Uker | Tema |
-| --- | --- |
-| 1–3 | Flervariabelanalyse |
-| 4–6 | Stasjonære partielle differensialligninger og varmeledning |
-| 7–9 | Transport og bølger |
-| 10–12 | Diskret matematikk med logikk og grafer |
+| Uker | Tema | Prosjekter til utprøving |
+| --- | --- | --- |
+| 1–3 | [Flervariabelanalyse](#flervariabelanalyse--a2-lysfølger) | A2.1 Lysfølger med én sensor og to motorer |
+| 4–6 | [Stasjonære partielle differensialligninger og varmeledning](#stasjonære-partielle-differensialligninger-og-varmeledning) | B1 Varmestav eller B2 Bilderekonstruksjon |
+| 7–9 | [Transport og bølger](#transport-og-bølger) | C1 Transportbånd eller C2 Bølgepuls og stående bølger |
+| 10–12 | [Diskret matematikk](#diskret-matematikk) | D1 Sorteringskarusell eller D3 Ferje |
 
 Målet er to eller tre valgmuligheter per tema. Hvert prosjekt skal ha en illustrert byggeveiledning og en aktivitet hver uke. Først bygger gruppa og prøver måleutstyret. Så samler den data og regner på dem. Til slutt prøver den en forutsigelse og viser hva som skjedde. Grupper som deler utstyr, kan veksle mellom forsøk og analyse i puljer på to eller tre grupper.
 
@@ -124,3 +124,47 @@ Hold lengde og strekk uendret mellom forsøkene. Før undervisning må vi finne 
 1. **Tell bilder i [Tracker Online](https://opensourcephysics.github.io/tracker-online/).** Start her. Åpne originalfilen, velg ett bilde per steg og les av bildenummer ved hvert merke. Sjekk [innstillingene for bildefrekvens](https://opensourcephysics.github.io/tracker-website/help/videos.html). Ved 120 opptak per sekund tilsvarer 12 bildeintervaller 0,10 s når alle originalbildene er bevart. En [saktefilm](https://www.vernier.com/til/3081) kan spilles av med en annen frekvens. Sjekk at hele målingen ligger i samme del av opptaket med konstant bildefrekvens.
 2. **Merk punkter i nettleseren.** Bruk Tracker Online eller [jsTrack](https://justphysics.science/workspace/jstrack/) til å kalibrere avstand og markere pulstoppen i flere bilder. Eksporter posisjoner og tider til en tabell. Skill mellom å følge pulstoppen langs fjæra og å følge ett punkt på fjæra på tvers.
 3. **Egen nettside på sikt.** Hvis opptakene er lette å gjenta, kan vi vurdere et verktøy som behandler video lokalt i nettleseren. Brukeren markerer endepunkter og oppgir lengde og opptaksfrekvens. Målet er å hente ut $u(x,t)$, vise et rom–tid-diagram, sammenligne med simuleringen og eksportere CSV. Første utprøving kan gjennomføres med bildetelling alene.
+
+## Diskret matematikk
+
+I uke 10–12 velger gruppene mellom **D1 sorteringskarusell** og **D3 ferje**. Begge prosjektene kombinerer logikk og grafer. På karusellen er hvert hjørne en posisjon. På ferja beskriver et hjørne hvor alle befinner seg. I begge tilfeller viser pilene hvilke trekk som er tillatt.
+
+Vi planlegger ferdig kode for motorstyring og sensoravlesning. Gruppa formulerer reglene, tegner grafen og prøver en forutsigelse på modellen. Bruk en Python-mal til å kontrollere beregningene.
+
+### D1 · Hvilke plasser besøker karusellen?
+
+Bygg en motordrevet skive med tolv plasser nummerert fra 0 til 11. Legg fargede brikker på skiva for hånd. En fast fargesensor leser brikken som stopper foran den. Bruk lyset på EV3 til å vise om brikken godkjennes. Ta brikkene av for hånd når skiva står stille.
+
+| Uke | Arbeid |
+| --- | --- |
+| 10 | Finn nullstillingen. Kjør ett felt om gangen og sammenlign motorvinkel, plassnummer og avlest farge. Lag en sannhetstabell for regelen «godkjenn bare hvis fargen er tillatt og plassen er åpen». Prøv også en ukjent farge. |
+| 11 | Velg én fast hopplengde om gangen. Prøv for eksempel 2, 3 og 5 plasser. Tegn pilene, regn modulo 12 og forutsi når skiva kommer tilbake til start. Undersøk sammenhengen med største felles divisor. |
+| 12 | Tillat to ulike hopplengder. Sperr én plass som stoppested og fjern pilene til og fra den i grafen. Finn en vei med færrest hopp til en valgt plass, eller forklar hvorfor den er utilgjengelig. Prøv ruta og sammenlign med loggen. |
+
+**Byggegrunnlag.** Start med [tolvdelingen og skissen fra versjon 1](g2024/ingmat2/_includes/robot/g2024/11-carousel/01-lab.md). Se [dreiefoten på Robot Arm H25](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/robot-arm/BUILD.md) for motorfestet og [fargebrikkene i Color Sorter, trinn 1–8](https://github.com/aacchhee/ev3-models/blob/main/cad/rovers/geometry/models/color-sorter/BUILD.md#samples-and-console) for prøver til sensoren. Vi trenger en egen tegning av skiva og sensorfestet. Prøv om skiva fortsatt treffer midt på feltene etter flere runder.
+
+### D3 · Hvordan får bonden alle over elva?
+
+Bygg en ferje på hjul som kjører fram og tilbake uten å snu. Legg en 60–80 cm bred elv av blått papir mellom to kaier. Bruk rette sideføringer og en trykksensor i hver ende av ferja. Bonden er alltid om bord. Det er plass til høyst én passasjer i tillegg.
+
+**Gruppa laster og losser for hånd.** Ved kai setter en student ulven, geita eller kålhodet i lasterommet, eller lar det stå tomt for en tur med bonden alene. En fargesensor leser en farge på passasjeren. Bruk en egen, gjenkjennelig farge i bunnen av det tomme rommet. Ved usikker avlesning blir ferja liggende til gruppa har kontrollert lasten.
+
+1. Bekreft turen med midtknappen. Sjekk at passasjeren finnes på avgangssiden. Ulven og geita kan ikke være sammen uten bonden. Det samme gjelder geita og kålhodet.
+2. La ferja vise hvorfor et ulovlig trekk blir avvist. Ved lovlig trekk kjører den automatisk fram eller tilbake. Den stopper når trykksensoren på ankomstsiden treffer kaia.
+3. Oppdater tilstanden først ved bekreftet ankomst. Hvis ferja bruker for lang tid, skal den stoppe og vente på kontroll. Ta ut eventuell last ved kai og vent på at sensoren registrerer tomt lasterom før neste valg.
+
+| Uke | Arbeid |
+| --- | --- |
+| 10 | **Gjenkjenning.** Test de tre brikkene og tomt lasterom flere ganger. Prøv begge ankomststoppene med lav fart. Bruk fire sannhetsverdier for å angi hvilken bredd bonden, ulven, geita og kålhodet er på. Skriv opp de 16 mulige tilstandene. |
+| 11 | **Regelkontroll.** Formuler reglene som logiske uttrykk. Finn lovlige tilstander og tegn en pil for hver tillatte overfart. Vis ett godkjent og ett avvist trekk på ferja og forklar avgjørelsene. |
+| 12 | **Veiviser.** Bruk bredde-først-søk (BFS) til å finne en løsning med færrest turer. La skjermen foreslå neste last. Last og loss selv, gjennomfør turene og sammenlign loggen med veien i grafen. Begrunn hvorfor det ikke holder med færre turer. |
+
+#### Byggeveiledninger for ferja
+
+Bruk ett EV3 Education-sett 45544 som utgangspunkt. [Robot Educator i modellbiblioteket](https://github.com/aacchhee/ev3-models/tree/main/robots/driving-base) har illustrerte trinn og en redigerbar modell.
+
+- [Kjørebasen med to store motorer](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) gir ferja hjul og framdrift.
+- [Trykksensor foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/touch/BUILD.md) gir utgangspunktet for stopp ved kai.
+- [Feste for framovervendt fargesensor](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-front/BUILD.md) viser hvordan sensoren kan festes. Tilpass plasseringen så den leser brikken i lasterommet.
+
+Bakre sensorfeste, lasterom og kaier trenger egne byggetrinn. Før bruk i grupper må vi kontrollere delelista, sikre at begge kaiene treffer riktig trykksensor og prøve gjentatte turer med og uten last.
