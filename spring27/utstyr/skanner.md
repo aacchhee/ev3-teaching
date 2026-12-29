@@ -4,7 +4,7 @@
 
 Bruk en delt, ferdig montert og godkjent R4. Byggegrunnlaget er [Javier O. Cordero Pérez, University of Puerto Rico at Arecibo](https://github.com/Cuperino/LEGO-EV3-Image-Scanner), med [bilder av ramme, sider, sensorer og kabler](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions) (CC BY 4.0). R4 har egne føringer og sensorfester. Den tilpassede byggeveiledningen og automatisk registrering er ennå ikke klare for studentbygging.
 
-Ett 45544, ett ekstra komplett hjul (felg 56908 og dekk 41897), fem ledninger, linjal og matt A4. **C1 trenger i tillegg en EV3-fargesensor**. Skriv ut én side om gangen ved 100 %, uten tilpasning. Mål kontrollstreken på 100 mm. Se arket ovenfra med forkanten øverst.
+Ett 45544, ett ekstra komplett hjul (felg 56908 og dekk 41897), fem ledninger (2 × 25 cm, 2 × 35 cm, 1 × 50 cm), linjal og matt A4. **C1 trenger i tillegg en EV3-fargesensor**. Skriv ut én side om gangen ved 100 %, uten tilpasning. Mål kontrollstreken på 100 mm. Se arket ovenfra med forkanten øverst.
 
 ~~~text
 bryterside     ↑ forkant inn først           høyre kant
@@ -19,7 +19,7 @@ Legg arket rett under føringene over begge dekkene. Kontroller at verken lednin
 
 ## A1 og B2
 
-1. Sjekk vogn B, mating C, nullbryter 1, arkdetektor 2 og reflektert lys 3 mot stasjonens oppsett. Test at nullmerket treffer på nytt. Bekreft arkets posisjon med linjal etter at det er registrert.
+1. Sjekk vogn B, mating C, nullbryter 1, arkdetektor 2 og reflektert lys 3 mot stasjonens oppsett. Test at nullmerket treffer på nytt. Sjekk at begge 50 mm-merkene står ved valseakselen etter at arket er registrert.
 2. Første rad har senter 178 mm fra forkanten. Første kolonne har senter 12,4 mm fra brytersiden. Sjekk midtsporet 62,4 mm og ytterfeltene. Avstanden mellom nabosentre er 10 mm i begge retninger.
 3. La skanneren stoppe ved hvert senter. Ta én stabil verdi per punkt med tid, rad og kolonne. Sjekk loggen mot motorvinklene. Ved sikksakk går annenhver rad fra kolonne 10 til 0. Nummerer etter **sted**, slik at venstre kolonne alltid er 0. Kryss av 11 punkter per rad og 11 rader. Gjenta ved forskjøvede kanter.
 

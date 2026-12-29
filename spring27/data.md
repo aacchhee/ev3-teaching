@@ -22,7 +22,7 @@ Mål selv når utstyret er tilgjengelig og godkjent. Opprett en egen mappe utenf
 | `tid_s` | Sekunder fra forsøksstart, eventuelt tidspunktet for siste avlesning i en oppsummering |
 | Øvrige felt | Følg overskriften. `pct` betyr prosent, `grad` betyr grader. Bruk tekstformat for bitstrenger med null først. |
 
-Lagre som UTF-8 med semikolon og desimalkomma eller desimalpunkt. For eksempel kan en linje i en egen B1a-fil være `egen;ren;0,25;20;73`. Skriv `nan` for et manglende tall og `ukjent` for uavklart farge eller last. Tomt lasterom har en egen kode. Leseren stopper ved manglende tall. Undersøk hullet og mål om igjen, velg et komplett forsøk eller gå over til simulering **ved samme oppgave**. Hold kildene i separate kjøringer. Oppgi hvilke kontroller som fortsatt mangler på utstyret.
+Lagre som UTF-8 med semikolon og desimalkomma eller desimalpunkt. For eksempel kan en linje i en egen B1a-fil være `egen;ren;0,25;20;73`. Avstand i mm og lys i prosent må være gyldige før dere går videre. Skriv `nan` for et manglende tall og `ukjent` for uavklart farge eller last. Tomt lasterom har en egen kode. Leseren stopper ved manglende tall. Undersøk hullet og mål om igjen, velg et komplett forsøk eller gå over til simulering **ved samme oppgave**. Hold kildene i separate kjøringer. Oppgi hvilke kontroller som fortsatt mangler på utstyret.
 
 ## Fra EV3 til tabellen
 
@@ -39,5 +39,7 @@ Bruk bare frigitt utstyr med tilhørende godkjent program. Målestasjonen må ha
 | reflection / ambient | `p3_light_pct` / `p3_ambient_pct` | reflektert lys / omgivelseslys i % |
 | degrees | `B_deg`, `C_deg` | trekk fra første verdi før omregning |
 | color / touch | `p3_color_id` / `p1_pressed` | oversett farge etter egen prøve, bryter 0 eller 1 |
+
+**Eksempel for B1b.** Ved 600 ms viser råfila 425 mm og motorvinklene 110° og 92°. Hvis startvinklene var 150° og 130°, er endringene −40° og −38°. Med målt omkrets 175 mm blir raden i prosjektfila `egen;tur1;0,6;425;-40;-38;175`. I A3 fører dere i stedet én rad per avsluttet tur.
 
 [Brick Studio · Record measurements](https://github.com/aacchhee/brickstudio/blob/main/classroom/README.md#record-measurements) · [EV3 · Recording](https://github.com/aacchhee/ev3-libs/blob/main/CAPTURE.md). Sjekk på selve enheten at opptak, kanalvalg, tidsoppløsning og eksport fungerer. Ingen automatisk omforming til prosjektfilene er forutsatt.

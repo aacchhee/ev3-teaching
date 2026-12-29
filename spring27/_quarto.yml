@@ -22,6 +22,7 @@ website:
 format:
   html:
     lang: nb
+    css: prosjekt.css
     html-math-method: mathml
     toc: true
     toc-title: På denne siden

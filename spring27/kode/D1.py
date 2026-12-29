@@ -4,7 +4,6 @@ from les import les
 kilde = "sim"
 kontroll = False
 sperret = {10}
-tillatt = {"rod", "bla"}
 d = les(kilde, "D1_kontroll" if kontroll else "D1")
 
 

@@ -15,4 +15,4 @@ Bruk venstre nabo $V$, midten $M$ og høyre nabo $H$ fra **forrige** steg. Kopie
 
 3. Prøv to steg på 0, 4, 0, 4, 0 for hånd ved $r=1/2$ og $0{,}6$. Når får midten negativ vekt? Programmet avviser ustabile valg. Se bort fra ytterkantene når dere sammenligner signaler.
 4. **Tidsstegfeil** · Sammenlign `glatt(y, r, steg)` og `glatt(y, r/2, 2*steg)` for den samme serien $y$. Total diffusjonstid er lik. Bruk største absolutte forskjell som mål på virkningen av tidssteget.
-5. **Glattestyrke** · Behold $h$, $κ$ og $Δτ$ og øk bare antall steg. Da endres diffusjonstiden. Lagre en figur som viser hvilken detalj som forsvinner først.
+5. **Hvor mye glatter vi?** · Behold $h$, $κ$ og $Δτ$ og øk bare antall steg. Da endres diffusjonstiden. Lagre en figur som viser hvilken detalj som forsvinner først.

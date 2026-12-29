@@ -1,0 +1,14 @@
+/* Gi lange målenavn og formler plass også på en smal skjerm. */
+main table, main code {
+  overflow-wrap: anywhere;
+}
+main :not(pre) > code {
+  white-space: normal;
+}
+main p:has(> math[display="block"]) {
+  overflow-x: auto;
+  padding-block: .35rem;
+}
+main math[display="block"] {
+  min-width: max-content;
+}

@@ -16,6 +16,8 @@ def utsnitt(navn):
     return ark[3:8, venstre:venstre+5].copy()
 
 
+if steg < 1:
+    raise ValueError("Velg minst ett steg.")
 rand = utsnitt("B2")
 indre = np.s_[1:4, 1:4]
 if not np.isnan(rand[indre]).all() or np.isfinite(rand).sum() != 16:

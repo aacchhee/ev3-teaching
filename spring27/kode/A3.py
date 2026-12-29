@@ -5,6 +5,8 @@ kilde = "sim"
 kontroll = False
 d = les(kilde, "A3")
 p, t = d["paadrag_pct"], d["varighet_s"]
+if np.any(d["start_mm"] >= 2550) or np.any(d["slutt_mm"] >= 2550):
+    raise ValueError("Kontroller ekkoet før beregning.")
 s = d["slutt_mm"] - d["start_mm"]
 # I eksemplet teller begge motorene ned når bilen rygger.
 hjul = -d["omkrets_mm"]*(d["B_grad"] + d["C_grad"])/720

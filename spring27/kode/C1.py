@@ -4,8 +4,8 @@ from les import les, np, plt
 kilde = "sim"
 kontroll = False
 forsok = "A"
-dt = 0.025  # s i beregningen
-n = 12      # antall intervaller mellom sensorene
+dt = 0.0125  # s i beregningen
+n = 72      # antall intervaller mellom sensorene
 
 
 def profil(navn):

@@ -7,7 +7,7 @@ Dette er en snarvei til «Gradient og stivalg» og «Tangentplan og målinger» 
 En plate har temperatur 20 °C i midten. Én cm til venstre og høyre er det 18 og 24 °C. Én cm ned og opp er det 21 og 19 °C. Vi sammenligner punkter på hver side og deler på **hele** avstanden mellom dem.
 
 $$
-g_x\approx(24-18)/2=3,\qquad g_y\approx(19-21)/2=-1.
+g_x\approx(24-18)/2=3,\quad g_y\approx(19-21)/2=-1.
 $$
 
 Gradienten er omtrent $(3,-1)$ i °C/cm. Går vi i retning $(3,4)$, er lengden av retningsvektoren 5. Per cm langs denne retningen er stigningen omtrent $3\cdot3/5-1\cdot4/5=1$ °C/cm. En slik retningsderivert krever samme lengdeenhet på begge aksene.

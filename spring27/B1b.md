@@ -8,7 +8,7 @@ Bruk `kilde = "egen"` etter opptak. Hvis ekkoet faller ut eller bilen er opptatt
 
 ## Uke 4 · Fra vegg til tidsserie
 
-Bygg bilen med frontsensor mot veggen. Rygg med fri bane, skift fart og brems helt ned. Ta opp tid, avstand og begge vinkelendringer fra start. Ta en ny tur med samme forløp og legg den bort. Sjekk fortegn, tidshull og antall ulike målinger under bremsing på [første tur](kode/sim_B1b.csv). Lagre avstandsplottet ved å tegne `plt.plot(t, s)` i et eget vindu. Marker hvor farten ser ut til å endre seg.
+Bygg bilen med frontsensor mot veggen. Rygg med fri bane, skift fart og brems helt ned. Ta opp tid, avstand og begge vinkelendringer fra start. Ta en ny tur med samme forløp og legg den bort. Sjekk fortegn, tidshull og antall ulike målinger under bremsing på [første tur](kode/sim_B1b.csv). Lagre avstandsplottet ved å sette inn `plt.figure()`, `plt.plot(t, s)`, `plt.xlabel("Tid (s)")` og `plt.ylabel("Avstand (mm)")` på hver sin linje rett før `plt.show()`. Marker hvor farten ser ut til å endre seg.
 
 ## Uke 5 · Samme tidsintervall
 

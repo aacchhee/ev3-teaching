@@ -5,8 +5,16 @@ kilde = "sim"
 kontroll = False
 d = les(kilde, "D3_kontroll" if kontroll else "D3")
 for i, kode in enumerate(d["tilstand"]):
+    if len(kode) != 4 or not set(kode) <= {"0", "1"}:
+        raise ValueError("Behold alle fire biter, også nuller foran.")
     print(d["forsok"][i], d["hendelse"][i], kode, d["last"][i],
           "Brytere foran og bak", d["front"][i], d["bak"][i])
+
+
+# Uke 10. Bytt rad og undersøk én brikke om gangen.
+kode = d["tilstand"][0]
+bonde, ulv, geit, kaal = kode
+print("Bonde og ulv på samme side?", bonde == ulv)
 
 
 def forslag(p, q):

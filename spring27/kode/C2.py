@@ -7,6 +7,8 @@ vis_modell = False
 vis_knuter = False
 d = les(kilde, "C2")
 fps = d["fps"][0]
+if fps <= 0 or not np.all(d["fps"] == fps) or np.any(np.diff(d["bilde"]) <= 0):
+    raise ValueError("Sjekk opptaksfrekvens og bilderekkefølge.")
 x = d["x_px"]/d["px_per_m"]
 t = d["bilde"]/fps
 L = d["lengde_m"][0]
@@ -15,6 +17,8 @@ plt.figure()
 plt.plot(t, x, "o-", label="Ut")
 if kontroll:
     k = les(kilde, "C2_kontroll")
+    if not np.all(k["fps"] == fps):
+        raise ValueError("Bruk samme opptak på vei ut og tilbake.")
     plt.plot(k["bilde"]/k["fps"], k["x_px"]/k["px_per_m"], "x", label="Retur")
     print("Utslag på retur (piksler)", k["utslag_px"])
 plt.xlabel("Tid i opptaket (s)")
