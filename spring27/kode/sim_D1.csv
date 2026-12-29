@@ -1,0 +1,14 @@
+kilde;forsok;tid_s;motor_grad;plass;farge
+sim;runde;0;0;0;rod
+sim;runde;2;90;1;bla
+sim;runde;4;180;2;gul
+sim;runde;6;270;3;svart
+sim;runde;8;360;4;gronn
+sim;runde;10;450;5;tom
+sim;runde;12;540;6;ukjent
+sim;runde;14;630;7;rod
+sim;runde;16;720;8;gul
+sim;runde;18;810;9;tom
+sim;runde;20;900;10;bla
+sim;runde;22;990;11;tom
+sim;runde;24;1080;0;rod

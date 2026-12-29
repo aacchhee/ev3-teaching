@@ -1,0 +1,6 @@
+kilde;forsok;tid_s;tilstand;last;front;bak;hendelse
+sim;test0;0;0000;tom;0;1;valg
+sim;test1;0;0000;geit;0;1;valg
+sim;test2;0;0000;ukjent;0;1;valg
+sim;test3;0;0000;ulv;0;1;valg
+sim;test4;0;0000;kaal;0;1;valg

@@ -1,0 +1,7 @@
+kilde;forsok;tid_s;tilstand;last;front;bak;hendelse
+sim;proeve1;0;0000;geit;0;1;valg
+sim;proeve1;4;0000;geit;0;0;tidsavbrudd
+sim;proeve2;0;0000;geit;0;1;valg
+sim;proeve2;3.8;0000;geit;1;0;ankomst
+sim;proeve3;0;1010;ulv;1;0;valg
+sim;proeve4;0;1010;ukjent;1;0;valg
