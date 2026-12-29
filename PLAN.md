@@ -88,3 +88,39 @@ Laplaces ligning er en modell for hvordan vi fyller hullet i bildet. Sensoren m�
 Vi vil prøve en mindre skanner med 11 × 11 punkter på A4, ca. 10–12 mm mellom målepunktene og én trykksensor for nullstilling. Start med 45544 og lån ekstra hjul og deler til føringen ved behov. Bruk gummihjul til papirmatingen. Originalens konstruktør beskriver hvordan kabelen kan vippe sensorvogna. Prøv to parallelle skinner og sjekk at sensoren holder jevn høyde gjennom hele bevegelsen.
 
 Før utprøving i gruppene trenger vi en egen illustrert veiledning med deleliste for denne varianten. Kontroller at papiret går rett, at kabelen følger vogna fritt og at målingene kommer i riktig rekkefølge i CSV-filen. Utvid eventuelt til 15 × 15 punkter når den første skanningen kan gjentas.
+
+## Transport og bølger
+
+I uke 7–9 velger gruppene mellom **C1 transportbånd** og **C2 bølgepuls og stående bølger**. De to bølgeforsøkene deler én rigg og én presentasjon. Vi planlegger ferdig kode for motorstyring og logging, en kort byggeveiledning med bilder og en Python-mal for hver modell. Begge riggene må prøves før bruk i grupper.
+
+### C1 · Når kommer mønsteret til den andre sensoren?
+
+Bruk papirmatingen fra B2 som utgangspunkt. En motor trekker en papirstripe med et gråtonemønster forbi to faste fargesensorer. Lån en ekstra EV3-fargesensor fra et annet 45544-sett. Begge sensorene skal lese samme spor i samme høyde og logge reflektert lys med felles tidsakse. Se også [mønsteret og referansemerkene i versjon 1](g2024/ingmat2/_includes/robot/g2024/07-belt/01-lab.md).
+
+| Uke | Arbeid |
+| --- | --- |
+| 7 | Mål avstanden mellom sensorene. Prøv samme svarte og hvite felt under begge. Bruk to merker med kjent avstand og passeringstidene ved første sensor til å finne papirfarten etter at motoren har kommet i gang. |
+| 8 | Bruk profilen fra første sensor og transportligningen $u_t + c u_x = 0$ til å forutsi når den grå toppen passerer den andre sensoren. Tegn den tidsforskjøvne profilen. Fyll inn ett steg med oppstrømsmetoden i Python-malen. |
+| 9 | Hent fram målingene fra andre sensor. Sammenlign tidspunkt, bredde og høyde på toppen med begge beregningene. Gjenta med en annen fart. Hva endrer seg når dere bare endrer tidssteget i beregningen? |
+
+Før utprøving må vi sjekke at papiret går rett med jevn fart, og at det blir flere målinger over det smaleste merket. Bruk samme måleserie til å undersøke stabilitet og numerisk utjevning. Da kan gruppa skille virkningen av regnemetoden fra variasjon mellom kjøringer.
+
+### C2 · Fra én puls til stående bølger
+
+Fest den ene enden av en lang, myk fjær eller elastisk snor. En EV3-motor med en kort arm beveger den andre enden på tvers. Først lager motoren ett kort utslag og går tilbake til ro. Deretter driver den enden periodisk. Velg fjær eller snor etter en prøve av begge bevegelsene. Bruk lav spenning i snora, små utslag og solide fester.
+
+Film hele oppsettet med et fast kamera vinkelrett på bevegelsesplanet. Legg en målestokk og tydelige avstandsmerker i samme plan. Bruk godt lys og en rolig bakgrunn med tydelig kontrast.
+
+| Uke | Arbeid |
+| --- | --- |
+| 7 | Send én puls. Finn bildene der pulstoppen passerer to merker på vei mot den faste enden. Bruk avstand og tidsforskjell til å anslå bølgefarten. |
+| 8 | Forutsi når den reflekterte pulsen passerer et av merkene på vei tilbake, og hvilken vei utslaget peker. Sjekk opptaket. Sammenlign med en ferdig simulering av bølgeligningen $u_{tt}=c^2u_{xx}$ med fast ende. |
+| 9 | Prøv noen få avtalte frekvenser. Mål drivfrekvensen med motorens vinkellogg og se etter punkter som nesten står stille. Mål avstanden mellom naboknuter, finn bølgelengden og sammenlign $fλ$ med bølgefarten fra uke 7. |
+
+Hold lengde og strekk uendret mellom forsøkene. Før undervisning må vi finne en puls som kan følges gjennom flere bilder og en motorfart som gir synlige knuter. Sjekk hvor mange svingninger mekanismen gir per motoromdreining. Ta vare på et prøveopptak til bruk hvis en gruppe får et utydelig mønster.
+
+#### Videoanalyse for C2
+
+1. **Tell bilder i [Tracker Online](https://opensourcephysics.github.io/tracker-online/).** Start her. Åpne originalfilen, velg ett bilde per steg og les av bildenummer ved hvert merke. Sjekk [innstillingene for bildefrekvens](https://opensourcephysics.github.io/tracker-website/help/videos.html). Ved 120 opptak per sekund tilsvarer 12 bildeintervaller 0,10 s når alle originalbildene er bevart. En [saktefilm](https://www.vernier.com/til/3081) kan spilles av med en annen frekvens. Sjekk at hele målingen ligger i samme del av opptaket med konstant bildefrekvens.
+2. **Merk punkter i nettleseren.** Bruk Tracker Online eller [jsTrack](https://justphysics.science/workspace/jstrack/) til å kalibrere avstand og markere pulstoppen i flere bilder. Eksporter posisjoner og tider til en tabell. Skill mellom å følge pulstoppen langs fjæra og å følge ett punkt på fjæra på tvers.
+3. **Egen nettside på sikt.** Hvis opptakene er lette å gjenta, kan vi vurdere et verktøy som behandler video lokalt i nettleseren. Brukeren markerer endepunkter og oppgir lengde og opptaksfrekvens. Målet er å hente ut $u(x,t)$, vise et rom–tid-diagram, sammenligne med simuleringen og eksportere CSV. Første utprøving kan gjennomføres med bildetelling alene.
