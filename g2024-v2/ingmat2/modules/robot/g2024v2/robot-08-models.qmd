@@ -1,0 +1,250 @@
+---
+title: "8 – Fra måling til differensligning"
+---
+
+Seks forsøk der dere måler noe som endrer seg, foreslår en differensligning og ser om den passer. De fleste kan gjøres på et bord mens andre bruker matten.
+
+::: {.panel-tabset}
+
+## 8.1 Motoren {#motor}
+
+### Hvor lang tid bruker en motor?
+
+En motor når ikke full fart med én gang. En enkel modell er
+
+$$
+\tau\,\omega'=K\,U-\omega,
+$$
+
+der $U$ er kraften i prosent og $\omega$ er farten i grader per sekund.
+
+![](/_includes/robot/g2024v2/08-models/modeller.svg){fig-alt="Fire oppsett. En motor med et hjul, en pendel på en motoraksel, en temperatursensor i en kopp og et solcellepanel foran en lampe." width=640}
+
+`x_motor.py` gir motoren 60 % kraft i ett sekund og slipper den. Sensoren måler vinkel, så farten må dere finne med en differanse.
+
+1. Tegn vinkelen. Hvor blir kurven en rett linje? Stigningen der er $KU$.
+2. Forleng den rette linjen bakover til den treffer tidsaksen. Vis at den treffer ved $t=\tau$.
+3. Løs ligningen med Euler med deres $K$ og $\tau$. Hvor stort tidssteg tåler metoden?
+4. Forutsi hvor langt roboten ruller etter at dere slår av kraften fra 20 cm/s. Prøv det på gulvet. Hva mangler i modellen?
+
+**Forklar:** Farten fra to vinkelmålinger blir hakkete når målingene ligger tett. Hvorfor? Sammenlign med det beste skrittet i [kapittel 2](robot-02-landscape.qmd#model).
+
+## 8.2 Pendelen {#pendulum}
+
+### En pendel som måler tyngdekraften
+
+Fest en lang LEGO-bjelke med et lodd nederst til akselen på en motor uten strøm. Motoren måler vinkelen for dere. `x_pendel.py` logger i 12 sekunder.
+
+$$
+\theta''+c\,\theta'+\frac g\ell\sin\theta=0
+$$
+
+Mål lengden $\ell$ fra akselen til tyngdepunktet av loddet. Finn svingetiden fra målingene, og regn ut $g$. Blir den for liten? Bjelken veier også noe.
+
+Hva skjer når vi regner på pendelen uten friksjon? Energien skal da være konstant. Endre `metode` til `"symplektisk"` og sammenlign.
+
+```{.pyodide-python}
+#| label: robot-models-pendulum
+import numpy as np
+import matplotlib.pyplot as plt
+
+metode = "euler"
+g, ell = 9.81, 0.20
+dt, T = 0.01, 10
+th, om = np.radians(40), 0.0
+E = []
+for steg in range(int(T/dt)):
+    ny_om = om - dt*g/ell*np.sin(th)
+    if metode == "euler":
+        th = th + dt*om          # bruker den gamle farten
+    else:
+        th = th + dt*ny_om       # bruker den nye farten
+    om = ny_om
+    E.append(0.5*(ell*om)**2 + g*ell*(1-np.cos(th)))
+
+plt.plot(dt*np.arange(len(E)), E)
+plt.xlabel("tid (s)")
+plt.ylabel("energi per masse (J/kg)")
+plt.show()
+```
+
+1. Halver tidssteget. Blir energien riktig med Euler?
+2. Les av toppene i målingene. Avtar de med en fast **mengde** eller en fast **prosent** per sving? Det første tyder på tørr friksjon i giret, det andre på friksjon som er proporsjonal med farten.
+3. Start med 20° og 80°. Er svingetiden den samme?
+
+**Forklar:** Hvorfor passer $\sin\theta\approx\theta$ for små utslag? Hvor stor er feilen ved 20°? Bruk Taylor.
+
+## 8.3 Koppen {#cooling}
+
+### Kaffekoppen
+
+Sett en NXT-temperatursensor i en kopp vann på høyst 65 °C og logg i 30 minutter. Newtons avkjølingslov sier
+
+$$
+T'=-k\,(T-T_r).
+$$
+
+Vinduet har en **simulert** måleserie. Fyll inn Euler-steget, og prøv deg fram til en `k` som passer.
+
+```{.pyodide-python}
+#| label: robot-models-cooling
+#| task: "Fyll inn Euler-steget for T' = -k(T - 22) og finn k som passer til 16 målinger hvert andre minutt. Studenten skal deretter sammenligne med den nøyaktige løsningen og vurdere romtemperaturens betydning."
+#| feedback-policy: pde-investigation
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = 120*np.arange(16)
+maalt = [65.2, 62.2, 59.1, 56.5, 53.8, 51.8, 49.6, 47.5,
+         45.7, 44.4, 42.7, 41.2, 39.5, 38.2, 36.9, 36.2]
+rom = 22
+k = 0.0003            # per sekund
+dt = 20
+
+T = maalt[0]
+modell = [T]
+for steg in range(15*6):
+    T = T             # Skriv Euler-steget her
+    if (steg+1) % 6 == 0:
+        modell.append(T)
+
+plt.plot(t/60, maalt, "o", label="målt")
+plt.plot(t/60, modell, label="modell")
+plt.xlabel("tid (min)")
+plt.ylabel("temperatur (°C)")
+plt.legend()
+plt.show()
+```
+
+1. Finn den nøyaktige løsningen for hånd. Hvor stor er feilen i Euler med 20 s?
+2. Tegn $\ln(T-T_r)$ mot tiden. Hvorfor blir det en rett linje? Hva skjer når dere bommer med 2 grader på romtemperaturen?
+3. Sett lokk på koppen, eller bruk en mindre kopp. Gjett først hvordan $k$ endrer seg.
+
+**Forklar:** Hva har koppen til felles med roboten som holder avstand i [kapittel 3](robot-03-ring.qmd#model)?
+
+## 8.4 Sol og vind {#energy}
+
+### Sol, vind og lagret energi
+
+Disse forsøkene trenger LEGO-settet for fornybar energi. Energimåleren kobles til port 1 og viser effekt og lagret energi. Lad den opp på forhånd. Den slutter å telle ved 100 J.
+
+**Solpanelet.** Sett panelet på roboten foran en halogenlampe, og kjør `x_sol.py`. Den snur 10° om gangen. En ekstra motor kan i tillegg endre helningen, og da har dere en funksjon av to variable, $P(\theta,\varphi)$.
+
+1. Tegn effekten mot vinkelen. Hvor godt passer $P=P_0\cos(\theta-\theta_0)$? Hvorfor blir ikke effekten negativ bak panelet?
+2. Bruk gradientmetoden fra [kapittel 2](robot-02-landscape.qmd#act) til å finne beste stilling.
+
+**Energi er integralet av effekt.** Logg effekten hvert halve sekund i ett minutt mens dere beveger lampen. Finn energien med trapesmetoden, og sammenlign med telleren. Bruk så bare hver fjerde måling. Hvor mye endrer svaret seg?
+
+```{.pyodide-python}
+#| label: robot-models-energy
+#| task: "Integrer simulert effekt P(t) med trapesmetoden og undersøk hvordan svaret endrer seg når bare hver n-te måling brukes. Studenten skal skrive trapessummen."
+#| feedback-policy: python-debugging
+import numpy as np
+
+t = np.linspace(0, 60, 121)                    # s
+P = 0.25 + 0.15*np.sin(2*np.pi*t/9)            # W, simulert
+hver = 1                                       # prøv 2, 4, 8, 12
+t2, P2 = t[::hver], P[::hver]
+
+energi = 0
+for i in range(len(t2)-1):
+    energi += 0         # Skriv arealet av ett trapes
+print(len(t2), "målinger gir", round(energi, 3), "J")
+```
+
+**Vindturbinen.** Mål effekten med vifta i ulike avstander, og mål vindfarten hvis dere kan. Teorien sier $P\propto v^3$. Tegn med logaritmiske akser, og finn eksponenten fra stigningen.
+
+**Utladningen.** La den lagrede energien drive en motor, og logg $E(t)$. Faller den som en rett linje eller som en eksponentialfunksjon? Hvilken differensligning svarer til hver av dem?
+
+**Forklar:** Hva må være sant om effekten mellom målingene for at trapesmetoden skal gi et godt svar?
+
+## 8.5 Forfølgelse {#pursuit}
+
+### Hunden og eieren
+
+En hund løper hele tiden **rett mot** eieren sin, som går rett fram. Hvordan ser sporet ut? Er hunden i $\mathbf p$ og eieren i $\mathbf q$, er
+
+$$
+\mathbf p'=v\,\frac{\mathbf q-\mathbf p}{|\mathbf q-\mathbf p|}.
+$$
+
+Roboten fra hjemmesettet kan være hunden. IR-sensoren viser retningen til fjernkontrollen, som en av dere bærer. Bruk IR-sensoren i port 4, og la roboten svinge mot signalet.
+
+Regn ut sporet før dere prøver.
+
+```{.pyodide-python}
+#| label: robot-models-pursuit
+import numpy as np
+import matplotlib.pyplot as plt
+
+v, eierfart = 12, 8            # cm/s
+p = np.array([0.0, 0.0])       # hunden
+dt = 0.1
+spor = [p.copy()]
+for steg in range(400):
+    q = np.array([80, eierfart*steg*dt])
+    d = q - p
+    if np.linalg.norm(d) < 2:
+        break
+    p = p + dt*v*d/np.linalg.norm(d)
+    spor.append(p.copy())
+spor = np.array(spor)
+print("Tid:", round(steg*dt, 1), "s")
+plt.plot(spor[:, 0], spor[:, 1], label="hund")
+plt.axvline(80, color="gray", label="eier")
+plt.gca().set_aspect("equal")
+plt.legend()
+plt.show()
+```
+
+1. Hva skjer når eieren går like fort som hunden?
+2. Hvor lite tidssteg trenger dere for at tiden skal endre seg med mindre enn 0,2 s?
+3. Hunden kunne siktet mot stedet eieren **kommer til å være**. Hvor mye raskere er det?
+
+**Forklar:** Hvorfor blir ligningen vanskelig å regne på når hunden er helt framme?
+
+## 8.6 Balanse {#balance}
+
+### Roboten som balanserer
+
+GyroBoy er en LEGO-modell som balanserer på to hjul. Bruk den ferdige modellen og programmet, og undersøk **hvorfor** den ikke faller.
+
+For små vinkler er en stav på høykant beskrevet av
+
+$$
+\theta''=\frac g\ell\,\theta-u,
+$$
+
+der $u$ er virkningen av motorene. Uten motorer vokser vinkelen som $e^{\lambda t}$ med $\lambda=\sqrt{g/\ell}$. Velger programmet $u=K_p\theta+K_d\theta'$, kan den stå.
+
+```{.pyodide-python}
+#| label: robot-models-balance
+import numpy as np
+import matplotlib.pyplot as plt
+
+g, ell = 9.81, 0.15
+Kp, Kd = 150, 15
+h = 0.01                # tid mellom hver gang motorene får beskjed
+dt = 0.001
+th, om, u = np.radians(3), 0.0, 0.0
+spor = []
+for steg in range(2000):
+    if steg % round(h/dt) == 0:
+        u = Kp*th + Kd*om
+    om += dt*(g/ell*th - u)
+    th += dt*om
+    spor.append(np.degrees(th))
+    if abs(th) > 1:
+        break
+plt.plot(dt*np.arange(len(spor)), spor)
+plt.xlabel("tid (s)")
+plt.ylabel("vinkel (grader)")
+plt.show()
+```
+
+1. Sett $K_p$ og $K_d$ til null. Hvor lang tid tar det før vinkelen er doblet? Sammenlign med $\ln2/\lambda$.
+2. Finn den minste $K_p$ som kan virke. Hvorfor trenger vi også $K_d$?
+3. Øk `h` til roboten faller. Sammenlign med $1/\lambda$.
+
+**Forklar:** Skriv ligningen som et system av to ligninger av første orden, og finn egenverdiene med og uten motorer.
+
+:::

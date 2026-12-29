@@ -1,0 +1,40 @@
+title: Robotprosjekter
+draft: true
+chapters:
+- start
+- landscape
+- ring
+- fields
+- vacuum
+- apartment
+- curves
+- models
+- graphs
+overview:
+  start:
+    question: Hvor nøyaktig er roboten vår?
+    summary: Vi bygger roboten, kalibrerer hjulene og tegner det første kartet med nivåkurver.
+  landscape:
+    question: Hvordan finner roboten det lyseste stedet uten kart?
+    summary: Vi måler gradienter, klassifiserer toppene og sadelpunktet og lar roboten klatre med gradientmetoden.
+  ring:
+    question: Hvorfor går en kø bakover når alle kjører framover?
+    summary: Hele klassen måler en kø på en ring. Vi undersøker stabilitet og regner på en bevaringslov.
+  fields:
+    question: Kan varmeligningen vise en robot veien?
+    summary: Vi løser Laplaces ligning på et kart, eller finner temperaturledningstall og varmetap i en stav.
+  vacuum:
+    question: Kan sju fornuftige regler gjøre det umulig å handle riktig?
+    summary: Vi leter etter moteksempler, undersøker kvantorer og reparerer reglene til en robotstøvsuger.
+  apartment:
+    question: Hvordan vet roboten at veien er kortest og døra er riktig?
+    summary: Vi bruker kontrollsifre og kongruens, bredde-først-søk og bevis på en liten leilighet.
+  curves:
+    question: Kan en robot måle et areal ved å kjøre rundt det?
+    summary: Vi følger nivåkurver, bruker Lagranges metode og Greens setning, og undersøker krumning og odometri.
+  models:
+    question: Hvilken differensligning passer til målingene?
+    summary: Vi tilpasser modeller til en motor, en pendel, en kopp, solenergi, forfølgelse og balanse.
+  graphs:
+    question: Når møtes de samme tennene på to tannhjul igjen?
+    summary: Vi bruker minste felles multiplum, rundturer, dybde-først-søk og tilstandsgrafer.

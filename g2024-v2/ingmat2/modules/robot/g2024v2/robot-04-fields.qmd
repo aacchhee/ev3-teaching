@@ -1,0 +1,262 @@
+---
+title: "4 – Felt på gulvet"
+---
+
+Hva har en varm plate til felles med en robot som skal finne veien hjem? Begge kan beskrives med Laplaces ligning. Dere velger om dere vil la ligningen styre en robot eller måle varmen i en stav.
+
+::: {.panel-tabset}
+
+## 4.1 Oppdraget {#mission}
+
+### Den samme ligningen, to oppdrag
+
+Laplaces ligning sier at hver verdi er gjennomsnittet av verdiene rundt. Den beskriver temperaturen i en plate som har fått stå lenge. Den kan også vise en robot veien ut av en labyrint.
+
+![](/_includes/robot/g2024v2/04-fields/felt.svg){fig-alt="Til venstre et rutekart med vegger, start og mål og en sti mellom dem. Til høyre en metallstav med den ene enden i et glass varmt vann og tre temperatursensorer langs staven." width=640}
+
+Velg ett av oppdragene.
+
+- **A. Veiviseren.** Roboten får et kart med vegger. Dere løser Laplaces ligning på kartet, og roboten følger verdiene nedover til målet.
+- **B. Den varme staven.** Den ene enden av en metallstav står i varmt vann. Tre temperatursensorer følger varmen innover. Dere finner temperaturledningstallet og varmetapet, og forutsier en ny måling.
+
+**Dette viser dere fram:** et felt dere har regnet ut, en kontroll av at det er riktig, og et forsøk der det brukes til å forutsi noe.
+
+Begge oppdragene bygger på [platen](pde-03-plate.qmd) og [varmeligningen](pde-04-rod.qmd).
+
+## 4.2 Mål {#measure}
+
+### A. Mål opp rommet
+
+Lag et rutenett med 25 cm store ruter på gulvet, og sett opp vegger av papp eller bøker. Sett roboten midt i en rute. `p3_kart.py` måler avstanden i fire retninger og regner ut hvor mange frie ruter det er. Dere skriver formelen for `frie_ruter`.
+
+Mål fra tre eller fire ruter, og tegn kartet. Kontroller med målebånd. Ultralyden bommer lett når veggen står på skrå eller er myk.
+
+Skriv kartet som tekst, der `#` er vegg, `S` er start og `M` er mål.
+
+```text
+#########
+#...#..M#
+#...#...#
+#.......#
+#S..#...#
+#########
+```
+
+### B. Mål langs staven
+
+Bruk en 24 cm lang aluminiumsstav og fest tre NXT-temperatursensorer 6, 12 og 18 cm fra den varme enden. Sett sensorene i port 1, 2 og 3. Pakk ikke staven inn. Logg med `p3_stav.py` i 20 minutter. Mens dere venter, kan dere skrive simuleringen i neste fane.
+
+Bruk vann på **høyst 60 °C**, stort glass og fat under. Hold klossen og ledningene unna vannet. Mål vanntemperaturen ved start og slutt. Klarer dere å holde den jevn?
+
+Klassen har ett oppsett, så gruppene deler én måleserie eller booker tid.
+
+Reservedata: `stav.csv` er en simulert måleserie.
+
+## 4.3 A. Veiviseren {#planner}
+
+### Et felt uten feller
+
+Sett $u=1$ i alle vegger og $u=0$ i målet. I hver fri rute skal $u$ være gjennomsnittet av de fire naboene. Det er den diskrete Laplace-ligningen fra [platen](pde-03-plate.qmd#two-unknowns). Roboten går alltid til naboruta med lavest $u$.
+
+Hvorfor kan den ikke bli stående i en grop et annet sted enn i målet? Tenk på en fri rute med lavere verdi enn alle naboene. Hva er da gjennomsnittet av naboene?
+
+Koden regner ut gjennomsnittet om igjen mange ganger. Linjen med gjennomsnittet mangler. Fyll den inn, og se hvordan feltet brer seg ut fra målet når du øker `runder`.
+
+```{.pyodide-python}
+#| label: robot-fields-planner
+#| task: "Fyll inn den diskrete Laplace-ligningen, gjennomsnittet av fire naboer, i en iterasjon på et rutekart. Vegger har u = 1 og målet u = 0. Studenten skal undersøke antall runder og finne ruta med lavest naboverdi."
+#| feedback-policy: pde-investigation
+import numpy as np
+import matplotlib.pyplot as plt
+
+kart = ["#########",
+        "#...#..M#",
+        "#...#...#",
+        "#.......#",
+        "#S..#...#",
+        "#########"]
+runder = 300
+
+vegg = np.array([[tegn == "#" for tegn in rad] for rad in kart])
+maal = np.array([[tegn == "M" for tegn in rad] for rad in kart])
+u = np.ones(vegg.shape)
+u[maal] = 0
+for runde in range(runder):
+    for i in range(1, u.shape[0]-1):
+        for j in range(1, u.shape[1]-1):
+            if not vegg[i, j] and not maal[i, j]:
+                u[i, j] = u[i, j]     # Skriv gjennomsnittet av de fire naboene
+
+plt.imshow(np.where(vegg, np.nan, u))
+plt.colorbar(label="u")
+plt.show()
+print(np.round(u, 4))
+```
+
+### Tre spørsmål til kartet
+
+1. Hvor mye endrer $u$ seg mellom to ruter langt fra målet? Hva kan skje når tallene er nesten like, og vi stanser for tidlig?
+2. Tell rutene på veien roboten velger. Finnes det en kortere vei? Finn den for hånd eller med [bredde-først-søk](robot-06-apartment.qmd#graph).
+3. Lukk døråpningen i midten med en vegg. Hva blir $u$ på siden uten mål? Hvordan kan roboten oppdage at målet ikke kan nås?
+
+Veggene har høy verdi, så $u$ øker mot dem. Hvorfor kan det være en fordel for en robot som ikke kjører helt rett?
+
+## 4.4 B. Staven {#rod}
+
+### Varme inn, varme ut
+
+Varmen strømmer langs staven, men noe slipper ut til lufta. Med romtemperatur $T_r$ bruker vi modellen
+
+$$
+u_t=\kappa u_{xx}-q\,(u-T_r).
+$$
+
+Tallet $\kappa$ (cm²/s) forteller hvor fort temperaturforskjeller jevner seg ut. Tallet $q$ (1/s) forteller hvor fort staven kjøles av lufta. Den varme enden har vanntemperaturen. I den andre enden er varmestrømmen så liten at vi setter den lik null.
+
+Målingene i vinduet er **simulerte**. Funksjonen `simuler` bruker Euler-steget fra [kapitlet om staven](pde-04-rod.qmd#euler) og et ekstra ledd for varmetapet. Prøv først `q = 0`. Hvilken sensor passer dårligst, og når? Endre så begge tallene for å gjøre avviket lite.
+
+```{.pyodide-python}
+#| label: robot-fields-rod-fit
+#| task: "Finn kappa og q i u_t = kappa u_xx - q(u - 21) fra tre temperaturkurver 6, 12 og 18 cm fra en ende på 58 grader på en 24 cm stav. Studenten skal endre ett tall om gangen, se hvilke deler av kurvene de påvirker, og vurdere om to par kan passe nesten like godt."
+#| feedback-policy: pde-investigation
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = 60*np.arange(21)
+T1 = [21.1, 38.6, 43.1, 45.0, 46.0, 47.2, 47.6, 48.1, 48.5, 49.0, 49.1,
+      49.5, 49.4, 49.5, 49.3, 49.7, 49.6, 49.7, 49.9, 49.8, 49.7]
+T2 = [21.2, 27.0, 32.5, 35.7, 38.0, 39.3, 40.6, 41.5, 42.3, 42.8, 43.3,
+      43.5, 43.7, 43.9, 44.2, 44.4, 44.3, 44.3, 44.4, 44.5, 44.3]
+T3 = [21.1, 22.5, 26.7, 29.9, 32.8, 34.8, 36.6, 37.7, 38.6, 39.4, 39.9,
+      40.4, 40.7, 40.6, 40.8, 41.1, 41.3, 41.4, 41.2, 41.3, 41.3]
+data = np.column_stack([T1, T2, T3])
+rom, vann = 21, 58
+
+def simuler(kappa, q):
+    h = 2                                  # cm mellom punktene
+    dt = 60/np.ceil(60*kappa/(0.4*h**2))   # stabilt, og går opp i 60 s
+    u = np.full(13, float(rom))
+    u[0] = vann
+    ut = [u[[3, 6, 9]]]
+    for minutt in range(20):
+        for steg in range(round(60/dt)):
+            g = np.append(u, u[-2])        # speilpunkt ved den frie enden
+            u[1:] += dt*(kappa*(g[:-2]-2*g[1:-1]+g[2:])/h**2 - q*(g[1:-1]-rom))
+        ut.append(u[[3, 6, 9]])
+    return np.array(ut)
+
+kappa = 0.4
+q = 0
+modell = simuler(kappa, q)
+print("Typisk avvik:", round(np.sqrt(np.mean((modell-data)**2)), 2), "grader")
+plt.plot(t/60, data, "o")
+plt.gca().set_prop_cycle(None)
+plt.plot(t/60, modell)
+plt.xlabel("tid (min)")
+plt.ylabel("temperatur (°C)")
+plt.show()
+```
+
+### Når ingenting endrer seg lenger
+
+Etter lang tid er $u_t=0$. Skriv $w=u-T_r$. Da blir ligningen $\kappa w''=q\,w$. Vis at
+
+$$
+w(x)=w(0)\,\frac{\cosh(m(\ell-x))}{\cosh(m\ell)},\qquad m=\sqrt{q/\kappa},
+$$
+
+oppfyller ligningen og begge randkravene når staven har lengden $\ell$. De siste målingene gir altså bare **forholdet** $q/\kappa$. Hvilke målinger trenger dere for å finne $\kappa$ alene?
+
+## 4.5 Øv {#practice quiz=basic-python}
+
+#### 1. Ett punkt i Laplaces ligning
+
+`u` er en liste av rader. Fullfør `ny_verdi(u, i, j)` slik at den returnerer gjennomsnittet av de fire naboene til punktet i rad `i` og kolonne `j`.
+
+```{.py-exercise}
+#| label: robot-fields-average
+#| caption: Ett punkt i Laplaces ligning
+#| task: "Fullfør ny_verdi(u, i, j). u er en liste av rader. Returner gjennomsnittet av naboene over, under, til venstre og til høyre for punktet i rad i, kolonne j."
+def ny_verdi(u, i, j):
+    # u[i][j] er selve punktet. Hvor ligger naboene?
+    pass
+
+## TESTS ##
+check(ny_verdi([[0, 4, 0], [8, 9, 0], [0, 4, 0]], 1, 1), 4, 'Verdien i selve punktet skal ikke være med.')
+check(ny_verdi([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, 1), 5, 'Gjennomsnittet av 2, 4, 6 og 8 er 5.')
+check(ny_verdi([[0, 0, 0, 0], [0, 0, 1, 2], [0, 0, 6, 0]], 1, 2), 2, 'i er raden og j er kolonnen.')
+```
+
+#### 2. Hvilken nabo er lavest?
+
+Fullfør `neste_rute(u, i, j)` slik at den returnerer `[rad, kolonne]` for den av de fire naboene som har lavest verdi.
+
+```{.py-exercise}
+#| label: robot-fields-next-cell
+#| caption: Hvilken nabo er lavest?
+#| task: "Fullfør neste_rute(u, i, j). Returner [rad, kolonne] til den av de fire naborutene som har lavest verdi i u."
+def neste_rute(u, i, j):
+    # Gå gjennom de fire naboene og husk den beste så langt.
+    pass
+
+## TESTS ##
+check(neste_rute([[1, 1, 1], [0.8, 0.7, 0.4], [1, 0.9, 1]], 1, 1), [1, 2], 'Naboen til høyre har verdien 0.4.')
+check(neste_rute([[1, 0.1, 1], [0.8, 0.7, 0.4], [0, 0.9, 1]], 1, 1), [0, 1], 'Roboten kan ikke kjøre på skrå til hjørnet.')
+```
+
+#### 3. Et varmesteg med tap
+
+Fullfør `nytt_punkt(V, M, H, r, tap, rom)`. Tallene `V`, `M` og `H` er temperaturen til venstre, i punktet og til høyre. Et Euler-steg gir $M+r(V-2M+H)$, og i tillegg mister punktet `tap` ganger forskjellen mellom $M$ og romtemperaturen.
+
+```{.py-exercise}
+#| label: robot-fields-heat-loss
+#| caption: Et varmesteg med tap
+#| task: "Fullfør nytt_punkt(V, M, H, r, tap, rom). Returner M + r(V - 2M + H) minus tap ganger (M - rom)."
+def nytt_punkt(V, M, H, r, tap, rom):
+    # Varme fra naboene, minus varme til lufta.
+    pass
+
+## TESTS ##
+check(nytt_punkt(60, 20, 20, 0.25, 0, 20), 30, 'Uten tap er dette det vanlige Euler-steget.')
+check(nytt_punkt(40, 40, 40, 0.25, 0.1, 20), 38, 'Er naboene like varme, er det bare lufta som kjøler.')
+check(nytt_punkt(10, 10, 10, 0.4, 0.1, 20), 11, 'Er staven kaldere enn rommet, skal den varmes av lufta.')
+```
+
+## 4.6 Prøv {#act}
+
+### A. Fra hvilken som helst rute
+
+Skriv kartet deres inn i `p3_felt.py`, og fyll ut `ny_verdi` og `neste`. Roboten regner ut feltet selv før den kjører.
+
+La en annen gruppe velge startruta. Kommer roboten fram fra alle rutene? Flytt så en vegg uten å endre kartet i programmet. Hva burde roboten gjøre når ultralyden er uenig med kartet?
+
+### B. Forutsi en måling dere ikke har gjort
+
+Bruk $\kappa$ og $q$ til å forutsi temperaturen i alle tre punktene etter 5 minutter når vannet er 45 °C. Skriv ned svaret og hvor mye dere tror det kan bomme. Gjør så forsøket.
+
+Prøv til slutt å blåse forsiktig på staven med en vifte. Hvilket av de to tallene skal endre seg? Hvor på staven ser dere det først?
+
+## 4.7 Forklar {#explain}
+
+### Forklar det ved tavla
+
+**Begge oppdragene**
+
+1. Hvorfor er verdien i et punkt gjennomsnittet av naboene når $u_{xx}+u_{yy}=0$? Bruk differansen for den andrederiverte.
+2. Hva er randbetingelsene i oppdraget deres, og hva betyr de i virkeligheten?
+
+**Veiviseren**
+
+3. Vis at $u$ ikke kan ha et minimum i en fri rute utenfor målet, bortsett fra når $u$ er like stor i alle rutene omkring. Bruk et motsigelsesbevis.
+4. Gir metoden alltid den korteste veien?
+
+**Den varme staven**
+
+5. Hvilken del av kurvene forteller mest om $\kappa$, og hvilken forteller mest om $q$?
+6. Hva må dere gjøre med tidssteget når dere halverer avstanden mellom punktene?
+
+### I rapporten
+
+Vis minst én kontroll som ikke er den samme beregningen om igjen. Det kan være den stasjonære løsningen, en håndregnet rute eller et nytt forsøk.
+
+:::

@@ -1,0 +1,179 @@
+---
+title: "7 – Kurver roboten kan kjøre"
+---
+
+Fem korte forsøk for dere som vil bytte ut eller utvide et prosjekt. Hvert av dem tar omtrent en dobbeltime og bruker den samme roboten.
+
+::: {.panel-tabset}
+
+## 7.1 Nivåkurver {#level}
+
+### Å følge en linje er å følge en nivåkurve
+
+En linjefølger prøver å holde lyset midt mellom svart og hvitt. Legg den på et trykk der gråtonen endrer seg jevnt, og den følger kurven der $f(x,y)$ er konstant.
+
+![](/_includes/robot/g2024v2/07-curves/kurver.svg){fig-alt="Fire små skisser. Robot langs en nivåkurve på et gråtonet ark, robot på en sirkel i lyslandskapet, en lukket kurve rundt et areal og to hjulspor i en sving." width=640}
+
+[Skriv ut gråtonearket](https://github.com/aacchhee/ev3-teaching/blob/main/g2024-v2/utskrift/graatone.svg) så stort dere kan, helst i A1, og fest det flatt. Trykket følger omtrent
+
+$$
+f(x,y)=90-0{,}05\,(x^2+2y^2),
+$$
+
+der $x$ og $y$ er i cm. Skriveren gir ikke akkurat disse tallene, så mål lyset i noen punkter først.
+
+1. Finn ligningen for nivåkurven $f=60$. Hva slags kurve er det, og hvor bred er den?
+2. Fyll ut `sving` i `x_nivaakurve.py`. Hvilken vei må roboten svinge når det blir for lyst?
+3. Kjør med to andre nivåer. Regn om hjulsporene til $x$ og $y$ med koden i [odometrifanen](#odometry), og tegn dem sammen med kurvene fra formelen.
+
+**Forklar:** Roboten kjører langs nivåkurven. Hva er da $\frac{d}{dt}f(\mathbf r(t))$? Hva sier det om vinkelen mellom farten og gradienten?
+
+## 7.2 Rundt vannet {#circle}
+
+### Det lyseste stedet på turen rundt vannet
+
+Se for dere at en sti går rundt et vann. Hvor på stien er dere høyest oppe? Svaret er som regel ikke fjelltoppen, for den ligger ikke på stien.
+
+`x_sirkel.py` kjører en sirkel med radius 25 cm i lyslandskapet fra [kapittel 2](robot-02-landscape.qmd) og logger lyset. Finn vinkelen der lyset er størst. Kjør roboten dit, og mål korte skritt innover, utover og langs sirkelen.
+
+Kall sirkelen $g(x,y)=R^2$. På det lyseste stedet på stien er $\nabla f=\lambda\nabla g$. Langs stien er altså stigningen null, men på tvers kan den være stor. Stemmer det med målingene?
+
+Vinduet bruker et simulert landskap. Finn vinkelen der pilene for de to gradientene ligger langs samme linje. Bruk så `np.argmax(lys)` til å sjekke.
+
+```{.pyodide-python}
+#| label: robot-curves-circle
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, y):
+    return (8 + 55*np.exp(-((x-30)**2+(y-65)**2)/1152)
+              + 40*np.exp(-((x-90)**2+(y-35)**2)/800))
+
+R, cx, cy = 25, 60, 50
+vinkel = 90                    # grader
+th = np.radians(np.arange(0, 360, 2))
+lys = f(cx+R*np.cos(th), cy+R*np.sin(th))
+
+v = np.radians(vinkel)
+x, y = cx+R*np.cos(v), cy+R*np.sin(v)
+grad_f = np.array([f(x+1, y)-f(x-1, y), f(x, y+1)-f(x, y-1)])/2
+grad_g = np.array([x-cx, y-cy])
+print("lys:", round(f(x, y), 1))
+
+X, Y = np.meshgrid(np.linspace(0, 120, 80), np.linspace(0, 90, 60))
+fig, ax = plt.subplots()
+ax.contour(X, Y, f(X, Y), levels=14)
+ax.plot(cx+R*np.cos(th), cy+R*np.sin(th), "k")
+ax.quiver([x, x], [y, y], *np.array([grad_f/np.linalg.norm(grad_f), grad_g/R]).T,
+          color=["red", "blue"], scale=8)
+ax.set_aspect("equal")
+plt.show()
+```
+
+**Forklar:** Hvorfor kan ikke gradienten ha en komponent langs stien på det lyseste stedet? Hvor mange slike steder finner dere på sirkelen, og hva er de andre?
+
+## 7.3 Areal {#area}
+
+### Mål et areal ved å kjøre rundt det
+
+Klipp ut en stor, mørk figur av papp og legg den på et lyst gulv. Roboten følger kanten én gang. Kan den si hvor stor figuren er uten å ha vært inne i den?
+
+**Greens setning** gir
+
+$$
+A=\frac12\oint_C(x\,dy-y\,dx)\approx\frac12\sum_k\left(x_ky_{k+1}-x_{k+1}y_k\right).
+$$
+
+Det siste punktet kobles til det første. Vinduet har en firkant på 4 × 3 cm. Fyll inn summen. Hva skjer når du går rundt i motsatt retning?
+
+```{.pyodide-python}
+#| label: robot-curves-area
+#| task: "Fyll inn summen for arealet av en mangekant med hjørner (x_k, y_k), der siste hjørne kobles til det første. Kontroller med et rektangel på 4 ganger 3 cm og med motsatt retning."
+#| feedback-policy: python-debugging
+punkter = [(0, 0), (4, 0), (4, 3), (0, 3)]
+areal = 0
+for k in range(len(punkter)):
+    x0, y0 = punkter[k]
+    x1, y1 = punkter[(k+1) % len(punkter)]
+    areal += 0          # Skriv leddet i summen her
+print("Areal:", areal, "cm2")
+```
+
+Bruk formelen i `x_planimeter.py`. Mål figuren på en annen måte også, for eksempel med ruteark eller vekt.
+
+1. Hvor langt fra startpunktet slutter sporet? Hvor mye kan det bety for arealet?
+2. Fargesensoren sitter noen cm foran hjulene. Følger **hjulene** den samme kurven som sensoren?
+3. Kjør runden begge veier. Får feilene samme fortegn?
+
+**Forklar:** Hvorfor kan et areal regnes ut bare fra randen? Vis det for et rektangel.
+
+## 7.4 Krumning {#curvature}
+
+### To hjul og en krumning
+
+I en sving må det ytterste hjulet rulle lengst. La $b$ være avstanden mellom hjulene og $\kappa$ krumningen til kurven. For en sirkel med radius $R$ er $\kappa=1/R$. Kjører midten av roboten med farten $v$, må hjulene ha
+
+$$
+v_V=v\left(1-\frac{\kappa b}2\right),\qquad v_H=v\left(1+\frac{\kappa b}2\right).
+$$
+
+For en kurve $\mathbf r(t)=(x(t),y(t))$ er
+
+$$
+\kappa=\frac{x'y''-y'x''}{\left(x'^2+y'^2\right)^{3/2}}.
+$$
+
+1. Utled de to hjulfartene fra to sirkler med samme sentrum.
+2. Finn $\kappa(t)$ for ellipsen $(A\cos t,\,B\sin t)$ for hånd. Hvor er den størst?
+3. Skriv den inn i `x_kurve.py` og la roboten tegne ellipsen med en penn midt mellom hjulene.
+4. Regn ut buelengden med trapesmetoden, og sammenlign med det hjulene målte.
+
+**Forklar:** Hva må det ene hjulet gjøre når $|\kappa|>2/b$? Finn en kurve der det skjer, for eksempel et åttetall eller en kardioide, og prøv.
+
+## 7.5 Odometri {#odometry}
+
+### Hvor er roboten nå?
+
+Hjulene forteller hvor langt de har rullet. Plassen finner vi ved å løse en differensligning,
+
+$$
+x'=v\cos\theta,\qquad y'=v\sin\theta,\qquad\theta'=\omega.
+$$
+
+`x_odometri.py` lar roboten kjøre i sirkel i åtte sekunder og logger hjulene. Eulers metode bruker retningen **ved starten** av hvert steg. **Midtpunktmetoden** bruker retningen midt i steget.
+
+Vinduet følger en perfekt sirkel med $v=12$ cm/s og én runde på 8 s. Hvor burde roboten ende? Prøv `n` lik 8, 16 og 32. Endre så koden til midtpunktmetoden.
+
+```{.pyodide-python}
+#| label: robot-curves-odometry
+#| task: "Integrer x' = v cos(theta), y' = v sin(theta), theta' = omega med Euler for én runde. Studenten skal endre til midtpunktmetoden, sammenligne feilen i sluttpunktet for n = 8, 16 og 32, og finne orden."
+#| feedback-policy: pde-investigation
+import numpy as np
+import matplotlib.pyplot as plt
+
+v, omega, T = 12, 2*np.pi/8, 8
+n = 8
+dt = T/n
+x = y = theta = 0.0
+sti = [(x, y)]
+for steg in range(n):
+    retning = theta             # Hvilken retning bruker midtpunktmetoden?
+    x += dt*v*np.cos(retning)
+    y += dt*v*np.sin(retning)
+    theta += dt*omega
+    sti.append((x, y))
+sti = np.array(sti)
+print("Lengste avstand fra start:", round(max(np.hypot(sti[:, 0], sti[:, 1])), 2), "cm")
+print("Riktig diameter:", round(2*v/omega, 2), "cm")
+plt.plot(sti[:, 0], sti[:, 1], "o-")
+plt.gca().set_aspect("equal")
+plt.show()
+```
+
+En hel runde kan skjule feilen. Stopp derfor også etter en halv runde, og sammenlign sluttpunktet med $(0,\,2v/\omega)$. Hvor mye minker feilen når `n` dobles?
+
+Bruk samme kode på hjulloggen. Med hjulsporene $\Delta s_V$ og $\Delta s_H$ er $\Delta\theta=(\Delta s_H-\Delta s_V)/b$, og roboten har kjørt $(\Delta s_V+\Delta s_H)/2$. Sammenlign med merket på gulvet og med gyrosensoren.
+
+**Forklar:** Hvilke feil blir mindre med et kortere tidssteg, og hvilke blir ikke det?
+
+:::

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+<rect x="0.00" y="0.00" width="640.00" height="340.00" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<rect x="6.00" y="6.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="18.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Motor</text>
+<rect x="326.00" y="6.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="338.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Pendel</text>
+<rect x="6.00" y="176.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="18.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Kopp</text>
+<rect x="326.00" y="176.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="338.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Solpanel</text>
+<rect x="60.00" y="72.00" width="80.00" height="46.00" rx="5" fill="#d1d5db" stroke="#1f2937" stroke-width="2" />
+<text x="100.0" y="101.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">motor</text>
+<path d="M140.00 95.00 L178.00 95.00" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="214.00" cy="95.00" r="36.00" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
+<circle cx="214.00" cy="95.00" r="4.00" fill="#1f2937" stroke="#1f2937" stroke-width="2" />
+<path d="M250.71 125.92 L254.81 120.27 L258.04 114.09 L260.34 107.51 L261.67 100.66 L261.98 93.69 L261.29 86.75 L259.59 79.98 L256.93 73.53 L253.37 67.54 L248.97 62.12 L243.84 57.40" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M243.8 57.4 L252.9 60.1 L247.3 66.2 Z" fill="#1d4ed8"/>
+<rect x="450.00" y="40.00" width="60.00" height="24.00" rx="4" fill="#d1d5db" stroke="#1f2937" stroke-width="2" />
+<circle cx="480.00" cy="64.00" r="5.00" fill="#1f2937" stroke="#1f2937" stroke-width="2" />
+<path d="M480.00 64.00 L480.00 156.00" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M480.00 64.00 L532.00 132.00" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="532.00" cy="132.00" r="11.00" fill="#c2410c" stroke="#c2410c" stroke-width="2" />
+<path d="M505.11 97.67 L502.43 99.51 L499.61 101.14 L496.68 102.55 L493.64 103.72 L490.53 104.66 L487.35 105.35 L484.12 105.80 L480.87 105.99" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="499.0" y="124.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1d4ed8" text-anchor="middle">θ</text>
+<path d="M130.00 222.00 L136.00 308.00 L204.00 308.00 L210.00 222.00" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M132.00 240.00 L137.00 307.00 L203.00 307.00 L208.00 240.00 Z" fill="#fecaca" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M210.00 240.00 L232.00 248.00 L228.00 278.00 L206.00 284.00" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M170.00 192.00 L170.00 286.00" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="182.0" y="204.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#c2410c" text-anchor="start">T(t)</text>
+<path d="M392.00 250.00 L420.00 234.00 L420.00 282.00 L392.00 266.00 Z" fill="#fde68a" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M430.00 244.80 L504.00 236.00" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M504.0 236.0 L496.6 240.7 L495.7 233.1 Z" fill="#ca8a04"/>
+<path d="M430.00 258.00 L504.00 258.00" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M504.0 258.0 L496.1 261.8 L496.1 254.2 Z" fill="#ca8a04"/>
+<path d="M430.00 271.20 L504.00 280.00" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M504.0 280.0 L495.7 282.9 L496.6 275.3 Z" fill="#ca8a04"/>
+<rect x="518.00" y="214.00" width="9.00" height="88.00" rx="0" fill="#1d4ed8" stroke="#1f2937" stroke-width="1.5" transform="rotate(18 522 258)"/>
+<path d="M530.00 268.00 L544.00 316.00" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="560.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1d4ed8" text-anchor="middle">P(θ)</text>
+</svg>

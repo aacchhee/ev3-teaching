@@ -1,0 +1,222 @@
+---
+title: "6 – Finn fram i leiligheten"
+---
+
+Hvordan vet en robot at den har tatt den korteste veien, og hvordan vet den at den har lest riktig romnummer? Det første svaret ligger i en graf, det andre i ett ekstra siffer.
+
+::: {.panel-tabset}
+
+## 6.1 Oppdraget {#mission}
+
+### Finn verkstedet
+
+Roboten står i dokken og får beskjed om å kjøre til verkstedet. Den vet hvilke rom som har dør til hverandre. Ved hver dør sitter en lapp med striper. Roboten må finne en kort vei og kontrollere at den er kommet til riktig rom.
+
+![](/_includes/robot/g2024v2/06-apartment/leilighet.svg){fig-alt="Ni rom på et rutenett, tegnet som en graf med ti dører. Dokken er nederst til venstre og verkstedet øverst til høyre. Ved siden av er en dørlapp med svarte og hvite striper." width=640}
+
+1. **Mål:** les stripene på dørlappene, og finn ut hvor ofte lesingen bommer.
+2. **Regn:** velg et kontrollsiffer, og finn korteste vei i en graf.
+3. **Kjør:** roboten kjører ruten og sjekker lappen når den er framme.
+
+**Dette viser dere fram:** en film av turen, et bevis for at veien er kortest, og en oversikt over hvilke lesefeil lappen oppdager.
+
+## 6.2 Mål {#measure}
+
+### Lag dørlapper
+
+[Skriv ut arket med dørlapper](https://github.com/aacchhee/ev3-teaching/blob/main/g2024-v2/utskrift/dorlapper.svg) på A4 i 100 % størrelse. Kontroller med linjal at én stripe er 1 cm bred.
+
+En lapp har 14 striper. De to første er svart og hvit, så roboten finner starten. Så kommer tre sifre med fire striper hver. Svart er 1 og hvit er 0, og stripene teller 8, 4, 2 og 1. Hvilket siffer er hvit, svart, hvit, svart?
+
+### Les dem med roboten
+
+`p5_lapp.py` kjører sakte over lappen og logger strekning og lys. Fyll ut grensen mellom svart og hvitt og funksjonen som gjør striper om til sifre.
+
+1. Les den samme lappen 20 ganger. Hvor mange ganger blir alle tre sifrene riktige?
+2. Kjør dobbelt så fort. Hva går galt først?
+3. Tegn lyset mot strekningen for én god og én dårlig lesing. Hvorfor er kantene mellom stripene ikke helt skarpe?
+
+Skriv ned hvert feilsvar. Dere trenger dem i neste fane.
+
+### Lag kartet
+
+Bruk rutenettet med 40 cm mellom rommene, eller teip deres egen leilighet. Skriv ned hvilke rom som har dør til hverandre. Det er alt roboten trenger for å planlegge.
+
+## 6.3 Kontrollsiffer {#check-digit}
+
+### Et siffer som vokter de andre
+
+Romnummeret har sifrene $a$ og $b$. Vi legger til et **kontrollsiffer** $c$ slik at
+
+$$
+3a+b+c\equiv0\pmod{10}.
+$$
+
+Det samme trikset brukes i strekkoder i butikken. For rom 12 er $3\cdot1+2=5$, og da må $c$ være 5. Hva blir kontrollsifferet for rom 47?
+
+Leser roboten ett siffer feil, stemmer summen ikke lenger. Hvor sikker kan vi være? Prøv alle mulighetene.
+
+```{.pyodide-python}
+#| label: robot-apartment-check-digit
+#| task: "Undersøk kontrollsifferet c med 3a + b + c delelig med 10. Tell feil i ett siffer og ombyttinger av a og b som ikke blir oppdaget. Studenten skal forklare resultatet med kongruens og største felles divisor, uten å få forklaringen."
+#| feedback-policy: python-debugging
+vekt = 3
+
+def kontroll(a, b):
+    return (-(vekt*a + b)) % 10
+
+def gyldig(a, b, c):
+    return (vekt*a + b + c) % 10 == 0
+
+ett_feil = bytte = 0
+for a in range(10):
+    for b in range(10):
+        c = kontroll(a, b)
+        for galt in range(10):
+            if galt != a and gyldig(galt, b, c):
+                ett_feil += 1
+            if galt != b and gyldig(a, galt, c):
+                ett_feil += 1
+        if a != b and gyldig(b, a, c):
+            bytte += 1
+print("Feil i a eller b som ikke oppdages:", ett_feil)
+print("Ombyttinger som ikke oppdages:", bytte)
+```
+
+1. Prøv vektene 1, 2, 5 og 7. Hvilke oppdager alltid én feil? Hva har de til felles?
+2. Skriv ut de ombyttingene som slipper gjennom med vekten 3. Hvilken sammenheng er det mellom $a$ og $b$?
+3. Roboten leser striper, ikke sifre. Hvor mange sifre blir gale når den leser **én stripe** feil? Kan lesingen gi noe som ikke er et siffer?
+4. Prøv feilsvarene dere samlet i forrige fane. Hvor mange ville blitt oppdaget?
+
+## 6.4 Korteste vei {#graph}
+
+### Rommene er en graf
+
+Rom er noder, og dører er kanter. **Bredde-først-søk** starter i dokken. Først besøker det alle rom én dør unna, så alle rom to dører unna, og så videre. En **kø** holder orden på rekkefølgen, og `forrige` husker hvor vi kom fra.
+
+Utfør søket for hånd på figuren først. Skriv køen etter hvert steg. Fullfør så koden.
+
+```{.pyodide-python}
+#| label: robot-apartment-bfs
+#| task: "Fullfør bredde-først-søk i en liten graf av rom. Hver nabo som ikke er sett før, skal få forrige-verdi og legges bakerst i køen. Studenten skal også lese ut veien og forklare hvorfor den er kortest."
+#| feedback-policy: python-debugging
+dorer = [("dokk", "gang"), ("dokk", "bod"), ("gang", "bad"), ("bad", "kontor"),
+         ("kontor", "stue"), ("bod", "stue"), ("bod", "balkong"),
+         ("stue", "kjøkken"), ("balkong", "kjøkken"), ("kjøkken", "verksted")]
+
+naboer = {}
+for a, b in dorer:
+    naboer.setdefault(a, []).append(b)
+    naboer.setdefault(b, []).append(a)
+
+forrige = {"dokk": None}
+ko = ["dokk"]
+while ko:
+    rom = ko.pop(0)
+    for nabo in naboer[rom]:
+        pass    # Er naboen ny? Husk hvor vi kom fra, og legg den i køen.
+
+print(forrige)
+# Følg forrige bakover fra "verksted" til "dokk".
+```
+
+### Fra tre til tur
+
+Kantene fra hvert rom til `forrige` danner et **tre**. Hvor mange kanter har det når alle ni rommene er med? Hvorfor kan det ikke være en rundtur i det?
+
+Undersøk også dette:
+
+1. Steng døren mellom dokken og boden. Hvilke rom får lengre vei?
+2. Bytt køen med en stabel, altså `ko.pop()` i stedet for `ko.pop(0)`. Da får dere **dybde-først-søk**. Finner det fortsatt alle rommene? Er veiene fortsatt kortest?
+3. Fjern én dør om gangen. Hvilke dører deler leiligheten i to?
+4. Noen ganganger er trange, og roboten bruker dobbelt så lang tid der. Hvorfor holder det ikke lenger å telle dører?
+
+### Fra tur til motorer
+
+Roboten vet hvilken vei den peker. Går neste kant mot nord mens den peker mot øst, må den snu 90° mot klokka. Forskjellen mellom to retninger må regnes **modulo 360**. Hva skal roboten gjøre når forskjellen er 270°?
+
+## 6.5 Øv {#practice quiz=basic-python}
+
+#### 1. Kontrollsifferet
+
+Fullfør `kontrollsiffer(a, b)` slik at den returnerer sifferet $c$ fra 0 til 9 som gjør $3a+b+c$ delelig med 10.
+
+```{.py-exercise}
+#| label: robot-apartment-digit
+#| caption: Kontrollsifferet
+#| task: "Fullfør kontrollsiffer(a, b). Returner sifferet c fra 0 til 9 slik at 3a + b + c er delelig med 10."
+def kontrollsiffer(a, b):
+    # Hva er resten når 3a + b deles på 10? Hvor mye mangler?
+    pass
+
+## TESTS ##
+check(kontrollsiffer(1, 2), 5, '3*1 + 2 = 5, og det mangler 5 opp til 10.')
+check(kontrollsiffer(3, 1), 0, '3*3 + 1 = 10 er allerede delelig med 10. Svaret skal være 0, ikke 10.')
+check(kontrollsiffer(9, 9), 4, '3*9 + 9 = 36, og det mangler 4 opp til 40.')
+```
+
+#### 2. Fra striper til siffer
+
+Fullfør `siffer(striper)`. Listen har fire tall, 1 for svart og 0 for hvitt, og stripene teller 8, 4, 2 og 1. Returner `None` når tallet ikke er et siffer fra 0 til 9.
+
+```{.py-exercise}
+#| label: robot-apartment-stripes
+#| caption: Fra striper til siffer
+#| task: "Fullfør siffer(striper). Fire striper, 1 for svart og 0 for hvitt, teller 8, 4, 2 og 1. Returner tallet, eller None når det er større enn 9."
+def siffer(striper):
+    # Regn ut tallet, og sjekk at det er et siffer.
+    pass
+
+## TESTS ##
+check(siffer([0, 1, 0, 1]), 5, '4 + 1 = 5.')
+check(siffer([1, 0, 0, 1]), 9, '8 + 1 = 9 er et siffer.')
+check(siffer([1, 1, 0, 0]) is None, True, '12 er ikke et siffer, så svaret skal være None.')
+```
+
+#### 3. Antall dører
+
+`naboer` er en ordbok fra rom til en liste med naborom. Fullfør `avstander(naboer, start)` slik at den returnerer en ordbok med det minste antallet dører fra `start` til hvert rom som kan nås.
+
+```{.py-exercise}
+#| label: robot-apartment-distances
+#| caption: Antall dører
+#| task: "Fullfør avstander(naboer, start) med bredde-først-søk. Returner en ordbok med det minste antallet kanter fra start til hver node som kan nås."
+def avstander(naboer, start):
+    d = {start: 0}
+    ko = [start]
+    # Ta ut det første rommet i køen, og gå gjennom naboene.
+    return d
+
+## TESTS ##
+check(avstander({'a': ['b'], 'b': ['a', 'c'], 'c': ['b']}, 'a') == {'a': 0, 'b': 1, 'c': 2}, True, 'I en rekke øker avstanden med 1 for hvert rom.')
+check(avstander({'a': ['b', 'c'], 'b': ['a', 'd'], 'c': ['a', 'e'], 'd': ['b', 'e'], 'e': ['c', 'd']}, 'a') == {'a': 0, 'b': 1, 'c': 1, 'd': 2, 'e': 2}, True, 'Et rom skal beholde den første avstanden det får.')
+check(avstander({'a': [], 'b': []}, 'a') == {'a': 0}, True, 'Rom som ikke kan nås, skal ikke være med.')
+```
+
+## 6.6 Kjør {#act}
+
+### Kjør til verkstedet
+
+Skriv leiligheten inn i `p5_rute.py`, og fyll ut `korteste_vei`. Prøv i simulatoren før dere legger roboten på gulvet.
+
+1. La en annen gruppe velge start og mål.
+2. Sett dørlappen like før hvert rom. Slå sammen programmet med `p5_lapp.py`, slik at roboten leser lappen når den kommer fram. Er lappen ugyldig, skal den rygge og lese på nytt.
+3. Steng en dør uten å si det til roboten. Hvor i programmet kan den oppdage det, og hva bør den gjøre?
+
+Små feil i svingene legger seg sammen. Mål hvor langt fra midten av ruta roboten er etter fire og etter åtte dører. Er feilen like stor hver gang, eller er den tilfeldig?
+
+## 6.7 Forklar {#explain}
+
+### Forklar det ved tavla
+
+1. Hvorfor oppdager kontrollsifferet alltid feil i **ett** siffer når vekten er 3? Bruk at $\gcd(3,10)=1$. Hva går galt med vekten 5?
+2. Når blir en ombytting av $a$ og $b$ ikke oppdaget? Regn med $3a+b-(3b+a)$ modulo 10.
+3. Bevis med induksjon at bredde-først-søk finner alle rom med avstand $n$ før det finner noe rom med avstand $n+1$.
+4. Hvorfor er grafen av `forrige`-kantene et tre?
+5. Sammenlign bredde-først-søk med [veiviseren fra kapittel 4](robot-04-fields.qmd#planner). Hva er hver av dem god til?
+
+### I rapporten
+
+Vis et kart med ruten tegnet inn, og en tabell over lesingene av lappene. Skriv hvilke feil kontrollsifferet fant, og hvilke det ikke kunne finne.
+
+:::

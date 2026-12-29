@@ -1,0 +1,159 @@
+---
+title: "1 – Bygg en robot som kan måle"
+---
+
+En robot er bare så god som målingene sine. De to første ukene bygger dere roboten, finner ut hvor nøyaktig den er, og lager det første kartet.
+
+::: {.panel-tabset}
+
+## 1.1 Roboten {#robot}
+
+### Én robot til hele semesteret
+
+Dere skal bruke den samme roboten i alle prosjektene. Den måler, dere regner på målingene, og til slutt gjør roboten noe dere har regnet ut. Bygg den derfor solid nå, så slipper dere å bygge om senere.
+
+![](/_includes/robot/g2024v2/01-start/robot.svg){fig-alt="Roboten sett ovenfra og fra siden. To store hjul foran, et støttehjul bak, ultralydsensor i fronten, fargesensor ned mot gulvet, gyrosensor over hjulakselen og trykksensor som støtfanger." width=640}
+
+| Port | Del | Brukes til |
+|:--|:--|:--|
+| B og C | to store motorer, B til venstre | å kjøre |
+| 1 | trykksensor som støtfanger | «det er noe foran meg» |
+| 2 | fargesensor, omtrent 1 cm over gulvet | lys og mørke |
+| 3 | gyrosensor over hjulakselen | retning |
+| 4 | ultralydsensor i fronten | avstand |
+| A | mellomstor motor eller penn, ved behov | tegning |
+
+I noen prosjekter får port 3 en annen sensor. Det står i prosjektet. En robot fra hjemmesettet mangler gyrosensor og ultralydsensor. Den bruker NXT-ultralyd i port 4, og `GYRO = False` og `NXT_AVSTAND = True` øverst i `robot.py`.
+
+### Hvem gjør hva?
+
+Del rollene mellom dere, og bytt for hvert prosjekt.
+
+- **Fører** bygger, kobler og starter roboten.
+- **Programmerer** endrer koden og forklarer endringen til de andre.
+- **Loggfører** skriver ned oppstilling, enheter, filnavn og alt som gikk galt.
+
+Er dere to, deler dere loggføringen.
+
+## 1.2 Første kjøring {#first-run}
+
+### Den første kjøringen
+
+Last ned mappen [kode](https://github.com/aacchhee/ev3-teaching/tree/main/g2024-v2/kode). Den inneholder `robot.py` med ferdige kommandoer og et startprogram til hvert forsøk. Dere skriver bare noen få linjer med matematikk selv.
+
+| Kommando | Betyr |
+|:--|:--|
+| `kjor(50)` | kjør 50 cm rett fram |
+| `snu(90)` | snu 90° mot klokka |
+| `fart(10, 45)` | kjør 10 cm/s og snu 45°/s samtidig |
+| `stopp()` | stans |
+| `lys_ned()`, `lys_opp()` | reflektert lys og lyset i rommet, 0–100 |
+| `avstand()` | cm til nærmeste hinder |
+| `logg(...)`, `lagre(...)` | ta vare på en rad, og skriv alle radene til en fil |
+
+Kjør `python u1_test.py` på datamaskinen først. Da brukes en simulator med de samme kommandoene. Kopier så `robot.py` og `u1_test.py` til klossen og kjør programmet der. Hold roboten i ro til den ber dere trykke på midtknappen, for da nullstilles gyrosensoren.
+
+### Hvor lang er en centimeter?
+
+Roboten vet bare hvor mye motorene har snudd. Snur hjulet én hel gang, har roboten rullet $\pi d$, der $d$ er hjulets diameter. Er tallet for $d$ litt feil, blir alle avstander feil med samme prosent.
+
+1. Sett en teipbit ved nesa på roboten og kjør `u1_kalibrer.py`.
+2. Mål hvor langt den kom. Gjør det tre ganger og bruk gjennomsnittet.
+3. Fyll ut funksjonen `ny_diameter`, og skriv den nye verdien inn i `robot.py`.
+4. Kjør 100 cm på nytt. Hvor stor er feilen nå?
+
+Kjør til slutt et kvadrat på 50 cm. Hvor langt fra start stopper roboten? Hva tror dere betyr mest, feil i avstand eller feil i vinkel?
+
+## 1.3 Første kart {#first-map}
+
+### Fra tall til kart
+
+La roboten kjøre et rutenett med fargesensoren vendt opp, og logg lyset i hvert punkt. Programmet heter `u2_skann.py`. Resultatet er en tabell over en funksjon av to variable, $f(x,y)$.
+
+Her er et lite kart med **simulerte** målinger. Rutene er 20 cm. Hvor tror du lampen står? Kjør så koden.
+
+```{.pyodide-python}
+#| label: robot-start-first-map
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0, 20, 40, 60, 80])      # cm
+y = np.array([0, 20, 40, 60])          # cm
+lys = np.array([[10, 12, 14, 12, 10],  # y = 0
+                [12, 19, 26, 20, 13],  # y = 20
+                [14, 27, 45, 30, 15],  # y = 40
+                [12, 20, 29, 22, 13]]) # y = 60
+
+fig, ax = plt.subplots()
+kurver = ax.contour(x, y, lys, levels=[15, 20, 25, 30, 35, 40])
+ax.clabel(kurver)
+ax.set(xlabel="x (cm)", ylabel="y (cm)", title="Lys")
+ax.set_aspect("equal")
+plt.show()
+```
+
+Hver linje er en **nivåkurve**, altså punkter med samme lys. Hvor ligger kurvene tettest? Der endrer lyset seg raskest når roboten kjører rett over dem.
+
+Bytt ut tallene med deres egne. Husk at radene i `lys` hører til $y$ og kolonnene til $x$. Hva ser dere på figuren hvis dere bytter om på dem ved en feil?
+
+## 1.4 Øv {#practice quiz=basic-python}
+
+#### 1. Rett opp hjulet
+
+Roboten tror den har kjørt `trodd` cm, men målebåndet viser `malt` cm. Avstanden er proporsjonal med diameteren vi oppgir. Fullfør `ny_diameter(d, trodd, malt)` slik at den returnerer diameteren som ville ha gitt riktig avstand. Sier dere at hjulet er 5 cm, og roboten kommer 90 cm når den tror 100, skal svaret bli 4,5 cm.
+
+```{.py-exercise}
+#| label: robot-start-wheel
+#| caption: Rett opp hjulet
+#| task: "Fullfør ny_diameter(d, trodd, malt). Roboten tror den har kjørt trodd cm med hjuldiameter d, men har kjørt malt cm. Avstanden er proporsjonal med diameteren. Returner diameteren som gir riktig avstand."
+def ny_diameter(d, trodd, malt):
+    # Hvor mange prosent feil er avstanden? Diameteren er like mye feil.
+    pass
+
+## TESTS ##
+check(ny_diameter(5, 100, 90), 4.5, 'Når roboten bare kom 90 av 100 cm, er hjulet mindre enn oppgitt.')
+check(ny_diameter(5.6, 100, 100), 5.6, 'Er avstanden riktig, skal diameteren ikke endres.')
+check(ny_diameter(4, 50, 55), 4.4, 'Funksjonen skal også virke når roboten ikke skulle kjøre 100 cm.')
+```
+
+#### 2. Hvor er roboten?
+
+Roboten står i origo og peker i retningen `vinkel` grader, målt mot klokka fra $x$-aksen. Så kjører den `s` cm rett fram. Fullfør `ny_plass(s, vinkel)` slik at den returnerer koordinatene `[x, y]`. Funksjonene `math.cos` og `math.sin` regner i radianer, så bruk `math.radians` først.
+
+```{.py-exercise}
+#| label: robot-start-position
+#| caption: Hvor er roboten?
+#| task: "Fullfør ny_plass(s, vinkel). Roboten starter i origo, peker vinkel grader mot klokka fra x-aksen og kjører s cm rett fram. Returner [x, y]. math.cos og math.sin bruker radianer."
+import math
+
+def ny_plass(s, vinkel):
+    # Gjør om til radianer, og finn x og y.
+    pass
+
+## TESTS ##
+check(ny_plass(10, 0), [10, 0], 'Med vinkel 0 kjører roboten langs x-aksen.')
+check(ny_plass(10, 90), [0, 10], 'Med vinkel 90 grader kjører den langs y-aksen. Har du brukt math.radians?')
+check(ny_plass(20, 180), [-20, 0], 'Med 180 grader kjører den mot negativ x.')
+```
+
+## 1.5 Sjekkliste {#checklist}
+
+### Klar til å måle?
+
+Gruppen er ferdig med oppstarten når alle punktene er på plass.
+
+- [ ] Roboten er bygd, og ledningene sitter i portene i tabellen.
+- [ ] `u1_test.py` viser fornuftige tall fra alle sensorene.
+- [ ] 100 cm er kontrollert med målebånd, og `HJUL` er rettet.
+- [ ] Roboten kjører et kvadrat på 50 cm. Avstanden fra start er notert.
+- [ ] En CSV-fil er kopiert fra klossen til datamaskinen.
+- [ ] Dere har tegnet et kart med nivåkurver av egne målinger.
+- [ ] Settet er talt opp, og batteriet står til lading.
+
+### Når noe ikke virker
+
+Ultralydsensoren viser 255 når den ikke hører noe ekko. Gyrosensoren kan begynne å drive. Da må dere trekke ut ledningen, sette den inn igjen og holde roboten i ro. Mål lyset under roboten, ikke ved siden av den, for skyggen teller med.
+
+Blir roboten syk midt i et prosjekt, bruker dere [reservedataene](https://github.com/aacchhee/ev3-teaching/tree/main/g2024-v2/kode/data) til matematikken og reparerer den i verkstedtimen. Reservedataene er simulerte. Skriv det i rapporten.
+
+:::

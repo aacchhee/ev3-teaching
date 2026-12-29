@@ -1,0 +1,271 @@
+---
+title: "5 – Støvsugeren med sju regler"
+---
+
+Alle reglene høres fornuftige ut hver for seg. Likevel starter roboten av og til i et rent rom, og noen ganger finnes det ikke noe riktig svar. Dere skal finne feilene, vise dem på gulvet og reparere styringen.
+
+::: {.panel-tabset}
+
+## 5.1 Oppdraget {#mission}
+
+### Reglene ser riktige ut
+
+Et firma har laget en robotstøvsuger. Styringen består av sju regler, og ingeniørene lover at roboten **bare starter når rommet er skittent**. Dere skal finne ut om det stemmer, først på papir og så på gulvet.
+
+![](/_includes/robot/g2024v2/05-vacuum/stovsuger.svg){fig-alt="Roboten på en hvit matte med svarte teipbiter som smuss. Piler viser at fargesensoren ser smuss, ultralyden ser et menneske, en trykksensor merker kjæledyret og en annen merker at beholderen er full." width=600}
+
+| Variabel | Betyr | Slik måler roboten det |
+|:--|:--|:--|
+| `battery_ok` | batteriet er ladet | spenning over en grense |
+| `bin_full` | beholderen er full | trykksensor i port 3 under en LEGO-skuff |
+| `human_present` | et menneske er i rommet | ultralyd under 40 cm |
+| `pet_detected` | et kjæledyr er i nærheten | trykksensor i port 1 foran |
+| `room_dirty` | rommet er skittent | mørkt gulv under fargesensoren |
+| `start_cleaning` | roboten starter | **bestemmes av programmet** |
+
+**Styring A**
+
+1. Er beholderen full, skal roboten ikke starte.
+2. Er et menneske til stede, skal roboten ikke starte.
+3. Starter roboten, er batteriet ladet.
+4. Er rommet skittent og ingen mennesker er der, starter roboten.
+5. Er batteriet ladet og beholderen ikke full, starter roboten.
+6. Er et kjæledyr i nærheten, er et menneske til stede.
+7. Starter roboten, er beholderen ikke full.
+
+**Dette viser dere fram:** en feil i reglene som dere kan spille av på film, en reparert styring og en kontroll av at den takler alt sensorene kan melde.
+
+## 5.2 Mål {#measure}
+
+### Fra tall til sant og usant
+
+Sensorene gir tall, men reglene trenger sant eller usant. Dere må velge grenser.
+
+1. Mål lyset over hvitt og svart gulv ti ganger hver. Sett grensen for `room_dirty`.
+2. Stå 30, 40 og 50 cm foran roboten. Blinker `human_present` av og på nær grensen? Hvordan kan dere hindre det?
+3. Les av `batteri()`. Et tomt batteri er vanskelig å stille opp. Endre heller grensen i programmet når dere skal prøve «ikke ladet».
+
+En robot fra hjemmesettet kan bruke IR-sensor og fjernkontroll som kjæledyr. Da må dere skrive sensorlinjen selv.
+
+### Prøv reglene i et rom
+
+Kjør `p4_stovsuger.py`. Dere må fylle ut funksjonen `tillatte`, se neste fane. Lag minst åtte oppstillinger med ulike sensorsvar. Skriv ned hva dere tror roboten gjør, og hva den gjør. Rødt lys betyr at reglene er i konflikt.
+
+Filen `stovsuger.csv` viser alle svarene fra sensorene. Hvilke av de 32 kombinasjonene fikk dere aldri?
+
+## 5.3 Undersøk reglene {#model}
+
+### Alle tilstander på én gang
+
+En regel som «hvis $p$, så $q$» er usann bare når $p$ er sann og $q$ usann. I Python skriver vi `(not p) or q`.
+
+Seks variable gir $2^6$ tilstander, og datamaskinen kan prøve alle. Det er en hel **sannhetstabell**. Ingeniørene påstår at
+
+$$
+\text{styring A}\ \Rightarrow\ (\texttt{start\_cleaning}\to\texttt{room\_dirty}).
+$$
+
+Hvilke tilstander viser at påstanden er feil? Fyll inn kravet i løkken.
+
+```{.pyodide-python}
+#| label: robot-vacuum-all-states
+#| task: "Finn tilstander som oppfyller alle sju reglene i styring A, men der roboten starter i et rent rom. Studenten skal skrive kravet til et moteksempel i en løkke over 64 tilstander."
+#| feedback-policy: python-debugging
+from itertools import product
+
+NAVN = ["battery_ok", "bin_full", "human_present",
+        "pet_detected", "room_dirty", "start_cleaning"]
+tilstander = [dict(zip(NAVN, v)) for v in product([False, True], repeat=6)]
+
+def hvis(p, q):
+    return (not p) or q
+
+regler = [
+    lambda s: hvis(s["bin_full"], not s["start_cleaning"]),
+    lambda s: hvis(s["human_present"], not s["start_cleaning"]),
+    lambda s: hvis(s["start_cleaning"], s["battery_ok"]),
+    lambda s: hvis(s["room_dirty"] and not s["human_present"], s["start_cleaning"]),
+    lambda s: hvis(s["battery_ok"] and not s["bin_full"], s["start_cleaning"]),
+    lambda s: hvis(s["pet_detected"], s["human_present"]),
+    lambda s: hvis(s["start_cleaning"], not s["bin_full"]),
+]
+
+lovlige = [s for s in tilstander if all(regel(s) for regel in regler)]
+print("Tilstander:", len(tilstander), " Lovlige:", len(lovlige))
+for s in lovlige:
+    if False:                 # Skriv kravet til et moteksempel her
+        print({n: v for n, v in s.items()})
+```
+
+### Roboten må velge
+
+På papiret hører `start_cleaning` til tilstanden. På gulvet er det annerledes. Sensorene bestemmer fem av verdiene, og så må programmet **velge** den sjette. Da er spørsmålet
+
+$$
+\forall\ \text{sensorsvar}\ \exists\ \texttt{start\_cleaning}:\ \text{alle reglene holder}.
+$$
+
+For hvert av de 32 sensorsvarene kan det være null, én eller to lovlige valg. Skriv koden som teller, og bruk variablene fra vinduet over. Hva betyr det for roboten når det er null?
+
+```{.pyodide-python}
+#| label: robot-vacuum-choices
+#| task: "For hvert av de 32 sensorsvarene, tell hvor mange verdier av start_cleaning som oppfyller alle reglene. Bruk tilstander og regler fra forrige vindu. Studenten skal finne sensorsvar uten lovlig valg og si hvilke regler som er i konflikt, uten at svaret blir oppgitt."
+#| feedback-policy: python-debugging
+antall = {}
+for s in tilstander:
+    inn = tuple(s[n] for n in NAVN[:5])
+    antall.setdefault(inn, 0)
+    # Øk antall[inn] med 1 når s oppfyller alle reglene.
+
+for n in [0, 1, 2]:
+    print(n, "lovlige valg:", list(antall.values()).count(n), "sensorsvar")
+```
+
+Se på regel 6. Kan programmet sørge for at den holder? Del reglene i to grupper, **antakelser** om verden og **garantier** som styringen skal gi.
+
+### Reparer styringen
+
+Ingeniørene har fem forslag til en ekstra regel.
+
+- **A.** Starter roboten, er rommet skittent.
+- **B.** Er rommet ikke skittent, skal roboten ikke starte.
+- **C.** Er batteriet ladet, rommet skittent og beholderen ikke full, starter roboten.
+- **D.** Starter roboten, er beholderen ikke full.
+- **E.** Starter roboten, er ingen mennesker til stede.
+
+1. Hvilke forslag gjør påstanden riktig? Er noen av forslagene logisk like?
+2. Legg til et forslag som virker, og tell de lovlige valgene på nytt. Ble roboten bedre? Hvorfor holder det ikke å legge til en regel?
+3. Fjern én regel om gangen. Hvilke er **overflødige**, altså uten virkning på de lovlige tilstandene?
+4. Lag en styring B. Den skal ha minst ett lovlig valg for **hvert** sensorsvar, også når kjæledyret er alene hjemme, og påstanden skal være sann. Endre så lite dere kan.
+
+## 5.4 Roboter og rom {#sets}
+
+### Fem roboter og fem rom
+
+Firmaet har fem roboter. Hvert rom har en mengde **krav**, og hver robot har en mengde **evner**. En robot kan ta et rom når kravene er en delmengde av evnene,
+
+$$
+\text{kan}(r,x)\iff \text{krav}(x)\subseteq\text{evner}(r).
+$$
+
+| Rom | Krav | | Robot | Evner |
+|:--|:--|:--|:--|:--|
+| kjøkken | grovt | | R1 | grovt, langt |
+| gang | langt | | R2 | vått, skjørt |
+| verksted | grovt, vått | | R3 | grovt, vått |
+| bod | skjørt | | R4 | langt, skjørt |
+| bad | vått | | R5 | vått, langt |
+
+I Python er `krav <= evner` sant når den første mengden er en delmengde av den andre. Tabellen under er en **graf** med roboter på den ene siden og rom på den andre.
+
+```{.pyodide-python}
+#| label: robot-vacuum-sets
+krav = {"kjøkken": {"grovt"}, "gang": {"langt"}, "verksted": {"grovt", "vått"},
+        "bod": {"skjørt"}, "bad": {"vått"}}
+evner = {"R1": {"grovt", "langt"}, "R2": {"vått", "skjørt"},
+         "R3": {"grovt", "vått"}, "R4": {"langt", "skjørt"},
+         "R5": {"vått", "langt"}}
+
+def kan(robot, rom):
+    return krav[rom] <= evner[robot]
+
+for rom in krav:
+    print(rom, [r for r in evner if kan(r, rom)])
+```
+
+1. Finnes det en robot som kan ta alle rommene? Skriv spørsmålet med $\exists$ og $\forall$. Bytt så rekkefølgen på kvantorene. Er svaret det samme?
+2. En robot kan ta flere rom. På hvor mange måter kan hvert rom få nøyaktig én robot som kan jobben? Regn det ut uten å liste dem opp.
+3. Nå skal hver robot ta **ett** rom. Hvem må ta verkstedet? Fortsett derfra, og finn alle mulige fordelinger.
+4. **Halls krav** sier at enhver samling av $n$ rom må ha minst $n$ roboter som kan ta minst ett av dem. Skriv kode som prøver alle samlinger. Hvilken robot kan firmaet minst av alt miste?
+
+I `product` og `combinations` fra `itertools` finner du det dere trenger for å liste opp muligheter.
+
+## 5.5 Øv {#practice quiz=basic-python}
+
+#### 1. Hvis p, så q
+
+Fullfør `implikasjon(p, q)` slik at den returnerer sannhetsverdien til $p\to q$.
+
+```{.py-exercise}
+#| label: robot-vacuum-implication
+#| caption: Hvis p, så q
+#| task: "Fullfør implikasjon(p, q). Returner sannhetsverdien til implikasjonen p -> q for to boolske verdier."
+def implikasjon(p, q):
+    # Når er et løfte av formen «hvis p, så q» brutt?
+    pass
+
+## TESTS ##
+check(implikasjon(True, True), True, 'p er sann og q er sann.')
+check(implikasjon(True, False), False, 'Dette er det eneste tilfellet der løftet er brutt.')
+check(implikasjon(False, True), True, 'Når p er usann, sier regelen ingenting om q.')
+check(implikasjon(False, False), True, 'Når p er usann, er løftet ikke brutt.')
+```
+
+#### 2. Hvilke valg er lovlige?
+
+`regler` er en liste av funksjoner. Hver av dem tar inn sensorsvaret `m` og valget `start`, og returnerer sant eller usant. Fullfør `lovlige_valg(m, regler)` slik at den returnerer listen over de verdiene av `start` som oppfyller alle reglene. Prøv `False` før `True`.
+
+```{.py-exercise}
+#| label: robot-vacuum-allowed
+#| caption: Hvilke valg er lovlige?
+#| task: "Fullfør lovlige_valg(m, regler). Hver regel er en funksjon regel(m, start). Returner listen over verdiene av start, prøvd i rekkefølgen False, True, som oppfyller alle reglene."
+def lovlige_valg(m, regler):
+    # Prøv begge valgene. Bruk all(...) til å sjekke alle reglene.
+    pass
+
+## TESTS ##
+check(lovlige_valg(3, []), [False, True], 'Uten regler er begge valgene lovlige.')
+check(lovlige_valg(3, [lambda m, start: start]), [True], 'Denne regelen krever start.')
+check(lovlige_valg(3, [lambda m, start: start, lambda m, start: not start]), [], 'Reglene sier imot hverandre, så listen skal være tom.')
+check(lovlige_valg(3, [lambda m, start: m > 5 or not start]), [False], 'Reglene kan også avhenge av målingen m.')
+```
+
+#### 3. Hvem kan ta rommet?
+
+`evner` er en ordbok fra navn til en mengde. Fullfør `kan_ta(krav, evner)` slik at den returnerer listen med navnene på robotene som har alle evnene i mengden `krav`. Behold rekkefølgen fra ordboken.
+
+```{.py-exercise}
+#| label: robot-vacuum-capable
+#| caption: Hvem kan ta rommet?
+#| task: "Fullfør kan_ta(krav, evner). krav er en mengde, evner en ordbok fra navn til mengde. Returner listen over navn der krav er en delmengde av evnene."
+def kan_ta(krav, evner):
+    # krav <= mengde er sant når krav er en delmengde.
+    pass
+
+## TESTS ##
+check(kan_ta({'a'}, {'P': {'a', 'b'}, 'Q': {'b'}}), ['P'], 'Q mangler evnen a.')
+check(kan_ta(set(), {'P': {'a'}, 'Q': set()}), ['P', 'Q'], 'Den tomme mengden er en delmengde av alle mengder.')
+check(kan_ta({'a', 'b'}, {'P': {'a'}, 'Q': {'b'}}), [], 'Én robot må ha alle evnene selv.')
+```
+
+## 5.6 Kjør {#act}
+
+### Spill av feilen
+
+Finn en tilstand der styring A starter i et rent rom. Still opp akkurat den tilstanden på gulvet, og film roboten når den starter. Finn så et sensorsvar der ingen valg er lovlige, og vis det røde lyset.
+
+### Vis at reparasjonen holder
+
+Skriv styring B inn i `p4_stovsuger.py`.
+
+1. Kjør de samme oppstillingene på nytt.
+2. La en annen gruppe velge tre oppstillinger som skal lure roboten.
+3. Kjør loggen gjennom programmet fra forrige fane. Brøt roboten noen regel mens den kjørte?
+
+Reglene kan være riktige selv om sensoren tar feil. Fant dere en slik feil? Er den en feil i logikken, i grensen eller i oppstillingen?
+
+## 5.7 Forklar {#explain}
+
+### Forklar det ved tavla
+
+1. Hva betyr det at en påstand er en **logisk konsekvens** av reglene? Hvordan viser ett moteksempel at den ikke er det?
+2. Forklar forskjellen på «reglene kan oppfylles» og «for hvert sensorsvar finnes det et lovlig valg». Skriv begge med kvantorer.
+3. Velg en overflødig regel, og bevis med logiske lover at den følger av de andre.
+4. Regel 6 er en antakelse om verden. Hva bør en robot gjøre når verden bryter antakelsen?
+5. Hvorfor er en test på alle tilstandene et bevis her? Når er det ikke det?
+
+### I rapporten
+
+Ta med tabellen over oppstillingene, også dem der dere gjettet feil. Begrunn hvorfor styring B er den minste endringen dere fant.
+
+:::

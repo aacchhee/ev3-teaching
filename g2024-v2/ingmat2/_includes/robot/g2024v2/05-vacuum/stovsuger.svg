@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<rect x="0.00" y="0.00" width="600.00" height="300.00" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<rect x="20.00" y="30.00" width="560.00" height="250.00" rx="0" fill="#fafafa" stroke="#6b7280" stroke-width="2" />
+<rect x="262.00" y="92.00" width="22.00" height="9.00" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="1" transform="rotate(20 262 92)"/>
+<rect x="330.00" y="214.00" width="22.00" height="9.00" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="1" transform="rotate(-30 330 214)"/>
+<rect x="210.00" y="228.00" width="22.00" height="9.00" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="1" transform="rotate(10 210 228)"/>
+<rect x="352.00" y="128.00" width="22.00" height="9.00" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="1" transform="rotate(60 352 128)"/>
+<g transform="translate(290.0 155.0) rotate(0) scale(2.1)">
+<rect x="-20.00" y="-13.00" width="36.00" height="26.00" rx="4" fill="#f3f4f6" stroke="#1f2937" stroke-width="2" />
+<rect x="-6.00" y="-20.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="-6.00" y="13.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="16.00" y="-6.00" width="7.00" height="12.00" rx="2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" />
+</g>
+<circle cx="500.00" cy="118.00" r="15.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<path d="M500.00 133.00 L500.00 180.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M480.00 150.00 L520.00 150.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M484.00 212.00 L500.00 180.00 L516.00 212.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M347.32 137.27 L348.49 141.61 L349.33 146.03 L349.83 150.50 L350.00 155.00 L349.83 159.50 L349.33 163.97 L348.49 168.39 L347.32 172.73" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M362.61 132.54 L364.08 138.04 L365.15 143.64 L365.79 149.31 L366.00 155.00 L365.79 160.69 L365.15 166.36 L364.08 171.96 L362.61 177.46" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M377.89 127.81 L379.68 134.47 L380.97 141.25 L381.74 148.11 L382.00 155.00 L381.74 161.89 L380.97 168.75 L379.68 175.53 L377.89 182.19" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="500.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1d4ed8" text-anchor="middle">human_present</text>
+<path d="M150.00 66.00 L262.00 142.00" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M262.0 142.0 L253.6 140.8 L257.7 134.6 Z" fill="#15803d"/>
+<text x="118.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#15803d" text-anchor="middle">bin_full</text>
+<path d="M372.00 254.00 L344.00 168.00" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M344.0 168.0 L349.9 174.1 L342.9 176.4 Z" fill="#c2410c"/>
+<text x="388.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#c2410c" text-anchor="middle">pet_detected</text>
+<path d="M128.00 216.00 L200.00 230.00" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M200.0 230.0 L191.8 232.2 L193.2 224.9 Z" fill="#1f2937"/>
+<text x="82.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">room_dirty</text>
+<path d="M130.00 142.00 L246.00 155.00" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M246.0 155.0 L238.0 157.8 L238.8 150.5 Z" fill="#7c3aed"/>
+<text x="82.0" y="142.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#7c3aed" text-anchor="middle">battery_ok</text>
+</svg>

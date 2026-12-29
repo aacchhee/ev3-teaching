@@ -1,0 +1,304 @@
+---
+title: "3 – Køen som går bakover"
+---
+
+Åtte roboter kjører i ring. Vi holder igjen én av dem noen sekunder. Etterpå er det ingenting i veien, men køen lever videre. Hele klassen lager målingene sammen, og hver gruppe forklarer dem.
+
+::: {.panel-tabset}
+
+## 3.1 Oppdraget {#mission}
+
+### En kø uten årsak
+
+Bilene står stille på motorveien. Så løser køen seg opp, og det var ingen ulykke der. Hvor kom køen fra, og hvorfor flytter den seg **bakover**?
+
+![](/_includes/robot/g2024v2/03-ring/ring.svg){fig-alt="Åtte roboter på en ringformet svart linje. Robotene kjører mot klokka. En tett gruppe står nederst til høyre, og en pil viser at køen flytter seg med klokka." width=460}
+
+Dette er klassens felles prosjekt. Alle robotene følger den samme ringen. Hver robot ser bare avstanden til den foran og velger farten ut fra den. Så bremser vi én robot i noen sekunder.
+
+1. **Mål:** alle robotene logger tid, plass, avstand og fart.
+2. **Regn:** dere finner ut når en slik regel er stabil, og hvor fort køen burde flytte seg.
+3. **Kjør igjen:** klassen velger en ny regel og ser om køen dør ut.
+
+**Dette viser dere fram:** en figur med tid og sted for alle robotene, farten til køen målt og beregnet, og en begrunnelse for regelen dere valgte.
+
+Prosjektet hører sammen med [transport i et rør](pde-05-flow.qmd) og [stabilitet](pde-04-rod.qmd#stability).
+
+## 3.2 Mål {#measure}
+
+### Først én og én
+
+Sett NXT-lyssensoren i port 3 i stedet for gyroen hvis dere har den. Da ser roboten linja fra to sider og vingler mindre. Ellers holder fargesensoren i port 2.
+
+Regelen er enkel. Roboten kjører fortere jo større avstanden $a$ til roboten foran er,
+
+$$
+V(a)=k\,(a-a_0),\qquad 0\leq V\leq V_{\text{maks}}.
+$$
+
+Vi bruker $a_0=10$ cm og $V_{\text{maks}}=20$ cm/s. Fyll ut `onsket_fart` i `p2_avstand.py`. La en robot kjøre jevnt foran, stans den i to sekunder, og se hva deres gjør.
+
+`PAUSE` er tiden $h$ mellom hver gang roboten velger ny fart. Gjør den større med vilje, for eksempel 1 s og så 2 s. Når begynner roboten å rykke?
+
+### Så hele ringen
+
+Teip en ring med svart teip. Med $N$ roboter og robotlengde $L$ må omkretsen være $N(L+a)$. Vil dere ha 34 cm luft mellom åtte roboter på 25 cm, trenger dere 472 cm, altså en ring med radius 75 cm.
+
+1. Still opp robotene med lik avstand og start dem samtidig. Mål på gulvet hvor hver robot starter.
+2. Vent til alle kjører jevnt. Hold igjen én robot i fire sekunder.
+3. Kjør til robotene har roet seg, eller til dere må gripe inn.
+4. Samle filene. Legg startplassen til strekningen, slik at alle måler fra samme punkt på ringen.
+
+Avtal på forhånd hvem som stopper robotene. Har dere én robot som henger etter, setter dere ned $V_{\text{maks}}$ for alle.
+
+Åtte simulerte roboter ligger i `ring.csv` blant reservedataene.
+
+## 3.3 Regn {#model}
+
+### Én robot: en differensligning
+
+Roboten foran kjører med jevn fart $v$. Da finnes en avstand der begge kjører like fort. La $e$ være avviket fra den avstanden. Når roboten velger ny fart hvert $h$ sekund, blir
+
+$$
+e_{n+1}=e_n-hk\,e_n=(1-kh)\,e_n.
+$$
+
+Det er **Eulers metode** for $e'=-ke$. Robotens egen klokke bestemmer altså tidssteget. Prøv `kh` lik 0,5, 1,5 og 2,5. Gjett før du kjører.
+
+```{.pyodide-python}
+#| label: robot-ring-one-follower
+import matplotlib.pyplot as plt
+
+kh = 0.5
+e = 10              # avvik i cm ved start
+rad = [e]
+for n in range(12):
+    e = (1-kh)*e
+    rad.append(e)
+
+plt.plot(rad, "o-")
+plt.axhline(0, color="black", linewidth=0.8)
+plt.xlabel("avgjørelse nr.")
+plt.ylabel("avvik (cm)")
+plt.show()
+```
+
+For hvilke `kh` dør avviket ut? Når begynner det å hoppe fram og tilbake?
+
+### Mange roboter: tåler ringen den samme regelen?
+
+Nå kjører også roboten foran etter regelen. Hvis $e_i$ er avviket til robot $i$ og $e_{i+1}$ avviket til roboten foran, får vi
+
+$$
+e_i^{\,\text{ny}}=(1-kh)\,e_i+kh\,e_{i+1}.
+$$
+
+Kjenner du igjen [oppstrømsmetoden](pde-05-flow.qmd#upwind)? Avviket flytter seg bakover langs rekken, én robot om gangen. Hva svarer til couranttallet?
+
+Undersøk ringen under. Finn grensen for `kh` så nøyaktig du kan. Er den den samme som for én robot?
+
+```{.pyodide-python}
+#| label: robot-ring-many-followers
+#| task: "Undersøk e_i ny = (1-kh) e_i + kh e_(i+1) på en ring med N roboter. Finn for hvilke kh avvikene dør ut, og sammenlign med grensen for én robot. Hjelp studenten til å se på mønsteret der annenhver robot har motsatt avvik, uten å oppgi grensen."
+#| feedback-policy: pde-investigation
+import numpy as np
+
+kh = 0.5
+N = 8
+e = np.zeros(N)
+e[0] = 10
+for n in range(60):
+    e = (1-kh)*e + kh*np.roll(e, -1)
+    if n % 10 == 9:
+        print("etter", n+1, "steg:", "største avvik", round(max(abs(e - np.mean(e))), 3))
+```
+
+Prøv også mønsteret der annenhver robot er 1 cm for nær og annenhver 1 cm for langt unna. Regn ett steg for hånd. Når vokser mønsteret?
+
+### Køen sett ovenfra: en bevaringslov
+
+Står vi høyt over ringen, ser vi ikke hver robot. Vi ser **tettheten** $\rho$, antall roboter per cm. Tar hver robot plassen $L+a$, er $\rho=1/(L+a)$. **Fluksen** er antall roboter som passerer et punkt per sekund,
+
+$$
+f(\rho)=\rho\,V\!\left(\tfrac1\rho-L\right).
+$$
+
+Ingen roboter forsvinner, så
+
+$$
+\frac{\partial\rho}{\partial t}+\frac{\partial f(\rho)}{\partial x}=0.
+$$
+
+Små endringer i tettheten flytter seg med farten $f'(\rho)$. Sett inn $V(a)=k(a-a_0)$ og finn $f(\rho)$ og $f'(\rho)$ for hånd. Hvilket fortegn får farten? Avhenger den av hvor tett det er?
+
+### Finn køen i målingene
+
+Hver linje i figuren er én robot. Koden finner stedet der hver robot er **tilbake i vanlig fart** etter køen. Tilpass en rett linje til disse punktene. Stigningstallet er farten til køen.
+
+Vinduet simulerer åtte roboter med $k=0{,}5$ per sekund, $a_0=10$ cm, $L=25$ cm og $h=0{,}4$ s. Bytt ut `S` og `V` med deres egne målinger når dere har dem.
+
+```{.pyodide-python}
+#| label: robot-ring-jam-speed
+#| task: "Finn køfarten fra tid og sted for åtte simulerte roboter på en ring. Lista punkter har (tid, sted) der hver robot er tilbake i 12 cm/s. Studenten skal tilpasse en linje og sammenligne stigningen med sin egen f'(rho)."
+#| feedback-policy: measurement-study
+import numpy as np
+import matplotlib.pyplot as plt
+
+k, a0, L, h, N = 0.5, 10, 25, 0.4, 8
+vanlig = 12                       # cm/s
+omkrets = N*(L+34)
+s = (L+34)*np.arange(N)[::-1].astype(float)
+T, S, V = [], [], []
+for n in range(100):
+    t = n*h
+    a = np.roll(s, 1) - s - L
+    a[0] += omkrets
+    v = np.clip(k*(a-a0), 0, 20)
+    if 10 <= t < 14:
+        v[0] = 0                  # vi holder igjen robot 0
+    T.append(t); S.append(s.copy()); V.append(v)
+    s = s + h*v
+T, S, V = np.array(T), np.array(S), np.array(V)
+
+punkter = []
+for i in range(1, N):
+    n = np.argmin(np.where(T > 9, V[:, i], 99))
+    while V[n, i] < vanlig:
+        n += 1
+    punkter.append((T[n], S[n, i]))
+punkter = np.array(punkter)
+
+plt.plot(T, S, color="gray")
+plt.plot(punkter[:, 0], punkter[:, 1], "ro")
+plt.xlabel("tid (s)")
+plt.ylabel("sted langs ringen (cm)")
+plt.show()
+# Bruk np.polyfit(tid, sted, 1) til å finne farten til køen.
+```
+
+### Regn på hele køen
+
+Nå løser vi bevaringsloven i stedet for å følge hver robot. **Lax–Friedrichs** bruker gjennomsnittet av naboene og forskjellen i fluks,
+
+$$
+\rho_j^{\,\text{ny}}=\frac{\rho_{j-1}+\rho_{j+1}}2-\frac{\Delta t}{2\Delta x}\bigl(f(\rho_{j+1})-f(\rho_{j-1})\bigr).
+$$
+
+Metoden er stabil når $|f'(\rho)|\Delta t/\Delta x\leq1$. Vinduet starter med en liten fortetning på ringen. Hvilken vei går den? Sammenlign med punktene over. Hva er **numerisk diffusjon** her, og hva er ekte?
+
+```{.pyodide-python}
+#| label: robot-ring-lax-friedrichs
+import numpy as np
+import matplotlib.pyplot as plt
+
+k, a0, L = 0.5, 10, 25
+def f(rho):
+    fart = np.clip(k*(1/rho - L - a0), 0, 20)
+    return rho*fart
+
+omkrets, n = 472, 236
+dx = omkrets/n
+x = dx*np.arange(n)
+dt = 0.1
+rho = 1/59 + 0.003*np.exp(-((x-300)/25)**2)
+plt.plot(x, rho, label="t = 0 s")
+for steg in range(1, 101):
+    v, r = np.roll(rho, 1), np.roll(rho, -1)
+    rho = (v+r)/2 - dt/(2*dx)*(f(r)-f(v))
+    if steg % 50 == 0:
+        plt.plot(x, rho, label=f"t = {steg*dt:.0f} s")
+plt.xlabel("sted langs ringen (cm)")
+plt.ylabel("roboter per cm")
+plt.legend()
+plt.show()
+```
+
+## 3.4 Øv {#practice quiz=basic-python}
+
+#### 1. Farten ut fra avstanden
+
+Fullfør `onsket_fart(a, k, a0, maks)` slik at den returnerer $k(a-a_0)$, men aldri mindre enn 0 og aldri mer enn `maks`.
+
+```{.py-exercise}
+#| label: robot-ring-speed-rule
+#| caption: Farten ut fra avstanden
+#| task: "Fullfør onsket_fart(a, k, a0, maks). Returner k(a - a0), men aldri mindre enn 0 og aldri mer enn maks."
+def onsket_fart(a, k, a0, maks):
+    # Regn ut farten, og begrens den nedenfra og ovenfra.
+    pass
+
+## TESTS ##
+check(onsket_fart(30, 0.5, 10, 20), 10, 'Her er farten 0.5*(30-10).')
+check(onsket_fart(5, 0.5, 10, 20), 0, 'Er roboten for nær, skal den stanse, ikke rygge.')
+check(onsket_fart(200, 0.5, 10, 20), 20, 'Farten skal aldri bli større enn maks.')
+```
+
+#### 2. Ett steg på ringen
+
+Listen `e` inneholder avvikene. Robot `i` følger robot `i+1`, og den siste følger den første. Fullfør `ett_steg(e, kh)` slik at den returnerer de nye avvikene $(1-kh)e_i+kh\,e_{i+1}$ som en ny liste.
+
+```{.py-exercise}
+#| label: robot-ring-one-step
+#| caption: Ett steg på ringen
+#| task: "Fullfør ett_steg(e, kh). Returner en ny liste med (1-kh)*e[i] + kh*e[i+1] for alle i. Den siste roboten følger den første. Listen e skal ikke endres."
+def ett_steg(e, kh):
+    # Hva er naboen til den siste roboten?
+    pass
+
+## TESTS ##
+check(ett_steg([4, 0, 0], 0.25), [3, 0, 1], 'Den siste roboten følger den første og får en firedel av avviket.')
+check(ett_steg([1, 2, 3, 4], 1), [2, 3, 4, 1], 'Med kh = 1 overtar hver robot avviket til den foran.')
+check(ett_steg([1, -1, 1, -1], 0.5), [0, 0, 0, 0], 'Bruk de gamle avvikene i alle regnestykkene.')
+```
+
+#### 3. Fluksen
+
+Fullfør `fluks(rho, k, a0, L)` slik at den returnerer antall roboter per sekund når tettheten er `rho` roboter per cm. Finn først avstanden $a$ mellom robotene. Farten er $k(a-a_0)$, men aldri negativ.
+
+```{.py-exercise}
+#| label: robot-ring-flux
+#| caption: Fluksen
+#| task: "Fullfør fluks(rho, k, a0, L). Hver robot tar plassen 1/rho = L + a. Farten er k(a - a0), men aldri negativ. Fluksen er rho ganger farten."
+def fluks(rho, k, a0, L):
+    # Finn avstanden a, så farten, så fluksen.
+    pass
+
+## TESTS ##
+check(fluks(0.02, 0.5, 10, 20), 0.2, 'Her er 1/rho = 50 cm, a = 30 cm og farten 10 cm/s.')
+check(fluks(0.05, 0.5, 10, 20), 0, 'Robotene står helt inntil hverandre, så ingen kommer fram.')
+check(fluks(0.01, 1, 10, 20), 0.7, 'Her er a = 80 cm og farten 70 cm/s.')
+```
+
+## 3.5 Kjør {#act}
+
+### Klassen velger en regel
+
+Hver gruppe foreslår verdier for $k$ og $h$ og begrunner dem med figurene fra forrige fane. Samle forslagene på tavla.
+
+| Gruppe | $k$ (1/s) | $h$ (s) | $kh$ | Hvor fort går køen? | Dør den ut? |
+|:--|:--|:--|:--|:--|:--|
+| | | | | | |
+
+Velg to forslag, et forsiktig og et dristig. Kjør ringen med begge. Skriv ned hva dere venter før dere starter.
+
+### Hva modellen ikke vet
+
+Motorene bruker litt tid på å nå ny fart. Ultralyden kan bomme eller høre en annen robot. Det virker som en ekstra forsinkelse. Får dere kø tidligere eller senere enn modellen sier? Finn den største `kh` som virker i praksis, og sammenlign.
+
+Prøv så en ny idé. Kan **én** robot som kjører roligere og holder større avstand, løse opp køen for alle?
+
+## 3.6 Forklar {#explain}
+
+### Forklar det ved tavla
+
+1. Tegn robotene i et diagram med tid og sted. Vis hvordan køen kan gå bakover selv om alle robotene kjører framover.
+2. Utled $e_{n+1}=(1-kh)e_n$, og forklar hva som skjer når $kh$ er 0,5, 1,5 og 2,5.
+3. Hvorfor er kravet et annet for en ring av roboter enn for én robot som følger en jevn leder? Bruk mønsteret der annenhver robot har motsatt avvik.
+4. Finn $f'(\rho)$, og forklar hva fortegnet betyr.
+5. Hva er forskjellen mellom numerisk diffusjon i Lax–Friedrichs og en kø som virkelig løser seg opp?
+
+### I rapporten
+
+Bruk klassens felles data, men lag figurene selv. Oppgi hvordan dere fant køen i målingene, og hvor usikker farten er.
+
+:::

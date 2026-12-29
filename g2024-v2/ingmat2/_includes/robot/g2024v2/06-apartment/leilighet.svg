@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350">
+<rect x="0.00" y="0.00" width="640.00" height="350.00" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<path d="M70.00 290.00 L220.00 290.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M70.00 290.00 L70.00 175.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M220.00 290.00 L370.00 290.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M370.00 290.00 L370.00 175.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M370.00 175.00 L220.00 175.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M70.00 175.00 L220.00 175.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M70.00 175.00 L70.00 60.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M220.00 175.00 L220.00 60.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M70.00 60.00 L220.00 60.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M220.00 60.00 L370.00 60.00" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="70.00" cy="290.00" r="37.00" fill="#dbeafe" stroke="#1f2937" stroke-width="2" />
+<text x="70.0" y="295.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">dokk</text>
+<circle cx="220.00" cy="290.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="220.0" y="295.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">gang</text>
+<circle cx="370.00" cy="290.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="370.0" y="295.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">bad</text>
+<circle cx="70.00" cy="175.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="70.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">bod</text>
+<circle cx="220.00" cy="175.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="220.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">stue</text>
+<circle cx="370.00" cy="175.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="370.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">kontor</text>
+<circle cx="70.00" cy="60.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="70.0" y="65.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">balkong</text>
+<circle cx="220.00" cy="60.00" r="37.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="220.0" y="65.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">kjøkken</text>
+<circle cx="370.00" cy="60.00" r="37.00" fill="#dcfce7" stroke="#1f2937" stroke-width="2" />
+<text x="370.0" y="65.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">verksted</text>
+<text x="530.0" y="78.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold">Dørlapp</text>
+<rect x="444.00" y="98.00" width="172.00" height="116.00" rx="0" fill="#ffffff" stroke="#6b7280" stroke-width="2" />
+<rect x="460.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<rect x="490.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<rect x="530.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<rect x="540.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<rect x="550.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<rect x="590.00" y="112.00" width="10.00" height="70.00" rx="0" fill="#1f2937" stroke="none" stroke-width="2" />
+<path d="M480.00 186.00 L480.00 193.00" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M520.00 186.00 L520.00 193.00" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M560.00 186.00 L560.00 193.00" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M600.00 186.00 L600.00 193.00" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<text x="500.0" y="206.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+<text x="540.0" y="206.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">7</text>
+<text x="580.0" y="206.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+<g transform="translate(478.0 262.0) rotate(0) scale(1)">
+<rect x="-20.00" y="-13.00" width="36.00" height="26.00" rx="4" fill="#f3f4f6" stroke="#1f2937" stroke-width="2" />
+<rect x="-6.00" y="-20.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="-6.00" y="13.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="16.00" y="-6.00" width="7.00" height="12.00" rx="2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" />
+</g>
+<path d="M506.00 262.00 L590.00 262.00" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M590.0 262.0 L581.4 266.1 L581.4 257.9 Z" fill="#1f2937"/>
+</svg>

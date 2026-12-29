@@ -1,0 +1,279 @@
+---
+title: "2 – Landskapet av lys"
+---
+
+Hvordan finner du toppen av et fjell i tett tåke? Du kjenner bare hvor bratt det er akkurat der du står. Roboten har det samme problemet når den leter etter det lyseste stedet i et mørkt rom.
+
+::: {.panel-tabset}
+
+## 2.1 Oppdraget {#mission}
+
+### Finn det lyseste stedet uten kart
+
+Rommet er mørkt, bortsett fra to lamper over gulvet. Roboten ser bare lyset akkurat der den står. Klarer den å finne det lyseste stedet?
+
+![](/_includes/robot/g2024v2/02-landscape/lamper.svg){fig-alt="To lamper over en matte på 120 ganger 90 cm. Under hver lampe er det nivåkurver. Mellom lampene ligger et sadelpunkt. Roboten står nederst med fargesensoren vendt opp." width=600}
+
+Lyset på gulvet er en funksjon $f(x,y)$, et landskap med to topper. Dere skal
+
+1. **måle** landskapet med roboten,
+2. **regne** ut gradienter, finne toppene og sadelpunktet, og undersøke hvor nøyaktige målingene er,
+3. **la roboten klatre** til toppen med den samme matematikken.
+
+**Dette viser dere fram:** et kart med gradienter, en feilfigur og en film av roboten som klatrer. Vis også ett sted der den går seg fast eller velger feil topp.
+
+Prosjektet bygger på kapitlene om [nivåkurver](felles-01-surfaces.qmd), [gradienten](felles-02-partials.qmd), [ekstremalpunkter](felles-03-extrema.qmd) og [Taylor](felles-04-taylor.qmd).
+
+## 2.2 Mål {#measure}
+
+### Sett opp landskapet
+
+Dere trenger en matte på omtrent 120 × 90 cm og to skrivebordslamper. Snu fargesensoren slik at den peker opp. Lampene skal stå fast og ha ulik styrke eller høyde. Slå av taklyset og ikke gå mellom lampene og roboten.
+
+### Tre måleserier
+
+1. **Rutenettet.** `u2_skann.py` måler i 9 × 7 punkter med 15 cm mellom. Mål det midterste punktet ti ganger til uten å flytte roboten. Hvor mye spriker tallene? Det er **støyen** deres.
+2. **Tre retninger.** Velg et punkt i en skråning. Mål lyset 5 cm fram og 5 cm tilbake langs $x$-aksen, langs $y$-aksen og i en skrå retning dere velger selv.
+3. **I fart.** `p1_kjerneregel.py` kjører rett fram med 10 cm/s og logger tid, strekning og lys.
+
+Gjett før dere regner. Hvor er toppene, og hvor er lyset nesten likt i alle retninger uten å være en topp?
+
+Mangler dere målinger, ligger simulerte tall i `landskap.csv` og `kjerneregel.csv` blant reservedataene. De brukes også i neste fane.
+
+## 2.3 Regn {#model}
+
+### Kartet og gradienten
+
+Gradienten $\nabla f=(f_x,f_y)$ peker dit lyset øker raskest. Vi har ingen formel for $f$, bare målinger. Da bruker vi **sentraldifferansen**
+
+$$
+f_x(x,y)\approx\frac{f(x+h,y)-f(x-h,y)}{2h}.
+$$
+
+Tabellen under er **simulerte** målinger med $h=15$ cm. Bytt gjerne til deres egne. Koden lar gradienten være null. Fyll inn de to linjene. Skal pilene stå på skrå, langs eller på tvers av nivåkurvene?
+
+```{.pyodide-python}
+#| label: robot-landscape-gradient
+#| task: "Fyll inn sentraldifferanser for fx og fy i de indre punktene i et målt lyskart. Rad j hører til y og kolonne i til x, med avstand h = 15 cm. Studenten skal kontrollere at gradienten står vinkelrett på nivåkurvene."
+#| feedback-policy: measurement-study
+import numpy as np
+import matplotlib.pyplot as plt
+
+h = 15
+f = np.array([
+    [9, 10, 10, 10, 11, 15, 16, 14, 11],
+    [11, 13, 15, 15, 19, 27, 32, 26, 16],
+    [17, 23, 27, 27, 30, 41, 47, 38, 21],
+    [25, 40, 46, 42, 37, 41, 45, 35, 20],
+    [31, 51, 62, 54, 39, 30, 28, 22, 14],
+    [29, 48, 58, 50, 33, 21, 15, 12, 10],
+    [21, 33, 38, 34, 23, 14, 11, 9, 9]])
+x = h*np.arange(9)
+y = h*np.arange(7)
+fx = np.zeros((7, 9))
+fy = np.zeros((7, 9))
+for j in range(1, 6):          # y-retning
+    for i in range(1, 8):      # x-retning
+        fx[j, i] = 0           # Skriv sentraldifferansen i x-retning
+        fy[j, i] = 0           # Skriv sentraldifferansen i y-retning
+
+fig, ax = plt.subplots()
+ax.contour(x, y, f, levels=12)
+ax.quiver(x, y, fx, fy, angles="xy")
+ax.set(xlabel="x (cm)", ylabel="y (cm)")
+ax.set_aspect("equal")
+plt.show()
+```
+
+### Stemmer den skrå retningen?
+
+Kjenner vi gradienten, kjenner vi stigningen i **alle** retninger. For en enhetsvektor $\mathbf u$ er $D_{\mathbf u}f=\nabla f\cdot\mathbf u$. Bruk målingene langs aksene til å forutsi stigningen i den skrå retningen. Sammenlign med målingen. Er forskjellen større enn støyen kan forklare?
+
+Kjører roboten med hastighet $\mathbf v$, gir **kjerneregelen**
+
+$$
+\frac{d}{dt}f(\mathbf r(t))=\nabla f\cdot\mathbf v.
+$$
+
+Forutsi hvor fort lyset endrer seg ved start på den tredje måleserien. Hvilken enhet får svaret?
+
+### Topp, bunn eller sadel?
+
+I et kritisk punkt er gradienten null. Da avgjør de andrederiverte. Med $D=f_{xx}f_{yy}-f_{xy}^2$ har vi en topp når $D>0$ og $f_{xx}<0$, og et sadelpunkt når $D<0$. Fra målingene bruker vi
+
+$$
+f_{xx}\approx\frac{f(x+h,y)-2f(x,y)+f(x-h,y)}{h^2},
+$$
+
+og tilsvarende for $f_{yy}$. For den blandede deriverte trenger vi de fire hjørnene,
+
+$$
+f_{xy}\approx\frac{f_{++}-f_{+-}-f_{-+}+f_{--}}{4h^2}.
+$$
+
+Plusstegnene viser om vi går $h$ fram eller tilbake i $x$ og i $y$. Bruk formlene på gitterpunktet nærmest hver topp og på et punkt mellom toppene. Stemmer fortegnene med kartet?
+
+### Hvor stort skritt gir best derivert?
+
+Taylor sier at sentraldifferansen bommer med omtrent $Ch^2$. Er skrittet lite, blir den feilen liten. Men målingene har støy. Bommer hver måling med $\varepsilon$, kan den deriverte bomme med $\varepsilon/h$, og det **vokser** når $h$ blir liten.
+
+Prøv det i et simulert landskap der vi kjenner svaret. Hvilken $h$ gir minst feil? Endre `stoy` til 0,1 og så til 0. Hva skjer med det beste skrittet?
+
+```{.pyodide-python}
+#| label: robot-landscape-step-size
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+stoy = 0.5          # typisk feil i én måling
+bredde = 20
+
+def f(x):
+    return 60*np.exp(-x**2/(2*bredde**2))
+
+x0 = 15
+riktig = -x0/bredde**2*f(x0)
+steg = np.array([0.5, 1, 2, 3, 5, 8, 12, 18, 25])
+feil = []
+for h in steg:
+    a = f(x0+h) + stoy*rng.standard_normal(500)
+    b = f(x0-h) + stoy*rng.standard_normal(500)
+    feil.append(np.sqrt(np.mean(((a-b)/(2*h) - riktig)**2)))
+
+plt.loglog(steg, feil, "o-")
+plt.xlabel("h (cm)")
+plt.ylabel("typisk feil i den deriverte (per cm)")
+plt.show()
+```
+
+Bruk formen på kurven til å begrunne hvor langt roboten bør kjøre mellom prøvepunktene.
+
+## 2.4 Øv {#practice quiz=basic-python}
+
+#### 1. Gradienten fra fire målinger
+
+Roboten har målt lyset `h` cm øst, vest, nord og sør for et punkt. Fullfør `gradient(ost, vest, nord, sor, h)` slik at den returnerer listen `[fx, fy]` med sentraldifferanser. Positiv $x$ er mot øst og positiv $y$ mot nord.
+
+```{.py-exercise}
+#| label: robot-landscape-four-readings
+#| caption: Gradienten fra fire målinger
+#| task: "Fullfør gradient(ost, vest, nord, sor, h). De fire tallene er lyset h cm øst, vest, nord og sør for punktet. Returner [fx, fy] med sentraldifferanser. Positiv x er øst og positiv y er nord."
+def gradient(ost, vest, nord, sor, h):
+    # Avstanden mellom to motsatte målepunkter er ikke h.
+    pass
+
+## TESTS ##
+check(gradient(30, 20, 25, 25, 5), [1, 0], 'Fra vest til øst er det 10 cm, og lyset øker med 10.')
+check(gradient(10, 10, 12, 20, 2), [0, -2], 'Lyset avtar mot nord, så fy skal være negativ.')
+check(gradient(8, 2, 9, 5, 1), [3, 2], 'Begge komponentene skal være med.')
+```
+
+#### 2. Stigning i en retning
+
+Fullfør `stigning(fx, fy, vinkel)` slik at den returnerer $D_{\mathbf u}f$ når $\mathbf u$ peker `vinkel` grader mot klokka fra $x$-aksen.
+
+```{.py-exercise}
+#| label: robot-landscape-directional
+#| caption: Stigning i en retning
+#| task: "Fullfør stigning(fx, fy, vinkel). Returner den retningsderiverte i retningen vinkel grader mot klokka fra x-aksen, altså skalarproduktet av gradienten og en enhetsvektor."
+import math
+
+def stigning(fx, fy, vinkel):
+    # Lag enhetsvektoren, og ta skalarproduktet med gradienten.
+    pass
+
+## TESTS ##
+check(stigning(3, 4, 0), 3, 'Langs x-aksen er stigningen fx.')
+check(stigning(3, 4, 90), 4, 'Langs y-aksen er stigningen fy.')
+check(stigning(1, 1, 45), 2**0.5, 'Langs gradienten er stigningen like stor som lengden av gradienten.', tol=1e-9)
+check(stigning(1, 1, 135), 0, 'På tvers av gradienten er stigningen null.', tol=1e-9)
+```
+
+#### 3. Hva slags punkt er det?
+
+Fullfør `slag(fxx, fyy, fxy)` slik at den returnerer `"topp"`, `"bunn"`, `"sadel"` eller `"vet ikke"` for et kritisk punkt.
+
+```{.py-exercise}
+#| label: robot-landscape-classify
+#| caption: Hva slags punkt er det?
+#| task: "Fullfør slag(fxx, fyy, fxy) for et kritisk punkt. Returner 'topp', 'bunn', 'sadel' eller 'vet ikke' ut fra fortegnet til D = fxx fyy - fxy^2 og fxx."
+def slag(fxx, fyy, fxy):
+    # Regn ut D først.
+    pass
+
+## TESTS ##
+check(slag(-2, -3, 1), 'topp', 'D er positiv og fxx negativ.')
+check(slag(2, 3, 1), 'bunn', 'D er positiv og fxx positiv.')
+check(slag(-2, 3, 0), 'sadel', 'Flaten krummer hver sin vei i de to retningene.')
+check(slag(1, 1, 2), 'sadel', 'Husk den blandede deriverte. D er negativ her.')
+check(slag(1, 4, 2), 'vet ikke', 'Når D er null, gir testen ikke noe svar.')
+```
+
+## 2.5 Kjør {#act}
+
+### La roboten klatre
+
+I `p1_klatre.py` måler roboten i fire retninger, regner ut gradienten og kjører et skritt den veien. Dere fyller ut to funksjoner. Den ene er sentraldifferansen, den andre gjør gradienten om til en kurs. Prøv programmet i simulatoren først.
+
+Hvor langt bør skrittet være? Prøv regelen i vinduet før roboten kjører. Landskapet er simulert.
+
+```{.pyodide-python}
+#| label: robot-landscape-climb
+#| task: "Undersøk gradientmetoden med fast skrittlengde i et landskap med to topper. Endre startpunkt og skritt. Studenten skal forklare sikksakk, små skritt og at metoden finner nærmeste topp, ikke nødvendigvis den høyeste."
+#| feedback-policy: measurement-study
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, y):
+    return (8 + 55*np.exp(-((x-30)**2+(y-65)**2)/1152)
+              + 40*np.exp(-((x-90)**2+(y-35)**2)/800))
+
+start = (60, 10)
+skritt = 12          # cm
+h = 5
+
+p = np.array(start, dtype=float)
+vei = [p.copy()]
+for n in range(15):
+    fx = (f(p[0]+h, p[1]) - f(p[0]-h, p[1]))/(2*h)
+    fy = (f(p[0], p[1]+h) - f(p[0], p[1]-h))/(2*h)
+    g = np.array([fx, fy])
+    p += skritt*g/np.linalg.norm(g)
+    vei.append(p.copy())
+vei = np.array(vei)
+
+X, Y = np.meshgrid(np.linspace(0, 120, 80), np.linspace(0, 90, 60))
+fig, ax = plt.subplots()
+ax.contour(X, Y, f(X, Y), levels=14)
+ax.plot(vei[:, 0], vei[:, 1], "o-", color="black")
+ax.set_aspect("equal")
+ax.set(xlabel="x (cm)", ylabel="y (cm)")
+plt.show()
+```
+
+- Hva skjer rundt toppen når skrittet er 12 cm? Hva med 4 cm? Foreslå en regel som gjør skrittet kortere når det trengs.
+- Finn to startpunkter som ligger nær hverandre, men gir hver sin topp. Hva ligger mellom dem?
+- Hvordan skal roboten vite at den er ferdig?
+
+Fest en penn på roboten, eller teip opp stoppunktene. Legg sporet oppå kartet. Skjærer sporet nivåkurvene i rett vinkel?
+
+### Vil dere videre?
+
+Kjør langs en sirkel i landskapet i stedet for fritt. Hvordan ser dere på gradienten at roboten er på det lyseste stedet **på sirkelen**? Se [turen rundt vannet](robot-07-curves.qmd#circle).
+
+## 2.6 Forklar {#explain}
+
+### Forklar det ved tavla
+
+Velg en figur fra prosjektet og bruk den når dere svarer. Hver i gruppen skal kunne svare på alle spørsmålene.
+
+1. Tegn tre nivåkurver og en gradient. Hvorfor står gradienten vinkelrett på nivåkurven? Bruk kjerneregelen på en robot som kjører **langs** nivåkurven.
+2. Bruk Taylor til å vise at sentraldifferansen har en feil av orden $h^2$. Hvorfor blir svaret likevel dårligere når $h$ er svært liten?
+3. Roboten stanser et sted der gradienten er nesten null. Hvilke målinger trenger den for å avgjøre om det er en topp?
+4. Kan gradientmetoden garantere at roboten finner den **høyeste** toppen?
+
+### I rapporten
+
+Oppgi oppstilling, støy, valgt $h$ og ett resultat som ikke ble som dere ventet. Skriv tydelig hvilke figurer som bruker simulerte tall.
+
+:::

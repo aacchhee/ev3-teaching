@@ -1,0 +1,119 @@
+---
+title: "9 – Flere grafer og hele tall"
+---
+
+Fire korte forsøk med tannhjul, rundturer, ukjente kart og tilstander. De passer som utvidelse av kapittel 5 og 6.
+
+::: {.panel-tabset}
+
+## 9.1 Tannhjul {#gears}
+
+### Når møtes tennene igjen?
+
+Sett et tannhjul med 24 tenner mot et med 40. Merk de to tennene som møtes. Hvor mange ganger må det lille hjulet gå rundt før de samme tennene møtes på nytt?
+
+![](/_includes/robot/g2024v2/09-graphs/grafer.svg){fig-alt="Fire skisser. To tannhjul med 24 og 40 tenner, en rundtur mellom fem punkter, et ukjent kart der noen ruter er oppdaget, og en terning der hjørnene er tilstander." width=640}
+
+1. Gjett svaret, og regn det ut med minste felles multiplum.
+2. La en motor drive det lille hjulet sakte, og tell med motorvinkelen. Stemmer det?
+3. Prøv 12 og 20 tenner, og så 8 og 24. Når møtes hver tann på det ene hjulet alle tennene på det andre?
+4. Finn største felles divisor med **Euklids algoritme** for hånd, og skriv den som en løkke.
+
+**Forklar:** Hvorfor er $\operatorname{mfm}(a,b)\cdot\gcd(a,b)=ab$? Ingeniører velger ofte tanntall uten felles faktor. Hva har det å si for slitasjen?
+
+## 9.2 Rundturer {#tours}
+
+### Alle rommene på én tur
+
+Støvsugeren skal innom fem rom og tilbake til dokken. Rekkefølgen er fri. Med fem rom er det $5!=120$ rekkefølger, og datamaskinen kan prøve alle.
+
+En **grådig** robot kjører alltid til det nærmeste rommet den ikke har besøkt. Høres det ut som en god plan? Finn den korteste turen, og sammenlign.
+
+```{.pyodide-python}
+#| label: robot-graphs-tours
+#| task: "Finn korteste rundtur gjennom fem rom med alle 120 rekkefølger og sammenlign med grådig valg av nærmeste rom. Studenten skal endre stedene slik at den grådige turen blir mye lengre."
+#| feedback-policy: python-debugging
+from itertools import permutations
+import math
+
+sted = {"kjøkken": (30, 0), "bad": (-40, 10), "stue": (90, 0),
+        "bod": (-150, 0), "gang": (-60, 60)}
+dokk = (0, 0)
+
+def lengde(rekke):
+    punkter = [dokk] + [sted[r] for r in rekke] + [dokk]
+    return sum(math.dist(a, b) for a, b in zip(punkter, punkter[1:]))
+
+igjen, her, graadig = set(sted), dokk, []
+while igjen:
+    rom = min(igjen, key=lambda r: math.dist(her, sted[r]))
+    graadig.append(rom)
+    igjen.remove(rom)
+    her = sted[rom]
+print("Grådig:", graadig, round(lengde(graadig)), "cm")
+
+# Finn den korteste av permutations(sted).
+```
+
+1. Flytt rommene slik at den grådige turen blir mye lengre enn den beste.
+2. Kjør begge turene med roboten og ta tiden. Teller svingene like mye som strekningen?
+3. Hvor mange rekkefølger er det med ti rom? Hvor lang tid vil programmet bruke?
+
+### Hver gang nøyaktig én gang
+
+Nå skal roboten feie **gangene**, og hver gang skal feies én gang. Tell hvor mange ganger som møtes i hvert rom. Euler viste at en slik tur finnes i en sammenhengende graf når ingen eller nøyaktig to rom har et odde antall. Prøv på leiligheten fra [kapittel 6](robot-06-apartment.qmd#graph). Finnes det en slik tur? Hvilken dør kunne dere lagt til eller stengt?
+
+**Forklar:** Hvorfor må roboten starte og slutte i rommene med odde antall?
+
+## 9.3 Ukjent kart {#maze}
+
+### Et kart ingen har tegnet
+
+Sett roboten i et rutenett med pappvegger uten å fortelle den hvor de står. Den ser etter vegger i alle fire retninger, kjører til en ny rute og gjør det samme der. Når det ikke er flere nye ruter, går den tilbake der den kom fra. Det er **dybde-først-søk**.
+
+1. Tegn et lite kart på papir og utfør søket for hånd. Skriv rekkefølgen av rutene.
+2. Fyll ut den manglende delen av `x_labyrint.py`, og prøv den i simulatoren.
+3. Hvor mange ganger kjører roboten gjennom hver åpning? Hvor lang blir turen i et kart med $n$ ruter?
+4. Bruk kartet roboten laget til å kjøre korteste vei hjem med [bredde-først-søk](robot-06-apartment.qmd#graph).
+
+Dette er det vanskeligste forsøket. Etter ti ruter kan roboten stå flere cm feil. Lag et lite kart først, og finn en måte å rette opp plassen på, for eksempel ved å rygge forsiktig mot en vegg.
+
+**Forklar:** Hvorfor kommer roboten til alle ruter som kan nås? Hvorfor stopper søket?
+
+## 9.4 Tilstander {#states}
+
+### En terning med 64 hjørner
+
+En tilstand i [støvsugeren](robot-05-vacuum.qmd#model) er seks sannhetsverdier. Tegn en kant mellom to tilstander når nøyaktig én verdi er ulik. Med tre variable blir det en vanlig terning. Med seks blir det en terning i seks dimensjoner.
+
+1. Hvor mange naboer har hver tilstand? Hvor mange kanter er det til sammen?
+2. Bruk listen `lovlige` fra støvsugeren. Er de lovlige tilstandene sammenhengende, eller deler de seg i flere biter?
+3. En sensor blinker og bytter én verdi. Hvilke lovlige tilstander kan da havne rett i moteksemplet deres?
+
+### Kommer roboten alltid hjem?
+
+Roboten veksler mellom fire moduser. Pilene viser hva den kan gjøre.
+
+```{.pyodide-python}
+#| label: robot-graphs-modes
+#| task: "Finn alle moduser som kan nå 'lader' i en rettet graf. Studenten skal snu pilene og gjøre ett søk fra 'lader', i stedet for ett søk fra hver modus."
+#| feedback-policy: python-debugging
+piler = {"venter": ["rengjør", "på vei hjem"],
+         "rengjør": ["på vei hjem", "sitter fast"],
+         "på vei hjem": ["lader"],
+         "lader": ["venter"],
+         "sitter fast": []}
+
+snudd = {modus: [] for modus in piler}
+for fra, til in piler.items():
+    for modus in til:
+        snudd[modus].append(fra)
+print(snudd)
+# Søk fra "lader" i den snudde grafen. Hvilken modus mangler?
+```
+
+Hvilken pil må dere legge til for at roboten alltid skal kunne komme til laderen? Finnes det en modus der den kan gå i ring for alltid uten å lade?
+
+**Forklar:** Hvorfor holder det med **ett** søk når vi snur pilene?
+
+:::

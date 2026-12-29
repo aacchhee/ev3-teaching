@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+<rect x="0.00" y="0.00" width="640.00" height="340.00" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<rect x="6.00" y="6.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="18.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Tannhjul</text>
+<rect x="326.00" y="6.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="338.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Rundtur</text>
+<rect x="6.00" y="176.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="18.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Ukjent kart</text>
+<rect x="326.00" y="176.00" width="308.00" height="158.00" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" />
+<text x="338.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">Tilstander</text>
+<path d="M138.92 97.88 L146.97 98.45 L146.97 101.55 L138.92 102.12 L138.49 105.43 L146.11 108.07 L145.31 111.06 L137.39 109.54 L136.11 112.62 L142.79 117.14 L141.24 119.83 L133.99 116.30 L131.95 118.95 L137.24 125.04 L135.04 127.24 L128.95 121.95 L126.30 123.99 L129.83 131.24 L127.14 132.79 L122.62 126.11 L119.54 127.39 L121.06 135.31 L118.07 136.11 L115.43 128.49 L112.12 128.92 L111.55 136.97 L108.45 136.97 L107.88 128.92 L104.57 128.49 L101.93 136.11 L98.94 135.31 L100.46 127.39 L97.38 126.11 L92.86 132.79 L90.17 131.24 L93.70 123.99 L91.05 121.95 L84.96 127.24 L82.76 125.04 L88.05 118.95 L86.01 116.30 L78.76 119.83 L77.21 117.14 L83.89 112.62 L82.61 109.54 L74.69 111.06 L73.89 108.07 L81.51 105.43 L81.08 102.12 L73.03 101.55 L73.03 98.45 L81.08 97.88 L81.51 94.57 L73.89 91.93 L74.69 88.94 L82.61 90.46 L83.89 87.38 L77.21 82.86 L78.76 80.17 L86.01 83.70 L88.05 81.05 L82.76 74.96 L84.96 72.76 L91.05 78.05 L93.70 76.01 L90.17 68.76 L92.86 67.21 L97.38 73.89 L100.46 72.61 L98.94 64.69 L101.93 63.89 L104.57 71.51 L107.88 71.08 L108.45 63.03 L111.55 63.03 L112.12 71.08 L115.43 71.51 L118.07 63.89 L121.06 64.69 L119.54 72.61 L122.62 73.89 L127.14 67.21 L129.83 68.76 L126.30 76.01 L128.95 78.05 L135.04 72.76 L137.24 74.96 L131.95 81.05 L133.99 83.70 L141.24 80.17 L142.79 82.86 L136.11 87.38 L137.39 90.46 L145.31 88.94 L146.11 91.93 L138.49 94.57 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="110.00" cy="100.00" r="5.00" fill="#1f2937" stroke="#1f2937" stroke-width="2" />
+<path d="M147.03 98.24 L139.08 96.85 L139.32 93.89 L147.38 93.77 L147.93 90.29 L140.30 87.67 L140.99 84.79 L148.98 85.93 L150.07 82.57 L142.94 78.80 L144.08 76.06 L151.79 78.43 L153.39 75.29 L146.94 70.45 L148.48 67.92 L155.73 71.47 L157.80 68.62 L152.19 62.82 L154.11 60.57 L160.71 65.21 L163.21 62.71 L158.57 56.11 L160.82 54.19 L166.62 59.80 L169.47 57.73 L165.92 50.48 L168.45 48.94 L173.29 55.39 L176.43 53.79 L174.06 46.08 L176.80 44.94 L180.57 52.07 L183.93 50.98 L182.79 42.99 L185.67 42.30 L188.29 49.93 L191.77 49.38 L191.89 41.32 L194.85 41.08 L196.24 49.03 L199.76 49.03 L201.15 41.08 L204.11 41.32 L204.23 49.38 L207.71 49.93 L210.33 42.30 L213.21 42.99 L212.07 50.98 L215.43 52.07 L219.20 44.94 L221.94 46.08 L219.57 53.79 L222.71 55.39 L227.55 48.94 L230.08 50.48 L226.53 57.73 L229.38 59.80 L235.18 54.19 L237.43 56.11 L232.79 62.71 L235.29 65.21 L241.89 60.57 L243.81 62.82 L238.20 68.62 L240.27 71.47 L247.52 67.92 L249.06 70.45 L242.61 75.29 L244.21 78.43 L251.92 76.06 L253.06 78.80 L245.93 82.57 L247.02 85.93 L255.01 84.79 L255.70 87.67 L248.07 90.29 L248.62 93.77 L256.68 93.89 L256.92 96.85 L248.97 98.24 L248.97 101.76 L256.92 103.15 L256.68 106.11 L248.62 106.23 L248.07 109.71 L255.70 112.33 L255.01 115.21 L247.02 114.07 L245.93 117.43 L253.06 121.20 L251.92 123.94 L244.21 121.57 L242.61 124.71 L249.06 129.55 L247.52 132.08 L240.27 128.53 L238.20 131.38 L243.81 137.18 L241.89 139.43 L235.29 134.79 L232.79 137.29 L237.43 143.89 L235.18 145.81 L229.38 140.20 L226.53 142.27 L230.08 149.52 L227.55 151.06 L222.71 144.61 L219.57 146.21 L221.94 153.92 L219.20 155.06 L215.43 147.93 L212.07 149.02 L213.21 157.01 L210.33 157.70 L207.71 150.07 L204.23 150.62 L204.11 158.68 L201.15 158.92 L199.76 150.97 L196.24 150.97 L194.85 158.92 L191.89 158.68 L191.77 150.62 L188.29 150.07 L185.67 157.70 L182.79 157.01 L183.93 149.02 L180.57 147.93 L176.80 155.06 L174.06 153.92 L176.43 146.21 L173.29 144.61 L168.45 151.06 L165.92 149.52 L169.47 142.27 L166.62 140.20 L160.82 145.81 L158.57 143.89 L163.21 137.29 L160.71 134.79 L154.11 139.43 L152.19 137.18 L157.80 131.38 L155.73 128.53 L148.48 132.08 L146.94 129.55 L153.39 124.71 L151.79 121.57 L144.08 123.94 L142.94 121.20 L150.07 117.43 L148.98 114.07 L140.99 115.21 L140.30 112.33 L147.93 109.71 L147.38 106.23 L139.32 106.11 L139.08 103.15 L147.03 101.76 Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="198.00" cy="100.00" r="5.00" fill="#1d4ed8" stroke="#1f2937" stroke-width="2" />
+<text x="110.0" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">24</text>
+<text x="198.0" y="84.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1d4ed8" text-anchor="middle">40</text>
+<path d="M480.00 142.00 L400.00 120.00 L420.00 62.00 L500.00 48.00 L580.00 72.00 L566.00 128.00 Z" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="480.00" cy="142.00" r="9.00" fill="#dbeafe" stroke="#1f2937" stroke-width="2" />
+<circle cx="400.00" cy="120.00" r="9.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="420.00" cy="62.00" r="9.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="500.00" cy="48.00" r="9.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="580.00" cy="72.00" r="9.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="566.00" cy="128.00" r="9.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="480.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle">dokk</text>
+<rect x="80.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="95.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="110.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="125.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="140.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="155.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="170.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="185.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="200.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="215.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="230.00" y="214.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="245.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="80.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="95.0" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="110.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#ffffff" stroke="#9ca3af" stroke-width="1" />
+<rect x="140.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#ffffff" stroke="#9ca3af" stroke-width="1" />
+<rect x="170.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="185.0" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="200.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="215.0" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="230.00" y="244.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="245.0" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="80.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#ffffff" stroke="#9ca3af" stroke-width="1" />
+<rect x="110.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#ffffff" stroke="#9ca3af" stroke-width="1" />
+<rect x="140.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#ffffff" stroke="#9ca3af" stroke-width="1" />
+<rect x="170.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="185.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="200.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="215.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<rect x="230.00" y="274.00" width="30.00" height="30.00" rx="0" fill="#d1d5db" stroke="#9ca3af" stroke-width="1" />
+<text x="245.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">?</text>
+<g transform="translate(155.0 259.0) rotate(0) scale(0.55)">
+<rect x="-20.00" y="-13.00" width="36.00" height="26.00" rx="4" fill="#f3f4f6" stroke="#1f2937" stroke-width="2" />
+<rect x="-6.00" y="-20.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="-6.00" y="13.00" width="18.00" height="7.00" rx="2" fill="#1f2937" stroke="#1f2937" stroke-width="1" />
+<rect x="16.00" y="-6.00" width="7.00" height="12.00" rx="2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" />
+</g>
+<path d="M420.00 300.00 L510.00 300.00 L510.00 228.00 L420.00 228.00 Z" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M462.00 274.00 L552.00 274.00 L552.00 202.00 L462.00 202.00 Z" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M420.00 300.00 L462.00 274.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M510.00 300.00 L552.00 274.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M510.00 228.00 L552.00 202.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<path d="M420.00 228.00 L462.00 202.00" fill="none" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=""/>
+<circle cx="420.00" cy="300.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="510.00" cy="300.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="510.00" cy="228.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="420.00" cy="228.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="462.00" cy="274.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="552.00" cy="274.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<circle cx="552.00" cy="202.00" r="6.00" fill="#c2410c" stroke="#1f2937" stroke-width="2" />
+<circle cx="462.00" cy="202.00" r="6.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="412.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">000</text>
+<text x="566.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#c2410c" text-anchor="middle">111</text>
+</svg>
