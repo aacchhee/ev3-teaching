@@ -1,6 +1,13 @@
 # IMAG2024 · Mechanisms for spring 2027
 
-These briefs are preliminary unless a design choice is marked as agreed. Based on the [semester plan](https://github.com/aacchhee/ev3-teaching/blob/6310e19/PLAN.md) and the [model inventory](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/MODEL-INVENTORY.md). The tests below are proposals. Physical performance and completion times remain open.
+These briefs are preliminary unless a design choice is marked as agreed. Based on the [semester plan](PLAN.md) and the [model inventory](https://github.com/aacchhee/ev3-models/blob/45fb1bd780d7bfd1a4b10297f110a6495c602354/MODEL-INVENTORY.md). The tests below are proposals. Physical performance and completion times remain open.
+
+| Main build | Projects | Alternatives |
+| --- | --- | --- |
+| Robot Educator | A3 distance, B1a markings, B1b speed, D3 ferry | — |
+| Cordero Pérez scanner and paper feed | A1 terrain, B2 image restoration, C1 transport | BANNER PRINT3R feed for C1 |
+| H25 swivel | A2 light tracker, D1 carousel | MindCub3r Home turntable for D1 |
+| Dragon Builders crank and slider | C2 pulse, reflection and standing waves | Robot Educator motorised lift |
 
 ## 1. Robot Educator · A3 motion and D3 ferry
 
@@ -34,7 +41,12 @@ The library’s [Pattern Board Scanner](https://github.com/aacchhee/ev3-models/b
 
 ## 5. Wave driver · C2
 
-Try the drive motor from a securely supported Robot Educator with one wheel replaced by a short lever. Use a lightly tensioned spring or cord, a rigid far anchor and a fixed phone. Verify that a pulse and its reflection are visible in the same recording. Then check for a stable node at an attainable frequency. If oscillating the motor is too slow, try the PLOTT3R crank and link (steps 86–87 and 109–110) before designing a new drive.
+**Agreed design, pending physical tests.** Use the Dragon Builders crank and slider for both experiments. A connecting rod moves a guided slider across the direction of the cord. Secure the frame and the far end, keep tension and travel low, and keep hands clear of the gears.
+
+- **Reference design.** The [2020 competition entry](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution) includes a [report](https://liga.robotika.sk/components/download_attachment.php?id=5a509a2a6aac3513c53664999c899a94) with photos on pages 2–4 and gearing on page 5, a [video](https://youtu.be/8bC2o26liMA) and the [EV3 program](https://liga.robotika.sk/components/download_attachment.php?id=bfc5d8530b122dc09d73ed170a2e4838). The team reports three harmonics with a 36-tooth gear driving a 12-tooth gear. Their power settings are specific to their rig. The report gives no kit number or step-by-step guide. Check the frame, linkage and gears against the [45544 inventory](https://le-www-live-s.legocdn.com/sc/media/files/element-surveys/ev3/45544_element_survey-e40199b2a68b9ce583e2ad99844ce865.pdf), list any borrowed parts and draw the assembly steps.
+- **Pulse and reflection.** Start at one end of the slider travel. Try one full crank turn back to rest. A fixed phone should capture a distinct outgoing pulse and its inverted reflection. This is a proposed test for C2.
+- **Standing waves.** Keep the length and tension unchanged. Run continuously and check for a stable interior node. Count crank turns per motor revolution and use the motor angle log to calculate the actual frequency. Confirm it against the video.
+- **Alternative.** Use the [Robot Educator motorised lift, steps 110–149](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/medium/BUILD.md) or follow the [original LEGO instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt9f94cc95ebe17900/5f8801dd69efd81ab4debf02/ev3-medium-motor-driving-base.pdf?locale=en-us) for the same build. Oscillate the arm through a small angle within its travel limits. Test both the pulse and the attainable frequency under load.
 
 ## Release sequence after approval
 

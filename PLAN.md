@@ -153,7 +153,11 @@ Før utprøving må vi sjekke at papiret går rett med jevn fart, og at det blir
 
 ### C2 · Fra én puls til stående bølger
 
-Fest den ene enden av en lang, myk fjær eller elastisk snor. En EV3-motor med en kort arm beveger den andre enden på tvers. Først lager motoren ett kort utslag og går tilbake til ro. Deretter driver den enden periodisk. Velg fjær eller snor etter en prøve av begge bevegelsene. Bruk lav spenning i snora, små utslag og solide fester.
+**Vi har valgt veivmekanismen til Dragon Builders.** En veiv og en forbindelsesstang fører en skyvestang fram og tilbake. Fest en elastisk snor eller en myk fjær til skyvestanga slik at bevegelsen går på tvers av snora. Fest den andre enden til et fast punkt. Bruk små utslag, lite strekk og solide fester.
+
+- **Byggegrunnlag.** Se [konkurransebidraget fra 2020](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution), [rapporten med nærbilder på side 2–4 og utveksling på side 5](https://liga.robotika.sk/components/download_attachment.php?id=5a509a2a6aac3513c53664999c899a94), [videoen](https://youtu.be/8bC2o26liMA) og [EV3-programmet](https://liga.robotika.sk/components/download_attachment.php?id=bfc5d8530b122dc09d73ed170a2e4838). Laget oppgir tannhjul med 36 og 12 tenner for å tredoble turtallet. Vi må kontrollere hele drivverket mot [delelista for 45544](https://le-www-live-s.legocdn.com/sc/media/files/element-surveys/ev3/45544_element_survey-e40199b2a68b9ce583e2ad99844ce865.pdf) og lage egne byggetrinn. Laget oppgir ikke hvilket sett de brukte.
+- **Første prøve.** Start med skyvestanga i en ytterstilling. Prøv én hel omdreining av veiva og stopp i samme stilling. Sjekk at opptaket viser én tydelig puls og en refleksjon med motsatt utslag. Kjør deretter veiva kontinuerlig og se etter minst én tydelig knute mellom endene.
+- **Alternativ.** Prøv [løftearmen på Robot Educator, trinn 110–149](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/medium/BUILD.md) med små utslag fram og tilbake. Se også [LEGOs byggeveiledning](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt9f94cc95ebe17900/5f8801dd69efd81ab4debf02/ev3-medium-motor-driving-base.pdf?locale=en-us). Sjekk at armen kan snu raskt nok til å gi en stående bølge.
 
 Film hele oppsettet med et fast kamera vinkelrett på bevegelsesplanet. Legg en målestokk og tydelige avstandsmerker i samme plan. Bruk godt lys og en rolig bakgrunn med tydelig kontrast.
 
@@ -161,7 +165,7 @@ Film hele oppsettet med et fast kamera vinkelrett på bevegelsesplanet. Legg en 
 | --- | --- |
 | 7 | Send én puls. Finn bildene der pulstoppen passerer to merker på vei mot den faste enden. Bruk avstand og tidsforskjell til å anslå bølgefarten. |
 | 8 | Forutsi når den reflekterte pulsen passerer et av merkene på vei tilbake, og hvilken vei utslaget peker. Sjekk opptaket. Sammenlign med en ferdig simulering av bølgeligningen $u_{tt}=c^2u_{xx}$ med fast ende. |
-| 9 | Prøv noen få avtalte frekvenser. Mål drivfrekvensen med motorens vinkellogg og se etter punkter som nesten står stille. Mål avstanden mellom naboknuter, finn bølgelengden og sammenlign $fλ$ med bølgefarten fra uke 7. |
+| 9 | Prøv noen få avtalte frekvenser. Finn drivfrekvensen fra motorens vinkellogg og den målte utvekslingen. Se etter punkter som nesten står stille. Mål avstanden mellom naboknuter, finn bølgelengden og sammenlign $fλ$ med bølgefarten fra uke 7. |
 
 Hold lengde og strekk uendret mellom forsøkene. Før undervisning må vi finne en puls som kan følges gjennom flere bilder og en motorfart som gir synlige knuter. Sjekk hvor mange svingninger mekanismen gir per motoromdreining. Ta vare på et prøveopptak til bruk hvis en gruppe får et utydelig mønster.
 
