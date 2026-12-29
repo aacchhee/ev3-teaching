@@ -1,7 +1,13 @@
 """C1 · Lag to anslag fra første sensor. Velg forsøk A eller B."""
 from les import les, np, plt
 
-kilde = "sim"
+from opptak import hent, maal
+
+kilde = "raa"
+filer = {"A": "", "B": ""}
+avstand_mm = None
+kalibrering = None  # ((svart3, hvitt3), (svart4, hvitt4))
+vindu = None        # (fra_s, til3_s, til4_s)
 kontroll = False
 forsok = "A"
 dt = 0.0125  # s i beregningen
@@ -10,7 +16,34 @@ merkegrense = 0.90
 breddegrense = 0.35
 
 
+def opptaksprofil(port):
+    if forsok not in ("A", "B"):
+        raise ValueError("Velg A eller B.")
+    d = hent(kilde, "C1_" + forsok, filer[forsok], "p3_light_pct", "p4_light_pct")
+    felt, ref, lengde = vindu, kalibrering, avstand_mm
+    if kilde == "raa":
+        felt = (0, 2.875 if forsok == "A" else 1.925, d["tid_s"][-1])
+        ref, lengde = ((7, 80), (9, 74)), 72
+    if felt is None or ref is None:
+        raise ValueError("Fyll inn tidsvindu og begge kalibreringene.")
+    svart, hvit = ref[port-3]
+    if not 0 <= svart < hvit <= 100:
+        raise ValueError("Sjekk svart og hvitt på sensor " + str(port))
+    t = d["tid_s"]
+    valgt = (t >= felt[0]) & (t <= felt[port-2])
+    if sum(valgt) < 6 or felt[0] < t[0] or felt[port-2] > t[-1]:
+        raise ValueError("Sjekk tidsvinduet mot opptaket.")
+    dt_ms = np.diff(d["elapsed_ms"][valgt])
+    print("Faktisk tidssteg i ms, minste og største", min(dt_ms), max(dt_ms))
+    if max(dt_ms) > 2 * np.median(dt_ms):
+        raise ValueError("Tidshull i opptaket. Velg et komplett forsøk.")
+    lys = d[f"p{port}_light_pct"][valgt]
+    return t[valgt], (hvit - lys)/(hvit - svart), maal(lengde, "sensoravstand i mm")
+
+
 def profil(navn):
+    if kilde != "sim":
+        return opptaksprofil(3 if navn == "C1" else 4)
     d = les(kilde, navn)
     velg = d["forsok"] == forsok
     t = d["tid_s"][velg]
@@ -23,11 +56,18 @@ def profil(navn):
 
 t, s1, L = profil("C1")
 # Finn midttiden for hvert svart merke, uten å ta med den grå toppen.
-svart = np.where(s1 > merkegrense)[0]
-grupper = np.split(svart, np.where(np.diff(svart) > 1)[0]+1)
-if len(grupper) != 2 or min(map(len, grupper)) < 3:
-    raise ValueError("Finn to tydelige referanser. Sjekk terskel og målefrekvens.")
-t1, t2 = [np.mean(t[g]) for g in grupper]
+def merker(tid, signal):
+    svart = np.where(signal > merkegrense)[0]
+    grupper = np.split(svart, np.where(np.diff(svart) > 1)[0]+1)
+    if len(grupper) != 2 or min(map(len, grupper)) < 3:
+        raise ValueError("Finn to tydelige referanser med minst tre målinger hver.")
+    if signal[0] > 0.2 or signal[-1] > 0.2:
+        raise ValueError("Sjekk at målingen begynner og slutter på hvitt.")
+    print("Antall målinger på hvert referansemerke", *map(len, grupper))
+    return [np.mean(tid[g]) for g in grupper]
+
+
+t1, t2 = merker(t, s1)
 c = 30/(t2-t1)  # mm/s
 print("Senter av de svarte merkene (s)", round(t1, 4), round(t2, 4))
 print("Fart (mm/s)", round(c, 2), "Avstand (mm)", L)
@@ -87,6 +127,7 @@ les_topp("Tidsforskyvning", tid, forskjovet, fra)
 les_topp("Oppstrøms", tid, ut, fra)
 if kontroll:
     tk, s2, _ = profil("C1_kontroll")
+    merker(tk, s2)
     utlop.plot(tk, s2, ".", label="Sensor 4")
     les_topp("Sensor 4", tk, s2, fra)
 utlop.set_xlim(left=fra)

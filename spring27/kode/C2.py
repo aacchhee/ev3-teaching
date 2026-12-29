@@ -1,11 +1,46 @@
 """C2 · Bildetelling. Bestem farten før dere viser modellen."""
 from les import les, np, plt
 
-kilde = "sim"
+from opptak import hent, maal
+
+kilde = "raa"
+bilder_s = None
+skala = None
+lengde_m = None
+utreise = []   # (bilde, sted, utslag)
+retur = []
+knuter_px = []
+knuteskala = None
+telling = None  # (første bilde, siste bilde, bilder/s, veivrunder)
+motorfil = ""
+port = "A_deg"
+veiv_per_runde = None
+motortider = None  # (start_s, slutt_s)
+bekreftet = False
 kontroll = False
 vis_modell = False
 vis_knuter = False
-d = les(kilde, "C2")
+
+
+def video(navn, observasjoner):
+    if kilde in ("sim", "raa"):
+        d = les("sim", navn)
+    elif kilde == "egen" and observasjoner:
+        print("EGEN VIDEO", navn)
+        bilde, sted, utslag = np.array(observasjoner, dtype=float).T
+        en = np.ones(len(bilde))
+        d = dict(bilde=bilde, x_px=sted, utslag_px=utslag,
+                 fps=en*maal(bilder_s, "bilder/s"), px_per_m=en*maal(skala, "skala"),
+                 lengde_m=en*maal(lengde_m, "lengde i m"))
+    else:
+        raise ValueError("Velg kilde og fyll inn observasjonene fra videoen.")
+    if (not np.isfinite([d["bilde"], d["x_px"], d["utslag_px"]]).all()
+            or np.any(d["bilde"] % 1) or np.any(np.diff(d["bilde"]) <= 0)):
+        raise ValueError("Sjekk pikselverdier og hele bildenummer i stigende rekkefølge.")
+    return d
+
+
+d = video("C2", utreise)
 fps = d["fps"][0]
 if fps <= 0 or not np.all(d["fps"] == fps) or np.any(np.diff(d["bilde"]) <= 0):
     raise ValueError("Sjekk opptaksfrekvens og bilderekkefølge.")
@@ -27,8 +62,8 @@ vis_bilder(d)
 plt.figure()
 plt.plot(t, x, "o-", label="Ut")
 if kontroll:
-    k = les(kilde, "C2_kontroll")
-    if not np.all(k["fps"] == fps):
+    k = video("C2_kontroll", retur)
+    if not np.all(k["fps"] == fps) or k["bilde"][0] <= d["bilde"][-1]:
         raise ValueError("Bruk samme opptak på vei ut og tilbake.")
     plt.plot(k["bilde"]/k["fps"], k["x_px"]/k["px_per_m"], "x", label="Retur")
     print("Retur")
@@ -69,15 +104,43 @@ if vis_modell:
     plt.xlabel("Tid i opptaket (s)")
     plt.ylabel("Relativt utslag ved siste merke")
 if vis_knuter:
-    motor = les(kilde, "C2_motor")
-    knuter = les(kilde, "C2_knuter")
-    print("Knuter (m)", knuter["x_px"]/knuter["px_per_m"])
-    print("Veivrunder per motorrunde", motor["veiv_per_motorrunde"][0])
-    print("Tid (s), motorvinkel (°) og opptalte veivrunder")
-    for rad in zip(motor["tid_s"], motor["motor_grad"], motor["veivrunder_video"]):
-        print(*rad)
-    plt.figure()
-    plt.plot(motor["tid_s"], motor["motor_grad"], "o-")
-    plt.xlabel("Tid i vinkelopptaket (s)")
-    plt.ylabel("Motorvinkel (grader)")
+    if kilde == "egen":
+        if len(knuter_px) < 2 or telling is None or np.any(np.diff(knuter_px) <= 0):
+            raise ValueError("Oppgi naboknuter i rekkefølge og telling fra video.")
+        steder = np.array(knuter_px) / maal(knuteskala, "knuteskala")
+        start, slutt, frekvens, antall = telling
+        if start % 1 or slutt % 1:
+            raise ValueError("Bruk hele bildenummer.")
+        varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")
+        f_video = maal(antall, "veivrunder") / varighet
+    else:
+        knuter = les("sim", "C2_knuter")
+        steder = knuter["x_px"]/knuter["px_per_m"]
+        varighet, f_video = 2, 8/2
+        motortider, veiv_per_runde, bekreftet = (0, 2), 3, True
+    print("Knuter (m)", steder, "Frekvens fra video (Hz)", f_video)
+    if kilde == "sim" or kilde == "raa" or motorfil:
+        if not bekreftet or motortider is None:
+            raise ValueError("Bekreft begge endepunkter mot video før sammenligning.")
+        if kilde == "sim":
+            motor = les("sim", "C2_motor")
+            tm, v = motor["tid_s"], motor["motor_grad"]
+        else:
+            motor = hent(kilde, "C2_motor", motorfil, port)
+            tm, v = motor["tid_s"], motor[port]
+        a, b = motortider
+        if not (tm[0] <= a < b <= tm[-1]) or not np.isclose(b-a, varighet, rtol=0, atol=0.001):
+            raise ValueError("Bruk samme tidsrom i video og motorlogg.")
+        if not np.isin([a, b], tm).all():
+            raise ValueError("Velg to målte tidspunkter i motorloggen.")
+        valgt = (tm >= a) & (tm <= b)
+        runder = abs(v[valgt][-1] - v[valgt][0])/360
+        f_motor = runder * maal(veiv_per_runde, "utveksling") / (b-a)
+        print("Veivrunder per motorrunde", veiv_per_runde)
+        print("Motorgrader ved start og slutt", v[valgt][0], v[valgt][-1])
+        print("Frekvens fra motor (Hz)", f_motor)
+        plt.figure()
+        plt.plot(tm[valgt], v[valgt], "o-")
+        plt.xlabel("Tid i vinkelopptaket (s)")
+        plt.ylabel("Motorvinkel (grader)")
 plt.show()

@@ -1,0 +1,13 @@
+---
+title: "C1 · Transportbånd"
+---
+
+[Oppgaven](../C1.md) · [Kjør lokalt](../data.md)
+
+Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+
+For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+
+::: {prosjekt="C1"}
+Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+:::
