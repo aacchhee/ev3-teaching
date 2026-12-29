@@ -1,6 +1,6 @@
 # EV3 · Ingeniørmatematikk 2 D
 
-**Våren 2027** · [Prosjektplan og første utprøving av lysfølgeren](PLAN.md)
+**Våren 2027** · [Prosjektplan for lysfølgeren, varmestaven og bildeskanneren](PLAN.md)
 
 To selvstendige forslag til robotprosjekter i IMAG2024.
 

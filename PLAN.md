@@ -46,3 +46,45 @@ Bruk grader for begge aksene og regn om motorvinklene hvis det er tannhjulsutvek
 - **A2.3 · Ombygd H25.** Behold fargesensoren som finner løfteleddets nullstilling. Lån en ekstra fargesensor og fest den på en bjelke som vipper med leddet, nær dreieaksen. Undersøk hvor mye avstand og retning endres under bevegelsen. Denne varianten kan brukes til en tidlig måleprøve hvis en H25 allerede er bygd.
 
 [Laboratorieoppgaven fra Politecnico di Milano](https://colombo.faculty.polimi.it/EV3/LabSessions.pdf) viser prinsippet med én akse og en lyssensor som modell for et solcellepanel.
+
+## Stasjonære partielle differensialligninger og varmeledning
+
+Vi går videre med to valg for uke 4–6. I **B1** følger vi temperaturen i en stav over tid. I **B2** bruker vi Laplaces ligning til å fylle et hull i et skannet bilde. Begge gruppene skal kunne vise fram en forutsigelse og kontrollere den mot målinger de har holdt utenfor beregningen.
+
+Målet er å tilby ferdig kode for datainnsamling og en Python-mal for figurene. Gruppene arbeider med selve regnesteget og undersøker hvor godt modellen treffer. Begge oppsettene må prøves med fysisk utstyr før undervisning.
+
+### B1 · Kan vi forutsi temperaturen ved den tredje sensoren?
+
+Bygg et stativ som holder en 24 cm lang aluminiumsstav med tre NXT-temperatursensorer i god kontakt med staven. Mål 6, 12 og 18 cm fra den varme enden. Fest sensorene likt. Sett den ene enden i et stabilt vannbad med varmt vann, høyst 60 °C. Hold klossen og kontaktene unna vannet. Se [forsøk B og skissen i versjon 2](g2024-v2/ingmat2/modules/robot/g2024v2/robot-04-fields.qmd).
+
+| Uke | Arbeid |
+| --- | --- |
+| 4 | Sammenlign sensorene ved romtemperatur. Logg alle tre i omtrent 20 minutter under oppvarming. Mål også vanntemperaturen ved start og slutt. Legg til side kurven fra 18 cm. |
+| 5 | Bruk oppgitte materialdata, starttemperatur og randbetingelser. Fyll inn ett tidssteg for varmeligningen i Python-malen. Sammenlign med målingene ved 6 og 12 cm. Hva skjer med resultatet når tidssteget endres? |
+| 6 | Lag en prognose for temperaturen ved 18 cm etter fem minutter. Hent fram den tredje kurven, beregn avviket og undersøk hvordan det endrer seg over tid. |
+
+Isolasjon er et valgfritt gjentaksforsøk med samme stav. La staven kjøle seg ned før neste forsøk. De tre sensorene gir én felles målestasjon. Grupper kan bestille hver sin økt eller dele en måleserie. Før første økt må vi prøve samtidig logging fra alle tre sensorene og lagre en komplett måleserie i reserve.
+
+### B2 · Kan vi rekonstruere et skadet bilde?
+
+La EV3 skanne et trykt gråtonebilde. Skjul et lite felt i måletabellen i Python og spar originalverdiene til kontrollen. Da sammenligner vi de samme bildepunktene selv om papiret kan gli litt mellom to skanninger.
+
+| Uke | Arbeid |
+| --- | --- |
+| 4 | Bygg skanneren og prøv et ark med svarte, hvite og grå felt. Skann samme ark to ganger og sjekk om kantene havner på samme sted. Lagre reflektert lys som en tabell med én rad per skannelinje. |
+| 5 | Start med et utsnitt på 5 × 5 punkter. Behold de 16 verdiene langs kanten og skjul de 9 i midten. Regn ut ett nabogjennomsnitt for hånd og fyll inn samme regneoperasjon i en ferdig løkke. Hold kanten fast mens de indre verdiene oppdateres. |
+| 6 | Sammenlign rekonstruksjonen med de skjulte målingene. Vis originalen, rekonstruksjonen og avviket. Prøv både en jevn overgang og en skarp kant. Hvilken informasjon går tapt? |
+
+Laplaces ligning er en modell for hvordan vi fyller hullet i bildet. Sensoren måler reflektert lys fra papiret.
+
+#### Byggeveiledning for originalen
+
+[Javier O. Cordero Pérez og University of Puerto Rico at Arecibo](https://javiercordero.info/software/ev3-image-scanner/) har dokumentert en EV3-skanner med 44 × 32 bildepunkter. Ifølge [prosjektbeskrivelsen](https://github.com/Cuperino/LEGO-EV3-Image-Scanner) bruker den ett EV3 Education-sett og ett ekstra stort hjul. Én motor flytter fargesensoren langs en skinne, og en annen mater papiret fram.
+
+[Hele bildeserien](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions) · [1. Fundament](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions/1.%20Base) · [2. Sider og bakstykke](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions/2.%20Sides%20and%20back) · [3. Sensorer](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions/3.%20Sensors) · [4. Kabler](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions/4.%20Cables) · [5. Ferdig modell](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions/5.%20Final%20result) · [Bildelisens CC BY 4.0](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/blob/master/Instructions/LICENSE)
+
+#### Forenklet skanner for IMAG2024
+
+Vi vil prøve en mindre skanner med 11 × 11 punkter på A4, ca. 10–12 mm mellom målepunktene og én trykksensor for nullstilling. Start med 45544 og lån ekstra hjul og deler til føringen ved behov. Bruk gummihjul til papirmatingen. Originalens konstruktør beskriver hvordan kabelen kan vippe sensorvogna. Prøv to parallelle skinner og sjekk at sensoren holder jevn høyde gjennom hele bevegelsen.
+
+Før utprøving i gruppene trenger vi en egen illustrert veiledning med deleliste for denne varianten. Kontroller at papiret går rett, at kabelen følger vogna fritt og at målingene kommer i riktig rekkefølge i CSV-filen. Utvid eventuelt til 15 × 15 punkter når den første skanningen kan gjentas.
