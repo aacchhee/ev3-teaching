@@ -1,0 +1,36 @@
+"""Kontroller den ferdige CTM-utgaven før publisering på GitHub Pages."""
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from bs4 import BeautifulSoup
+
+rot = Path("_site").resolve()
+prosjekter = "A1 A2 A3 B1a B1b B2 C1 C2 D1 D3".split()
+sider = {}
+for fil in [*rot.glob("*.html"), *rot.glob("utstyr/*.html"), *rot.glob("nett/*.html")]:
+    side = BeautifulSoup(fil.read_text(encoding="utf-8"), "html.parser")
+    sider[fil] = side
+    assert side.select_one('footer a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), fil
+
+for fil, side in sider.items():
+    for tag in side.select("a[href], link[href], img[src], script[src]"):
+        url = urlsplit(tag.get("href") or tag.get("src") or "")
+        if url.scheme or url.netloc:
+            continue
+        sti = (fil.parent / unquote(url.path)).resolve() if url.path else fil
+        if sti.is_dir():
+            sti = sti / "index.html"
+        assert sti.is_relative_to(rot) and sti.is_file(), (fil, sti)
+        if url.fragment and sti in sider:
+            assert sider[sti].find(id=unquote(url.fragment)), (fil, url)
+
+tabeller = sider[rot / "index.html"].select("main table a[href]")
+lenker = {(rot / a["href"]).resolve() for a in tabeller}
+for navn in prosjekter:
+    oppgave = rot / f"{navn}.html"
+    program = rot / "nett" / f"{navn}.html"
+    assert {oppgave, program} <= lenker, navn
+    assert sider[oppgave].select_one("main img[alt]"), oppgave
+    assert "ny_runde()" in program.read_text(encoding="utf-8"), program
+assert (rot / "coi-serviceworker.js").is_file()
+print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} interaktive prosjekter.")

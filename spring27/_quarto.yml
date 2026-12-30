@@ -19,7 +19,7 @@ website:
   page-footer:
     border: true
     center: >-
-      Lærestoff av Andrey Chesnokov · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Vilkår og kilder](index.md#lisens)
+      Lærestoff av Andrey Chesnokov · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Vilkår og kilder](/index.md#lisens)
   sidebar:
     style: docked
     contents:
