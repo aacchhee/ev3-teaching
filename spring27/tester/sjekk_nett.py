@@ -1,4 +1,5 @@
 """Kontroller den ferdige CTM-utgaven før publisering på GitHub Pages."""
+import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -10,6 +11,7 @@ sider = {}
 for fil in [*rot.glob("*.html"), *rot.glob("utstyr/*.html"), *rot.glob("nett/*.html")]:
     side = BeautifulSoup(fil.read_text(encoding="utf-8"), "html.parser")
     sider[fil] = side
+    assert side.select_one('link[rel~="icon"][href]'), fil
     assert side.select_one('footer a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), fil
 
 for fil, side in sider.items():
@@ -31,6 +33,13 @@ for navn in prosjekter:
     program = rot / "nett" / f"{navn}.html"
     assert {oppgave, program} <= lenker, navn
     assert sider[oppgave].select_one("main img[alt]"), oppgave
-    assert "ny_runde()" in program.read_text(encoding="utf-8"), program
+    # Kontroller selve kodevinduet, ikke bare at hjelpekoden finnes på siden.
+    markor = "globalThis.qpyodideCellDetails = "
+    skript = next(s for s in sider[program].select("script") if markor in s.get_text())
+    celler, _ = json.JSONDecoder().raw_decode(skript.get_text().split(markor, 1)[1])
+    start = Path("kode", f"{navn}.py").read_text(encoding="utf-8").strip()
+    assert any(c["code"].strip() == "ny_runde()\n" + start
+               and "csv" in c["options"].get("files", {}).get("extensions", [])
+               for c in celler), program
 assert (rot / "coi-serviceworker.js").is_file()
 print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} interaktive prosjekter.")
