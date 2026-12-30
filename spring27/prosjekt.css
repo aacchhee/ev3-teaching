@@ -23,3 +23,28 @@ main img[src*="bilder/"] {
   margin-inline: auto;
   object-fit: contain;
 }
+
+.page-columns {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+@media (min-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+}
+main {
+  overflow-wrap: anywhere;
+}
+main h2, main h3 {
+  margin-top: 2rem;
+}
+main section:is(#a, #b, #c, #d) table {
+  table-layout: fixed;
+}
+main section:is(#a, #b, #c, #d) th:first-child {
+  width: 32%;
+}
+main section:is(#a, #b, #c, #d) th:last-child {
+  width: 5.5rem;
+}

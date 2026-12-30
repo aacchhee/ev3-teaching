@@ -10,21 +10,60 @@ project:
     - "kode/requirements.txt"
     - "kode/sim_*.csv"
     - "kode/raadata/*.csv"
+    - "CC-BY-SA-4.0.txt"
 
+lang: nb
 website:
-  title: IMAG2024
-  navbar:
-    left:
-      - text: Start
-        href: index.md
-      - text: Velg prosjekt
-        href: valg.md
+  title: IMAG2024 · Gjøvik
+  page-navigation: true
+  page-footer:
+    border: true
+    center: >-
+      Lærestoff av Andrey Chesnokov · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Vilkår og kilder](index.md#lisens)
+  sidebar:
+    style: docked
+    contents:
+      - text: Oversikt
+        file: index.md
+      - text: Prosjektvelger og utstyr
+        file: valg.md
       - text: Python og målinger
-        href: data.md
+        file: data.md
+      - section: A · Flervariabelanalyse
+        contents:
+          - A1.md
+          - A2.md
+          - A3.md
+      - section: B · PDE-er og varmeledning
+        contents:
+          - B1a.md
+          - B1b.md
+          - B2.md
+      - section: C · Transport og bølger
+        contents:
+          - C1.md
+          - C2.md
+      - section: D · Diskret matematikk
+        contents:
+          - D1.md
+          - D3.md
+      - section: Utstyr
+        contents:
+          - utstyr/skanner.md
+          - utstyr/h25.md
+          - utstyr/bil.md
+          - utstyr/bolge.md
+          - utstyr/ferje.md
+      - section: Matematiske verktøy
+        contents:
+          - tangent.md
+          - varme.md
+          - tabell.md
+          - sok.md
 
 format:
   html:
-    lang: nb
+    theme: cosmo
     css: prosjekt.css
     html-math-method: mathml
     toc: true
