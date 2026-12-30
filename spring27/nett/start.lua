@@ -14,6 +14,9 @@ end
 function Div(el)
   local id = el.attributes.prosjekt
   if not id then return end
+  local program = el.attributes.program or id
+  local start = cell("#| files: true\nny_runde()\n" .. read(program .. ".py"))
+  if el.attributes.program then return start end
   local setup = {
     "#| context: setup", "import sys, pathlib, numpy, matplotlib.pyplot",
     "mappe = pathlib.Path('.prosjekt').resolve()",
@@ -24,7 +27,8 @@ function Div(el)
     table.insert(setup, "(mappe / '" .. file .. "').write_text(" ..
       quarto.json.encode(read(file)) .. ", encoding='utf-8')")
   end
-  for _, file in ipairs({"les.py", "varme.py", "opptak.py", "stopp.py", "kjore.py", "diskret.py"}) do add(file) end
+  local bibliotek = quarto.json.decode(read("../nett/bibliotek.json"))
+  for _, modul in ipairs(bibliotek[id]) do add(modul .. ".py") end
   for _, folder in ipairs({"", "raadata/"}) do
     for _, file in ipairs(pandoc.system.list_directory(root .. folder)) do
       if file:match("^sim_" .. id .. ".*%.csv$") then add(folder .. file) end
@@ -39,5 +43,5 @@ def ny_runde():
             globals().pop(navn, None)
 _opprinnelig = set(globals())
 ]])
-  return {cell(table.concat(setup, "\n")), cell("#| files: true\nny_runde()\n" .. read(id .. ".py"))}
+  return {cell(table.concat(setup, "\n")), start}
 end

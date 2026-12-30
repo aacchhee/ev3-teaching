@@ -1,0 +1,144 @@
+# Lysfølger
+
+**Hvor bør sensoren peke for å få mer lys?**
+
+Tenk dere at sensoren peker rett fram. Dere svinger den litt til høyre, og avlesningen stiger fra 40 til 42 %. Ville dere beholdt den nye retningen? Det kommer an på hvor mye avlesningene pleier å variere når sensoren peker samme vei.
+
+Dere skal finne ut hvor stor forskjell dere kan stole på, tegne et kart over lyset rundt en lampe og bruke kartet til å velge én liten bevegelse. Til slutt får dere to nye målinger som viser om dreiningen hjalp.
+
+[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Startprogram](kode/lysfolger.py) · [Kjør og mål](data.md)
+
+![Lysfølger med dreiefot, vippbart hode og fri kabelbue](bilder/lys.png)
+*Foten svinger sensoren fra side til side. Leddet i hodet vipper den opp og ned.*
+
+## Se hva som skjer når sensoren snur
+
+Skisser først hvordan dere tror lyset varierer når sensoren sveiper forbi lampa med hodet vannrett. Dette er et snitt gjennom lysflaten, slik dere så i «Visualisering» i Felles.
+
+[Kjør i nettleseren](nett/lysfolger.qmd) eller kjør `python lysfolger.py` lokalt med `kilde = "raa"` og `kontroll = False`. Begynn med grafen med to simulerte sveip. Flaten og nivåkurvene trenger dere først i uke 2.
+
+<details>
+<summary>Egne målinger med lysfølgeren · opptak, vinkler og nullstilling</summary>
+
+Før det automatiske sveipet sjekker dere at kabelen kan følge hodet hele veien mellom [stopperne](utstyr/dreiefot.md). Ikke flytt hodet for hånd mellom målepunktene.
+
+**Hvilke filer trenger dere?**
+
+Velg omgivelseslys på 3 og motorgrader på C og B. Prøv 50 ms mellom målingene og minst tre stabile avlesninger per stopp. Sett `kilde = "egen"` og legg filnavnene inn i `filer` etter hvert.
+
+| Uke | Opptak | Navn i `filer` |
+| --- | --- | --- |
+| 1 | Ett opptak per sveip, ett i hver retning | `sveip1` og `sveip2` |
+| 2 | Alle vinkelparene i ett opptak | `nett` |
+| 3 | Én bevegelse | `steg` |
+
+La filnavnet for nettet stå tomt til uke 2. I uke 3 oppgir dere også planlagt start og slutt i `maal` som to par med sving og vipp.
+
+**Fra motorgrader til retning**
+
+Mål tellerverdiene ved null og antall motorgrader per grad sensoren dreier. Oppgi `null` og `forhold` som par i rekkefølgen C, B, med fortegn. Sjekk vinkelrekkene mot stasjonens plan.
+
+**Slik finner dere nullpunktet på lysfølgeren med nullbryter**
+
+Velg også bryter 1, `ready` og `ferdig`. Sjekk første kontakt med vannrett hode i hver fil. De første tellerverdiene $C_0,B_0$ gir nullparet $(C_0-195,B_0)$. Kontroller mot gradskiva.
+
+Gi programmet et eget nullpar per fil. Bytt ut eksempeltallene og legg til `"steg"` når dere kommer til kontrollen.
+
+~~~python
+null = {
+    "sveip1": (-165, 80),
+    "sveip2": (-155, 75),
+    "nett": (-170, 78),
+}
+~~~
+
+Med denne ordboka velger programmet −3 og +5 motorgrader per grad, sving fra −60° til 60° i steg på 15° og sju vippevinkler fra −40° til 40°. Behold returen og begge sluttradene med `v_ferdig = 1`. Simuleringen har andre vinkler og motsatte fortegn.
+
+Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og fortsett på samme sted med `kilde = "sim"`. Merk hvilke målinger som er simulerte.
+
+</details>
+
+## Uke 1 · Hvor mye varierer to like målinger?
+
+**Bestem hvor stor en lysøkning må være før dere vil kalle den tydelig.** Dere skal bruke den samme grensen når dere tester bevegelsen i uke 3.
+
+### Finn samme retning på vei ut og tilbake
+
+I simuleringen står lampa fast. Sensoren sveiper først den ene veien, så tilbake. Begge sveipene vises i stigende vinkelorden i utskriften. Hvordan ser dere i [måletabellen](kode/sim_lysfolger.csv) at sensoren har snudd?
+
+Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter toppen seg når lampa flyttes? Lås så lampa i én stilling og bruk to automatiske sveip i motsatte retninger med vannrett hode.
+
+### Hva teller som en forbedring?
+
+1. Finn `sveip1` og `sveip2` i tabellen. Velg tre vinkler, gjerne én nær toppen og én på hver side.
+2. Les av lyset i begge sveipene ved **samme vinkel**. Regn ut absoluttverdien av forskjellen for hånd. Forskjellen mellom 40 og 42 % er to prosentpoeng.
+3. Sammenlign med resten av kurvene. Hvilken grense i prosentpoeng ville dere satt hvis dere bare fikk prøve den nye retningen én gang?
+
+**Lagre kurvene og begrunnelsen for grensen.** Noter hva som skjedde da dere flyttet lampa, eller hvilken prøve dere fortsatt mangler dersom dere bruker simuleringen.
+
+## Uke 2 · Hvor på lysflaten kan en liten dreining hjelpe?
+
+**Finn ut hvordan lyset endrer seg på hver side av ett punkt.** Sveipene viste hva som skjedde når sensoren svingte. Nå kan den også vippe. Vi kaller svingvinkelen $\alpha$, vippevinkelen $\beta$ og lysmålingen $I(\alpha,\beta)$.
+
+### Les kartet over retninger
+
+Finn `nett` i tabellen. I simuleringen kombinerer vi ni svingvinkler med sju vippevinkler. Velg én vippevinkel og følg den tilhørende raden over flaten. Hvor i nivåkurvekartet ligger det samme snittet?
+
+Ved egne målinger stopper lysfølgeren automatisk ved hvert vinkelpar i planen. Sammenlign det største vinkelavviket i utskriften med avstanden mellom stoppene. Programmet tillater høyst 1° feil.
+
+Er avviket lite i forhold til steget, bruker dere de planlagte vinklene i nettet slik at radene passer sammen. Behold målte vinkler i råfila. Gjenta sveipet hvis avviket er for stort.
+
+### Undersøk den svarte prikken
+
+Prøv `i, j = 3, 3`. Python teller fra 0. Første tall velger svingkolonne, andre tall velger vipperad. Stemmer vinklene i utskriften med plasseringen av prikken?
+
+Velg et indre punkt med synlig stigning. Finn de to naboene langs svingaksen og de to langs vippeaksen i utskriften. Hvor store er forskjellene mellom naboene sammenlignet med variasjonen fra uke 1?
+
+**Lagre flaten og nivåkurvene.** Merk av punktet dere vil bruke videre. De simulerte kontrollene starter alle i sentrum (0°, 0°), så sett da `i, j = 4, 3` igjen.
+
+## Uke 3 · Velg én bevegelse og prøv den
+
+**Bruk gradienten til å velge en retning og anslå hvor mye lys dere vinner.** Et godt valg bør gi en økning som dere også klarer å skille fra variasjonen mellom sveipene.
+
+### Hvilken vei øker lyset?
+
+Bruk «Gradient og stivalg» i Felles og [eksemplet med fire naboer](tangent.md). Anslå $I_\alpha$ og $I_\beta$ i prosentpoeng per grad. For hvert nabopar deler dere lysforskjellen på vinkelen mellom naboene.
+
+Et steg $(h,k)$ endrer svingvinkelen med $h$ grader og vippevinkelen med $k$ grader. For små steg er forventet endring i lys
+
+$$
+\Delta I\approx I_\alpha h+I_\beta k.
+$$
+
+Ved egne målinger velger dere et lite steg som holder begge vinklene innenfor området dere har målt. I simuleringen velger dere **én** av disse prøvene fra (0°, 0°).
+
+| Prøve | Sving $h$ | Vipp $k$ |
+| --- | ---: | ---: |
+| `steg1` | 5° | 0° |
+| `steg2` | 0° | 5° |
+| `steg3` | 5° | 5° |
+| `steg4` | −5° | 0° |
+| `steg5` | 0° | −5° |
+
+Tegn steget som en pil på nivåkurvekartet. Skriv ned anslaget i prosentpoeng og bytt ut `"steg1"` i `prove = "steg1"` med navnet dere valgte.
+
+### Var det verdt å flytte sensoren?
+
+Sett nå `kontroll = True`. Bruk begge de nye målingene i [kontrollserien](kode/sim_lysfolger_kontroll.csv). Trekk lyset før bevegelsen fra lyset etterpå.
+
+Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å passere grensen deres fra uke 1? Det er to ulike spørsmål. Se tilbake på åpningsspørsmålet om en økning på to prosentpoeng.
+
+**Vil dere undersøke mer?** Tenk dere at sensoren nærmer seg startpunktet fra motsatt side. Hvordan kunne slark i tannhjulene påvirket konklusjonen?
+
+## Vis fram bevegelsen
+
+Vis kilden, de to sveipene og nivåkurvene med pilen deres. Sammenlign anslag, kontroll og avvik med variasjonen dere fant. Hva har dere grunnlag for å si om lys, og hva kan dere si om elektrisk effekt?
+
+**Til hver enkelt** · Hvordan kan en positiv målt endring være for liten til å trekke en konklusjon?
+
+<details>
+<summary>Om modellen og bildekilder</summary>
+
+Bygger på [LEGO Education, Robot Arm H25](utstyr/dreiefot.md). Tilpasset og tegnet av Andrey Chesnokov, Brick Studio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [LDraw-deler og lisenser](https://github.com/aacchhee/ev3-models/blob/main/ldraw/AUTHORS.md).
+
+</details>

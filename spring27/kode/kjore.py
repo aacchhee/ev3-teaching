@@ -18,13 +18,13 @@ def innstilling(d, felt, notat):
 
 def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
     if kilde == "raa":
-        notat = les("sim", "A3_notat_kontroll" if kontroll else "A3_notat")
+        notat = les("sim", "kjorelengde_notat_kontroll" if kontroll else "kjorelengde_notat")
         oppsett = zip(notat["forsok"], notat["paadrag_pct"],
                       notat["varighet_s"], notat["baand_mm"])
         omkrets, fortegn = 176, (-1, -1)
     rader = []
     for navn, p, tid, baand in oppsett:
-        d = hent(kilde, "A3_" + navn, navn, "p4_range_mm", "B_deg", "C_deg")
+        d = hent(kilde, "kjorelengde_" + navn, navn, "p4_range_mm", "B_deg", "C_deg")
         tur = bil(d, omkrets, fortegn)
         p = innstilling(d, "v_power_pct", p)
         tid = innstilling(d, "v_duration_s", tid)
@@ -48,7 +48,7 @@ def turserie(kilde, kontroll, oppsett, omkrets, fortegn):
 
 
 def stripe(kilde, kontroll, navn, fil, merke, omkrets, fortegn, h):
-    ref = "B1a" + ("_kontroll" if kontroll else "") + "_" + navn
+    ref = "merker_og_smuss" + ("_kontroll" if kontroll else "") + "_" + navn
     d = hent(kilde, ref, fil, "p3_light_pct", "B_deg", "C_deg")
     if kilde == "raa":
         omkrets, merke, fortegn = 180, 0, (1, 1)

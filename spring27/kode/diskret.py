@@ -28,7 +28,7 @@ def skive(kilde, kontroll, opptak, koder, grader, hel=True):
         sett = list(range(12)) + [0]
         grader = 90
         koder = {1: "svart", 2: "bla", 3: "gronn", 4: "gul", 5: "rod", 6: "tom"}
-    navn = "D1_kontroll" if kontroll else "D1"
+    navn = "sorteringskarusell_kontroll" if kontroll else "sorteringskarusell"
     d = hent(kilde, navn, fil, "C_deg", "p3_color_id")
     maal(abs(grader) if grader is not None else None, "antall grader per plass")
     if any(k in d for k in ("v_ferdig", "v_place", "v_ready")):
@@ -86,7 +86,7 @@ def brytere(d):
 
 
 def kai(kilde, fil, koder, rundturer=6):
-    d = hent(kilde, "D3_kai", fil, "p1_pressed", "p2_pressed", "p3_color_id")
+    d = hent(kilde, "ferje_kai", fil, "p1_pressed", "p2_pressed", "p3_color_id")
     front, bak = brytere(d)
     if kilde == "raa":
         koder = {6: "tom"}
@@ -214,7 +214,7 @@ def logg(d, notat, koder, *, bare_valg=False):
 def ferje(kilde, kontroll, proever, koder):
     if kilde == "raa":
         koder = {6: "tom", 5: "ulv", 2: "geit", 3: "kaal"}
-        n = les("sim", "D3_notat_kontroll" if kontroll else "D3_notat")
+        n = les("sim", "ferje_notat_kontroll" if kontroll else "ferje_notat")
         grupper = {}
         for navn, s, kode, bits, last in zip(n["forsok"], n["tid_s"], n["hendelse"], n["tilstand"], n["last"]):
             grupper.setdefault(navn, []).append((round(1000*s), int(kode), bits, last))
@@ -223,7 +223,7 @@ def ferje(kilde, kontroll, proever, koder):
         raise ValueError("Fyll inn filnavn og notater for hver prøve.")
     rader = []
     for fil, notat in proever:
-        d = hent(kilde, "D3_" + fil, fil, "p1_pressed", "p2_pressed", "p3_color_id")
+        d = hent(kilde, "ferje_" + fil, fil, "p1_pressed", "p2_pressed", "p3_color_id")
         hendelser, _ = logg(d, notat, koder, bare_valg=not kontroll)
         if len(hendelser) == 1:
             print("Bare valg ved kai. Ingen overfart.")

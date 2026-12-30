@@ -1,0 +1,39 @@
+---
+title: "Transportbånd"
+---
+
+[Til oppgaven](../transportband.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/transportband.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
+
+Klikk i koden og trykk **Shift + Enter**. Finn de to referansemerkene og den grå toppen i den øverste grafen. Når tror dere toppen passerer den andre sensoren? Grafen nederst viser to anslag.
+
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Bruk én fil per hastighet med begge sensorene i samme fil. Fyll inn `filer`, `avstand_mm`, `kalibrering` og `vindu` for forsøket. Hold målingene fra sensor 4 skjult til dere har gitt et anslag.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+
+::: {prosjekt="transportband"}
+Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+:::
+
+<details>
+<summary>Se funksjonene og endre dem selv</summary>
+
+<a href="../notatboker/transportband.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>. Den inneholder startkoden, eksempeldataene og funksjonene som brukes her. Velg **Kjør alle** og gå til «Forsøket».
+
+Åpne en Python-fil for å se koden direkte.
+
+- [papirbane.py](../kode/papirbane.py) · Transportbånd · Lag to anslag fra første sensor. Velg forsøk A eller B.
+- [opptak.py](../kode/opptak.py) · Felles inngang for opptak. Prosjekttabeller leses fortsatt av les.py.
+- [les.py](../kode/les.py) · Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted.
+
+</details>

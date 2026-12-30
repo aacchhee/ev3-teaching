@@ -3,7 +3,8 @@ from pathlib import Path
 
 import numpy as np
 
-MAPPE = Path(__file__).resolve().parent
+if __name__ == "opptak":
+    MAPPE = Path(__file__).resolve().parent
 
 
 def filsti(fil):

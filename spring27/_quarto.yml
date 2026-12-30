@@ -1,10 +1,13 @@
 project:
   type: website
+  pre-render: nett/notatboker.py
+  post-render: nett/omdiriger.py
   render:
     - "*.md"
     - "utstyr/*.md"
     - "nett/*.qmd"
   resources:
+    - "notatboker/*.ipynb"
     - "ark/*.pdf"
     - "kode/*.py"
     - "kode/requirements.txt"
@@ -30,28 +33,28 @@ website:
         file: valg.md
       - text: Python og målinger
         file: data.md
-      - section: A · Flervariabelanalyse
+      - section: Flervariabelanalyse
         contents:
-          - A1.md
-          - A2.md
-          - A3.md
-      - section: B · PDE-er og varmeledning
+          - fjellkartlegging.md
+          - lysfolger.md
+          - kjorelengde.md
+      - section: PDE-er og varmeledning
         contents:
-          - B1a.md
-          - B1b.md
-          - B2.md
-      - section: C · Transport og bølger
+          - merker_og_smuss.md
+          - robotens_fart.md
+          - bilderekonstruksjon.md
+      - section: Transport og bølger
         contents:
-          - C1.md
-          - C2.md
-      - section: D · Diskret matematikk
+          - transportband.md
+          - bolger.md
+      - section: Diskret matematikk
         contents:
-          - D1.md
-          - D3.md
+          - sorteringskarusell.md
+          - ferje.md
       - section: Utstyr
         contents:
           - utstyr/skanner.md
-          - utstyr/h25.md
+          - utstyr/dreiefot.md
           - utstyr/bil.md
           - utstyr/bolge.md
           - utstyr/ferje.md

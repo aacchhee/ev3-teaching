@@ -1,4 +1,4 @@
-"""Felles mal for B1a og B1b. Velg et sammenhengende måleintervall."""
+"""Felles mal for merker og fart. Velg et sammenhengende måleintervall."""
 import numpy as np
 
 

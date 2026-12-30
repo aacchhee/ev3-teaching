@@ -13,21 +13,21 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 
 | Prosjekt | Velg i opptaket | Suppler i forsøket |
 | --- | --- | --- |
-| A1 og B2 | Reflektert lys, vogn- og matevinkel, eventuell nullbryter | Kalibrer posisjonene. Finn stabile stopp, skanneretning og radskift før dere lager rutenettet. Bruk høydekalibrering i A1. |
-| A2 | Omgivelseslys, begge motorvinklene, eventuell nullbryter | Finn nullpunkter og utveksling. Les av mens hodet står stille. |
-| A3 | Ultralydavstand og begge hjulvinklene | Noter pådrag, kjøretid, stoppmåte og målebåndavstand for hver tur. |
-| B1a | Reflektert lys og begge hjulvinklene | Knytt lyset til kjørelengde og lag jevne avstandsintervaller. |
-| B1b | Ultralydavstand og begge hjulvinklene | Mål hjulomkrets. Undersøk manglende ekko og tidssteg før dere beregner fart. |
-| C1 | Reflektert lys fra begge sensorene i samme opptak, matevinkel | Mål avstand mellom sensorene og test om nok avlesninger treffer hvert merke. |
-| C2 | Motorvinkel | Bruk også video, opptaksfrekvens, lengdeskala og målt utveksling. |
-| D1 | Fargekode og motorvinkel | Noter startfelt, sperrede stopp og godkjent eller avvist valg. |
-| D3 | Begge trykksensorene, fargekode og eventuelt hjulvinklene | Noter last, side og beslutning. Tell én ankomst når riktig bryter går fra 0 til 1. Skill mellom tomt og ukjent. |
+| Fjellkartlegging og bilderekonstruksjon | Reflektert lys, vogn- og matevinkel, eventuell nullbryter | Kalibrer posisjonene. Finn stabile stopp, skanneretning og radskift før dere lager rutenettet. Bruk høydekalibrering i Fjellkartlegging. |
+| Lysfølger | Omgivelseslys, begge motorvinklene, eventuell nullbryter | Finn nullpunkter og utveksling. Les av mens hodet står stille. |
+| Kjørelengde | Ultralydavstand og begge hjulvinklene | Noter pådrag, kjøretid, stoppmåte og målebåndavstand for hver tur. |
+| Merker og smuss | Reflektert lys og begge hjulvinklene | Knytt lyset til kjørelengde og lag jevne avstandsintervaller. |
+| Robotens fart | Ultralydavstand og begge hjulvinklene | Mål hjulomkrets. Undersøk manglende ekko og tidssteg før dere beregner fart. |
+| Transportbånd | Reflektert lys fra begge sensorene i samme opptak, matevinkel | Mål avstand mellom sensorene og test om nok avlesninger treffer hvert merke. |
+| Bølgepuls og stående bølger | Motorvinkel | Bruk også video, opptaksfrekvens, lengdeskala og målt utveksling. |
+| Sorteringskarusell | Fargekode og motorvinkel | Noter startfelt, sperrede stopp og godkjent eller avvist valg. |
+| Ferje | Begge trykksensorene, fargekode og eventuelt hjulvinklene | Noter last, side og beslutning. Tell én ankomst når riktig bryter går fra 0 til 1. Skill mellom tomt og ukjent. |
 
 [Opptaksformatet](https://github.com/aacchhee/ev3-libs/blob/38ce01c76bef76bb4656650c05bfa3a154b5de54/CAPTURE.md) bruker komma mellom kolonnene. `elapsed_ms` angir slutten på en avlesningsrunde. Et valgt intervall er et ønske. Sensorene avleses etter tur. Endring i motorvinkel regnes fra første måling. Loggen lagrer avlesninger. Valg i et program, avviste trekk og forsøksbetingelser krever egne notater.
 
 ## Prøv uten utstyr
 
-[Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i [Fra EV3 til graf](ev3.qmd). Denne serien egner seg til feilsøking. Bruk B1b for en hel tur.
+[Simulert prøvetur](simulert-tur.csv) har et lengre tidssteg og én avstand på 2550 mm. Finn dem i [Fra EV3 til graf](ev3.qmd). Denne serien egner seg til feilsøking. Se [Robotens fart](../robotens_fart.md) for en hel tur.
 
 ## Bygg prosjektutgaven med CTM
 
@@ -45,4 +45,4 @@ quarto preview --profile ctm
 
 Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og kjør deretter `python vis_nett.py`. Åpne adressen i terminalen. Serveren deler bare den bygde mappa på egen maskin. Nettleseren trenger tilgang til nettet for å hente Python og kodevinduet. For den separate øvingssiden kan dere kjøre `quarto preview maalinger/ev3.qmd` fra samme mappe.
 
-Installer [pakkene til Python](../data.md) før lokal kontroll. Fra `spring27`, kjør `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.
+Installer [pakkene til Python](../data.md) før lokal kontroll. Fra `spring27`, kjør `python -m unittest discover -s tester`. For «Robotens fart» er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.

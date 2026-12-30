@@ -1,0 +1,40 @@
+---
+title: "Bilderekonstruksjon"
+---
+
+[Til oppgaven](../bilderekonstruksjon.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/bilderekonstruksjon.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
+
+Klikk i koden og trykk **Shift + Enter**. Finn de ni lyseblå rutene til venstre. Sammenlign dem med de samme rutene til høyre. Hvilke av nabopunktene kan ha påvirket det første anslaget?
+
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Legg de to filnavnene i `filer`, ett for hvert ark. Fyll inn `null` og `trinn` for B og C. Velg skanning med `forsok` og utsnitt med `venstre`.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+
+::: {prosjekt="bilderekonstruksjon"}
+Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+:::
+
+<details>
+<summary>Se funksjonene og endre dem selv</summary>
+
+<a href="../notatboker/bilderekonstruksjon.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>. Den inneholder startkoden, eksempeldataene og funksjonene som brukes her. Velg **Kjør alle** og gå til «Forsøket».
+
+Åpne en Python-fil for å se koden direkte.
+
+- [piksler.py](../kode/piksler.py) · Bilderekonstruksjon · Et utsnitt i hver av to skanninger. Rad før kolonne.
+- [stopp.py](../kode/stopp.py) · Velg én avlesning per stabilt stopp.
+- [opptak.py](../kode/opptak.py) · Felles inngang for opptak. Prosjekttabeller leses fortsatt av les.py.
+- [les.py](../kode/les.py) · Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted.
+
+</details>

@@ -1,6 +1,6 @@
 # Fra lovlige steg til to søketrær
 
-[D1](D1.md) · [D3](D3.md) · [Prosjektvalg](valg.md)
+[Sorteringskarusell](sorteringskarusell.md) · [Ferje](ferje.md) · [Prosjektvalg](valg.md)
 
 Ta fram tabellen med tilstander og handlinger. Bruk én node per tillatt tilstand og én pil per lovlig steg. Skriv en ordnet naboliste for hver node. Bruk samme rekkefølge i begge søk. **Gjør søkene for hånd.** Python skal ikke lete etter veien for dere.
 

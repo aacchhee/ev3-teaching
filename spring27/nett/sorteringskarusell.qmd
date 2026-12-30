@@ -1,0 +1,41 @@
+---
+title: "Sorteringskarusell"
+---
+
+[Til oppgaven](../sorteringskarusell.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/sorteringskarusell.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
+
+Klikk i koden og trykk **Shift + Enter**. Start med `uke = 10`. Sammenlign første og siste rad. Hvordan kan plassen være den samme når motoren har dreid så langt? Bytt ukenummer etter hvert som dere går videre.
+
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Legg filnavn og avleste plasser i `runder`. Fyll inn fargekodene i `farger` og antall motorgrader per plass med fortegn i `grader`.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+
+::: {prosjekt="sorteringskarusell"}
+Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+:::
+
+<details>
+<summary>Se funksjonene og endre dem selv</summary>
+
+<a href="../notatboker/sorteringskarusell.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>. Den inneholder startkoden, eksempeldataene og funksjonene som brukes her. Velg **Kjør alle** og gå til «Forsøket».
+
+Åpne en Python-fil for å se koden direkte.
+
+- [karusell.py](../kode/karusell.py) · Sorteringskarusell · Papirforsøk. Feilregelen skal aldri styre en motor.
+- [diskret.py](../kode/diskret.py) · Les observasjoner. Ingen styring av utstyr.
+- [stopp.py](../kode/stopp.py) · Velg én avlesning per stabilt stopp.
+- [opptak.py](../kode/opptak.py) · Felles inngang for opptak. Prosjekttabeller leses fortsatt av les.py.
+- [les.py](../kode/les.py) · Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted.
+
+</details>

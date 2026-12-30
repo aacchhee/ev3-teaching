@@ -10,7 +10,7 @@ def les(kilde, navn):
     if kilde not in ("sim", "egen"):
         raise ValueError("Velg sim eller egen")
     # I nettleseren ligger de opplastede filene i arbeidsmappen.
-    mappe = Path(__file__).parent if __name__ == "les" else Path.cwd()
+    mappe = Path(__file__).parent if __name__ == "les" else MAPPE
     fil = mappe / (kilde + "_" + navn + ".csv")
     if not fil.is_file():
         raise FileNotFoundError(f"Finner ikke {fil.name}. Sjekk kilde og mappe {mappe}.")

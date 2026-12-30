@@ -2,8 +2,8 @@
 
 Hvor langt går bilen når et hjul dreier én gang rundt? Svaret gir dere en målestokk dere kan bruke både langs en papirstripe og på vei bort fra en vegg.
 
-- I [A3](../A3.md) og [B1b](../B1b.md) sammenligner dere hjulene med en ultralydsensor.
-- I [B1a](../B1a.md) bruker dere hjulene til å plassere hver lysmåling langs stripa.
+- I [Kjørelengde](../kjorelengde.md) og [Robotens fart](../robotens_fart.md) sammenligner dere hjulene med en ultralydsensor.
+- I [Merker og smuss](../merker_og_smuss.md) bruker dere hjulene til å plassere hver lysmåling langs stripa.
 
 Bruk ett LEGO Education 45544 med EV3, to store motorer, batteri og tre ledninger. Bygg [kjørebasen, trinn 1–65](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) med klossen avslått. Se fra stålkula mot gaflene. Koble venstre hjul til B og høyre til C.
 
@@ -23,7 +23,7 @@ $$
 
 Hvis begge hjulene dreier en kvart omdreining og omkretsen er 160 mm, får vi 40 mm. Hva får dere med deres egne hjul? Hvis tellerne viser svært ulike endringer, sjekk om bilen svinger.
 
-## A3 og B1b · Bort fra veggen
+## Kjørelengde og fart · Bort fra veggen
 
 ~~~text
 bred vegg |    <))) ultralyd 4 [front | B og C | kule]   → fri ryggestrekning
@@ -36,7 +36,7 @@ Monter [ultralydmodulen foran](https://github.com/aacchhee/ev3-models/blob/main/
 
 **Prøv en kort tur.** Bilen rygger bort fra veggen. Hold banen tom og sett av plass til bremsingen. Ta opp avstand og begge motorvinkler fra før start til etter full stans. Øker avstanden mens begge hjulene ruller? Bruk samme underlag og stoppmåte på alle turene.
 
-## B1a · Langs papirstripa
+## Merker og smuss · Langs papirstripa
 
 ~~~text
        [ B     C ] → kjører langs ett spor

@@ -51,7 +51,7 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
     for felt, tall in (("v_row", y), ("v_col", x)):
         if felt in d and not np.all(d[felt][indeks] == tall):
             raise ValueError(f"Sjekk {felt} mot vinklene.")
-    if prosjekt == "A1":
+    if prosjekt == "fjellkartlegging":
         skjult = np.array([(i, j) in {(3, 7), (4, 8), (2, 9)} for i, j in zip(x, y)])
     else:
         skjult = np.isin(y, [4, 5, 6]) & np.isin(x, [1, 2, 3, 7, 8, 9])
@@ -82,7 +82,7 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
             plan["nett"] = [(a, b) for b in beta for a in alfa]
     rader = []
     for navn, retninger in plan.items():
-        d = hent(kilde, "A2_" + navn, filer["steg" if prove else navn],
+        d = hent(kilde, "lysfolger_" + navn, filer["steg" if prove else navn],
                  "C_deg", "B_deg", "p3_ambient_pct")
         referanse = null.get("steg" if prove else navn) if isinstance(null, dict) else null
         if np.shape(referanse) != (2,) or not np.isfinite(referanse).all():

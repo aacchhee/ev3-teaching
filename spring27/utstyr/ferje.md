@@ -1,6 +1,6 @@
 # Ferja mellom to kaier
 
-Hvordan vet dere at ferja har kommet fram? I [D3](../D3.md) trenger dere en observasjon som skiller en fullført tur fra et forsøk som stanset på veien. På [papirferja](../ark/D3.pdf) kan dere spille gjennom hele turen med brikker.
+Hvordan vet dere at ferja har kommet fram? I [ferjeoppgaven](../ferje.md) trenger dere en observasjon som skiller en fullført tur fra et forsøk som stanset på veien. På [papirferja](../ark/ferje.pdf) kan dere spille gjennom hele turen med brikker.
 
 ~~~text
 V (0) |   bak 2 [ lasteplass med øye 3 ] foran 1   | H (1)
@@ -31,7 +31,7 @@ Last og loss for hånd mens ferja står stille. Bonden følger alltid med. Sjekk
 
 | Når | Hva ser dere etter? |
 | --- | --- |
-| Før avgang | Sjekk kai, last og reglene i [D3](../D3.md) før dere bekrefter med midtknappen. |
+| Før avgang | Sjekk kai, last og reglene i [ferjeoppgaven](../ferje.md) før dere bekrefter med midtknappen. |
 | På vei ut | Bryteren ved avgangskaia slipper. |
 | Ved den andre kaia | Bare bryteren på målsiden skal bekrefte ankomst og stanse turen. |
 | Etter lossing | Sensoren viser fargekoden for tom bunn. |
@@ -40,7 +40,7 @@ Last og loss for hånd mens ferja står stille. Bonden følger alltid med. Sjekk
 
 Ta vare på [opptaket](../data.md). For hver hendelse trenger dere tidspunkt, begge bryterverdiene, last, koden rett før hendelsen og hva som skjedde.
 
-[Velg prosjekt](../valg.md) · [Tilbake til D3](../D3.md)
+[Velg prosjekt](../valg.md) · [Tilbake til ferjeoppgaven](../ferje.md)
 
 <details>
 <summary>Deler, fester og kilder</summary>

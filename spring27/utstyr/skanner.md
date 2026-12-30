@@ -1,19 +1,19 @@
 # Papir i bevegelse
 
-I [A1](../A1.md) og [B2](../B2.md) leser skanneren ett punkt om gangen. I [C1](../C1.md) sitter målehodet i ro mens arket passerer to sensorer. Se på skissen ovenfra. Hvordan må arket ligge for at begge sensorene skal lese det samme sporet?
+I [Fjellkartlegging](../fjellkartlegging.md) og [Bilderekonstruksjon](../bilderekonstruksjon.md) leser skanneren ett punkt om gangen. På [transportbåndet](../transportband.md) sitter målehodet i ro mens arket passerer to sensorer. Se på skissen ovenfra. Hvordan må arket ligge for at begge sensorene skal lese det samme sporet?
 
 ~~~text
 bryterside     ↑ forkant inn først           høyre kant
     |          valser C og papirføringer           |
     |          ↑ arkets bevegelse                  |
-    |          4   bare C1                         |
+    |          4   bare på transportbåndet         |
     |          ↑   mål mellom lysflekkene          |
-    |←62,4 mm→ 3   fast i C1, på vogn i A1 og B2   |
+    |←62,4 mm→ 3   fast ved båndet, ellers på vogn |
 ~~~
 
 ## Før arket går inn
 
-Bruk den ferdig monterte R4-skanneren. Skriv ut [kartet](../ark/A1.pdf), [bildet](../ark/B2.pdf) eller [mønsteret](../ark/C1.pdf) på matt A4, én side om gangen ved 100 %. Mål kontrollstreken. Den skal være 100 mm.
+Bruk den ferdig monterte papirskanneren. Skriv ut [kartet](../ark/fjellkartlegging.pdf), [bildet](../ark/bilderekonstruksjon.pdf) eller [mønsteret](../ark/transportband.pdf) på matt A4, én side om gangen ved 100 %. Mål kontrollstreken. Den skal være 100 mm.
 
 Legg arket rett under føringene over begge dekkene. Se at verken ledningen eller papirkanten løfter målehodet. Hold fingrene unna valsene. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
 
@@ -23,11 +23,11 @@ Legg arket rett under føringene over begge dekkene. Se at verken ledningen elle
 - Ett 45544 og ett ekstra hjul med felg 56908 og dekk 41897.
 - Fem ledninger, to på 25 cm, to på 35 cm og én på 50 cm.
 - Linjal og matt A4-papir.
-- I C1 trenger dere i tillegg en EV3-fargesensor.
+- Til transportbåndet trenger dere i tillegg en EV3-fargesensor.
 
 </details>
 
-## A1 og B2 · Finn riktig rute
+## Kart og bilde · Finn riktig rute
 
 Én feil ved starten kan flytte alle punktene i bildet. Kontroller derfor plasseringen før dere leser av hele arket.
 
@@ -42,12 +42,12 @@ Legg arket rett under føringene over begge dekkene. Se at verken ledningen elle
 ### Fra avlesning til plass på arket
 
 1. Sjekk vogn B, mating C, nullbryter 1, arkdetektor 2 og reflektert lys på 3. Treffer vogna samme merke når den går tilbake til null?
-2. Bruk en løs kopi av gråtrappa. Mål de fem feltene i samme høyde og sjekk at dere kan skille dem fra hverandre. Høydetallene gjelder bare A1.
+2. Bruk en løs kopi av gråtrappa. Mål de fem feltene i samme høyde og sjekk at dere kan skille dem fra hverandre. Høydetallene gjelder bare fjellkartet.
 3. Ta én stabil verdi ved hvert stopp. Sjekk tid, rad og kolonne mot motorvinklene og kontroller ytterfeltene.
 
 Hodet leser annenhver rad baklengs. Nummerer etter **sted** på arket. Venstre kolonne er alltid 0, også når hodet kommer dit sist. Har dere 11 ulike punkter i hver av de 11 radene? Gjenta skanningen hvis kantene er forskjøvet.
 
-## C1 · Følg samme merke to ganger
+## Transportbånd · Følg samme merke to ganger
 
 Koble fra B og lås vogna. Sensor 3 leser først, så sensor 4. Bruk arket med to svarte referansemerker med 30 mm mellom sentrene og et grått felt. Analysen leter etter akkurat disse to merkene.
 
@@ -68,6 +68,6 @@ Velg et tidsvindu med hvitt papir både før første merke og etter gråfeltet. 
 <details>
 <summary>Om skanneren og kildene</summary>
 
-R4 har egne føringer og sensorfester. Den bygger på [Javier O. Cordero Pérez, University of Puerto Rico at Arecibo](https://github.com/Cuperino/LEGO-EV3-Image-Scanner). Se [bilder av rammen, sidene, sensorene og kablene](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions) fra originalen (CC BY 4.0).
+Skanneren har egne føringer og sensorfester. Den bygger på [Javier O. Cordero Pérez, University of Puerto Rico at Arecibo](https://github.com/Cuperino/LEGO-EV3-Image-Scanner). Se [bilder av rammen, sidene, sensorene og kablene](https://github.com/Cuperino/LEGO-EV3-Image-Scanner/tree/master/Instructions) fra originalen (CC BY 4.0).
 
 </details>

@@ -1,0 +1,37 @@
+---
+title: "Bølgepuls og stående bølger"
+---
+
+[Til oppgaven](../bolger.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/bolger.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
+
+Klikk i koden og trykk **Shift + Enter**. Følg pulstoppen fra første til siste rad. Hvor mange bilder går det fra merke A til merke B? Bruk opptaksfrekvensen til å finne tiden.
+
+<details>
+<summary>Slik bruker dere egne videoobservasjoner</summary>
+
+Fyll inn `utreise`, `bilder_s`, `skala` og `lengde_m` fra videoen. Velg `kilde = "egen"`. Dere kan gjøre dette uten motorfil. La riggen stå frakoblet.
+
+Hvis dere har en motorlogg til filmen med stående bølger, åpne den med **Filer → Åpne filer**. Oppgi navnet i `motorfil`. Følg oppgaven for å samordne tidsrommene før dere sammenligner frekvensene med `vis_knuter = True`.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+
+::: {prosjekt="bolger"}
+Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+:::
+
+<details>
+<summary>Se funksjonene og endre dem selv</summary>
+
+<a href="../notatboker/bolger.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>. Den inneholder startkoden, eksempeldataene og funksjonene som brukes her. Velg **Kjør alle** og gå til «Forsøket».
+
+Åpne en Python-fil for å se koden direkte.
+
+- [bolgemaling.py](../kode/bolgemaling.py) · Bølgepuls og stående bølger · Bildetelling. Bestem farten før dere viser modellen.
+- [opptak.py](../kode/opptak.py) · Felles inngang for opptak. Prosjekttabeller leses fortsatt av les.py.
+- [les.py](../kode/les.py) · Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted.
+
+</details>

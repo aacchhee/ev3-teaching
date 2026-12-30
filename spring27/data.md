@@ -9,10 +9,10 @@ Hvordan vet dere at en kurve viser det dere målte? Begynn med én rad i en fil.
 Velg **Kjør** ved prosjektet på [oversikten](index.md). Alt dere trenger til det første forsøket ligger klart. Har dere allerede lastet ned prosjektet, kan dere følge [oppskriften for egen maskin](#python-på-egen-maskin).
 
 1. Klikk i koden og trykk **Shift + Enter**. Første gang kan det ta litt tid å hente Python.
-2. Se etter **SIMULERT OPPTAK** eller **SIMULERTE DATA** og et filnavn. I modul A, B og C får dere figurer. I modul D begynner dere med en tabell.
+2. Se etter **SIMULERT OPPTAK** eller **SIMULERTE DATA** og et filnavn. I diskret matematikk begynner dere med en tabell. I de andre prosjektene får dere figurer.
 3. Finn en verdi dere kan forklare for hverandre. Prøv så endringen i oppgaven og kjør på nytt. Hva forandret seg?
 
-I [B1b](nett/B1b.qmd) kan dere for eksempel lete etter den første avstanden i [målefila](kode/raadata/sim_B1b_1.csv). Avstanden til veggen er positiv fra første øyeblikk. Hvorfor står det likevel null i utskriften for hvor langt hjulene har rullet?
+I [Robotens fart](nett/robotens_fart.qmd) kan dere for eksempel lete etter den første avstanden i [målefila](kode/raadata/sim_robotens_fart_1.csv). Avstanden til veggen er positiv fra første øyeblikk. Hvorfor står det likevel null i utskriften for hvor langt hjulene har rullet?
 
 ### Velg datakilde
 
@@ -32,13 +32,23 @@ De ferdige tabellene har semikolon mellom feltene. Opptakene fra EV3 har komma. 
 
 Åpne **Filer → Åpne filer** i kodevinduet. Velg én eller flere CSV-filer. Når listen viser filene, kan Python lese dem.
 
-- Skriv filnavnet slik det står i listen, også hvis dere har valgt samme fil flere ganger. I B1b kan dere for eksempel skrive `tur1 = "tur 1.csv"`.
+- Skriv filnavnet slik det står i listen, også hvis dere har valgt samme fil flere ganger. I «Robotens fart» kan dere for eksempel skrive `tur1 = "tur 1.csv"`.
 - Fyll inn målene fra forsøksnotatene og velg `kilde = "egen"`. Oppgaven viser hvor dere skal skrive inn hvert mål.
 - Kjør på nytt. Sjekk at filnavn og forsøk stemmer med det dere vil undersøke.
 
 **Lagre før dere forlater siden.** Kopiene i nettleseren er midlertidige. Etter omstart av Python eller ny innlasting må dere velge filene igjen.
 
-I [C2](C2.md) er det observasjonene fra videoen som kommer først. Dere trenger bare en CSV-fil hvis dere også skal sammenligne med en motorlogg.
+I [bølgeoppgaven](bolger.md) er det observasjonene fra videoen som kommer først. Dere trenger bare en CSV-fil hvis dere også skal sammenligne med en motorlogg.
+
+## Vil dere endre en figur?
+
+Velg **Last ned Jupyter-notatbok** øverst på [en av Python-sidene](index.md). Notatboka inneholder både eksempeldataene, startprogrammet og funksjonene som tegner figurene.
+
+1. Åpne `.ipynb`-fila i JupyterLab eller i VS Code med Jupyter-utvidelsen. Velg en Python-kjerne med NumPy og Matplotlib og trykk **Kjør alle**.
+2. I **Forsøket** kan dere prøve de samme endringene som på nettsiden. Notatboka starter med `kilde = "sim"`. Installer måleleseren som beskrevet nedenfor hvis dere vil bruke opptak.
+3. Gå til **Prosjektfunksjoner** hvis dere vil endre selve tegningen. I [Fjellkartlegging](nett/fjellkartlegging.qmd) kan dere finne `tegn_kart` og bytte `"o-"` med `"o--"`. Kjør cellen med funksjonen og deretter forsøket. Nå har begge stiene stiplede linjer.
+
+Lagre notatboka under et eget navn for å ta vare på endringene.
 
 ## Python på egen maskin
 
@@ -79,15 +89,15 @@ Gå tilbake til `kode`. Hvis dere bare har NumPy og Matplotlib, kan dere arbeide
 
 ### Kjør og endre programmet
 
-Åpne prosjektfila, for eksempel `A1.py`. Behold de opprinnelige innstillingene første gang. Velg **Run Python File** eller skriv kommandoen i terminalen.
+Åpne prosjektfila, for eksempel `fjellkartlegging.py`. Behold de opprinnelige innstillingene første gang. Velg **Run Python File** eller skriv kommandoen i terminalen.
 
 ~~~sh
-python A1.py
+python fjellkartlegging.py
 ~~~
 
-Bytt ut `A1` med prosjektkoden deres. Hvis det kommer flere figurer, kan de ligge bak hverandre. Lagre dem med diskettknappen og lukk vinduene før neste kjøring.
+Bruk filnavnet som står i oppgaven deres. Hvis det kommer flere figurer, kan de ligge bak hverandre. Lagre dem med diskettknappen og lukk vinduene før neste kjøring.
 
-Endre verdien til høyre for likhetstegnet. Bruk punktum i desimaltall, for eksempel `0.25`. Lagre med **Ctrl+S** eller **⌘S** og kjør igjen. I terminalen kan dere hente forrige kommando med pil opp. Ta vare på en kopi for hver uke, for eksempel `A1_uke1.py`.
+Endre verdien til høyre for likhetstegnet. Bruk punktum i desimaltall, for eksempel `0.25`. Lagre med **Ctrl+S** eller **⌘S** og kjør igjen. I terminalen kan dere hente forrige kommando med pil opp. Ta vare på en kopi for hver uke, for eksempel `fjellkartlegging_uke1.py`.
 
 <details>
 <summary>Hvor skal CSV-fila ligge på maskinen?</summary>
@@ -134,9 +144,9 @@ I [Brick Studio](https://aacchhee.github.io/brickstudio/) velger dere **Registre
 | degrees | `B_deg`, `C_deg` | Finn endringen fra startverdien eller det avtalte nullpunktet. |
 | color / touch | `p3_color_id` / `p1_pressed` | Prøv fargene selv. En bryter gir 0 eller 1. |
 
-**Eksempel fra B1b.** Etter 600 ms viser sensoren 425 mm til veggen. De to hjultellerne viser 110° og 92°. De startet på 150° og 130°. Begge tellerne har altså gått ned, den ene med 40° og den andre med 38°.
+**Eksempel fra «Robotens fart».** Etter 600 ms viser sensoren 425 mm til veggen. De to hjultellerne viser 110° og 92°. De startet på 150° og 130°. Begge tellerne har altså gått ned, den ene med 40° og den andre med 38°.
 
-Med en hjulomkrets på 175 mm gir [hjulprøven](utstyr/bil.md) en forflytning på omtrent 19 mm etter 0,6 s. Hvilken verdi fra starten trenger dere for å finne forflytningen ut fra ultralyden? I A3 oppsummerer dere en hel tur i én rad.
+Med en hjulomkrets på 175 mm gir [hjulprøven](utstyr/bil.md) en forflytning på omtrent 19 mm etter 0,6 s. Hvilken verdi fra starten trenger dere for å finne forflytningen ut fra ultralyden? I «Kjørelengde» oppsummerer dere en hel tur i én rad.
 
 <details>
 <summary>Opptak med programvariabler og hendelser</summary>
@@ -149,13 +159,13 @@ Sjekk navn og betydning i stasjonsprogrammet før dere bruker disse eksemplene.
 
 | Prosjekt | Eksempler på felt og hendelser |
 | --- | --- |
-| A1, B2 | `v_row` og `v_col` er rad og fysisk kolonne 0–10. `v_ready` er 1 når vogna står klar. |
-| A3 | `v_power_pct` og `v_duration_s` er avtalt pådrag og planlagt tid. Behold målebånd og stoppmåte separat. |
-| B1a, B1b | Ingen nødvendige tilleggsfelt. Behold egne mål for hjul og startmerke. |
-| A2 | `v_ready` er 1 i ro. Kontroller retning mot vinkelplanen. |
-| C1, C2 | Ingen nødvendige tilleggsfelt. Et merke i et program kan ikke bekrefte tidspunktet i en video. |
-| D1 | `v_place` er plassen ved stopp. Kode 1 er stopp, 2 godkjent og 3 avvist. |
-| D3 | `v_b`, `v_u`, `v_g`, `v_k` er de fire bitene før hendelsen. For `v_cargo` betyr 0 tom, 1 ulv, 2 geit, 3 kål og 4 ukjent. Se [hendelsene i D3](D3.md). |
+| Fjellkartlegging, Bilderekonstruksjon | `v_row` og `v_col` er rad og fysisk kolonne 0–10. `v_ready` er 1 når vogna står klar. |
+| Kjørelengde | `v_power_pct` og `v_duration_s` er avtalt pådrag og planlagt tid. Behold målebånd og stoppmåte separat. |
+| Merker og smuss, Robotens fart | Ingen nødvendige tilleggsfelt. Behold egne mål for hjul og startmerke. |
+| Lysfølger | `v_ready` er 1 i ro. Kontroller retning mot vinkelplanen. |
+| Transportbånd, bølger | Ingen nødvendige tilleggsfelt. Et merke i et program kan ikke bekrefte tidspunktet i en video. |
+| Sorteringskarusell | `v_place` er plassen ved stopp. Kode 1 er stopp, 2 godkjent og 3 avvist. |
+| Ferje | `v_b`, `v_u`, `v_g`, `v_k` er de fire bitene før hendelsen. For `v_cargo` betyr 0 tom, 1 ulv, 2 geit, 3 kål og 4 ukjent. Se [hendelsene i Ferje](ferje.md). |
 
 Se også [Brick Studio om opptak](https://github.com/aacchhee/brickstudio/blob/main/classroom/README.md#record-measurements) og [beskrivelsen av CSV-formatet](https://github.com/aacchhee/ev3-libs/blob/main/CAPTURE.md). Sjekk på enheten at opptak, kanalvalg, tidsoppløsning og eksport virker.
 
@@ -169,7 +179,7 @@ Les siste linje i feilmeldingen først. Ta vare på originalen selv om dere må 
 | --- | --- |
 | `python` er ukjent | Prøv `python3` eller `py`. Dere kan også bruke nettleseren. |
 | Python finner ikke NumPy eller Matplotlib | Kjør `python -m pip install numpy matplotlib` med samme Python som dere bruker til programmet. |
-| Python finner ikke startprogrammet eller `les` | Åpne hele mappa `kode`. B1a og B1b trenger også `varme.py`. |
+| Python finner ikke startprogrammet eller `les` | Åpne hele mappa `kode`. «Merker og smuss» og «Robotens fart» trenger også `varme.py`. |
 | Måleleseren mangler i nettleseren | Installer pakkene lokalt eller velg `kilde = "sim"`. |
 | Manglende CSV eller `KeyError` | Sjekk filnavn, store og små bokstaver, skilletegn og kolonnenavn mot eksemplet. |
 | Figuren er uendret | Sjekk filnavnet i utskriften. Lagre programmet, lukk gamle figurer og kjør igjen. |

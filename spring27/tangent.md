@@ -1,6 +1,6 @@
 # Fra fire naboer til et anslag
 
-[Prosjektvalg](valg.md) · [A1](A1.md) · [A2](A2.md) · [A3](A3.md)
+[Prosjektvalg](valg.md) · [Fjellkartlegging](fjellkartlegging.md) · [Lysfølger](lysfolger.md) · [Kjørelengde](kjorelengde.md)
 
 Dette er en snarvei til «Gradient og stivalg» og «Tangentplan og målinger» i Felles. Bruk den selv om dere ikke har kommet til Taylors teorem.
 

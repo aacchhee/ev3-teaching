@@ -6,10 +6,17 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 
 rot = Path("_site").resolve()
-prosjekter = "A1 A2 A3 B1a B1b B2 C1 C2 D1 D3".split()
+prosjekter = {
+    "fjellkartlegging": 1, "lysfolger": 1, "kjorelengde": 1,
+    "merker_og_smuss": 4, "robotens_fart": 4, "bilderekonstruksjon": 4,
+    "transportband": 7, "bolger": 7, "sorteringskarusell": 10, "ferje": 10,
+}
 sider = {}
 for fil in [*rot.glob("*.html"), *rot.glob("utstyr/*.html"), *rot.glob("nett/*.html")]:
     side = BeautifulSoup(fil.read_text(encoding="utf-8"), "html.parser")
+    if side.select_one('meta[http-equiv="refresh"]'):
+        assert (fil.parent / side.a["href"]).is_file(), fil
+        continue
     sider[fil] = side
     assert side.select_one('link[rel~="icon"][href]'), fil
     assert side.select_one('footer a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), fil
@@ -28,8 +35,8 @@ for fil, side in sider.items():
 
 tabeller = sider[rot / "index.html"].select("main table a[href]")
 lenker = {(rot / a["href"]).resolve() for a in tabeller}
-uker = {"A": range(1, 4), "B": range(4, 7), "C": range(7, 10), "D": range(10, 15)}
-for navn in prosjekter:
+for navn, startuke in prosjekter.items():
+    uker = range(startuke, startuke + (5 if startuke == 10 else 3))
     oppgave = rot / f"{navn}.html"
     program = rot / "nett" / f"{navn}.html"
     assert {oppgave, program} <= lenker, navn
@@ -38,15 +45,23 @@ for navn in prosjekter:
     assert kapittel.select_one(f'a[href$="nett/{navn}.html"]'), oppgave
     overskrifter = [h.get_text(strip=True).split(" · ")[0] for h in kapittel.select("h2")
                     if h.get_text(strip=True).startswith("Uke ")]
-    assert overskrifter == [f"Uke {uke}" for uke in uker[navn[0]]], oppgave
+    assert overskrifter == [f"Uke {uke}" for uke in uker], oppgave
     assert kapittel.select_one('details:not([open]) a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), oppgave
     # Kontroller selve kodevinduet, ikke bare at hjelpekoden finnes på siden.
     markor = "globalThis.qpyodideCellDetails = "
     skript = next(s for s in sider[program].select("script") if markor in s.get_text())
     celler, _ = json.JSONDecoder().raw_decode(skript.get_text().split(markor, 1)[1])
-    start = Path("kode", f"{navn}.py").read_text(encoding="utf-8").strip()
-    assert any(c["code"].strip() == "ny_runde()\n" + start
-               and "csv" in c["options"].get("files", {}).get("extensions", [])
-               for c in celler), program
+    programmer = [navn]
+    if navn == "fjellkartlegging":
+        programmer.extend(["stivalg", "hoydeanslag"])
+    for eksempel in programmer:
+        start = Path("kode", f"{eksempel}.py").read_text(encoding="utf-8").strip()
+        assert "raise " not in start and "plt." not in start, eksempel
+        assert any(c["code"].strip() == "ny_runde()\n" + start
+                   and "csv" in c["options"].get("files", {}).get("extensions", [])
+                   for c in celler), program
+    assert sider[program].select_one(f'a[download][href$="/{navn}.ipynb"]'), program
+    bok = json.loads((rot / "notatboker" / f"{navn}.ipynb").read_text(encoding="utf-8"))
+    assert bok["nbformat"] == 4 and len(bok["cells"]) > len(programmer), program
 assert (rot / "coi-serviceworker.js").is_file()
 print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} interaktive prosjekter.")

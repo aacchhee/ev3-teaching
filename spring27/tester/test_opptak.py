@@ -13,23 +13,23 @@ from stopp import skann
 class Opptak(unittest.TestCase):
     def test_ukjent_tilstand(self):
         with redirect_stdout(StringIO()):
-            d = hent("raa", "A1_ark1", "")
+            d = hent("raa", "fjellkartlegging_ark1", "")
             d["v_col"] = (d["B_deg"] - 25) / 32
             d["v_row"] = (d["C_deg"] - 80) / -21
             d["v_ready"] = np.ones(len(d["B_deg"]))
             d["v_ready"][0] = np.nan
             with patch("stopp.hent", return_value=d):
-                a = skann("raa", "A1", "ark1", "", None, None, False)
+                a = skann("raa", "fjellkartlegging", "ark1", "", None, None, False)
                 self.assertEqual(np.isfinite(a).sum(), 118)
                 d["v_row"][-1] = np.nan
                 with self.assertRaisesRegex(ValueError, "v_row"):
-                    skann("raa", "A1", "ark1", "", None, None, False)
+                    skann("raa", "fjellkartlegging", "ark1", "", None, None, False)
                 d["v_ready"][-3:] = 0
                 with self.assertRaisesRegex(ValueError, "121"):
-                    skann("raa", "A1", "ark1", "", None, None, False)
+                    skann("raa", "fjellkartlegging", "ark1", "", None, None, False)
 
     def test_ingen_automatisk_reserve(self):
-        for navn in ("A1", "B2", "A3", "B1a", "A2", "C1", "C2", "D1", "D3"):
+        for navn in ("fjellkartlegging", "bilderekonstruksjon", "kjorelengde", "merker_og_smuss", "lysfolger", "transportband", "bolger", "sorteringskarusell", "ferje"):
             with self.subTest(navn=navn), self.assertRaises((FileNotFoundError, ValueError)):
                 start(navn, kilde="egen")
             start(navn, kilde="sim")
@@ -40,7 +40,7 @@ class Opptak(unittest.TestCase):
             fil.write_text("elapsed_ms,B_deg,C_deg,p4_range_mm\n" +
                            "".join(f"{t},{95-i*2},{72-i*2},{300+i}\n"
                                    for i, t in zip([0,0,0,1,2,2,2], [0, 48, 101, 148, 200, 251, 302])))
-            a, _ = start("B1b", kilde="egen", tur1=str(fil), omkrets_mm=180)
+            a, _ = start("robotens_fart", kilde="egen", tur1=str(fil), omkrets_mm=180)
             np.testing.assert_allclose(a["sh"], a["s"] - 300)
             np.testing.assert_allclose(a["midt"], np.arange(6)*0.05 + 0.025)
             self.assertNotAlmostEqual(a["s"][3], 301)

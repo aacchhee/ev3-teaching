@@ -1,6 +1,6 @@
 # Les en bølge fra et opptak
 
-I [C2](../C2.md) følger dere først en puls langs ei snor. Deretter skal dere finne punktene som nesten står stille i en stående bølge. Hvor må kameraet stå for at avstandene på skjermen skal stemme med avstandene langs snora?
+I [bølgeoppgaven](../bolger.md) følger dere først en puls langs ei snor. Deretter skal dere finne punktene som nesten står stille i en stående bølge. Hvor må kameraet stå for at avstandene på skjermen skal stemme med avstandene langs snora?
 
 ~~~text
                    A           B                  fast ende
@@ -43,7 +43,7 @@ Finn start og slutt for **samme tidsrom** i filmen og [vinkelloggen](../data.md)
 
 Tell hele veivrunder, sammenlign med motorvinkelen og sjekk om én veivrunde gir én svingning. Ta vare på bildetall, målestokk og egne observasjoner også når dere regner med motorvinkler.
 
-[Velg prosjekt](../valg.md) · [Tilbake til C2](../C2.md)
+[Velg prosjekt](../valg.md) · [Tilbake til bølgeoppgaven](../bolger.md)
 
 <details>
 <summary>Om modellen og kilden</summary>

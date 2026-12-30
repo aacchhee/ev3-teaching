@@ -1,12 +1,12 @@
 # Samme naboregel for to måleserier
 
-[B1a · Merker og smuss](B1a.md) · [B1b · Robotens fart](B1b.md) · [Felles kode](kode/varme.py)
+[Merker og smuss](merker_og_smuss.md) · [Robotens fart](robotens_fart.md) · [Felles kode](kode/varme.py)
 
 En enkelt måling ligger mye høyere enn begge naboene. Er det en detalj dere vil beholde, eller en forstyrrelse? Prøv først hva som skjer med én topp. Så kan dere undersøke hvor mye av signalet som forsvinner når dere gjentar regnestykket.
 
 ## Hvor langt er det til naboen?
 
-I B1a er den vannrette aksen sted i millimeter. I B1b er den kjøretid i sekunder. Naboregelen forutsetter at det er like langt, $h$, mellom hvert par av punkter på aksen.
+I «Merker og smuss» er den vannrette aksen sted i millimeter. I «Robotens fart» er den kjøretid i sekunder. Naboregelen forutsetter at det er like langt, $h$, mellom hvert par av punkter på aksen.
 
 Sjekk rekkefølgen og se etter hull. Funksjonen `jevnt` tegner en rett linje mellom to målinger og leser av verdier med fast mellomrom. Mellom 10 ved 0 s og 16 ved 0,3 s får vi for eksempel 14 ved 0,2 s. Hvilke av de tre tallene har sensoren faktisk målt?
 
@@ -32,7 +32,7 @@ Se på linjen med `ny[i]` i [funksjonen `glatt`](kode/varme.py). Hvor finner der
 
 I varmeligningen $u_\tau=\kappa u_{xx}$ bruker vi måleserien som startverdier. Her er $x$ aksen dere valgte over. Den kunstige diffusjonstiden $\tau$ teller hvor langt vi er kommet i glattingen. Dere kan la den gå videre lenge etter at bilen har stoppet.
 
-Et Euler-steg på $\Delta\tau$ gir naboregelen med $r=\kappa\Delta\tau/h^2$. Vi bruker enhetsløs diffusjonstid. Da må $\kappa$ ha enhet mm² i B1a og s² i B1b.
+Et Euler-steg på $\Delta\tau$ gir naboregelen med $r=\kappa\Delta\tau/h^2$. Vi bruker enhetsløs diffusjonstid. Da må $\kappa$ ha enhet mm² i «Merker og smuss» og s² i «Robotens fart».
 
 ### Når blir regnestykket ustabilt?
 

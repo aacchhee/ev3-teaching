@@ -12,43 +12,43 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 [Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 
-## A · Flervariabelanalyse {#a}
+## Flervariabelanalyse {#a}
 
 **Uke 1–3.** Hva skjer når to ting kan endre seg samtidig? Undersøk én endring om gangen, og bruk det dere finner til å forutsi virkningen av begge.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [A1 Fjellkartlegging](A1.md) | Hvilken sti til hytta har den slakeste brattbakken? | [Kjør A1](nett/A1.qmd) |
-| [A2 Lysfølger](A2.md) | Hvilken liten dreining gir mer lys? | [Kjør A2](nett/A2.qmd) |
-| [A3 Kjørelengde](A3.md) | Hvor langt rygger bilen neste gang? | [Kjør A3](nett/A3.qmd) |
+| [Fjellkartlegging](fjellkartlegging.md) | Hvilken sti til hytta har den slakeste brattbakken? | [Kjør](nett/fjellkartlegging.qmd) |
+| [Lysfølger](lysfolger.md) | Hvilken liten dreining gir mer lys? | [Kjør](nett/lysfolger.qmd) |
+| [Kjørelengde](kjorelengde.md) | Hvor langt rygger bilen neste gang? | [Kjør](nett/kjorelengde.qmd) |
 
-## B · Stasjonære PDE-er og varmeledning {#b}
+## Stasjonære PDE-er og varmeledning {#b}
 
 **Uke 4–6.** En sensor kan gi en ujevn kurve eller et bilde med hull. Hvor mye kan dere finne ut om et punkt ved å se på naboene?
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [B1a Merker og smuss](B1a.md) | Kan dere fjerne smuss og beholde merkene? | [Kjør B1a](nett/B1a.qmd) |
-| [B1b Robotens fart](B1b.md) | Når gir ultralyden og hjulene samme fart? | [Kjør B1b](nett/B1b.qmd) |
-| [B2 Bilderekonstruksjon](B2.md) | Hva skjulte de ni pikslene? | [Kjør B2](nett/B2.qmd) |
+| [Merker og smuss](merker_og_smuss.md) | Kan dere fjerne smuss og beholde merkene? | [Kjør](nett/merker_og_smuss.qmd) |
+| [Robotens fart](robotens_fart.md) | Når gir ultralyden og hjulene samme fart? | [Kjør](nett/robotens_fart.qmd) |
+| [Bilderekonstruksjon](bilderekonstruksjon.md) | Hva skjulte de ni pikslene? | [Kjør](nett/bilderekonstruksjon.qmd) |
 
-## C · Transport og bølger {#c}
+## Transport og bølger {#c}
 
 **Uke 7–9.** Følg et merke eller en puls fra ett sted til et annet. Bruk den første observasjonen til å si hva dere venter å se ved den neste.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [C1 Transportbånd](C1.md) | Når kommer toppen til neste sensor? | [Kjør C1](nett/C1.qmd) |
-| [C2 Bølgepuls og stående bølger](C2.md) | Gir en puls og en stående bølge samme bølgefart? | [Kjør C2](nett/C2.qmd) |
+| [Transportbånd](transportband.md) | Når kommer toppen til neste sensor? | [Kjør](nett/transportband.qmd) |
+| [Bølgepuls og stående bølger](bolger.md) | Gir en puls og en stående bølge samme bølgefart? | [Kjør](nett/bolger.qmd) |
 
-## D · Diskret matematikk {#d}
+## Diskret matematikk {#d}
 
 **Uke 10–14.** Hvilke trekk er lovlige? Lag en regel som også virker i vanskelige tilfeller. Tegn så et kart over mulighetene og bruk det til å finne en korteste vei.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [D1 Sorteringskarusell](D1.md) | Hva skjer med korteste vei når et stopp blir sperret? | [Kjør D1](nett/D1.qmd) |
-| [D3 Ferje](D3.md) | Hvor få turer trenger bonden for å få alle trygt over elva? | [Kjør D3](nett/D3.qmd) |
+| [Sorteringskarusell](sorteringskarusell.md) | Hva skjer med korteste vei når et stopp blir sperret? | [Kjør](nett/sorteringskarusell.qmd) |
+| [Ferje](ferje.md) | Hvor få turer trenger bonden for å få alle trygt over elva? | [Kjør](nett/ferje.qmd) |
 
 ## Første matematikkdag
 

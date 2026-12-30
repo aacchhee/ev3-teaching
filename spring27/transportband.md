@@ -1,0 +1,145 @@
+# Transportbånd
+
+**Sensor 3 har nettopp sett et grått felt på et ark som glir forbi. Når kommer feltet til sensor 4, og hvor lenge vil det være synlig der?**
+
+De to sensorene sitter langs samme spor. Arket har to svarte merker med kjent avstand og et grått felt lenger bak. Fra de svarte merkene kan dere finne farten. Den skal dere bruke til å forutsi hva den neste sensoren vil se.
+
+Dere skal prøve to måter å flytte signalet på. Den ene forskyver hele kurven i tid. Den andre regner ut hvordan mørkheten flytter seg et lite steg om gangen. Vil de gi toppen samme form?
+
+[Velg prosjekt](valg.md) · [Papirmater og skisse](utstyr/skanner.md) · [Mønster](ark/transportband.pdf) · [Startprogram](kode/transportband.py) · [Kjør og mål](data.md)
+
+![To faste lysmålere over samme spor på arket mellom føringene](bilder/mating.png)
+*Arket passerer først sensor 3 og deretter sensor 4. Avstanden mellom lysflekkene bestemmer hvor langt mønsteret må flytte seg.*
+
+## Finn det grå feltet i signalet
+
+[Kjør i nettleseren](nett/transportband.qmd) eller kjør `python transportband.py` lokalt med `kilde = "raa"` og `forsok = "A"`. Begge sensorene ligger i samme simulerte opptak. La `kontroll = False` stå så målingene fra sensor 4 forblir skjult.
+
+Begynn med den øverste grafen. Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for den loddrette streken ligger den lavere, grå toppen. Det er den dere skal følge videre. Nederst ser dere to beregninger av hvordan den vil se ut ved sensor 4.
+
+<details>
+<summary>Egne opptak · to sensorer med felles klokke</summary>
+
+Følg [skissen for papirmateren](utstyr/skanner.md). Koble fra B og lås vogna. Sjekk at begge sensorene leser samme spor i samme høyde. Mål avstanden mellom lysflekkene langs sporet og skriv den i `avstand_mm`.
+
+**Kalibrer sensorene hver for seg**
+
+Mål samme svarte og hvite felt med begge sensorene. I `kalibrering` skriver dere to par (svart, hvitt), først for 3 og så for 4.
+
+**Ta ett opptak per fart**
+
+Velg reflektert lys på 3 og 4 samtidig. Grader på C kan brukes til å sjekke matingen. Ingen hendelser trengs. Prøv 25 ms mellom avlesningene. Dere trenger minst tre faktiske målinger over hvert svart merke. Ved for få målinger, prøv lavere fart.
+
+Bruk to jevne hastigheter A og B. Behold begge sensorene i samme originalfil for hver fart. Sett `kilde = "egen"` og legg filnavnene i `filer`.
+
+**Velg tidsvindu uten å flytte tidsnull**
+
+For hver fart fyller dere inn `vindu` med tre tider i sekunder i denne rekkefølgen.
+
+1. Felles start på hvitt papir, etter at farten er jevn og før første merke.
+2. Siste tid på hvitt etter gråfeltet, før arkkanten passerer sensor 3.
+3. Tilsvarende sluttid for sensor 4.
+
+Arkkanten passerer sensorene til ulik tid. Behold samme klokke gjennom hele opptaket. Ved ujevn mating eller manglende sensor, bevar filene og fortsett med `kilde = "sim"`. Merk kilden.
+
+</details>
+
+## Uke 7 · Hvor fort beveger papiret seg?
+
+**Finn én fart for hvert opptak fra sensor 3.** Dere kjenner avstanden mellom to merker på arket. Det dere mangler, er tiden det tar før det neste merket passerer samme sensor.
+
+### Hvorfor blir svart en topp?
+
+Sensoren måler reflektert lys. Vi regner om avlesningen $R$ til mørkhet $u$ ved hjelp av målingene på hvitt papir $W$ og svart papir $S$.
+
+$$
+u=\frac{W-R}{W-S}.
+$$
+
+Prøv for hånd med $W=70$, $S=10$ og $R=25$. Hva får dere når avlesningen er akkurat lik referansen for hvitt? Og for svart? Kontroller én rad i [tabellen for sensor 3](kode/sim_transportband.csv) mot grafen.
+
+### Bruk de to svarte merkene som stoppeklokke
+
+Sentrene ligger 196 og 226 mm fra forkanten. Les av tidene $t_1$ og $t_2$ midt på hver sin svarte topp. Regn ut farten i mm/s.
+
+$$
+c=\frac{30}{t_2-t_1}.
+$$
+
+Programmet finner midten av hvert merke ved å ta gjennomsnittet av tidene der mørkheten er over 0,9. Sammenlign med tidene dere leste av. Hvis dere trenger en annen `merkegrense`, begrunn den og sjekk at dere fortsatt finner to grupper med minst tre målinger i hver.
+
+### Bytt fart, behold avstanden
+
+Kjør også med `forsok = "B"`. Hva endrer seg i avstanden **i tid** mellom toppene? Finn sensoravstanden $L$ i utskriften eller i kolonnen `avstand_mm`. Pass på at dere bruker riktig avstand til hvert regnestykke.
+
+**Ta vare på** kalibreringen, begge referansetidene og farten for hvert forsøk, sammen med $L$ i mm. Neste uke trenger dere forholdet mellom $L$ og $c$.
+
+## Uke 8 · To måter å forutsi den samme toppen på
+
+**Anslå når den grå toppen kommer, hvor mørk den blir og hvor lenge den varer.** Bruk begge hastighetene. La målingene fra sensor 4 ligge til dere har valgt hvilket anslag dere tror mest på.
+
+### Første metode · flytt hele profilen
+
+Fra «Karakteristikker» i PDE vet dere at $u_t+cu_x=0$ flytter en profil mot høyre når $c>0$. Med fart 20 mm/s og avstand 50 mm tar reisen 2,5 s. Et signal som kom ved 4 s, ventes da ved 6,5 s.
+
+Gjør et tilsvarende regnestykke for toppen **etter** de svarte merkene. For å anslå mørkheten ved sensor 4 ved tid $t$ leser dere av kurven fra sensor 3 ved $t-L/c$. Hvorfor trekker dere fra reisetiden her, mens dere la den til da dere fant tidspunktet for toppen?
+
+### Andre metode · flytt signalet fra nabo til nabo
+
+Bruk «Oppstrømsmetoden og to målere» i PDE. Del $L$ i $n$ intervaller med lengde $\Delta x=L/n$. Couranttallet $\nu=c\Delta t/\Delta x$ forteller hvor stor del av ett intervall mønsteret flytter seg på ett tidssteg.
+
+Start med hvitt papir mellom sensorene. Ved hvert tidssteg settes venstre endeverdi lik profilen fra sensor 3. For resten av punktene brukes verdiene fra forrige rad.
+
+$$
+u_i^{k+1}=(1-\nu)u_i^k+\nu u_{i-1}^k,
+\qquad 0<\nu\leq 1.
+$$
+
+Med $\nu=0{,}4$, verdi 0,2 i punktet og 0,7 hos venstre nabo blir neste verdi 0,4. Regn ett steg med deres eget $\nu$.
+
+Finn linjen med `ny[1:]`. Her er `u[1:]` alle punktene unntatt det første, og `u[:-1]` de tilhørende venstre naboene. Hvilken vekt får hver av dem?
+
+### Hvordan måler dere formen?
+
+Velg én felles `breddegrense`, for eksempel `breddegrense = 0.35`. Den vannrette prikkede linjen viser grensen. Bruk bare gråfeltet. Fra første tid over grensen ved 0,7 s til siste tid over grensen ved 1,1 s blir bredden 0,4 s. Hvor presist kan dere lese av disse tidene?
+
+Lag en tabell med én rad per fart og metode. Sjekk avlesningene mot utskriften.
+
+| Størrelse | Hva dere leser av |
+| --- | --- |
+| Tid ved toppen (s) | Tidspunktet for størst mørkhet i gråfeltet |
+| Høyde | Mørkheten ved toppen, uten enhet |
+| Bredde (s) | Siste tid over grensen minus første tid over grensen |
+
+La radene for sensor 4 stå tomme. Halver så `dt` fra 0.0125 til 0.00625. Sensorenes måletider og $\Delta x$ ligger fast. Sjekk $\nu$ for hver fart og lagre tabellen for begge tidsstegene.
+
+**Før kontrollen** velger dere hvilket tidssteg dere tror vil gi minst feil i høyden ved toppen. Begrunn valget med det dere ser i de to beregningene.
+
+## Uke 9 · Hva så den andre sensoren?
+
+**Finn ut hvilken metode som traff best på tid, og hvilken som traff best på form.** En kurve kan ha toppen på riktig sted selv om den er blitt for lav eller bred.
+
+### Fyll inn de tomme radene
+
+Sett `kontroll = True` for å vise [sensor 4](kode/sim_transportband_kontroll.csv). Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8.
+
+Regn ut målt minus beregnet for hver størrelse. Oppgi avvik i tid og bredde i sekunder. Mørkheten er uten enhet. Hvilke avvik endrer seg mest når farten endres?
+
+### Kom utjevningen fra regningen eller fra arket?
+
+Legg de to beregningene med ulikt tidssteg fra **samme opptak** ved siden av hverandre. Papiret har beveget seg på nøyaktig samme måte i begge. Hvilke forskjeller kan dere derfor knytte til beregningen? Hva må dere fortsatt vite om papirfarten for å forklare avviket fra målingen?
+
+**Vil dere prøve et finere gitter?** Doble $n$ og velg nytt tidssteg med samme $\nu$. Hva skjer med bredden?
+
+## Vis fram reisen mellom sensorene
+
+Vis kilden og kalibreringen. Bruk profilen med begge anslagene, kontrollmålingen og avvikene ved de to hastighetene til å forklare hvilken metode dere ville valgt.
+
+**Til hver enkelt** · Hvorfor bruker dere venstre nabo? Hva kan to referansemerker fortelle om farten mellom dem?
+
+<details>
+<summary>Om modellen og bildekilder</summary>
+
+Bygger på [Javier O. Cordero Pérez og University of Puerto Rico at Arecibo](https://javiercordero.info/software/ev3-image-scanner/). Tilpasset og tegnet av Andrey Chesnokov, Brick Studio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [LDraw-deler og lisenser](https://github.com/aacchhee/ev3-models/blob/main/ldraw/AUTHORS.md).
+
+</details>

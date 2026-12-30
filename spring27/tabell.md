@@ -1,6 +1,6 @@
 # Fra regelen til en tabell
 
-[D1 · Sorteringskarusell](D1.md) · [D3 · Ferje](D3.md)
+[Sorteringskarusell](sorteringskarusell.md) · [Ferje](ferje.md)
 
 ## Uke 11 · Finn raden der regelen svikter
 
