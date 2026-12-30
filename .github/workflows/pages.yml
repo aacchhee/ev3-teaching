@@ -1,0 +1,73 @@
+name: IMAG2024 · GitHub Pages
+
+on:
+  push:
+    branches: [spring27-dev]
+    paths:
+      - spring27/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spring27
+    env:
+      MPLBACKEND: Agg
+      PYTHONPATH: ${{ github.workspace }}/spring27/_extensions/ctm-libs/python
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Erasmus-CTM/ctm-libs
+          ref: 2330f5c63bcf9867701567a44ee05a9f33e2e702
+          path: deps/ctm-libs
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Erasmus-CTM/pyodide-interaktiv
+          ref: 7f028b1fa3c3a62332b2d957526ce2f6e6436640
+          path: deps/pyodide
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Installer Quarto, Python-pakker og CTM
+        run: |
+          python -m pip install quarto-cli==1.11.10 numpy==2.3.5 matplotlib==3.10.8 beautifulsoup4==4.15.0
+          mkdir -p _extensions
+          cp -R ../deps/ctm-libs/_extensions/ctm-libs ../deps/pyodide/_extensions/pyodide-interaktiv _extensions/
+      - name: Test programmene
+        run: python -m unittest discover -s tester
+      - name: Bygg og kontroller nettstedet
+        run: |
+          quarto render --profile ctm
+          python tester/sjekk_nett.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: spring27/_site
+
+  deploy:
+    if: github.ref == 'refs/heads/spring27-dev'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
