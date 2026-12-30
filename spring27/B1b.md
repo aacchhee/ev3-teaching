@@ -6,7 +6,7 @@
 
 **Fra to opptak til én sammenligning.** Sjekk ekkoet i ro ved to avstander med 100 mm forskjell. Mål hjulomkretsen som i [hjulprøven](utstyr/bil.md). I Brick Studio velger dere avstand på 4 (mm) og grader på B og C. Prøv 50 ms. La det være tid til ro før start, hele bremsingen og ro etterpå. Lagre én CSV for hver tur. Ingen programvariabler eller hendelser trengs.
 
-**Valgfri sjekk.** I et foreslått oppsett betyr `v_fase` lik 0 venting, 1–3 ulike fartsnivåer, 4 bremsing og 9 avbrutt tur. Hendelse 4 markerer bremsekommandoen. Sjekk betydningen mot programmet på stasjonen. Velg et utsnitt rundt bremsingen og finn siste endring i hjulvinklene. Hvor lenge rullet bilen etter kommandoen?
+**Valgfri sjekk.** I et foreslått oppsett betyr `v_fase` lik 0 venting, 1–3 ulike fartsnivåer, 4 bremsing og 9 avbrutt tur. Hendelse 4 markerer bremsekommandoen. Sjekk betydningen mot programmet på stasjonen. Med fasefelt skal dere se hele rekken fra 0 til 4 i rekkefølge. Kontroller minst tre avlesninger i ro ved hver ende og ett helt sekund i ro etter bremsingen. Ved avbrudd må dere ta en ny tur selv om fila kan åpnes. Velg et utsnitt rundt bremsingen og finn siste endring i hjulvinklene. Hvor lenge rullet bilen etter kommandoen?
 
 Sett `tur1` og `tur2` til filnavnene, `omkrets_mm` til eget mål og `kilde = "egen"`. Sjekk endring i grader fra første rad på hvert hjul. Bruk −1 for en teller som avtar ved rygging og +1 for en som øker. Viser første rad 150° og 130° og neste 110° og 92°, bruker vi 40° og 38°. Med 175 mm omkrets får vi $175(40+38)/720$ mm. Sjekk ett slikt intervall i deres egen fil.
 

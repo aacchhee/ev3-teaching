@@ -34,7 +34,7 @@ Bruk **Run Python File** i VS Code eller terminalen. La originalene ligge urørt
 - `"egen"` bruker opptakene dere angir. Lokalt regnes filnavn fra mappa `kode`, også hvis terminalen står et annet sted. Prøv for eksempel `tur1 = r"mine målinger/tur 1.csv"` eller hele stien som `tur1 = r"C:\Forsøk\tur 1.csv"`. På Mac kan dere bruke `r"/Users/ola/Downloads/tur 1.csv"`. I nettleseren bruker dere bare filnavnet.
 - `"sim"` leser ferdige tabeller med semikolon. Disse er en reserve hvis en måling mangler. Skriv hva dere fortsatt vil måle. Ikke bland egne og simulerte resultater.
 
-Mangler Git? Last ned [måleleseren som ZIP](https://github.com/Erasmus-CTM/ctm-libs/archive/8a3248888db91391d6a67f3fbe9c34b79871030f.zip), pakk ut og åpne en terminal i mappa med `pyproject.toml`. Bruk samme Python som i VS Code og kjør `python -m pip install . matplotlib`. Gå tilbake til `kode` før dere starter.
+Mangler Git? Last ned [måleleseren som ZIP](https://github.com/Erasmus-CTM/ctm-libs/archive/2330f5c63bcf9867701567a44ee05a9f33e2e702.zip), pakk ut og åpne en terminal i mappa med `pyproject.toml`. Bruk samme Python som i VS Code og kjør `python -m pip install . matplotlib`. Gå tilbake til `kode` før dere starter.
 
 ## Fra EV3 til graf eller tabell
 

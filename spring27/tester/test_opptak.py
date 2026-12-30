@@ -39,11 +39,11 @@ class Opptak(unittest.TestCase):
             fil = Path(mappe) / "tur.csv"
             fil.write_text("elapsed_ms,B_deg,C_deg,p4_range_mm\n" +
                            "".join(f"{t},{95-i*2},{72-i*2},{300+i}\n"
-                                   for i, t in enumerate([0, 48, 101, 148, 200, 251, 302])))
+                                   for i, t in zip([0,0,0,1,2,2,2], [0, 48, 101, 148, 200, 251, 302])))
             a, _ = start("B1b", kilde="egen", tur1=str(fil), omkrets_mm=180)
             np.testing.assert_allclose(a["sh"], a["s"] - 300)
             np.testing.assert_allclose(a["midt"], np.arange(6)*0.05 + 0.025)
-            self.assertNotAlmostEqual(a["s"][1], 301)
+            self.assertNotAlmostEqual(a["s"][3], 301)
 
     def test_sensorfil(self):
         with TemporaryDirectory() as mappe:

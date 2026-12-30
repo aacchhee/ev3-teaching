@@ -1,7 +1,7 @@
 """B1b · Sammenlign endringene mellom de samme tidspunktene."""
 from les import les, np, plt, vis
 from varme import jevnt, glatt, sammenlign
-from opptak import bil, hent
+from opptak import bil, hent, filsti
 
 kilde = "raa"   # "raa" = simulert opptak, "sim" = ferdig tabell, "egen" = egne filer
 tur1 = ""       # f.eks. r"mine turer/første.csv"
@@ -23,20 +23,37 @@ if kilde == "sim":
     b, c = -d["B_grad"], -d["C_grad"]
 else:
     fil = tur2 if kontroll else tur1
-    if kontroll and kilde == "egen" and tur1 == tur2:
+    if kontroll and kilde == "egen" and tur1 and filsti(tur1).samefile(filsti(tur2)):
         raise ValueError("Bruk en annen tur til kontrollen.")
     opptak = hent(kilde, f"B1b_{nr}", fil, "p4_range_mm", "B_deg", "C_deg")
-    if "v_fase" in opptak and np.any(opptak["v_fase"] == 9):
-        raise ValueError("Avbrutt tur. Behold fila og bruk et komplett opptak.")
-    for ms, kode, tilstand in opptak["merker"]:
-        if kode == 4:
-            print("Bremsekommando (s)", ms / 1000, "Sjekk når hjulene faktisk stopper.")
+    if "v_fase" in opptak:
+        fase = opptak["v_fase"]
+        kjent = fase[np.isfinite(fase)]
+        if (not len(kjent) or not np.array_equal(np.unique(kjent), [0, 1, 2, 3, 4])
+                or np.any(np.diff(kjent) < 0) or fase[-1] != 4):
+            raise ValueError("Avbrutt tur eller ufullstendig faserekke. Behold originalen.")
+    tid = opptak["elapsed_ms"]
+    bremser = [(ms, felt) for ms, kode, felt in opptak["merker"] if kode == 4]
+    if bremser:
+        ms, felt = bremser[0]
+        if len(bremser) != 1 or not tid[0] < ms < tid[-1] or felt.get("v_fase", 4) != 4:
+            raise ValueError("Sjekk bremsemerket og slutten av opptaket.")
+        if "v_fase" in opptak and (np.any(fase[tid < ms] == 4) or np.any(fase[tid > ms] != 4)):
+            raise ValueError("Fase og bremsemerke stemmer ikke overens.")
+        print("Bremsekommando (s)", ms / 1000, "Sjekk når hjulene faktisk stopper.")
+    for port in ("B_deg", "C_deg"):
+        vinkel = opptak[port]
+        if len(tid) < 7 or np.ptp(vinkel[:3]) > 1 or np.ptp(vinkel[-3:]) > 1:
+            raise ValueError("Ta med ro før start og etter bremsing på begge hjul.")
     if kilde == "raa":
         d = bil(opptak, 176, del_s=del_s)
     else:
         d = bil(opptak, omkrets_mm, fortegn, periode_ms, del_s)
     b, c = d["B_grad"], d["C_grad"]
+    if bremser and not d["tid_s"][0] < ms / 1000 < d["tid_s"][-1]:
+        raise ValueError("Ta med bremsekommandoen i utsnittet.")
 
+print("Omkrets (mm), h (s), r og antall steg", np.ravel(d["omkrets_mm"])[0], h, r, steg)
 # Begge vinkler er nå positive bort fra veggen.
 hjul = d["omkrets_mm"] * (b + c) / 720
 print("Første punkt (s, mm, mm fra hjul)", d["tid_s"][0], d["avstand_mm"][0], hjul[0])

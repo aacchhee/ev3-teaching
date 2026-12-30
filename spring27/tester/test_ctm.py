@@ -15,10 +15,10 @@ class Utvidet(unittest.TestCase):
             tekst = ["elapsed_ms,event,event_seq,p4_range_mm,B_deg,C_deg,v_fase"]
             for i, rad in enumerate(linjer[1:]):
                 tid, verdier = rad.split(",", 1)
-                fase = "" if i == 0 else "0"
+                fase = "" if i == 0 else str(sum(int(tid) >= grense for grense in (300, 1200, 2100, 3000)))
                 tekst.append(f"{tid},0,0,{verdier},{fase}")
-                if i == 1:
-                    tekst += [f"{tid},7,1,,,,0", f"{tid},4,2,,,,4"]
+                if tid == "3000":
+                    tekst += [f"{tid},7,1,,,,4", f"{tid},4,2,,,,4"]
             with TemporaryDirectory() as mappe:
                 fil = Path(mappe) / "ny tur.csv"
                 fil.write_text("\n".join(tekst))
@@ -28,11 +28,15 @@ class Utvidet(unittest.TestCase):
                 self.assertEqual([m[1] for m in d["merker"]], [7, 4])
                 a, logg = start("B1b", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
                              **{f"tur{nr}": str(fil)})
-                self.assertIn("Bremsekommando (s) 0.05", logg)
+                self.assertIn("Bremsekommando (s) 3.0", logg)
                 b, _ = start("B1b", kontroll=nr == 2)
                 for navn in ("t", "sh", "v", "vh", "feil"):
                     np.testing.assert_equal(a[navn], b[navn])
 
+                for slutt in (18, 50, 62):
+                    fil.write_text("\n".join(tekst[:slutt]))
+                    with self.assertRaises(ValueError):
+                        start("B1b", kilde="egen", omkrets_mm=176, tur1=str(fil))
                 tekst[-1] = tekst[-1][:-1] + "9"
                 fil.write_text("\n".join(tekst))
                 with self.assertRaisesRegex(ValueError, "Avbrutt tur"):
