@@ -28,11 +28,18 @@ for fil, side in sider.items():
 
 tabeller = sider[rot / "index.html"].select("main table a[href]")
 lenker = {(rot / a["href"]).resolve() for a in tabeller}
+uker = {"A": range(1, 4), "B": range(4, 7), "C": range(7, 10), "D": range(10, 15)}
 for navn in prosjekter:
     oppgave = rot / f"{navn}.html"
     program = rot / "nett" / f"{navn}.html"
     assert {oppgave, program} <= lenker, navn
-    assert sider[oppgave].select_one("main img[alt]"), oppgave
+    kapittel = sider[oppgave].find("main")
+    assert kapittel.select_one("img[alt]"), oppgave
+    assert kapittel.select_one(f'a[href$="nett/{navn}.html"]'), oppgave
+    overskrifter = [h.get_text(strip=True).split(" · ")[0] for h in kapittel.select("h2")
+                    if h.get_text(strip=True).startswith("Uke ")]
+    assert overskrifter == [f"Uke {uke}" for uke in uker[navn[0]]], oppgave
+    assert kapittel.select_one('details:not([open]) a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), oppgave
     # Kontroller selve kodevinduet, ikke bare at hjelpekoden finnes på siden.
     markor = "globalThis.qpyodideCellDetails = "
     skript = next(s for s in sider[program].select("script") if markor in s.get_text())

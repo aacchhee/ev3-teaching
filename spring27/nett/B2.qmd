@@ -2,11 +2,24 @@
 title: "B2 · Bilderekonstruksjon"
 ---
 
-[Oppgaven](../B2.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../B2.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Finn de ni lyseblå rutene til venstre. Sammenlign dem med de samme rutene til høyre. Hvilke av nabopunktene kan ha påvirket det første anslaget?
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Legg de to filnavnene i `filer`, ett for hvert ark. Fyll inn `null` og `trinn` for B og C. Velg skanning med `forsok` og utsnitt med `venstre`.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="B2"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

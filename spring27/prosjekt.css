@@ -74,3 +74,55 @@ main section:is(#a, #b, #c, #d) th:last-child {
     margin-top: .25rem;
   }
 }
+
+/* Kapitlene skal kunne leses uke for uke, også på små skjermer. */
+main.content > section.level2 > h2 {
+  margin-top: 2.5rem;
+  scroll-margin-top: 4rem;
+}
+main.content h3 {
+  font-size: 1.23rem;
+  line-height: 1.35;
+  margin: 1.65rem 0 .65rem;
+}
+main.content :is(h2, h3) {
+  text-wrap: balance;
+}
+main.content :is(p, li) {
+  line-height: 1.6;
+}
+main.content :is(ol, ul) > li + li {
+  margin-top: .45rem;
+}
+main.content p:has(> img[src*="bilder/"]) > em {
+  display: block;
+  margin: .55rem auto 0;
+  color: #485664;
+  font-size: .93rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Valgfrie målinger og kilder ligger i egne avsnitt. */
+main.content details:has(> summary):not([class]) {
+  margin: 1.25rem 0;
+  padding: 0 1rem;
+  border-left: .2rem solid #7c9ab6;
+  background-color: #f4f7fa;
+}
+main.content details:not([class]) > summary {
+  color: #164f80;
+  cursor: pointer;
+  font-weight: 600;
+  padding: .8rem 0;
+}
+main.content details:not([class]) > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+main.content details:not([class])[open] {
+  padding-bottom: .25rem;
+}
+main.content details:not([class]) > :is(p, ul, ol) {
+  margin-bottom: .85rem;
+}

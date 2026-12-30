@@ -2,39 +2,41 @@
 
 [Start her](index.md) · [Slik kjører dere første program](data.md)
 
-Velg én rad i den aktuelle modulen. Åpne prosjektnavnet, finn første uke og prøv startprogrammet. Alle ti kan startes med bare en datamaskin. Utskrifter er A4 i faktisk størrelse. Mål streken på 100 mm før bruk.
+Hva vil dere sitte igjen med etter ukene i modulen? Velg et prosjekt ut fra det dere har lyst til å lage eller undersøke. Klikk på prosjektnavnet og prøv første uke med simulerte data. Alt dere trenger for å begynne, er en datamaskin.
+
+Når dere skal måle selv, finner dere oppsett og utskrifter i siste kolonne. Skriv ut på A4 i faktisk størrelse. Mål kontrollstreken før dere begynner. Den skal være 100 mm.
 
 ## A · Flervariabelanalyse · uke 1–3
 
-| Prosjekt | Dere skal finne ut | Utstyr når dere måler |
+| Prosjekt | Dette lager dere | Utstyr når dere måler |
 | --- | --- | --- |
-| [A1 Fjellkartlegging](A1.md) | Hvilken sti har minst bratt motbakke? | Delt skanner, [kart](ark/A1.pdf) |
-| [A2 Lysfølger](A2.md) | Hvilken liten dreining gir mer lys? | H25 med vippeledd, lampe |
-| [A3 Kjørelengde](A3.md) | Hvor langt rygger bilen neste gang? | Kjørebase, ultralyd, vegg og målebånd |
+| [A1 Fjellkartlegging](A1.md) | Et høydekart og en anbefaling til turfølget | [Delt skanner](utstyr/skanner.md), [kart](ark/A1.pdf) |
+| [A2 Lysfølger](A2.md) | Et kart over lysstyrken og et forslag til neste dreining | [H25 med vippeledd, lampe](utstyr/h25.md) |
+| [A3 Kjørelengde](A3.md) | Et anslag for en ny tur med bilen | [Kjørebase, ultralyd, vegg og målebånd](utstyr/bil.md) |
 
-Felles har fire kapitler. Prosjektukene følger undersøkelsen. Bruk «Funksjoner av flere variabler» og «Derivasjon i flere variabler» først. [Eksemplet om tangentplanet](tangent.md) gjør at dere kan prøve anslaget før «Taylors teorem». «Kritiske punkter og optimering» kan hjelpe dere å tolke en flat topp.
+Begynn med «Funksjoner av flere variabler» og «Derivasjon i flere variabler» i Felles. Prøv [eksemplet om tangentplanet](tangent.md) før dere leser «Taylors teorem». Får dere en flat topp? Se «Kritiske punkter og optimering».
 
 ## B · Stasjonære PDE-er og varmeledning · uke 4–6
 
-| Prosjekt | Dere skal finne ut | Utstyr når dere måler |
+| Prosjekt | Dette lager dere | Utstyr når dere måler |
 | --- | --- | --- |
-| [B1a Merker og smuss](B1a.md) | Kan vi fjerne smuss og beholde merkene? | Bil med fargesensor ned, [striper](ark/B1a.pdf) |
-| [B1b Robotens fart](B1b.md) | Når er farten mest pålitelig? | Bil med ultralyd foran og fri bane |
-| [B2 Bilderekonstruksjon](B2.md) | Hva skjulte de ni pikslene? | Delt skanner, [bilde](ark/B2.pdf) |
+| [B1a Merker og smuss](B1a.md) | En regel som skiller merkene fra smuss | [Bil med fargesensor ned](utstyr/bil.md), [striper](ark/B1a.pdf) |
+| [B1b Robotens fart](B1b.md) | To fartskurver for samme tur | [Bil med ultralyd foran og fri bane](utstyr/bil.md) |
+| [B2 Bilderekonstruksjon](B2.md) | Et bilde der dere har fylt inn to hull | [Delt skanner](utstyr/skanner.md), [bilde](ark/B2.pdf) |
 
 ## C · Transport og bølger · uke 7–9
 
-| Prosjekt | Dere skal finne ut | Utstyr når dere måler |
+| Prosjekt | Dette lager dere | Utstyr når dere måler |
 | --- | --- | --- |
-| [C1 Transportbånd](C1.md) | Når kommer toppen til neste sensor? | Papirmater, to fargesensorer, [mønster](ark/C1.pdf) |
-| [C2 Bølgepuls og stående bølger](C2.md) | Gir to metoder samme bølgefart? | Opptak eller tabell med bildenummer og vinkler |
+| [C1 Transportbånd](C1.md) | En forutsigelse av hva sensor 4 vil se | [Papirmater, to fargesensorer](utstyr/skanner.md), [mønster](ark/C1.pdf) |
+| [C2 Bølgepuls og stående bølger](C2.md) | To anslag på bølgefarten i samme snor | [Opptak eller tabell med bildenummer og vinkler](utstyr/bolge.md) |
 
 ## D · Diskret matematikk · uke 10–14
 
-| Prosjekt | Dere skal finne ut | Utstyr når dere måler |
+| Prosjekt | Dette lager dere | Utstyr når dere måler |
 | --- | --- | --- |
-| [D1 Sorteringskarusell](D1.md) | Hva skjer når et stopp blir sperret? | H25, fargebrikker, [skive](ark/D1.pdf) |
-| [D3 Ferje](D3.md) | Hvor få turer trenger bonden? | Ferje, to kaier, [brikker](ark/D3.pdf) |
+| [D1 Sorteringskarusell](D1.md) | En sorteringsregel og en rute for karusellen | [H25, fargebrikker](utstyr/h25.md), [skive](ark/D1.pdf) |
+| [D3 Ferje](D3.md) | En plan for å få alle over elva | [Ferje, to kaier](utstyr/ferje.md), [brikker](ark/D3.pdf) |
 
 Start hver uke i «Felles start» og gå rett til samme ukes oppdrag på deres maskin.
 

@@ -1,32 +1,110 @@
 # B1a · Merker og smuss
 
-**Hvor mye smuss klarer dere å fjerne uten å miste et ekte merke?** Bilen leser papir med en fargesensor. Dere lager en regel som skal finne hvert bredt merke én gang på et nytt ark.
+**Hvordan kan bilen skille et ekte merke fra en flekk på papiret?**
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md) · [Prøv B1a i nettleseren](nett/B1a.qmd)
+På et rent ark ser sensoren et mørkt felt hver gang den passerer et av de brede merkene. En smal strek av smuss kan være like mørk. Hvis bilen teller alt som er mørkt, kan den derfor telle feil.
+
+Dere skal bruke varmeligningen til å glatte ut små utslag i lysmålingene. Utfordringen er å få bort smusset og fortsatt se skillet mellom to merker som ligger tett. På et nytt ark skal dere klare å finne hvert merke én gang.
+
+[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md)
 
 ![Fargesensor på høyre side foran hjulet, rett over en stripet prøve](bilder/stripe.png)
-*Digital prototype, ikke fysisk prøvd. Hold samme høyde over begge sporene.*
+*Sensoren foran hjulet leser ett spor om gangen. Høyden over papiret må være den samme over begge sporene.*
+
+## Finn sporene på arket
+
+[Prøv B1a i nettleseren](nett/B1a.qmd) eller kjør `python B1a.py` lokalt med `kilde = "raa"`. Det simulerte opptaket følger de to sporene på [øvingsarket](ark/B1a.pdf). La `kontroll = False` stå.
+
+Sett `steg = 0` og kjør igjen. Den stiplede kurven viser det rene sporet. Prikkene viser sporet med smuss. Finn et sted der prikkene faller mens den stiplede kurven holder seg høyt. Hva ville bilen ha telt der?
+
+<details>
+<summary>Egne striper · fra fire opptak til avstander langs arket</summary>
+
+Bruk en [bil med fargesensor](utstyr/bil.md). Gjør hjulprøven og sjekk at sensoren skiller lyst papir fra svart ved samme høyde. Fest arket og bruk samme start for begge sporene.
+
+**Én fil per spor**
+
+Velg reflektert lys på 3 og grader på B og C. Ingen programvariabler trengs. Prøv 25 ms mellom målingene. Start før nullmerket og fortsett forbi 240 mm. Les det rene sporet først og sporet med smuss etterpå. Vent med de to opptakene av det nye arket til uke 6.
+
+**Hvor er null på hvert spor?**
+
+Sett `kilde = "egen"`. Oppgi målt hjulomkrets i `omkrets_mm` og sjekk `fortegn` for begge hjulene. Bruk +1 når telleren øker langs sporet og −1 når den avtar.
+
+I `ark` står først et par for øvingsarket og så et par for det nye arket. Hvert par har det rene sporet først. Skriv for eksempel `("min fil.csv", 12)` for ett spor hvis lysflekken passerte nullmerket etter 12 mm kjøring.
+
+**Sjekk måleavstanden**
+
+Kontroller sluttmerket med linjal. Programmet slår sammen avlesninger fra samme sted. Er det mer enn 4 mm mellom målingene, kjør saktere og ta et nytt opptak. Hvis signalet har hull eller bilen er opptatt, behold råfilene og fortsett med `kilde = "sim"`. Merk kilden.
+
+</details>
+
+## Uke 4 · Hvor ligger de ekte merkene?
+
+**Lag en oversikt over merkene som bilen skal finne.** Dere trenger både antallet og plasseringen. Ellers kan det være vanskelig å oppdage om en flekk har tatt plassen til et ekte merke i tellingen.
+
+### Følg samme sted på to spor
+
+I [eksempeldataene](kode/sim_B1a.csv) er hjulvinklene allerede gjort om til mm. Finn samme sted i seriene `ren` og `smuss`. Har dere egne målinger, sjekk at nullmerkene stemmer overens før dere sammenligner.
+
+Bruk «Hvordan lager jeg et jevnt rutenett?» i Matematikkverksted. Tegn reflektert lys mot sted med like stor avstand mellom punktene. Marker én smal strek og to brede nabomerker. Er det lyst papir på begge sider av merkene?
+
+### Bestem midten av hvert merke
+
+Bruk linjal til å finne midtpunktet i hvert bredt merke. Uten utstyr bruker dere grensene under «Ren stripe» i utskriften og sjekker mot øvingsarket. Hvis et merke begynner ved 14 mm og slutter ved 30 mm, ligger midten ved $(14+30)/2=22$ mm.
+
+**Lagre de to kurvene og midtpunktene i mm.** Neste uke skal dere bruke disse plasseringene som referanse. Noter hvor nøyaktig dere mener dere kan bestemme midtpunktet.
+
+## Uke 5 · Hvor mye kan dere glatte uten å miste et merke?
+
+**Finn en regel som fjerner falske treff og samtidig bevarer de brede merkene.** Prøv den først på den smale streken og de to nabomerkene dere fant i uke 4.
+
+### Hva gjør ett steg med en smal strek?
+
+Velg tre nabomålinger med den smale streken i midten. Regn ut ny midtverdi for hånd med [varmemalen](varme.md). Hvordan bidrar det lyse papiret på hver side?
+
+Følg deretter forsøket med halvert tidssteg i malen. Sammenlign ved **lik diffusjonstid**. Les av den største forskjellen i prosentpoeng. I neste forsøk skal dere i stedet la glattingen virke lenger.
+
+### Når teller programmet et treff?
+
+Velg en `terskel` mellom mørkt og lyst. Hver sammenhengende rekke med verdier **under** terskelen teller som ett treff. Utskriften viser første og siste punkt på samme linje. To like tall betyr at bare ett punkt var under terskelen.
+
+Prøv for eksempel `steg` lik 0, 2, 8 og 32. La de andre innstillingene stå. Følg den smale streken fra figur til figur. Hva skjer samtidig med det lyse feltet mellom de to nærmeste merkene?
+
+### Tell to slags feil
+
+Avtal en toleranse i mm ut fra hvor presist dere fant midtpunktene. Toleransen må være mindre enn halve avstanden mellom de to nærmeste midtpunktene. Bruk den samme toleransen for alle forsøkene.
+
+1. Gå fra venstre mot høyre på den rene stripa. Finn nærmeste ledige treff innenfor toleransen rundt hvert merke. Bruk midten av treffet.
+2. Sett strek mellom merke og treff. Hvert av dem får bare være med i ett par.
+3. Tell **tapte merker** som står uten treff, og **falske treff** som står uten merke.
+
+**Lag en tabell** med terskel, antall steg og begge feiltallene. Bruk tabellen og figuren med nabomerkene til å begrunne hvilken regel dere vil prøve på nytt papir.
+
+## Uke 6 · Virker regelen på et annet ark?
+
+**Nå skal dere undersøke om regelen holder når merkene flytter på seg.** Skriv ned `steg`, `terskel` og toleransen i mm. Behold alle tre uendret gjennom prøven.
+
+### Forutsi hva bilen vil finne
+
+Se på [det nye arket](ark/B1a-ny.pdf). Hvilke merker tror dere bilen klarer å skille fra hverandre? Skriv ned forventet antall tapte merker og falske treff før dere tar nye målinger eller åpner kontrollen.
+
+### Sammenlign med den nye referansen
+
+Sett nå `kontroll = True` for å lese [den nye serien](kode/sim_B1a_kontroll.csv) eller egne opptak. Bruk det rene sporet på **det nye arket** som referanse. Koble treff til merker på samme måte som i uke 5.
+
+Før opp avviket i mm for hvert par som treffets midtpunkt minus merkets midtpunkt. Hvor mye skilte hvert av de to feiltallene seg fra det dere ventet? Pek ut på kurven hvor regelen eventuelt sviktet.
+
+**Vil dere prøve et grovere gitter?** Doble avstanden mellom punktene. Hvordan må $\Delta\tau$ endres for å beholde samme $r$ når $\kappa$ ligger fast?
+
+## Vis hvordan bilen teller
+
+Vis datakilden og kurvene som fikk dere til å velge regelen. Bruk anslaget og kontrolltabellen til å forklare hvilke merker som var vanskeligst å finne.
+
+**Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?
+
+<details>
+<summary>Om modellen og bildekilder</summary>
 
 Bygger på [LEGO Education, Robot Educator](utstyr/bil.md). Tilpasset og tegnet av Andrey Chesnokov, Brick Studio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [LDraw-deler og lisenser](https://github.com/aacchhee/ev3-models/blob/main/ldraw/AUTHORS.md).
 
-**Fire opptak.** Velg reflektert lys på 3 og grader på B og C. Prøv 25 ms og kontroller avstanden mellom målingene. Fyll inn målt `omkrets_mm` og fortegn (+1 når telleren øker langs sporet). I `ark` skriver dere først paret for øvingsarket og så paret for det nye arket. Hvert par har ren stripe først. Bruk `("min fil.csv", 12)` hvis lysflekken passerte nullmerket etter 12 mm kjøring. Start før null og fortsett forbi 240 mm. Sjekk enden med linjal. Like steder slås sammen. Ved hopp over 4 mm, prøv langsommere mating. Med `"raa"` kan dere øve på simulerte opptak. Ingen programvariabler trengs.
-
-Bruk `kilde = "egen"` for egne striper. Ved hull i signalet eller manglende bil, behold råfila og fortsett med `"sim"` i B1a.py.
-
-**Første kjøring** · Kjør `python B1a.py` med `"raa"`. Sett `steg = 0` og kjør igjen. Prikkene viser målingene på stripa med smuss. Se etter steder der prikkene faller mens den stiplede kurven er høy.
-
-## Uke 4 · Hva ser øyet?
-
-Mål først det rene sporet og deretter sporet med smuss fra samme start. I [eksempeldataene](kode/sim_B1a.csv) er hjulvinklene allerede gjort om til mm. Bruk «Hvordan lager jeg et jevnt rutenett?» i Matematikkverksted. Tegn lys mot sted. Marker hvor én smal strek og to brede nabomerker vises. Sjekk at det finnes lyst papir på begge sider av merkene. Lagre de to kurvene og midtene til de brede merkene målt med linjal. Uten utstyr, bruk grensene for «Ren stripe» i utskriften. Kontroller dem mot øvingsarket.
-
-## Uke 5 · Hvor mange treff?
-
-1. Følg [varmemalen](varme.md). Regn ett steg for hånd på tre målepunkter ved en smal strek. Sammenlign steglengder ved lik diffusjonstid.
-2. Et treff er en sammenhengende rekke verdier **under** terskelen. Utskriften viser første og siste punkt på samme linje. Hvis de er 14 og 30 mm, er midten $(14+30)/2=22$ mm. Én rad med like tall betyr ett enkelt målepunkt. Velg terskel mellom mørkt og lyst. Bytt `steg` i Python fra 0 til for eksempel 2, 8 og 32. Hva skjer ved de to nærmeste merkene?
-3. Bruk ren stripe som referanse. Avtal en toleranse i mm ut fra hvor presist dere finner midten, mindre enn halve minste avstand mellom merkene. Koble det nærmeste ledige treffet innenfor toleransen til hvert merke fra venstre mot høyre. Bruk hvert treff og hvert merke bare én gang. Uten treff blir merket tapt. Uten merke er treffet falskt. Lagre en tabell med begge feiltall og begrunn valget av terskel og antall steg.
-
-## Uke 6 · Nytt papir
-
-Lås valgene. Skriv ned verdiene til `steg`, `terskel` og toleransen i mm. Bruk [nytt ark](ark/B1a-ny.pdf) og anslå hvilke merker dere vil skille. Skriv antall forventede tap og falske treff før dere tar nye målinger eller velger `kontroll = True` for [den nye serien](kode/sim_B1a_kontroll.csv). Bruk nå det rene sporet på **det nye arket** som referanse. Tell på samme måte. Lagre avvik i mm for treffparene og forskjellen fra begge forventede feiltall.
-
-**Videre** · Doble avstanden mellom målepunktene. Hvordan må $Δτ$ endres for å beholde samme $r$? **Vis fram** kilde, kurver, valgt regel, anslag og kontrolltabell. **Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?
+</details>

@@ -2,11 +2,24 @@
 title: "A3 · Kjørelengde"
 ---
 
-[Oppgaven](../A3.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../A3.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Finn `tur1` i utskriften. Hvor langt rygget bilen ifølge ultralyden, hjulene og målebåndet? Finn så to turer med samme pådrag og ulik kjøretid.
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Fyll inn hjulomkretsen i `omkrets_mm` og sjekk fortegnene. I `turer` trenger dere én rad per fil med filnavn, pådrag, kjøretid og målebåndavstand. Vent med `nye_turer` til dere har et anslag.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="A3"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

@@ -2,11 +2,24 @@
 title: "B1a · Merker og smuss"
 ---
 
-[Oppgaven](../B1a.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../B1a.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Sammenlign prikkene med den stiplede kurven. Hvor ser dere spor etter smuss? Sett `steg = 0` og kjør igjen for å se hva glattingen gjorde.
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Oppgi `omkrets_mm` og fortegn. I `ark` skal hvert spor ha filnavn og avstand til nullmerket i millimeter. Sett det rene sporet først i hvert par.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="B1a"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

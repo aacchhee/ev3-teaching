@@ -2,11 +2,24 @@
 title: "B1b · Robotens fart"
 ---
 
-[Oppgaven](../B1b.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../B1b.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Endre `steg` og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Se på avstanden øverst og farten nederst. Sett `steg = 0` og kjør igjen. Hvorfor endrer den nederste grafen seg så mye når den øverste ser nesten lik ut?
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Skriv filnavnet i `tur1`. Oppgi `omkrets_mm` og sjekk hvilken vei hver hjulteller går. I `tur2` legger dere en annen tur som skal brukes til kontroll.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="B1b"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

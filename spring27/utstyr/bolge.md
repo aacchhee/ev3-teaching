@@ -1,6 +1,6 @@
 # Les en bølge fra et opptak
 
-[Prosjektvalg](../valg.md) · [Opptak og CSV](../data.md)
+I [C2](../C2.md) følger dere først en puls langs ei snor. Deretter skal dere finne punktene som nesten står stille i en stående bølge. Hvor må kameraet stå for at avstandene på skjermen skal stemme med avstandene langs snora?
 
 ~~~text
                    A           B                  fast ende
@@ -9,12 +9,47 @@ skyvestang ↕  ─────┼───────────┼───�
                    kamera rett mot planet
 ~~~
 
-Prinsippet kommer fra [Dragon Builders, 2020](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution). En veiv overfører rotasjon til en stang som beveger seg på tvers av snora. Den justerbare varianten er planlagt med ett 45544, motor og ledning, solid underlag, sikring og skjerming, lett elastisk snor, fast endefeste, linjal, to merker og kamera på stativ. Slaglengdene 16, 32 og 48 mm beskriver mulig geometri. Ingen av dem er godkjent som driftsinnstilling.
+Arbeid med video eller observasjonstabellene. La riggen stå frakoblet. Velg opptak med samme frie snorlengde og samme strekk i begge forsøkene. Da har dere et grunnlag for å sammenligne bølgefartene.
 
-**La riggen stå frakoblet.** Ny byggeguide, vern, fester og drift må godkjennes. Bruk observasjonstabellene eller godkjente opptak. Ved en frigitt målestasjon tar dere egne målinger etter stasjonens instruks. Behold samme frie lengde og strekk gjennom begge delene.
+## Hvor lang tid går det mellom bildene?
 
-I den digitale modellen sitter en mellomstor motor på A. Én motorrunde skal gi tre veivrunder motsatt vei. Hullet for veivpinnen bestemmer slaglengden. Sjekk dette mot merkene i filmen. Et tidsmerke i en CSV kan ikke alene vise hvilket bilde som hører til. Behold bildetall, målestokk og egne observasjoner også uten motorfil.
+Åpne originalvideoen i [Tracker Online](https://opensourcephysics.github.io/tracker-online/) eller en spiller som lar dere gå ett bilde om gangen. Sjekk [opptaksfrekvensen](https://opensourcephysics.github.io/tracker-website/help/videos.html) i en del av opptaket med konstant frekvens.
 
-1. I [Tracker Online](https://opensourcephysics.github.io/tracker-online/) eller en spiller som viser enkeltbilder, bruk originalvideoen. Gå ett bilde om gangen. Sjekk [opptaksfrekvensen](https://opensourcephysics.github.io/tracker-website/help/videos.html) i en del med konstant frekvens. Sakte avspilling kan ha en annen frekvens. Hvis bilder er hoppet over, bruk pålitelige tidsstempler eller velg et annet opptak.
-2. Legg null ved venstre ende. Les av to kjente merker i samme plan. Del pikselavstanden på avstanden i meter for å få `px_per_m`. Kontroller med et tredje merke. Bruk $x$ mot høyre og utslag positivt opp fra hvilelinja. Noter bilde, posisjon og utslag når samme pulstopp passerer A og B. Skjul returen i en egen fil. Skill bevegelsen langs snora fra utslaget til ett punkt.
-3. Finn et annet opptak med et mønster som holder seg i flere svingninger. Se etter små utslag gjennom **hele** perioden. Sjekk skalaen på nytt. Tell hele veivrunder per motoromdreining fra merkene på video og vinkelloggen over samme periode. Kontroller at én veivrunde gir én svingning. Ved uklare knuter, skiftende strekk eller ukjent bildehastighet, behold filene og bruk simulert serie.
+Hvis kameraet tar 120 bilder i sekundet, varer seks bildeintervaller 0,05 s, også når filmen spilles av sakte. Hvis det mangler bilder, må dere bruke pålitelige tidsstempler eller velge et annet opptak.
+
+## Fra piksler til meter
+
+1. Legg nullpunktet ved venstre ende. Finn to merker med kjent avstand i samme plan som snora.
+2. Del avstanden i piksler på avstanden i meter. Det gir antall piksler per meter, `px_per_m` i tabellen og `skala` i programmet.
+3. Bruk et tredje merke til å sjekke målestokken. Hvor langt unna ligger det ifølge bildet?
+
+### Følg pulsen
+
+La $x$ øke mot høyre og regn utslag opp fra hvilelinja som positive. Noter bildenummer, posisjon og utslag når **samme topp** passerer A og B. Skill mellom hvor langt toppen har kommet langs snora og hvor langt et bestemt punkt har beveget seg opp eller ned.
+
+Legg observasjonene fra returen i en egen fil. Vent med å se på dem til dere har forutsagt når pulsen kommer tilbake.
+
+### Finn knutene
+
+Velg et opptak der mønsteret holder seg i flere svingninger. Stans filmen når snora ser rett ut. Er alle punktene knuter da? Bla gjennom **en hel periode** og merk bare punktene som har lite utslag hele tiden. Sjekk målestokken på nytt.
+
+Hvis knutene er uklare, strekket endrer seg eller bildefrekvensen er ukjent, behold filene og bruk den simulerte serien.
+
+## Når dere har en motorlogg
+
+Veiva gjør en rotasjon om til en bevegelse på tvers av snora. I modellen sitter en mellomstor motor på A. Én motorrunde gir tre veivrunder i motsatt retning.
+
+Finn start og slutt for **samme tidsrom** i filmen og [vinkelloggen](../data.md). Bruk synlige merker i opptaket. Et tidsmerke i en CSV-fil kan ikke alene fortelle hvilket bilde det svarer til.
+
+Tell hele veivrunder, sammenlign med motorvinkelen og sjekk om én veivrunde gir én svingning. Ta vare på bildetall, målestokk og egne observasjoner også når dere regner med motorvinkler.
+
+[Velg prosjekt](../valg.md) · [Tilbake til C2](../C2.md)
+
+<details>
+<summary>Om modellen og kilden</summary>
+
+Prinsippet kommer fra [Dragon Builders, 2020](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution). Hullet for veivpinnen bestemmer slaglengden. De tre hullene i tegningen svarer til 16, 32 og 48 mm.
+
+Modellen har ett 45544, motor og ledning, et solid underlag med sikring og skjerming, lett elastisk snor og fast endefeste. I opptaket brukes linjal, to merker og kamera på stativ.
+
+</details>

@@ -2,11 +2,22 @@
 title: "C2 · Bølgepuls og stående bølger"
 ---
 
-[Oppgaven](../C2.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../C2.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Følg pulstoppen fra første til siste rad. Hvor mange bilder går det fra merke A til merke B? Bruk opptaksfrekvensen til å finne tiden.
 
-Fyll inn egne videoobservasjoner i koden. Bare hvis dere har en tilhørende motorlogg, velg **Filer → Åpne filer**. Sjekk eventuelle filnavn, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne videoobservasjoner</summary>
+
+Fyll inn `utreise`, `bilder_s`, `skala` og `lengde_m` fra videoen. Velg `kilde = "egen"`. Dere kan gjøre dette uten motorfil. La riggen stå frakoblet.
+
+Hvis dere har en motorlogg til filmen med stående bølger, åpne den med **Filer → Åpne filer**. Oppgi navnet i `motorfil`. Følg oppgaven for å samordne tidsrommene før dere sammenligner frekvensene med `vis_knuter = True`.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="C2"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

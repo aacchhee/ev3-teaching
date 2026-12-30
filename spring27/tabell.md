@@ -15,7 +15,17 @@ Et skap har to låser. La $p$ bety «øverste lås er åpen» og $q$ «nederste 
 | 1 | 0 | 1 | 1 |
 | 1 | 1 | 0 | 1 |
 
-Siste rad er et moteksempel. Skriv **full disjunktiv normalform (DNF)** fra kravkolonnen. For hver rad med krav 1 bruker dere alle variablene én gang. Skriv «ikke» foran dem som har 0 og bind sammen med «og». Knytt radene sammen med «eller». For låsene gir dette $(\neg p\land q)\lor(p\land\neg q)$.
+Siste rad er et moteksempel. Når begge låsene er åpne, tenner forslaget lampa. Hva sier kravet?
+
+### Hvordan skriver vi en regel som passer til tabellen?
+
+Les av **full disjunktiv normalform (DNF)** fra kravkolonnen.
+
+1. Finn radene der kravet er 1.
+2. Skriv ett uttrykk per slik rad. Bruk alle variablene én gang, sett «ikke» foran dem som har 0 og bind sammen med «og».
+3. Knytt uttrykkene sammen med «eller».
+
+For låsene gir dette $(\neg p\land q)\lor(p\land\neg q)$.
 
 Lag deres egen tabell. Fyll ut kravkolonnen **før** dere leser av programmet. Ved tre variabler trenger dere åtte rader, fra 000 til 111. Ta vare på den første utskriften før dere retter linjen som starter med `return`. Behold innrykket.
 

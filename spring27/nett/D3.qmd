@@ -2,11 +2,24 @@
 title: "D3 · Ferje"
 ---
 
-[Oppgaven](../D3.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../D3.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Begynn med `uke = 10`. Velg én rad i tabellen. Hvor ligger ferja, og hva er om bord? Bruk brikkene til å vise hva de fire bitene betyr. Bytt ukenummer når dere går videre.
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Legg inn fargekodene i `farger`. Bruk `proever` for valg ved kai og `kontrollproever` for hendelsene i uke 11. I uke 13 bruker dere en egen fil i `tomtur`.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="D3"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

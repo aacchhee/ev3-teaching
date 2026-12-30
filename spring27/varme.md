@@ -2,25 +2,48 @@
 
 [B1a · Merker og smuss](B1a.md) · [B1b · Robotens fart](B1b.md) · [Felles kode](kode/varme.py)
 
-Bruk «Gitter», «Eulers metode», «Stabilitet» og «Varmeligningen som filter» i PDE. Dere kan starte her før dere har lest alle kapitlene.
+En enkelt måling ligger mye høyere enn begge naboene. Er det en detalj dere vil beholde, eller en forstyrrelse? Prøv først hva som skjer med én topp. Så kan dere undersøke hvor mye av signalet som forsvinner når dere gjentar regnestykket.
 
-1. Tegn tre nabopunkter. Avstanden $h$ mellom dem må være lik. I B1a er aksen sted i mm. I B1b er den kjøretid i sekunder. Sjekk rekkefølge og hull. Funksjonen `jevnt` bruker rette linjer mellom målinger. Mellom 10 ved 0 s og 16 ved 0,3 s blir anslaget ved 0,2 s lik 14. Nye punkter gir ingen ny informasjon.
-2. La måleserien være startverdiene i $u_τ=κu_{xx}$. Her står $x$ for aksen dere nettopp valgte. **Kunstig diffusjonstid** $τ$ er uten enhet og styrer glattingen. Klokka på bilen går uavhengig av den. Med $κ$ i kvadratet av aksens enhet og $r=κΔτ/h^2$ får vi
+## Hvor langt er det til naboen?
+
+I B1a er den vannrette aksen sted i millimeter. I B1b er den kjøretid i sekunder. Naboregelen forutsetter at det er like langt, $h$, mellom hvert par av punkter på aksen.
+
+Sjekk rekkefølgen og se etter hull. Funksjonen `jevnt` tegner en rett linje mellom to målinger og leser av verdier med fast mellomrom. Mellom 10 ved 0 s og 16 ved 0,3 s får vi for eksempel 14 ved 0,2 s. Hvilke av de tre tallene har sensoren faktisk målt?
+
+## Hva skjer med toppen etter ett steg?
+
+Kall de tre verdiene fra venstre mot høyre $V$, $M$ og $H$. Vi flytter midtverdien et stykke mot gjennomsnittet av naboene.
 
 $$
-M_{ny}=M+r(V-2M+H),\qquad 0\le r\le 1/2.
+M_{\text{ny}}=M+r(V-2M+H).
 $$
 
-Bruk venstre nabo $V$, midten $M$ og høyre nabo $H$ fra **forrige** steg. Kopier endeverdiene uendret. For 8, 20 og 12 med $r=0{,}25$ får vi $20+0{,}25(8-40+12)=15$. Finn linjen med `ny[i]` i malen. Hva betyr `i-1` og `i+1`? Prøv én oppdatering på andre tall ved å sette inn denne linjen rett under linjen med `kilde = "sim"` eller `kilde = "egen"` i **deres eget startprogram** og kjøre på nytt.
+Med 8, 20 og 12 og $r=0{,}25$ blir den nye verdien $20+0{,}25(8-40+12)=15$. Lim inn denne linjen rett under `kilde = "raa"` i startprogrammet og kjør det igjen.
 
 ```python
 print(glatt([8, 20, 12], 0.25, 1))
 ```
 
-Bytt ut de tre tallene med tre nabomålinger. Kontroller midtverdien for hånd. Endeverdiene skal bli stående.
+Bytt til tre nabomålinger fra deres egen serie. Regn ut midtverdien for hånd og sammenlign med utskriften. De to endeverdiene blir stående.
 
-## Hvilke endringer skal vi sammenligne?
+Se på linjen med `ny[i]` i [funksjonen `glatt`](kode/varme.py). Hvor finner dere de to naboene? Hvorfor henter vi alle tre verdiene fra **forrige** steg, selv når vi allerede har regnet ut en ny verdi til venstre?
 
-1. Prøv to steg på 0, 4, 0, 4, 0 for hånd ved $r=1/2$ og $0{,}6$. Når får midten negativ vekt? Programmet avviser ustabile valg. Se bort fra ytterkantene når dere sammenligner signaler.
-2. **Tidsstegfeil** · Sett `steg = 8` og `r = 0.25`. Begge startprogrammene gjør også 16 steg med halvparten så stor $r$ på samme serie. Les av «Største forskjell med halvert tidssteg». Hvilken enhet har den? Total diffusjonstid er lik. Forskjellen gir et mål på virkningen av tidssteget.
-3. **Hvor mye glatter vi?** · Behold $h$, $κ$ og $Δτ$. Endre bare tallet bak `steg =` i startprogrammet. Med 0 steg ser dere råserien på det jevne gitteret. Øk antall steg. Da endres diffusjonstiden. Lagre en figur som viser hvilken detalj som forsvinner først.
+## Hvilken klokke er det som går?
+
+I varmeligningen $u_\tau=\kappa u_{xx}$ bruker vi måleserien som startverdier. Her er $x$ aksen dere valgte over. Den kunstige diffusjonstiden $\tau$ teller hvor langt vi er kommet i glattingen. Dere kan la den gå videre lenge etter at bilen har stoppet.
+
+Et Euler-steg på $\Delta\tau$ gir naboregelen med $r=\kappa\Delta\tau/h^2$. Vi bruker enhetsløs diffusjonstid. Da må $\kappa$ ha enhet mm² i B1a og s² i B1b.
+
+### Når blir regnestykket ustabilt?
+
+Prøv to steg på rekka 0, 4, 0, 4, 0 for hånd. Bruk først $r=1/2$, så $r=0{,}6$. Skriv koeffisienten foran $M$ som $1-2r$. Når blir den negativ? Programmet holder seg til $0\leq r\leq 1/2$.
+
+### Hvor mye betyr størrelsen på tidssteget?
+
+Sett `steg = 8` og `r = 0.25`. Programmet gjør også 16 steg med halvparten så stor $r$ på samme serie. Begge beregningene kommer fram til **samme diffusjonstid**. Les av «Største forskjell med halvert tidssteg». Hvilken enhet har forskjellen, og hvor stor er den sammenlignet med detaljen dere leter etter?
+
+### Hvor lenge vil dere glatte?
+
+Behold $h$, $\kappa$ og $\Delta\tau$. Endre bare `steg`. Med 0 steg ser dere råserien på det jevne gitteret. Øk antall steg og se bort fra ytterkantene når dere sammenligner. Lagre en figur som viser hvilken detalj som forsvinner først.
+
+Les mer i «Gitter», «Eulers metode», «Stabilitet» og «Varmeligningen som filter» i PDE.

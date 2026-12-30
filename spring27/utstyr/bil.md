@@ -1,23 +1,42 @@
 # Robot Educator på gulvet
 
-[Prosjektvalg](../valg.md) · [Opptak og CSV](../data.md)
+Hvor langt går bilen når et hjul dreier én gang rundt? Svaret gir dere en målestokk dere kan bruke både langs en papirstripe og på vei bort fra en vegg.
 
-Bruk ett LEGO Education 45544 med EV3, to store motorer, batteri og ledninger. Bygg [kjørebasen, trinn 1–65](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) med klossen avslått. Se fra stålkula mot gaflene. Venstre hjul kobles til B, høyre til C. Velg ett tillegg nedenfor. Originalene er fra LEGO Education, tegnet på nytt av Brick Studio med LDraw.
+- I [A3](../A3.md) og [B1b](../B1b.md) sammenligner dere hjulene med en ultralydsensor.
+- I [B1a](../B1a.md) bruker dere hjulene til å plassere hver lysmåling langs stripa.
 
-**Felles hjulprøve.** Sett et merke på dekket, trill flere hele runder med vanlig last og del målt lengde på antall runder. Kall omkretsen $O$ i mm. Sjekk fortegnet på begge tellere i forsøksretningen. La $b,c$ være endringer i grader med positivt fortegn framover langs målebanen. Hjulenes anslag er $s_h=O(b+c)/720$. For eksempel gir to kvart omdreininger, én på hvert hjul, med $O=160$ mm en forflytning på 40 mm. Ved ulikt fortegn, korriger hver teller for seg. Ved stor forskjell, sjekk om bilen svinger.
+Bruk ett LEGO Education 45544 med EV3, to store motorer, batteri og tre ledninger. Bygg [kjørebasen, trinn 1–65](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/BUILD.md) med klossen avslått. Se fra stålkula mot gaflene. Koble venstre hjul til B og høyre til C.
 
-## A3 og B1b
+## Hjulprøven
+
+1. Sett et merke på dekket. Trill bilen flere hele hjulomdreininger med vanlig last.
+2. Del målt lengde i millimeter på antall omdreininger. Kall omkretsen dere finner for $O$.
+3. Trill bilen i forsøksretningen. Øker begge tellerne, eller teller en av dem ned? Velg fortegn for hvert hjul slik at bevegelse langs banen gir positiv endring.
+
+### Fra grader til millimeter
+
+La $b$ og $c$ være endringene i grader med fortegnene dere fant. Gjennomsnittet forteller hvor mye hjulene har dreid. Del på 360 for å få omdreininger, og gang med omkretsen.
+
+$$
+s_h=O\frac{b+c}{720}.
+$$
+
+Hvis begge hjulene dreier en kvart omdreining og omkretsen er 160 mm, får vi 40 mm. Hva får dere med deres egne hjul? Hvis tellerne viser svært ulike endringer, sjekk om bilen svinger.
+
+## A3 og B1b · Bort fra veggen
 
 ~~~text
 bred vegg |    <))) ultralyd 4 [front | B og C | kule]   → fri ryggestrekning
           |<------- avstand i mm ------>                 målebånd langs banen
 ~~~
 
-Bygg [standard ultralydmodul foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/ultrasonic/BUILD.md) på port 4. Bruk tre ledninger totalt, målebånd, tape og flatt gulv. Sett fronten rett mot en bred, hard vegg. Merk ett fast punkt på roboten. La ingen stå i banen. Roboten **rygger bort fra veggen**.
+Monter [ultralydmodulen foran](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/ultrasonic/BUILD.md) og koble den til 4. Bruk flatt gulv, målebånd og tape. Sett fronten rett mot en bred, hard vegg. Merk et fast punkt på bilen.
 
-Sjekk i ro ved to kjente avstander. Flytt 100 mm og sammenlign endring i ekko og målebånd. Fjern skrå flater og hindringer ved hopp i ekkoet. Logg avstand og begge motorvinkler fra før start til etter full stans. Ta en kort prøve med god margin til enden av banen. Sjekk at avstanden øker og at begge hjulene følger med. Bruk samme underlag og stoppmåte på alle turene.
+**Sjekk ekkoet i ro.** Mål avstanden til veggen, flytt bilen 100 mm og mål igjen. Sammenlign endringen med målebåndet. Får dere sprang i avstanden, se etter skrå flater eller hindringer som kan sende ekkoet feil vei.
 
-## B1a
+**Prøv en kort tur.** Bilen rygger bort fra veggen. Hold banen tom og sett av plass til bremsingen. Ta opp avstand og begge motorvinkler fra før start til etter full stans. Øker avstanden mens begge hjulene ruller? Bruk samme underlag og stoppmåte på alle turene.
+
+## B1a · Langs papirstripa
 
 ~~~text
        [ B     C ] → kjører langs ett spor
@@ -25,6 +44,17 @@ Sjekk i ro ved to kjente avstander. Flytt 100 mm og sammenlign endring i ekko og
 papir  0 mm ──────████────·────████────── 240 mm
 ~~~
 
-Bygg [fargesensor ned](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-down/BUILD.md) på 3. Bruk tre ledninger totalt, hvitt matt papir, tape ved kantene og linjal. Legg til papir for innløp og utløp. Plasser lysflekken midt på sporet, med fri sikt under sensoren. Sammenlign hvitt, bredt svart og en smal strek i **reflektert lys**. Hold høyden fast.
+Monter [fargesensoren med øyet ned](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-down/BUILD.md) og koble den til 3. Fest det hvite, matte papiret med tape langs kantene. Legg til papir i begge ender så bilen får plass til å kjøre inn og ut av sporet.
 
-Logg lys og begge vinkler. Bruk hjulprøven til å finne avstanden langs stripa. Trekk fra hjulposisjonen der lysflekken passerer nullmerket. Sjekk sluttmerket mot 240 mm. Hvis arket sklir eller en smal strek faller mellom målinger, fest det bedre og prøv et godkjent langsommere opptak. Ikke lag ekstra treff ved å fylle store hull.
+1. Plasser lysflekken midt i sporet med fri sikt under sensoren. Velg **reflektert lys** og hold høyden fast. Kan dere skille hvitt papir, et bredt svart felt og en smal strek?
+2. Registrer lyset og begge hjulvinklene. Finn kjørelengden med hjulprøven. Trekk fra lengden bilen har kjørt når lysflekken når nullmerket.
+3. Bruk linjal til å sjekke at sluttmerket havner ved 240 mm. Hvis papiret glir, fest det bedre. Hvis en smal strek faller mellom målingene, prøv en langsommere tur. Å fylle store hull i etterkant kan gi falske treff.
+
+[Velg prosjekt](../valg.md) · [Opptak og CSV](../data.md)
+
+<details>
+<summary>Om kjørebasen og kildene</summary>
+
+Kjørebasen og sensorfestene bygger på LEGO Educations Robot Educator. Brick Studio har tegnet dem på nytt med LDraw.
+
+</details>

@@ -2,11 +2,24 @@
 title: "A2 · Lysfølger"
 ---
 
-[Oppgaven](../A2.md) · [Kjør lokalt](../data.md)
+[Til oppgaven](../A2.md) · [Python på egen maskin](../data.md#python-på-egen-maskin)
 
-Trykk **Shift + Enter** for å prøve simuleringen. Prøv endringen i oppgaven og kjør igjen. Før kontrollen skriver dere ned hva dere tror vil skje.
+Klikk i koden og trykk **Shift + Enter**. Finn de to kurvene for lyset på vei ut og tilbake. Velg én vinkel og les av begge verdiene. Hvor godt stemmer de overens?
 
-For egne opptak, velg **Filer → Åpne filer**. Skriv navnene slik de står i lista, fyll inn målene og velg `kilde = "egen"`. Kjør på nytt etter hvert bytte. Lagre arbeidet før dere forlater siden. Filene er midlertidige.
+<details>
+<summary>Slik bruker dere egne CSV-filer</summary>
+
+Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
+
+Sett filnavnene for de to sveipene i `filer`. Fyll inn nullpunkter og utveksling slik det står i oppgaven. Legg til `nett` når dere har målt i begge retninger og `steg` når dere skal prøve forutsigelsen.
+
+Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
+
+Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
+
+</details>
+
+Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
 
 ::: {prosjekt="A2"}
 Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.

@@ -6,13 +6,15 @@ toc: false
 
 [Flervariabelanalyse](#a) · [Varmeledning](#b) · [Transport og bølger](#c) · [Diskret matematikk](#d)
 
-Velg **ett prosjekt per modul** og behold det gjennom hele modulen. Åpne prosjektnavnet for å lese oppgaven. Med **Kjør** kan dere prøve simulerte målinger i nettleseren før dere får tilgang til utstyret.
+Hvilken vei ville dere tatt til hytta? Hvorfor ser det ut som bilen rykker når den kjører jevnt? I hvert prosjekt skal dere bruke matematikk til å svare på et spørsmål og så finne ut hvor godt svaret holder.
 
-[Se hva dere trenger av utstyr](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
+Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Klikk på navnet for å lese oppgaven eller på **Kjør** for å prøve et simulert forsøk i Python. Dere kan begynne med bare en datamaskin.
+
+[Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 
 ## A · Flervariabelanalyse {#a}
 
-Uke 1–3
+**Uke 1–3.** Hva skjer når to ting kan endre seg samtidig? Undersøk én endring om gangen, og bruk det dere finner til å forutsi virkningen av begge.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
@@ -22,17 +24,17 @@ Uke 1–3
 
 ## B · Stasjonære PDE-er og varmeledning {#b}
 
-Uke 4–6
+**Uke 4–6.** En sensor kan gi en ujevn kurve eller et bilde med hull. Hvor mye kan dere finne ut om et punkt ved å se på naboene?
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
 | [B1a Merker og smuss](B1a.md) | Kan dere fjerne smuss og beholde merkene? | [Kjør B1a](nett/B1a.qmd) |
-| [B1b Robotens fart](B1b.md) | Når er farten mest pålitelig? | [Kjør B1b](nett/B1b.qmd) |
+| [B1b Robotens fart](B1b.md) | Når gir ultralyden og hjulene samme fart? | [Kjør B1b](nett/B1b.qmd) |
 | [B2 Bilderekonstruksjon](B2.md) | Hva skjulte de ni pikslene? | [Kjør B2](nett/B2.qmd) |
 
 ## C · Transport og bølger {#c}
 
-Uke 7–9
+**Uke 7–9.** Følg et merke eller en puls fra ett sted til et annet. Bruk den første observasjonen til å si hva dere venter å se ved den neste.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ Uke 7–9
 
 ## D · Diskret matematikk {#d}
 
-Uke 10–14
+**Uke 10–14.** Hvilke trekk er lovlige? Lag en regel som også virker i vanskelige tilfeller. Tegn så et kart over mulighetene og bruk det til å finne en korteste vei.
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
@@ -50,28 +52,43 @@ Uke 10–14
 
 ## Første matematikkdag
 
-Dere trenger ingen data fra et tidligere prosjekt. Bruk én mappe per undersøkelse.
+Begynn med spørsmålet i prosjektet etter fellesinnføringen. Dere trenger ingen data fra en tidligere modul. Lag én mappe til forsøksnotater, kode og figurer.
 
-1. Gå fra fellesinnføringen til spørsmålet i kapitlet. Tegn hvordan dere tror målingene eller grafen vil se ut. Skriv ned hva som kan få dere til å skifte mening.
-2. Åpne «Prøv … i nettleseren» i den interaktive utgaven eller følg [oppskriften for Python](data.md). Prøv prosjektets simulerte eksempel uten utstyr. Finn igjen én verdi i tabellen og i figuren eller utskriften. Dere kan jobbe videre uten nett når filene og Python-pakkene er på plass.
-3. **Mål selv når utstyret er ledig og godkjent.** Bruk skissen i kapitlet til å finne hva dere skal måle. Avtal hvem som følger utstyret, hvem som leser av og hvem som kontrollerer loggen. Bytt roller underveis. Uklart feste, uteblitt stopp eller feil måling betyr at dere stanser forsøket.
+1. **Gjett før dere kjører.** Tegn grafen dere venter å se, eller legg ut en mulig rute med brikker. Hva kunne fått dere til å ombestemme dere?
+2. **Prøv eksemplet.** Kjør programmet i nettleseren eller [på egen maskin](data.md#python-på-egen-maskin). Finn igjen én rad fra måletabellen i figuren eller utskriften. Hva betyr tallene?
+3. **Bytt én ting.** Prøv endringen som er foreslått i kapitlet. Legg resultatene ved siden av hverandre og forklar forskjellen til en annen i gruppa.
 
-## Når flere deler utstyret
+## Når dere deler utstyr
 
-To eller tre grupper kan måle samtidig på ulike stasjoner. Mens dere venter, lag en tom måletabell, regn ett eksempel for hånd og prøv koden med simulerte data. Mellom to forsøk, sjekk enheter, tegn første figur og velg neste måling. Etterpå, lagre rådata og gi plass til neste gruppe. En ferdigbygd skanner kan bli stående.
+Avtal hvem som følger utstyret, hvem som leser av og hvem som kontrollerer loggen. Bytt roller underveis. **Stans forsøket** hvis et feste er løst, utstyret ikke stopper som det skal eller målingen svikter.
 
-Hvis riggen mangler eller målingen svikter, bevar alle råfiler. Fortsett på samme punkt med prosjektets **simulerte** tabell. Merk hver figur med kilde og skriv hva dere fortsatt må prøve fysisk. Dere kan fullføre hele den matematiske undersøkelsen uavhengig av andre grupper.
+To eller tre grupper kan jobbe samtidig på ulike stasjoner.
 
-## Hva skal dere sitte igjen med?
+- **Mens dere venter** kan dere lage en tom måletabell, regne ett eksempel for hånd og prøve koden med simulerte data.
+- **Mellom forsøkene** ser dere over enhetene og tegner den første figuren. Hva må dere måle en gang til?
+- **Før dere gir plassen videre** lagrer dere den opprinnelige målefila. En ferdigbygd skanner kan bli stående.
 
-Ta vare på resultatet fra hver uke. Før den siste prøven, skriv ned en konkret forutsigelse med enhet eller tilstand. Vis deretter data, figur eller graf, anslag, kontroll og avvik. Bruk målt minus anslått der det passer. La hver person forklare ett valg og svare på det muntlige spørsmålet uten å lese fra koden.
+Hvis en måling mangler, ta vare på det dere har. Fortsett fra samme sted med den simulerte tabellen. Merk figurene med datakilde og noter hva dere fortsatt må undersøke på utstyret.
 
-Forprosjektet er en øvelse i å presentere. Ved muntlig eksamen presenterer hver student to prosjekter.
+## Hva skal dere kunne forklare?
 
-## Lisens og kilder {#lisens}
+Ta vare på et resultat fra hver uke. Før den siste prøven skriver dere ned et tall med enhet eller en tilstand dere forventer. Da har dere noe konkret å sammenligne med når dere ser målingen eller prøver ruta.
 
-Oppgavetekster, arbeidsark og egne illustrasjoner av Andrey Chesnokov er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal](https://creativecommons.org/licenses/by-sa/4.0/). Ved deling skal dere oppgi opphavsperson og kilde, lenke til lisensen og opplyse om endringer. Del bearbeidelser under samme lisens.
+Vis hvordan dere kom fra data til anslag. Bruk en figur eller graf, forklar ett valg og vis hva kontrollen fortalte dere. For et tall kan dere regne ut **målt verdi minus anslag**. Hva betyr fortegnet?
 
-Lisensen omfatter ikke programkode, programvarepakker eller tredjepartsmateriale. Se kildehenvisningene ved hver modell for opphavspersoner og egne lisensvilkår.
+La hver person prøve å svare på det muntlige spørsmålet uten å lese fra koden. Forprosjektet er en øvelse i å presentere. Ved muntlig eksamen presenterer hver student to prosjekter.
 
-[Fullstendig lisenstekst (engelsk)](CC-BY-SA-4.0.txt)
+## Om lærestoffet {#lisens}
+
+<details>
+<summary>Opphav, kilder og lisens</summary>
+
+Oppgavetekster, arbeidsark og egne illustrasjoner av Andrey Chesnokov er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Ved deling skal dere oppgi opphavsperson og kilde, lenke til lisensen og opplyse om endringer. Del bearbeidelser under samme lisens.
+
+Programkode, programvarepakker og materiale fra andre har egne vilkår. Dere finner kildene til modellene nederst i hvert prosjekt.
+
+[Fullstendig lisenstekst på engelsk](CC-BY-SA-4.0.txt)
+
+</details>

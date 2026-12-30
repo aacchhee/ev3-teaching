@@ -5,7 +5,7 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 ## Fra opptak til graf
 
 1. Koble til i [Brick Studio](https://aacchhee.github.io/brickstudio/). Velg **Registrer data**. Slå på de kanalene dere trenger. Bruk samme sensormodus i programmet og opptaket.
-2. **Bare registrer** måler uten å kjøre elevprogrammet. **Kjør kode og registrer** kjører også programmet. Bruk bare godkjente oppsett. Tidsgrensen avslutter også programmet.
+2. **Bare registrer** måler uten å kjøre elevprogrammet. **Kjør kode og registrer** kjører også programmet. Tidsgrensen avslutter også programmet.
 3. La EV3 bli ferdig. Velg **Oppdater → Lagre CSV**. Ved brutt forbindelse kan dere koble til igjen og hente et ferdig opptak. Et avbrutt opptak kan være ufullstendig. Unngå å åpne og lagre originalen i et regneark.
 4. Åpne [prosjektet deres](../valg.md) og bruk [Python og målinger](../data.md). Startprogrammet velger riktige kanaler og skjuler kontrollen. Unngå en samlet visning av alle kanalene før dere har skrevet ned forutsigelsen. Bruk bare den simulerte prøveturen nedenfor på den generelle øvingssiden.
 
