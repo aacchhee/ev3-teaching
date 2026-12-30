@@ -31,15 +31,18 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 
 ## Bygg prosjektutgaven med CTM
 
-Vanlig `quarto render` i `spring27` virker uten utvidelsen og viser veien til lokal Python. For interaktive sider trenger dere Quarto (prøvd med 1.8.27) og [pyodide-interaktiv med måleleser](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/5d14dfb81ba38c02715c546326383e716dcfae33). Fra `spring27` kan dere installere den prøvde utgaven slik i en ny kopi av prosjektet.
+Vanlig `quarto render` i `spring27` virker uten utvidelsen og viser veien til lokal Python. For interaktive sider trenger dere Quarto (prøvd med 1.11.10) og [pyodide-interaktiv med måleleser](https://github.com/Erasmus-CTM/pyodide-interaktiv/tree/7f028b1fa3c3a62332b2d957526ce2f6e6436640). Fra `spring27` kan dere installere den prøvde utgaven slik i en ny kopi av prosjektet med Bash.
 
 ```sh
 git clone https://github.com/Erasmus-CTM/pyodide-interaktiv.git ../../pyodide-interaktiv
-git -C ../../pyodide-interaktiv switch --detach 5d14dfb81ba38c02715c546326383e716dcfae33
-quarto add ../../pyodide-interaktiv
+git -C ../../pyodide-interaktiv switch --detach 7f028b1fa3c3a62332b2d957526ce2f6e6436640
+git clone https://github.com/Erasmus-CTM/ctm-libs.git ../../ctm-libs
+git -C ../../ctm-libs switch --detach 2330f5c63bcf9867701567a44ee05a9f33e2e702
+mkdir -p _extensions
+cp -R ../../ctm-libs/_extensions/ctm-libs ../../pyodide-interaktiv/_extensions/pyodide-interaktiv _extensions/
 quarto preview --profile ctm
 ```
 
-Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og kjør deretter `python vis_nett.py`. Åpne adressen i terminalen. Serveren deler bare den bygde mappa på egen maskin. Nettleseren trenger tilgang til nettet for å hente Python og kodevinduet. For den separate øvingssiden i `maalinger`, installer utvidelsen i den mappa også med `quarto add ../../../pyodide-interaktiv` og kjør `quarto preview ev3.qmd`.
+Profilen bygger kodevinduene i `nett/` fra de samme programmene og eksempeldataene som brukes i lokal Python. Velg `quarto render --profile ctm` for å bygge hele nettstedet og kjør deretter `python vis_nett.py`. Åpne adressen i terminalen. Serveren deler bare den bygde mappa på egen maskin. Nettleseren trenger tilgang til nettet for å hente Python og kodevinduet. For den separate øvingssiden kan dere kjøre `quarto preview maalinger/ev3.qmd` fra samme mappe.
 
 Installer [pakkene til Python](../data.md) før lokal kontroll. Fra `spring27`, kjør `python -m unittest discover -s tester`. For B1b er absolutt toleranse ved sammenligning av simulerte opptak og ferdige tabeller 10⁻⁹ i de oppgitte enhetene.

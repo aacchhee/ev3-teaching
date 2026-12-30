@@ -1,6 +1,6 @@
 """C2 · Bildetelling. Bestem farten før dere viser modellen."""
 from les import les, np, plt, vis
-from opptak import hent, maal
+from opptak import hent, maal, avsluttet
 
 kilde = "raa"
 bilder_s = None
@@ -130,6 +130,13 @@ if vis_knuter:
             tm, v = motor["tid_s"], motor["motor_grad"]
         else:
             motor = hent(kilde, "C2_motor", motorfil, port)
+            if "v_ferdig" in motor or "v_fase" in motor or motor["merker"]:
+                avsluttet(motor)
+                if (port != "A_deg" or veiv_per_runde != 3 or "v_fase" not in motor
+                        or motor["v_fase"][-1] != 2 or np.any(motor["v_fase"] == 3)
+                        or [kode for _, kode, _ in motor["merker"]] != [1, 2]
+                        or not any(abs(motor[port][-1]-motor[port][0]-120*n) <= 2 for n in range(12, 17))):
+                    raise ValueError("Sjekk A, utveksling, antall runder, start og brems.")
             tm, v = motor["tid_s"], motor[port]
         a, b = motortider
         if not (tm[0] <= a < b <= tm[-1]) or not np.isclose(b-a, varighet, rtol=0, atol=0.001):

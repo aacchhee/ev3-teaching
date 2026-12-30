@@ -34,8 +34,10 @@ function Div(el)
   table.insert(setup, [[
 def ny_runde():
     matplotlib.pyplot.close("all")
-    for navn in "d k K original opptak s2 tk motor f_motor logg".split():
-        globals().pop(navn, None)
+    for navn in set(globals()) - _opprinnelig:
+        if not navn.startswith("_"):
+            globals().pop(navn, None)
+_opprinnelig = set(globals())
 ]])
   return {cell(table.concat(setup, "\n")), cell("#| files: true\nny_runde()\n" .. read(id .. ".py"))}
 end

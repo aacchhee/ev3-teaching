@@ -4,7 +4,7 @@ from stopp import lysflate
 
 kilde = "raa"
 filer = {"sveip1": "", "sveip2": "", "nett": "", "steg": ""}
-null = None     # tellerne ved 0°, først C, så B
+null = None     # A2-3B bruker et eget nullpar per fil, se kapitlet
 forhold = None  # motorgrader per grad med fortegn
 sving = range(-40, 41, 10)
 vipp = range(-30, 31, 10)
@@ -12,6 +12,10 @@ maal = None     # f.eks. [(0, 0), (5, 0)]
 kontroll = False
 i, j = 4, 3         # kolonne og rad i nettet
 prove = "steg1"
+if kilde == "egen" and isinstance(null, dict):
+    forhold = (-3, 5)
+    sving = range(-60, 61, 15)
+    vipp = [-40, -26.67, -13.33, 0, 13.33, 26.67, 40]
 if kilde == "sim":
     d = les(kilde, "A2")
 else:

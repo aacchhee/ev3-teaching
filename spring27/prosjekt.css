@@ -12,3 +12,14 @@ main p:has(> math[display="block"]) {
 main math[display="block"] {
   min-width: max-content;
 }
+
+/* Behold målestokken mellom aksene også på mobil. */
+main img[src*="bilder/"] {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  max-height: 23rem;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}

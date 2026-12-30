@@ -18,6 +18,8 @@ breddegrense = 0.35
 def opptaksprofil(port):
     if forsok not in ("A", "B"):
         raise ValueError("Velg A eller B.")
+    if kilde == "egen" and filer["A"] and filer["A"] == filer["B"]:
+        raise ValueError("Bruk egne opptak for de to hastighetene.")
     d = hent(kilde, "C1_" + forsok, filer[forsok], "p3_light_pct", "p4_light_pct")
     felt, ref, lengde = vindu, kalibrering, avstand_mm
     if kilde == "raa":
@@ -26,6 +28,7 @@ def opptaksprofil(port):
     if felt is None or ref is None:
         raise ValueError("Fyll inn tidsvindu og begge kalibreringene.")
     svart, hvit = ref[port-3]
+    print("Forsøk", forsok, "sensor", port, "svart og hvitt (%)", svart, hvit)
     if not 0 <= svart < hvit <= 100:
         raise ValueError("Sjekk svart og hvitt på sensor " + str(port))
     t = d["tid_s"]

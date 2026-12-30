@@ -65,3 +65,34 @@ class Utvidet(unittest.TestCase):
         self.assertEqual(innstilling(d, "v_duration_s", None), 0.75)
         with self.assertRaises(ValueError):
             innstilling(d, "v_duration_s", 1)
+
+    def test_valg_er_ikke_en_ferdig_tur(self):
+        d = les_opptak(KODE / "raadata/sim_D3_test0.csv")
+        valg = [(0, 1, "0000", "tom")]
+        with self.assertRaisesRegex(ValueError, "Ufullstendig"):
+            logg(d, valg, {6: "tom"})
+        self.assertEqual(logg(d, valg, {6: "tom"}, bare_valg=True)[1], "0000")
+
+    def test_ankomst_uten_lossing(self):
+        felt = dict(v_b=0, v_u=0, v_g=0, v_k=0, v_cargo=2)
+        d = dict(elapsed_ms=np.arange(6)*50, p1_pressed=np.array([0, 0, 0, 1, 1, 1]),
+                 p2_pressed=np.array([1, 1, 0, 0, 0, 0]), p3_color_id=np.full(6, 4),
+                 merker=[(50, 1, felt), (50, 3, felt), (150, 4, felt)],
+                 v_ferdig=np.array([np.nan, 0, 0, 0, -1, -1]), v_feilkode=np.zeros(6))
+        for key, bit in zip(("v_b", "v_u", "v_g", "v_k"), (1, 0, 1, 0)):
+            d[key] = np.array([np.nan, 0, 0, 0, bit, bit])
+        farger = {4: "geit", 6: "tom"}
+        with self.assertRaisesRegex(ValueError, "1010"):
+            logg(d, [], farger)
+        d["v_ferdig"][-2:] = 1
+        with self.assertRaisesRegex(ValueError, "lossing"):
+            logg(d, [], farger)
+        d["p3_color_id"][-2:] = 6
+        self.assertEqual(logg(d, [], farger)[1], "1010")
+
+    def test_tomtur_ma_ha_alle_anloep(self):
+        from diskret import kai
+        fil = KODE / "raadata/sim_D3_kai.csv"
+        self.assertEqual(len(kai("egen", fil, {6: "tom"}, 3)["kai"]), 13)
+        with self.assertRaisesRegex(ValueError, "Ufullstendig"):
+            kai("egen", fil, {6: "tom"})

@@ -4,6 +4,11 @@
 
 [Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/B1a.pdf) · [Startprogram](kode/B1a.py) · [Kjør og mål](data.md) · [Prøv B1a i nettleseren](nett/B1a.qmd)
 
+![Fargesensor på høyre side foran hjulet, rett over en stripet prøve](bilder/stripe.png)
+*Digital prototype, ikke fysisk prøvd. Hold samme høyde over begge sporene.*
+
+Bygger på [LEGO Education, Robot Educator](utstyr/bil.md). Tilpasset og tegnet av Andrey Chesnokov, Brick Studio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [LDraw-deler og lisenser](https://github.com/aacchhee/ev3-models/blob/main/ldraw/AUTHORS.md).
+
 **Fire opptak.** Velg reflektert lys på 3 og grader på B og C. Prøv 25 ms og kontroller avstanden mellom målingene. Fyll inn målt `omkrets_mm` og fortegn (+1 når telleren øker langs sporet). I `ark` skriver dere først paret for øvingsarket og så paret for det nye arket. Hvert par har ren stripe først. Bruk `("min fil.csv", 12)` hvis lysflekken passerte nullmerket etter 12 mm kjøring. Start før null og fortsett forbi 240 mm. Sjekk enden med linjal. Like steder slås sammen. Ved hopp over 4 mm, prøv langsommere mating. Med `"raa"` kan dere øve på simulerte opptak. Ingen programvariabler trengs.
 
 Bruk `kilde = "egen"` for egne striper. Ved hull i signalet eller manglende bil, behold råfila og fortsett med `"sim"` i B1a.py.

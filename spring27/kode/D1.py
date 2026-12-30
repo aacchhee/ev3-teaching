@@ -1,5 +1,5 @@
 """D1 · Papirforsøk. Feilregelen skal aldri styre en motor."""
-from les import les
+from les import les, np
 
 from diskret import skive
 
@@ -50,6 +50,8 @@ elif uke == 14:
     print("Start", plass, "Sperrede plasser", sperret)
     if kilde == "egen" and rutefil:
         logg = skive(kilde, False, (rutefil, observerte), farger, grader, hel=False)
+        if not np.array_equal(np.rint(np.diff(logg["motor_grad"])/grader), rute):
+            raise ValueError("Målte hopp avviker fra ruta.")
         print("Avleste plasser", logg["plass"], "Motorgrader", logg["motor_grad"])
     for lengde in rute:
         neste = (plass + lengde) % 12

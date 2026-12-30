@@ -2,13 +2,15 @@
 import numpy as np
 
 from les import les
-from opptak import hent, maal
+from opptak import hent, maal, avsluttet
 from stopp import stopp
 
 
 def farge(koder, verdi):
     if not koder or list(koder.values()).count("tom") != 1:
         raise ValueError("Kalibrer fargene, også tom plass.")
+    if not all(k in range(1, 8) for k in koder):
+        raise ValueError("Bruk kalibrerte farge-ID-er 1–7. Ingen farge er ukjent.")
     return koder.get(verdi, "ukjent")
 
 
@@ -29,6 +31,10 @@ def skive(kilde, kontroll, opptak, koder, grader, hel=True):
     navn = "D1_kontroll" if kontroll else "D1"
     d = hent(kilde, navn, fil, "C_deg", "p3_color_id")
     maal(abs(grader) if grader is not None else None, "antall grader per plass")
+    if any(k in d for k in ("v_ferdig", "v_place", "v_ready")):
+        avsluttet(d)
+        if "v_ready" not in d or "v_place" not in d or grader != -90 or not d["merker"]:
+            raise ValueError("Kontroller retning, målevinduer og stoppmerker for skiva.")
     valg = stopp(d, ["C_deg"], "p3_color_id")
     if not len(valg) or len(valg) != len(sett) or not np.isin(sett, range(12)).all():
         raise ValueError("Sjekk antall stabile stopp og observerte plasser.")
@@ -39,6 +45,10 @@ def skive(kilde, kontroll, opptak, koder, grader, hel=True):
     if hel and (list(sett) != list(range(12)) + [0] or abs(pos[-1]-12) > 0.15):
         raise ValueError("Sjekk alle tolv plassene og returen til null.")
     farger = [farge(koder, id_nr) for id_nr in d["p3_color_id"][valg]]
+    if "v_ferdig" in d and (np.any(abs(v - np.rint(pos)*grader) > 2)
+            or not np.isin(np.diff(np.rint(pos)), [1, 2, 3, 5]).all()):
+        raise ValueError("Sjekk hopplengde og avvik fra planlagt stopp.")
+    neste, vurdert = 0, False
     for ms, kode, tilstand in d.get("merker", []):
         if kode not in (1, 2, 3):
             raise ValueError("Ukjent kode for skiva.")
@@ -47,11 +57,24 @@ def skive(kilde, kontroll, opptak, koder, grader, hel=True):
                                (d["C_deg"][valg] == d["C_deg"][k]))
         if len(treff) != 1:
             raise ValueError("Sjekk markør mot stabilt stopp.")
+        if kode == 1:
+            if treff[0] != neste:
+                raise ValueError("Sjekk rekkefølgen på stoppmerkene.")
+            neste += 1
+            vurdert = False
+        elif treff[0] != neste-1 or vurdert:
+            raise ValueError("Beslutningen må høre til ett stopp.")
+        else:
+            vurdert = True
         plass = sett[treff[0]]
         if "v_place" in tilstand and tilstand["v_place"] != plass:
             raise ValueError("Plass i markøren avviker fra observert plass.")
         if kode != 1 and kontroll:
             print("Notert ved plass", plass, "godkjent" if kode == 2 else "avvist")
+    if d["merker"] and neste != len(sett):
+        raise ValueError("Mangler stoppmerke.")
+    if "v_place" in d and not np.array_equal(d["v_place"][valg], sett):
+        raise ValueError("Sjekk registrert plass ved hvert stopp.")
     return dict(plass=sett, motor_grad=v, farge=farger)
 
 
@@ -62,11 +85,16 @@ def brytere(d):
     return front.astype(int), bak.astype(int)
 
 
-def kai(kilde, fil, koder):
+def kai(kilde, fil, koder, rundturer=6):
     d = hent(kilde, "D3_kai", fil, "p1_pressed", "p2_pressed", "p3_color_id")
     front, bak = brytere(d)
     if kilde == "raa":
         koder = {6: "tom"}
+        rundturer = 3
+    if "v_ferdig" in d or "v_feilkode" in d:
+        ferjestatus(d, 1)
+        if d["merker"] or rundturer != 6:
+            raise ValueError("Bruk eget opptak av seks rundturer uten last.")
     if any(farge(koder, id_nr) != "tom" for id_nr in d["p3_color_id"]):
         raise ValueError("Bruk et eget opptak med tomt lasterom.")
     kontakt = bak - front
@@ -83,15 +111,23 @@ def kai(kilde, fil, koder):
         type_.append("ankomst" if ny else "avgang")
     if len(d["tid_s"]) > 1 and np.max(np.diff(d["tid_s"])) > 0.1 + 1e-9:
         raise ValueError("Tidshull på tomturen. Sjekk om en kontakt mangler.")
-    if not len(kontakt) or kontakt[0] or type_.count("ankomst") < 5:
-        raise ValueError("Start før første kontakt med V og mål minst to rundturer.")
+    if not len(kontakt) or kontakt[0] or rundturer < 2 or kontakt[-1] != 1 or (
+            type_.count("ankomst") != 2*rundturer+1 or type_.count("avgang") != 2*rundturer):
+        raise ValueError("Ufullstendig rutetid. Sjekk antall hele rundturer fra og til V.")
     return dict(tid_s=np.array(tid), kai=np.array(sted), hendelse=np.array(type_))
 
 
 HENDELSE = {1: "valg", 2: "avvist", 3: "avgang", 4: "ankomst", 5: "tidsavbrudd"}
 
 
-def logg(d, notat, koder):
+def ferjestatus(d, forventet):
+    avsluttet(d, forventet)
+    feil = d.get("v_feilkode")
+    if feil is None or not np.all(feil[-2:] == 0) or np.any(feil[np.isfinite(feil)] != 0):
+        raise ValueError("Ufullstendig forsøk. Sjekk feilkoden.")
+
+
+def logg(d, notat, koder, *, bare_valg=False):
     front, bak = brytere(d)
     t = d["elapsed_ms"]
     rader = []
@@ -155,8 +191,23 @@ def logg(d, notat, koder):
                 tilstand = "".join(bits)
             avgang = last = None
         rader.append((ms, HENDELSE[kode], forrige, passasjer, front[i], bak[i]))
-    if avgang is not None:
-        raise ValueError("Ufullstendig overfart. Siste bekreftede kode er " + tilstand)
+    rekkefolge = [rad[1] for rad in notat]
+    if "v_ferdig" in d or "v_feilkode" in d:
+        try:
+            if not d["merker"] or rekkefolge not in ([1, 2], [1, 3, 4]):
+                raise ValueError("Sjekk valg, avvisning eller hele overfarten.")
+            ferjestatus(d, 2 if rekkefolge == [1, 2] else 1)
+            for navn, bit in zip(("v_b", "v_u", "v_g", "v_k"), tilstand):
+                if navn not in d or d[navn][-1] != int(bit):
+                    raise ValueError("Kontroller sluttkoden.")
+            if rekkefolge[-1] == 4 and (not til[-1] or farge(koder, d["p3_color_id"][-1]) != "tom"):
+                raise ValueError("Kontroller kai og lossing.")
+        except ValueError as feil:
+            raise ValueError(f"Ufullstendig forsøk. Siste bekreftede kode er {tilstand}. {feil}") from feil
+    if last is not None and not (bare_valg and rekkefolge == [1] and not d.get("merker")):
+        raise ValueError("Ufullstendig forsøk. Siste bekreftede kode er " + tilstand)
+    if 5 in rekkefolge:
+        print("Tidsavbrudd. Ingen fullført overfart. Siste bekreftede kode", tilstand)
     return rader, tilstand
 
 
@@ -173,7 +224,9 @@ def ferje(kilde, kontroll, proever, koder):
     rader = []
     for fil, notat in proever:
         d = hent(kilde, "D3_" + fil, fil, "p1_pressed", "p2_pressed", "p3_color_id")
-        hendelser, _ = logg(d, notat, koder)
+        hendelser, _ = logg(d, notat, koder, bare_valg=not kontroll)
+        if len(hendelser) == 1:
+            print("Bare valg ved kai. Ingen overfart.")
         for ms, navn, bits, last, front, bak in hendelser:
             rader.append((fil, ms / 1000, navn, bits, last, front, bak))
     felt = "forsok tid_s hendelse tilstand last front bak"

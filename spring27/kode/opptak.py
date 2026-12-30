@@ -95,6 +95,8 @@ def bil(data, omkrets, fortegn=(-1, -1), periode_ms=50, del_s=None):
         print("Sjekk ekko (bl.a. 2550 mm) ved tid i s", t[feil])
     if (dt > grense).any():
         print("Tidshull etter (s)", t[:-1][dt > grense])
+    if not feil[:3].any() and not feil[-3:].any() and np.median(s[-3:]) <= np.median(s[:3]):
+        raise ValueError("Avstanden må øke når bilen rygger. Kontroller ekko og hjul.")
     valgt = np.ones(len(t), dtype=bool)
     if del_s is not None:
         start, slutt = del_s
@@ -103,3 +105,18 @@ def bil(data, omkrets, fortegn=(-1, -1), periode_ms=50, del_s=None):
         raise ValueError("Velg en sammenhengende del uten hull eller feil ekko, eller mål på nytt.")
     return dict(tid_s=t[valgt], avstand_mm=s[valgt], omkrets_mm=omkrets,
                 B_grad=data["B_grad"][valgt], C_grad=data["C_grad"][valgt])
+
+
+def avsluttet(d, forventet=1):
+    """Avslutningsfelt for lysfølger, skive, ferje og bølgemaskin."""
+    status = d.get("v_ferdig")
+    if status is None:
+        raise ValueError("Mangler v_ferdig. Sjekk opptaksvalget.")
+    kjent = status[np.isfinite(status)]
+    if (len(status) < 3 or d["elapsed_ms"][0] != 0 or not np.isnan(status[0])
+            or not np.all(status[-2:] == forventet)
+            or not np.isin(kjent, [0, forventet]).all() or np.any(np.diff(kjent) < 0)
+            or any(ms > d["elapsed_ms"][-1] for ms, _, _ in d["merker"])):
+        raise ValueError("Ufullstendig forsøk. Kontroller avslutningen og behold originalen.")
+    if "v_ready" in d and d["v_ready"][-1] != 0:
+        raise ValueError("Mangler avslutning av siste målevindu.")

@@ -4,6 +4,11 @@
 
 [Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Startprogram](kode/B1b.py) · [Kjør og mål](data.md) · [Prøv B1b i nettleseren](nett/B1b.qmd)
 
+![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
+*Digital prototype, ikke fysisk prøvd. Sensoren vender mot veggen mens bilen rygger.*
+
+Bygger på [LEGO Education, Robot Educator](utstyr/bil.md). Tilpasset og tegnet av Andrey Chesnokov, Brick Studio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [LDraw-deler og lisenser](https://github.com/aacchhee/ev3-models/blob/main/ldraw/AUTHORS.md).
+
 **Fra to opptak til én sammenligning.** Sjekk ekkoet i ro ved to avstander med 100 mm forskjell. Mål hjulomkretsen som i [hjulprøven](utstyr/bil.md). I Brick Studio velger dere avstand på 4 (mm) og grader på B og C. Prøv 50 ms. La det være tid til ro før start, hele bremsingen og ro etterpå. Lagre én CSV for hver tur. Ingen programvariabler eller hendelser trengs.
 
 **Valgfri sjekk.** I et foreslått oppsett betyr `v_fase` lik 0 venting, 1–3 ulike fartsnivåer, 4 bremsing og 9 avbrutt tur. Hendelse 4 markerer bremsekommandoen. Sjekk betydningen mot programmet på stasjonen. Med fasefelt skal dere se hele rekken fra 0 til 4 i rekkefølge. Kontroller minst tre avlesninger i ro ved hver ende og ett helt sekund i ro etter bremsingen. Ved avbrudd må dere ta en ny tur selv om fila kan åpnes. Velg et utsnitt rundt bremsingen og finn siste endring i hjulvinklene. Hvor lenge rullet bilen etter kommandoen?

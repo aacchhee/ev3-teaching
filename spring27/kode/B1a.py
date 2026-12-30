@@ -14,6 +14,7 @@ terskel = 46  # prosent
 r = 0.25
 h = 2         # mm
 
+print("Ark", 1+int(kontroll), "steg (mm)", h, "glatting", steg, "terskel (%)", terskel)
 if kilde == "sim":
     d = les(kilde, "B1a_kontroll" if kontroll else "B1a")
 elif kilde == "egen":

@@ -7,6 +7,7 @@ farger = {}
 proever = []           # (fil, liste med hendelser)
 kontrollproever = []
 tomtur = ""
+rundturer = 6  # ved egne manuelle målinger, minst to
 uke = 10
 kontroll = False    # prøvelogg i uke 11
 kode = "1100"       # uke 10 og 12, rekkefølge BUGK
@@ -51,7 +52,7 @@ elif uke == 13:
     if kilde == "sim":
         d = les(kilde, "D3_kai")
     else:
-        d = kai(kilde, tomtur, farger)
+        d = kai(kilde, tomtur, farger, rundturer)
     print("Tid (s)   Kai   Hendelse")
     for rad in zip(d["tid_s"], d["kai"], d["hendelse"]):
         print(*rad)

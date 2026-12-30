@@ -1,7 +1,7 @@
 """Velg én avlesning per stabilt stopp."""
 import numpy as np
 
-from opptak import hent
+from opptak import hent, avsluttet
 
 
 def stopp(d, motorer, sensor):
@@ -45,6 +45,9 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
     if (np.max(abs(ruter - np.rint(ruter))) > 0.25 or
             not np.isin([x, y], range(11)).all() or len(set(zip(x, y))) != 121):
         raise ValueError("Sjekk trinn og null. Vi trenger 121 ulike rutemidtpunkt.")
+    if not np.array_equal(y, np.repeat(np.arange(11), 11)) or not np.array_equal(
+            x, np.concatenate([np.arange(11)[::(-1)**j] for j in range(11)])):
+        raise ValueError("Sjekk radskift og vekslende retning på skanningen.")
     for felt, tall in (("v_row", y), ("v_col", x)):
         if felt in d and not np.all(d[felt][indeks] == tall):
             raise ValueError(f"Sjekk {felt} mot vinklene.")
@@ -62,7 +65,7 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
 def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
     if kilde == "raa":
         null, forhold = (30, 80), (3, -5)
-    if null is None or forhold is None or 0 in forhold or not np.isfinite([null, forhold]).all():
+    if null is None or forhold is None or 0 in forhold or not np.isfinite(forhold).all():
         raise ValueError("Fyll inn null og utveksling for C og B.")
     if prove:
         if kilde == "raa":
@@ -81,18 +84,39 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
     for navn, retninger in plan.items():
         d = hent(kilde, "A2_" + navn, filer["steg" if prove else navn],
                  "C_deg", "B_deg", "p3_ambient_pct")
+        referanse = null.get("steg" if prove else navn) if isinstance(null, dict) else null
+        if np.shape(referanse) != (2,) or not np.isfinite(referanse).all():
+            raise ValueError("Fyll inn eget nullpar for " + navn)
+        print(navn, "null (motorgrader C, B)", referanse, "utveksling", forhold)
+        if "v_ferdig" in d or "v_ready" in d:
+            avsluttet(d)
+            if ("v_ready" not in d or "p1_pressed" not in d or d["p1_pressed"][0] != 1
+                    or not np.isin(d["p1_pressed"], [0, 1]).all()
+                    or tuple(forhold) != (-3, 5)
+                    or tuple(referanse) != (d["C_deg"][0]-195, d["B_deg"][0])
+                    or abs(d["C_deg"][-1]-d["C_deg"][0]+15) > 2
+                    or abs(d["B_deg"][-1]-d["B_deg"][0]) > 2):
+                raise ValueError("Sjekk kontakt, nullpar, utveksling og retur for " + navn)
         valg = stopp(d, ["C_deg", "B_deg"], "p3_ambient_pct")
         if len(valg) != len(retninger):
             raise ValueError(f"{navn} har {len(valg)} stabile stopp. Sjekk planen.")
         for nr, k in enumerate(valg):
-            a = (d["C_deg"][k] - null[0]) / forhold[0]
-            b = (d["B_deg"][k] - null[1]) / forhold[1]
+            if "v_ferdig" in d and (d["p1_pressed"][k] or not 0 < d["p3_ambient_pct"][k] < 100):
+                raise ValueError("Kontakt eller mettet lys ved stopp.")
+            a = (d["C_deg"][k] - referanse[0]) / forhold[0]
+            b = (d["B_deg"][k] - referanse[1]) / forhold[1]
             treff = np.flatnonzero(np.max(abs(np.array(retninger) - [a, b]), axis=1) <= 1)
             if len(treff) != 1:
                 raise ValueError(f"Sjekk mål og retning ved {a:.2f}°, {b:.2f}°.")
             x, y = retninger[treff[0]]
             if navn != "nett" and (x, y) != tuple(retninger[nr]):
                 raise ValueError("Sjekk retningen på sveipet eller steget.")
+            if "v_ferdig" in d:
+                rekkefolge = nr if navn != "nett" or nr//9 % 2 == 0 else nr//9*9 + 8-nr%9
+                if (tuple(retninger[rekkefolge]) != (x, y)
+                        or max(abs(round(x*forhold[0]) - (d["C_deg"][k]-referanse[0])),
+                               abs(round(y*forhold[1]) - (d["B_deg"][k]-referanse[1]))) > 2):
+                    raise ValueError("Sjekk mål og rekkefølge på stoppene.")
             rader.append((navn, x, y, d["p3_ambient_pct"][k], max(abs(x-a), abs(y-b))))
     print("Største vinkelavvik (°)", round(max(r[-1] for r in rader), 2))
     return {k: np.array(v) for k, v in zip(["forsok", "alfa_grad", "beta_grad", "lys_pct"], zip(*rader))}
