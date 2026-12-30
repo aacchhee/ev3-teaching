@@ -2,7 +2,7 @@
 
 Hvordan vet dere at en kurve viser det dere målte? Begynn med én rad i en fil. Finn igjen tidspunktet, stedet eller forsøket i utskriften, og se hva som har skjedd med tallet på veien.
 
-[Velg prosjekt](valg.md) · [Notatark (PDF)](ark/Notat.pdf) · [Alle startprogrammer](index.md)
+[EV3 med Python](ev3.md) · [Velg prosjekt](valg.md) · [Notatark (PDF)](ark/Notat.pdf) · [Alle startprogrammer](index.md)
 
 ## Prøv et forsøk i nettleseren
 

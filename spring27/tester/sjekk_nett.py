@@ -34,6 +34,13 @@ for fil, side in sider.items():
         if url.fragment and sti in sider:
             assert sider[sti].find(id=unquote(url.fragment)), (fil, url)
 
+# Bare regnestykket med måledata skal kjøres på siden. Robotkoden kopieres til Brick Studio.
+assert sider[rot / "index.html"].select_one('main a[href$="ev3.html"]')
+veiledning = sider[rot / "ev3.html"].find("main")
+assert veiledning.select_one('a[href^="https://aacchhee.github.io/brickstudio/"]')
+assert len(veiledning.select('pre.python')) == 3
+assert len(veiledning.select('[id^="qpyodide-insertion-location-"]')) == 1
+
 tabeller = sider[rot / "index.html"].select("main table a[href]")
 lenker = {((rot / urlsplit(a["href"]).path).resolve(), urlsplit(a["href"]).fragment)
           for a in tabeller}

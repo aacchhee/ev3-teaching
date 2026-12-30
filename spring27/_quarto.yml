@@ -31,6 +31,8 @@ website:
         file: index.md
       - text: Prosjektvelger og utstyr
         file: valg.md
+      - text: EV3 med Python
+        file: ev3.md
       - text: Python og målinger
         file: data.md
       - section: Flervariabelanalyse

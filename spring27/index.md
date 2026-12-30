@@ -10,7 +10,7 @@ Hvilken vei ville dere tatt til hytta? Hvorfor ser det ut som bilen rykker når 
 
 Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Åpne prosjektet for å lese oppgaven og kjøre Python underveis. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin.
 
-[Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
+[EV3 med Python](ev3.md) · [Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 
 ## Flervariabelanalyse {#a}
 
