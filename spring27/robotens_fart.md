@@ -6,16 +6,14 @@ Ultralydsensoren forteller hvor langt det er til veggen. Skal dere finne farten,
 
 Dere skal prøve å dempe disse utslagene med varmeligningen. Hvor mye kan dere glatte ut før selve bremsingen blir vanskelig å se? Bruk hjulene til å sammenligne, og prøv valget på en ny tur.
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Startprogram](kode/robotens_fart.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · <a href="notatboker/robotens_fart.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Mens bilen rygger, måler sensoren avstanden til veggen og motortellerne følger hvert sitt hjul.*
 
-## Se samme tur på to måter
+## Kom i gang
 
-[Kjør i nettleseren](nett/robotens_fart.qmd) eller kjør `python robotens_fart.py` lokalt. La `kilde = "raa"` stå. Da leser programmet [det første simulerte opptaket](kode/raadata/sim_robotens_fart_1.csv).
-
-Øverst ser dere avstanden til veggen, nederst farten bort fra den. Finn et lite hakk i avstandskurven. Hva skjedde med farten rett før og rett etter hakket?
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Egne turer · målekanaler, fortegn og tidshull</summary>
@@ -55,8 +53,6 @@ Hendelse 4 markerer bremsekommandoen i dette oppsettet. Finn siste endring i hju
 
 **Finn tidsrommet der bilen bremser.** Det skal dere bruke til å undersøke hvor godt beregningene fanger opp en rask endring. Først må dere vite hvor mange forskjellige målinger dere faktisk har i dette tidsrommet.
 
-[Kjør uke 4 i nettleseren](nett/robotens_fart.qmd#uke-4) · [robotens_fart.py](kode/robotens_fart.py)
-
 ### Hvor ofte får dere en ny avstand?
 
 Velg to rader etter hverandre i [den første turen](kode/sim_robotens_fart.csv). Trekk tidene fra hverandre. Gjør det samme noen steder rundt bremsingen. Sjekk fortegnene på vinkelendringene og se etter ujevne tidssteg.
@@ -64,6 +60,14 @@ Velg to rader etter hverandre i [den første turen](kode/sim_robotens_fart.csv).
 Når en avstand gjentas på flere rader, hva vet dere da om bilens bevegelse mellom avlesningene? Sammenlign med endringene i hjulvinklene på de samme radene.
 
 ### Legg det grå feltet over bremsingen
+
+La `kilde = "raa"` stå for å lese [det første simulerte opptaket](kode/raadata/sim_robotens_fart_1.csv).
+
+::: {#python-4 .ukekode prosjekt="robotens_fart"}
+[Last ned robotens_fart.py](kode/robotens_fart.py){download="robotens_fart.py"}
+:::
+
+Øverst ser dere avstanden til veggen, nederst farten bort fra den. Finn et lite hakk i avstandskurven. Hva skjedde med farten rett før og rett etter hakket?
 
 Bruk `fra_s` og `til_s` til å markere et tidsrom som dekker bremsingen. Les av antall målinger og antall ulike avstander i utsnittet. Er det nok punkter til å se fartsfallet?
 
@@ -73,8 +77,6 @@ Bruk `fra_s` og `til_s` til å markere et tidsrom som dekker bremsingen. Les av 
 
 **Velg tre innstillinger som dere vil prøve på tur 2.** En innstilling kan gi godt samsvar det meste av turen og likevel beskrive bremsingen dårlig. Derfor skal dere måle avviket to steder.
 
-[Kjør uke 5 i nettleseren](nett/robotens_fart.qmd#uke-5) · [fartskurver.py](kode/fartskurver.py)
-
 ### Regn ut to hastigheter i samme intervall
 
 En avstand som øker fra 310 til 316 mm på 0,05 s, gir en fart på 120 mm/s. Hva skjer med svaret hvis den siste avstanden er 1 mm for stor? Bruk «Derivasjon og målestøy» i PDE.
@@ -83,9 +85,15 @@ Regn så på ett intervall fra deres egen serie. Finn farten fra ultralyd og fra
 
 ### Glatt avstanden før dere deriverer
 
+Skriv inn tidsrommet fra uke 4 i `fra_s` og `til_s`. I funksjonen `fart` trekker `np.diff` hver avstand fra den neste.
+
 1. Velg et jevnt tidsintervall $h$ i sekunder ut fra måletidene. Bruk [varmemalen](varme.md) på avstanden til veggen. Hold kjøretiden og den kunstige diffusjonstiden fra hverandre.
 2. Finn farten $\Delta s/h$ fra den glattede avstanden. Programmet tegner hver fart midt i intervallet og bruker de samme endepunktene for hjulene.
 3. Velg et positivt antall steg og se etter «Største forskjell med halvert tidssteg» i utskriften. Her sammenlignes to beregninger ved lik diffusjonstid. Hvor stor er forskjellen i mm?
+
+::: {#python-5 .ukekode prosjekt="robotens_fart" program="fartskurver"}
+[Last ned fartskurver.py](kode/fartskurver.py){download="fartskurver.py"}
+:::
 
 ### Sammenlign hele turen og bremsingen
 
@@ -101,11 +109,13 @@ Lag en tabell med én rad per innstilling og to kolonner for avvik i mm/s. Den f
 
 **Forutsi hvilken av de tre innstillingene som gir minst avvik på en ny tur.** Skriv ett valg for turen samlet og ett for bremsingen. Begrunn begge med det dere så i uke 5.
 
-[Kjør uke 6 i nettleseren](nett/robotens_fart.qmd#uke-6) · [kontrolltur.py](kode/kontrolltur.py)
-
 ### Prøv valgene uten å flytte grensene mellom forsøkene
 
 Sett nå `kontroll = True` og åpne [tur 2](kode/sim_robotens_fart_kontroll.csv). Sjekk at det grå feltet dekker bremsingen på denne turen. Bruk samme utsnitt for alle tre innstillingene og fyll ut de to avvikskolonnene på nytt.
+
+::: {#python-6 .ukekode prosjekt="robotens_fart" program="kontrolltur"}
+[Last ned kontrolltur.py](kode/kontrolltur.py){download="kontrolltur.py"}
+:::
 
 ### Se etter tegn til forsinkelse
 
@@ -118,6 +128,10 @@ Sammenlign rangeringen med det dere ventet. På hvilken kurve begynner farten å
 Vis kilden, fartskurvene og avvikene i mm/s. Bruk rangeringen før og etter kontrollen til å forklare hvilken innstilling dere ville valgt for å studere bremsingen.
 
 **Til hver enkelt** · Hvorfor er det usikkerhet også i farten dere finner fra hjulene?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/robotens_fart.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

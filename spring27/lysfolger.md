@@ -6,16 +6,14 @@ Tenk dere at sensoren peker rett fram. Dere svinger den litt til høyre, og avle
 
 Dere skal finne ut hvor stor forskjell dere kan stole på, tegne et kart over lyset rundt en lampe og bruke kartet til å velge én liten bevegelse. Til slutt får dere to nye målinger som viser om dreiningen hjalp.
 
-[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Startprogram](kode/lysfolger.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · <a href="notatboker/lysfolger.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Lysfølger med dreiefot, vippbart hode og fri kabelbue](bilder/lys.png)
 *Foten svinger sensoren fra side til side. Leddet i hodet vipper den opp og ned.*
 
-## Se hva som skjer når sensoren snur
+## Kom i gang
 
-Skisser først hvordan dere tror lyset varierer når sensoren sveiper forbi lampa med hodet vannrett. Dette er et snitt gjennom lysflaten, slik dere så i «Visualisering» i Felles.
-
-[Kjør i nettleseren](nett/lysfolger.qmd) eller kjør `python lysfolger.py` lokalt med `kilde = "raa"`. Grafen viser to simulerte sveip.
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Egne målinger med lysfølgeren · opptak, vinkler og nullstilling</summary>
@@ -62,11 +60,17 @@ Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og
 
 **Bestem hvor stor en lysøkning må være før dere vil kalle den tydelig.** Dere skal bruke den samme grensen når dere tester bevegelsen i uke 3.
 
-[Kjør uke 1 i nettleseren](nett/lysfolger.qmd#uke-1) · [lysfolger.py](kode/lysfolger.py)
-
 ### Finn samme retning på vei ut og tilbake
 
 I simuleringen står lampa fast. Sensoren sveiper først den ene veien, så tilbake. Begge sveipene vises i stigende vinkelorden i utskriften. Hvordan ser dere i [måletabellen](kode/sim_lysfolger.csv) at sensoren har snudd?
+
+Skisser først hvordan dere tror lyset varierer når sensoren sveiper forbi lampa med hodet vannrett. Dette er et snitt gjennom lysflaten, slik dere så i «Visualisering» i Felles.
+
+::: {#python-1 .ukekode prosjekt="lysfolger"}
+[Last ned lysfolger.py](kode/lysfolger.py){download="lysfolger.py"}
+:::
+
+Sammenlign de to kurvene med skissen. Ved hvilken vinkel får sensoren mest lys på vei ut og på vei tilbake?
 
 Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter toppen seg når lampa flyttes? Lås så lampa i én stilling og bruk to automatiske sveip i motsatte retninger med vannrett hode.
 
@@ -82,11 +86,13 @@ Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter top
 
 **Finn ut hvordan lyset endrer seg på hver side av ett punkt.** Sveipene viste hva som skjedde når sensoren svingte. Nå kan den også vippe. Vi kaller svingvinkelen $\alpha$, vippevinkelen $\beta$ og lysmålingen $I(\alpha,\beta)$.
 
-[Kjør uke 2 i nettleseren](nett/lysfolger.qmd#uke-2) · [lysflate.py](kode/lysflate.py)
-
 ### Les kartet over retninger
 
-Finn `nett` i tabellen. I simuleringen kombinerer vi ni svingvinkler med sju vippevinkler. Velg én vippevinkel og følg den tilhørende raden over flaten. Hvor i nivåkurvekartet ligger det samme snittet?
+Finn `nett` i [måletabellen](kode/sim_lysfolger.csv). I simuleringen kombinerer vi ni svingvinkler med sju vippevinkler. Velg én vippevinkel og følg den tilhørende raden over flaten. Hvor i nivåkurvekartet ligger det samme snittet?
+
+::: {#python-2 .ukekode prosjekt="lysfolger" program="lysflate"}
+[Last ned lysflate.py](kode/lysflate.py){download="lysflate.py"}
+:::
 
 Ved egne målinger stopper lysfølgeren automatisk ved hvert vinkelpar i planen. Sammenlign det største vinkelavviket i utskriften med avstanden mellom stoppene. Programmet tillater høyst 1° feil.
 
@@ -103,8 +109,6 @@ Velg et indre punkt med synlig stigning. Finn de to naboene langs svingaksen og 
 ## Uke 3 · Velg én bevegelse og prøv den
 
 **Bruk gradienten til å velge en retning og anslå hvor mye lys dere vinner.** Et godt valg bør gi en økning som dere også klarer å skille fra variasjonen mellom sveipene.
-
-[Kjør uke 3 i nettleseren](nett/lysfolger.qmd#uke-3) · [lyssteg.py](kode/lyssteg.py)
 
 ### Hvilken vei øker lyset?
 
@@ -128,6 +132,10 @@ Ved egne målinger velger dere et lite steg som holder begge vinklene innenfor o
 
 Tegn steget som en pil på nivåkurvekartet. Skriv ned anslaget i prosentpoeng og bytt ut `"steg1"` i `prove = "steg1"` med navnet dere valgte.
 
+::: {#python-3 .ukekode prosjekt="lysfolger" program="lyssteg"}
+[Last ned lyssteg.py](kode/lyssteg.py){download="lyssteg.py"}
+:::
+
 ### Var det verdt å flytte sensoren?
 
 Sett nå `kontroll = True`. Bruk begge de nye målingene i [kontrollserien](kode/sim_lysfolger_kontroll.csv). Trekk lyset før bevegelsen fra lyset etterpå.
@@ -141,6 +149,10 @@ Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å 
 Vis kilden, de to sveipene og nivåkurvene med pilen deres. Sammenlign anslag, kontroll og avvik med variasjonen dere fant. Hva har dere grunnlag for å si om lys, og hva kan dere si om elektrisk effekt?
 
 **Til hver enkelt** · Hvordan kan en positiv målt endring være for liten til å trekke en konklusjon?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/lysfolger.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

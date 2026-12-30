@@ -6,16 +6,14 @@ Begge endringene kan hjelpe. For å velge trenger dere å vite hvor mange millim
 
 Dere skal sammenligne tre mål for kjørelengde, undersøke én innstilling om gangen og forutsi hvor bilen stanser når dere endrer begge samtidig.
 
-[Velg prosjekt](valg.md) · [Kjørebase og skisse](utstyr/bil.md) · [Startprogram](kode/kjorelengde.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Kjørebase og skisse](utstyr/bil.md) · <a href="notatboker/kjorelengde.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Ultralydsensoren foran måler avstanden til veggen mens bilen rygger bort fra den.*
 
-## Finn den første turen
+## Kom i gang
 
-[Kjør i nettleseren](nett/kjorelengde.qmd) eller kjør `python kjorelengde.py` lokalt. Med `kilde = "raa"` leser programmet simulerte opptak og forsøksnotater.
-
-Finn `tur1` i utskriften og i [måletabellen](kode/sim_kjorelengde.csv). I tabellen står to avstander til veggen. I utskriften står én kjørelengde fra ultralyd. Hvordan henger de tre tallene sammen?
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Egne turer · klargjøring, målebånd og én fil per tur</summary>
@@ -48,8 +46,6 @@ Hvis bilen er opptatt eller ekkoet svikter, ta vare på originalene og fortsett 
 
 **Finn ut hvor stor forskjell det kan bli selv med samme innstilling.** Sammenlign først tre måter å måle én tur på. Se så hvor likt bilen kjører når dere gjentar turen.
 
-[Kjør uke 1 i nettleseren](nett/kjorelengde.qmd#uke-1) · [kjorelengde.py](kode/kjorelengde.py)
-
 ### Fra full stans til full stans
 
 Ta med hele bremsestrekningen. Bruk én tur til å regne ut kjørelengden for hånd og sammenlign med utskriften.
@@ -59,6 +55,14 @@ Ta med hele bremsestrekningen. Bruk én tur til å regne ut kjørelengden for h�
 | Ultralyd | Trekk startavstanden fra sluttavstanden, $s=d_{\text{slutt}}-d_{\text{start}}$. |
 | Hjul | Finn gjennomsnittlig antall omdreininger for de to hjulene og gang med omkretsen. Bruk [hjulprøven](utstyr/bil.md). |
 | Målebånd | Les hvor langt det samme punktet på bilen har flyttet seg langs banen. |
+
+Med `kilde = "raa"` leser programmet simulerte opptak og forsøksnotater.
+
+::: {#python-1 .ukekode prosjekt="kjorelengde"}
+[Last ned kjorelengde.py](kode/kjorelengde.py){download="kjorelengde.py"}
+:::
+
+Finn `tur1` i utskriften og i [måletabellen](kode/sim_kjorelengde.csv). I tabellen står to avstander til veggen. I utskriften står én kjørelengde fra ultralyd. Hvordan henger de tre tallene sammen?
 
 På eksempelturene teller begge hjulene ned når bilen rygger. Derfor står det et minustegn foran omkretsen i Python. Hva ville dere sjekket først hvis bare ett av de tre målene skilte seg ut?
 
@@ -76,11 +80,13 @@ Vi bruker $p$ for størrelsen på pådraget i prosent og $t$ for planlagt kjøre
 
 **Velg hvordan dere ville justert bilen ved merket på gulvet.** Dere kan enten øke pådraget med fem prosentpoeng eller forlenge kjøretiden med 0,1 s. Hvor mange ekstra millimeter venter dere i hvert tilfelle?
 
-[Kjør uke 2 i nettleseren](nett/kjorelengde.qmd#uke-2) · [lengdeflate.py](kode/lengdeflate.py)
-
 ### Se på ett snitt om gangen
 
 Flaten viser kjørelengden $s(p,t)$ fra ultralyd. Finn tabellen med tre rader og tre kolonner. Sjekk at midtverdien er gjennomsnittet av gjentakelsene fra uke 1.
+
+::: {#python-2 .ukekode prosjekt="kjorelengde" program="lengdeflate"}
+[Last ned lengdeflate.py](kode/lengdeflate.py){download="lengdeflate.py"}
+:::
 
 Start med `fast_tid = True`. Finn igjen punktene fra snittet i midterste rad. Lagre figuren. Bytt til `fast_tid = False` og kjør igjen. Hva står nå på den vannrette aksen, og hvilken verdi holdes fast? Finn dette snittet i tabellen og lagre det også.
 
@@ -99,11 +105,13 @@ Gang hver stigning med den foreslåtte endringen i riktig enhet. Hvilken justeri
 
 **Forutsi kjørelengden ved en ny kombinasjon og prøv anslaget på to turer.** To forsøk gir dere en mulighet til å se om bilen bommer omtrent like mye begge gangene.
 
-[Kjør uke 3 i nettleseren](nett/kjorelengde.qmd#uke-3) · [lengdeanslag.py](kode/lengdeanslag.py)
-
 ### Før dere åpner kontrollen
 
-Bruk gjennomsnittet i midten av tabellen som $s_0$. I simuleringen går dere fra 35 % i 1,0 s til 40 % i 1,1 s. Med egne data velger dere en ny kombinasjon nær midten og innenfor måleområdet.
+Bruk gjennomsnittet i midten av tabellen som $s_0$. I simuleringen går dere fra 35 % i 1,0 s til 40 % i 1,1 s. Med egne data velger dere en ny kombinasjon nær midten og innenfor måleområdet. Kjør først med `kontroll = False` for å se tabellen.
+
+::: {#python-3 .ukekode prosjekt="kjorelengde" program="lengdeanslag"}
+[Last ned lengdeanslag.py](kode/lengdeanslag.py){download="lengdeanslag.py"}
+:::
 
 Finn endringene $\Delta p$ i prosentpoeng og $\Delta t$ i sekunder. Bruk [tangentplanet](tangent.md) og skriv ned anslaget i mm.
 
@@ -124,6 +132,10 @@ Se også på forholdet mellom hjul, ultralyd og målebånd i den første serien.
 Før opp kilde, måletabell og flate. Bruk de to snittene til å forklare anslaget og vis hvor bilen faktisk stanset på begge kontrollturene. Hva sier avvikene om hvor presist dere kan treffe et merke?
 
 **Til hver enkelt** · Hvorfor kan dere ikke bare velge den største av de to deriverte?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/kjorelengde.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

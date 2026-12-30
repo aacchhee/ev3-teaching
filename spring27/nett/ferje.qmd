@@ -58,34 +58,4 @@ Følg utskriften med brikkene. Stemmer hver overgang med en pil i grafen? Sammen
 
 ## Egne målinger {#opptak}
 
-<details>
-<summary>Slik bruker dere egne målinger</summary>
-
-Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I kallet til `vis_logg` eller `vis_rutetabell` legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
-
-Skriv `farger` fra oppgaven over funksjonskallet. I uke 10 og 11 skriver dere også en liste med filnavn og hendelser. I uke 11 skal selve kallet fortsatt stå innrykket under `if kontroll:`.
-
-- **Uke 10** bruker `, farger=farger, proever=proever`.
-- **Uke 11** bruker `, farger=farger, kontrollproever=kontrollproever`.
-- **Uke 13** bruker `, farger=farger, tomtur="tomtur.csv", rundturer=6`.
-
-Uke 12 og 14 bruker bare kodene dere skriver inn.
-
-Se [oppgaven](../ferje.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
-
-</details>
-
-<details>
-<summary>Se funksjonene og endre dem selv</summary>
-
-<a href="../notatboker/ferje.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>. Den inneholder startkoden, eksempeldataene og funksjonene som brukes her. Velg **Kjør alle** og gå til «Forsøket».
-
-Åpne en Python-fil for å se koden direkte.
-
-- [overfart.py](../kode/overfart.py) · Ferje · Papirprøver og rutetider. Ingen styring eller søkealgoritme.
-- [diskret.py](../kode/diskret.py) · Les observasjoner. Ingen styring av utstyr.
-- [stopp.py](../kode/stopp.py) · Velg én avlesning per stabilt stopp.
-- [opptak.py](../kode/opptak.py) · Felles inngang for opptak. Prosjekttabeller leses fortsatt av les.py.
-- [les.py](../kode/les.py) · Les prosjektfiler ved siden av startprogrammet. Virker også i Matematikkverksted.
-
-</details>
+{{< include _hjelp/ferje.md >}}

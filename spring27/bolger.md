@@ -6,18 +6,16 @@ Når en enkelt puls går langs en snor, kan dere følge toppen fra ett merke til
 
 Dere skal først bruke pulsen til å forutsi når den kommer tilbake fra enden av snora. Så skal dere finne bølgefarten på nytt, denne gangen ut fra knutene og rytmen i svingningene. Hvor godt stemmer de to svarene overens?
 
-[Velg prosjekt](valg.md) · [Skisse og bildetelling](utstyr/bolge.md) · [Startprogram](kode/bolger.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Skisse og bildetelling](utstyr/bolge.md) · <a href="notatboker/bolger.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Mekanisme med veiv, forbindelsesstang og to parallelle glidestenger](bilder/bolge.webp)
 *Veiva gjør en rotasjon om til en bevegelse på tvers av snora. I opptaket kan dere telle veivrunder og følge utslaget.*
 
-## Følg pulsen i et opptak
+## Kom i gang
+
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 **Arbeid med video eller simulerte observasjoner. La riggen stå frakoblet.**
-
-[Kjør i nettleseren](nett/bolger.qmd) eller kjør `python bolger.py` lokalt med `kilde = "raa"`. Da får dere simulerte bildetellinger for pulsen på vei ut. Dere trenger ingen film for å bruke tabellen.
-
-I utskriften passerer pulsen merke A på første rad og merke B på siste rad. Radene imellom viser hvor den samme toppen var underveis. Finn igjen disse punktene i grafen.
 
 <details>
 <summary>Egen video · fra bildenummer og piksler til observasjoner i Python</summary>
@@ -53,11 +51,17 @@ Velg to målte tidspunkter i loggen og skriv dem i sekunder i `motortider`. Sjek
 
 **Finn bølgefarten og undersøk hvor mye ett bilde fra eller til betyr.** Dere skal bruke denne farten til å forutsi returen. Da må dere følge samme del av pulsen hele veien.
 
-[Kjør uke 7 i nettleseren](nett/bolger.qmd#uke-7) · [bolger.py](kode/bolger.py)
-
 ### Hva er det som flytter seg?
 
 Bruk «Utslag og hastighet» i PDE. Tegn først hvordan posisjonen til pulstoppen endrer seg med tiden. Tegn deretter hvordan utslaget ved ett fast merke endrer seg når pulsen passerer. Hvilken av de to skissene viser det samme som grafen i programmet?
+
+Med `kilde = "raa"` får dere simulerte bildetellinger for pulsen på vei ut.
+
+::: {#python-7 .ukekode prosjekt="bolger"}
+[Last ned bolger.py](kode/bolger.py){download="bolger.py"}
+:::
+
+I utskriften passerer pulsen merke A på første rad og merke B på siste rad. Radene imellom viser hvor den samme toppen var underveis. Finn igjen disse punktene i grafen.
 
 ### Fra bilder til meter og sekunder
 
@@ -83,8 +87,6 @@ Sjekk om punktene mellom A og B passer med denne farten. Hva blir resultatet hvi
 
 **Forutsi både bildet der pulsen passerer B på vei tilbake, og hvilken side av hvilelinja den ligger på da.** Det ene spørsmålet handler om reiseveien. Det andre handler om hva som skjer ved en fast ende.
 
-[Kjør uke 8 i nettleseren](nett/bolger.qmd#uke-8) · [returpuls.py](kode/returpuls.py)
-
 ### Før dere ser returen
 
 Finn avstanden fra B til den faste enden ved $L$. Tegn veien fra B til enden og tilbake til B. Med farten fra uke 7 får dere forventet tid
@@ -98,6 +100,10 @@ Gang med `fps` og rund av til nærmeste bildenummer. Skisser det forventede utsl
 ### Finn B på vei tilbake
 
 Sett nå `kontroll = True` og les [returen](kode/sim_bolger_kontroll.csv). Finn raden med samme **sted** som B på vei ut. Sjekk at dere følger samme del av pulsen etter refleksjonen.
+
+::: {#python-8 .ukekode prosjekt="bolger" program="returpuls"}
+[Last ned returpuls.py](kode/returpuls.py){download="returpuls.py"}
+:::
 
 Stemmer fortegnet? Finn forskjellen mellom observert og forventet bildenummer, og regn den om til sekunder. Sammenlign med virkningen av ett bilde i uke 7.
 
@@ -113,8 +119,6 @@ Den nye grafen viser utslaget ved B. Finn midten av den første pulsen som komme
 
 **Finn et nytt mål for bølgefarten uten å bruke reisetiden fra A til B.** Denne gangen trenger dere frekvensen $f$ i Hz og bølgelengden $\lambda$ i meter.
 
-[Kjør uke 9 i nettleseren](nett/bolger.qmd#uke-9) · [staende_bolger.py](kode/staende_bolger.py)
-
 Se på «Stående bølger og drevet ende» i PDE. Har dere opptak ved flere frekvenser, se etter steder som nesten står stille gjennom flere hele svingninger. Det er ikke sikkert alle svingemønstrene er synlige. Velg et tydelig mønster med samme lengde og strekk som i pulsopptaket.
 
 ### Hvor mange svingninger per sekund?
@@ -126,6 +130,10 @@ Sjekk resultatet mot [motorvinklene](kode/sim_bolger_motor.csv) i simuleringen, 
 1. Trekk første motorvinkel fra siste og del absoluttverdien på 360°.
 2. Gang antall motorrunder med målt antall veivrunder per motorrunde.
 3. Del på varigheten i sekunder og sammenlign med frekvensen fra bildetellingen.
+
+::: {#python-9 .ukekode prosjekt="bolger" program="staende_bolger"}
+[Last ned staende_bolger.py](kode/staende_bolger.py){download="staende_bolger.py"}
+:::
 
 ### Hvor lang er en bølge?
 
@@ -140,6 +148,10 @@ Bruk $\lambda=2d$ og regn ut bølgefarten $f\lambda$. Finn avviket fra $c$ i uke
 Oppgi kilde og målestokk. Vis pulsgrafen og sammenlign forventet og observert refleksjon. Bruk knuteskissen og de to fartsanslagene til å forklare hvor godt metodene stemmer overens.
 
 **Til hver enkelt** · Hvorfor er avstanden mellom naboknuter bare en halv bølgelengde?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/bolger.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

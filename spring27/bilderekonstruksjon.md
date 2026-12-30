@@ -6,16 +6,14 @@ Se for dere to bilder. I det ene går mørkt gradvis over i lyst. I det andre g�
 
 Dere skal bruke Laplaces ligning til å fylle begge hullene og så løfte på masken og se hva som faktisk sto der. To skanninger av samme ark lar dere undersøke om dere får samme resultat begge gangene.
 
-[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Bilde](ark/bilderekonstruksjon.pdf) · [Startprogram](kode/bilderekonstruksjon.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Bilde](ark/bilderekonstruksjon.pdf) · <a href="notatboker/bilderekonstruksjon.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad om gangen. Hvert stopp gir lysverdien til én piksel i bildet.*
 
-## Se hva som mangler
+## Kom i gang
 
-[Kjør i nettleseren](nett/bilderekonstruksjon.qmd) eller kjør `python bilderekonstruksjon.py` lokalt med `kilde = "raa"`. Programmet har to simulerte opptak av [det samme bildet](ark/bilderekonstruksjon.pdf).
-
-De lyseblå rutene i bildet er skjult. Finn dem igjen i tabellen, der de er merket `nan`. Hvor mange målinger langs kanten har dere å bygge på?
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Egne skanninger · fra 121 stopp til en ramme rundt hvert hull</summary>
@@ -47,8 +45,6 @@ Velg `kilde = "egen"`, skriv to ulike filnavn i `filer` og velg `forsok` før hv
 
 **Finn ut hvor godt de to skanningene stemmer overens før dere fyller hullene.** Hvis arket har flyttet seg litt, kan en lys rute havne på den mørke siden av kanten. Da vil to målinger av samme rute kunne bli svært ulike.
 
-[Kjør uke 4 i nettleseren](nett/bilderekonstruksjon.qmd#uke-4) · [bilderekonstruksjon.py](kode/bilderekonstruksjon.py)
-
 ### Finn de to rammene
 
 Hvert utsnitt består av fem rader og fem kolonner. De 16 punktene langs ytterkanten utgjør **randen**. Innenfor ligger et hull på tre ganger tre punkter. Begge utsnittene går fra rad 3 til rad 7 på arket.
@@ -62,6 +58,14 @@ Sjekk i [arbeidstabellen](kode/sim_bilderekonstruksjon.csv) at kolonnene er ordn
 
 ### Tegn det dere faktisk kjenner
 
+Prøv de to simulerte skanningene av [det samme bildet](ark/bilderekonstruksjon.pdf).
+
+::: {#python-4 .ukekode prosjekt="bilderekonstruksjon"}
+[Last ned bilderekonstruksjon.py](kode/bilderekonstruksjon.py){download="bilderekonstruksjon.py"}
+:::
+
+De lyseblå rutene i bildet er skjult. Finn dem igjen i tabellen, der de er merket `nan`. Hvor mange målinger langs kanten har dere å bygge på?
+
 1. Start med `forsok = "ark1"`. Prøv begge verdiene av `venstre`. Tegn randen i hvert utsnitt og la de ni indre rutene stå tomme.
 2. Bytt til `forsok = "ark2"` og gjenta. Nå har dere to skisser av hver overgang.
 3. Følg rad 3 og rad 7 på skissene. Hvor skifter bildet fra mørkt til lyst? Sammenlign plasseringen av kanten og lysverdiene i samme rute i de to skanningene.
@@ -71,8 +75,6 @@ Sjekk i [arbeidstabellen](kode/sim_bilderekonstruksjon.csv) at kolonnene er ordn
 ## Uke 5 · Ni ukjente og fire naboer
 
 **Lag et forslag til de ni manglende verdiene i hvert utsnitt.** Dere skal også avgjøre når det er liten vits i å regne en runde til. Her får dere bruk for sammenligningen av de to skanningene.
-
-[Kjør uke 5 i nettleseren](nett/bilderekonstruksjon.qmd#uke-5) · [naboverdier.py](kode/naboverdier.py)
 
 ### Hvordan fyller vi én rute?
 
@@ -85,6 +87,10 @@ $$
 På et kvadratisk gitter uten kilder bruker vi en tilnærming der hvert indre punkt er gjennomsnittet av naboene til venstre, til høyre, over og under. Diagonalene er ikke med. Med naboverdiene 12, 20, 24 og 28 blir gjennomsnittet 21.
 
 Start med `venstre = 0` og `steg = 1`. I tabellen «Start» har alle ni hull fått gjennomsnittet av de 16 randverdiene. Finn ruta i andre rad og andre kolonne **i denne tabellen**. Hvilke av naboene er målt, og hvilke er foreløpige anslag?
+
+::: {#python-5 .ukekode prosjekt="bilderekonstruksjon" program="naboverdier"}
+[Last ned naboverdier.py](kode/naboverdier.py){download="naboverdier.py"}
+:::
 
 Regn ut neste verdi for hånd. Finn igjen de fire leddene i koden og sjekk mot samme plass i tabellen etter ett steg.
 
@@ -102,11 +108,13 @@ Gjenta med `venstre = 6`. Lagre begge rekonstruksjonene. Marker hvor dere tror d
 
 **Undersøk om en liten endring i siste runde også betyr at bildet stemmer med originalen.** Nå trenger dere de ni målingene som ble lagt til side for akkurat det utsnittet dere reparerte.
 
-[Kjør uke 6 i nettleseren](nett/bilderekonstruksjon.qmd#uke-6) · [bildekontroll.py](kode/bildekontroll.py)
-
 ### Les avvikskartet
 
 Behold `forsok`, `venstre` og antall steg fra rekonstruksjonen. Sett `kontroll = True` for å hente [de skjulte punktene](kode/sim_bilderekonstruksjon_kontroll.csv) fra samme skanning. Legg originalen, rekonstruksjonen og avvikskartet ved siden av hverandre.
+
+::: {#python-6 .ukekode prosjekt="bilderekonstruksjon" program="bildekontroll"}
+[Last ned bildekontroll.py](kode/bildekontroll.py){download="bildekontroll.py"}
+:::
 
 Avviket i hver rute er målt minus anslått verdi. Hvor ble bildet for lyst, og hvor ble det for mørkt? Lå den største feilen der dere hadde satt merket?
 
@@ -123,6 +131,10 @@ Gjenta med den andre skanningen og samme regel for når dere stopper. Sammenlign
 Vis kilden og begge bildeparene. Bruk anslagene, kontrollmålingene og avvikskartene til å forklare hvilke detaljer dere klarte å gjenskape.
 
 **Til hver enkelt** · Hvordan kan siste oppdatering være liten selv om bildet er feil?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/bilderekonstruksjon.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

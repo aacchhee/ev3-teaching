@@ -16,6 +16,11 @@ function Div(el)
   if not id then return end
   local program = el.attributes.program or id
   local start = cell("#| files: true\nny_runde()\n" .. read(program .. ".py"))
+  -- Behold ukeankeret og nedlastingslenken under det interaktive vinduet.
+  if el.classes:includes("ukekode") then
+    el.content:insert(1, start)
+    start = pandoc.Div(el.content, pandoc.Attr(el.identifier, el.classes))
+  end
   if el.attributes.program then return start end
   local setup = {
     "#| context: setup", "import sys, pathlib, numpy, matplotlib.pyplot",

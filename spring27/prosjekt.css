@@ -126,3 +126,14 @@ main.content details:not([class])[open] {
 main.content details:not([class]) > :is(p, ul, ol) {
   margin-bottom: .85rem;
 }
+
+/* Gi plass til oppgaveteksten over vinduet når dere følger en Kjør-lenke. */
+main .ukekode {
+  min-width: 0;
+  scroll-margin-top: min(13rem, 25vh);
+  margin-block: 1.25rem;
+}
+main .ukekode > p:last-child {
+  font-size: .9rem;
+  margin-top: .4rem;
+}

@@ -6,16 +6,14 @@ De to sensorene sitter langs samme spor. Arket har to svarte merker med kjent av
 
 Dere skal prøve to måter å flytte signalet på. Den ene forskyver hele kurven i tid. Den andre regner ut hvordan mørkheten flytter seg et lite steg om gangen. Vil de gi toppen samme form?
 
-[Velg prosjekt](valg.md) · [Papirmater og skisse](utstyr/skanner.md) · [Mønster](ark/transportband.pdf) · [Startprogram](kode/transportband.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Papirmater og skisse](utstyr/skanner.md) · [Mønster](ark/transportband.pdf) · <a href="notatboker/transportband.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![To faste lysmålere over samme spor på arket mellom føringene](bilder/mating.png)
 *Arket passerer først sensor 3 og deretter sensor 4. Avstanden mellom lysflekkene bestemmer hvor langt mønsteret må flytte seg.*
 
-## Finn det grå feltet i signalet
+## Kom i gang
 
-[Kjør i nettleseren](nett/transportband.qmd) eller kjør `python transportband.py` lokalt med `kilde = "raa"` og `forsok = "A"`. Begge sensorene ligger i samme simulerte opptak.Den første grafen viser bare sensor 3.
-
-Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for dem ligger en lavere topp. Den kommer fra gråfeltet dere skal følge videre.
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Egne opptak · to sensorer med felles klokke</summary>
@@ -48,8 +46,6 @@ Arkkanten passerer sensorene til ulik tid. Behold samme klokke gjennom hele oppt
 
 **Finn én fart for hvert opptak fra sensor 3.** Dere kjenner avstanden mellom to merker på arket. Det dere mangler, er tiden det tar før det neste merket passerer samme sensor.
 
-[Kjør uke 7 i nettleseren](nett/transportband.qmd#uke-7) · [transportband.py](kode/transportband.py)
-
 ### Hvorfor blir svart en topp?
 
 Sensoren måler reflektert lys. Vi regner om avlesningen $R$ til mørkhet $u$ ved hjelp av målingene på hvitt papir $W$ og svart papir $S$.
@@ -59,6 +55,14 @@ u=\frac{W-R}{W-S}.
 $$
 
 Prøv for hånd med $W=70$, $S=10$ og $R=25$. Hva får dere når avlesningen er akkurat lik referansen for hvitt? Og for svart? Kontroller én rad i [tabellen for sensor 3](kode/sim_transportband.csv) mot grafen.
+
+Start med `forsok = "A"`. Begge sensorene ligger i samme opptak. Den første grafen viser bare sensor 3.
+
+::: {#python-7 .ukekode prosjekt="transportband"}
+[Last ned transportband.py](kode/transportband.py){download="transportband.py"}
+:::
+
+Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for dem ligger en lavere topp. Den kommer fra gråfeltet dere skal følge videre.
 
 ### Bruk de to svarte merkene som stoppeklokke
 
@@ -80,8 +84,6 @@ Kjør også med `forsok = "B"`. Hva endrer seg i avstanden **i tid** mellom topp
 
 **Anslå når den grå toppen kommer, hvor mørk den blir og hvor lenge den varer.** Bruk begge hastighetene. La målingene fra sensor 4 ligge til dere har valgt hvilket anslag dere tror mest på.
 
-[Kjør uke 8 i nettleseren](nett/transportband.qmd#uke-8) · [papirflyt.py](kode/papirflyt.py)
-
 ### Første metode · flytt hele profilen
 
 Fra «Karakteristikker» i PDE vet dere at $u_t+cu_x=0$ flytter en profil mot høyre når $c>0$. Med fart 20 mm/s og avstand 50 mm tar reisen 2,5 s. Et signal som kom ved 4 s, ventes da ved 6,5 s.
@@ -99,7 +101,11 @@ u_i^{k+1}=(1-\nu)u_i^k+\nu u_{i-1}^k,
 \qquad 0<\nu\leq 1.
 $$
 
-Med $\nu=0{,}4$, verdi 0,2 i punktet og 0,7 hos venstre nabo blir neste verdi 0,4. Regn ett steg med deres eget $\nu$.
+Med $\nu=0{,}4$, verdi 0,2 i punktet og 0,7 hos venstre nabo blir neste verdi 0,4. Regn ett steg med deres eget $\nu$. Bruk utskriften til å sjekke Couranttallet.
+
+::: {#python-8 .ukekode prosjekt="transportband" program="papirflyt"}
+[Last ned papirflyt.py](kode/papirflyt.py){download="papirflyt.py"}
+:::
 
 Finn linjen med `ny[1:]`. Her er `u[1:]` alle punktene unntatt det første, og `u[:-1]` de tilhørende venstre naboene. Hvilken vekt får hver av dem?
 
@@ -123,11 +129,13 @@ La radene for sensor 4 stå tomme. Halver så `dt` fra 0.0125 til 0.00625. Senso
 
 **Finn ut hvilken metode som traff best på tid, og hvilken som traff best på form.** En kurve kan ha toppen på riktig sted selv om den er blitt for lav eller bred.
 
-[Kjør uke 9 i nettleseren](nett/transportband.qmd#uke-9) · [utlop.py](kode/utlop.py)
-
 ### Fyll inn de tomme radene
 
 Sett `kontroll = True` for å vise [sensor 4](kode/sim_transportband_kontroll.csv). Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8.
+
+::: {#python-9 .ukekode prosjekt="transportband" program="utlop"}
+[Last ned utlop.py](kode/utlop.py){download="utlop.py"}
+:::
 
 Regn ut målt minus beregnet for hver størrelse. Oppgi avvik i tid og bredde i sekunder. Mørkheten er uten enhet. Hvilke avvik endrer seg mest når farten endres?
 
@@ -142,6 +150,10 @@ Legg de to beregningene med ulikt tidssteg fra **samme opptak** ved siden av hve
 Vis kilden og kalibreringen. Bruk profilen med begge anslagene, kontrollmålingen og avvikene ved de to hastighetene til å forklare hvilken metode dere ville valgt.
 
 **Til hver enkelt** · Hvorfor bruker dere venstre nabo? Hva kan to referansemerker fortelle om farten mellom dem?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/transportband.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

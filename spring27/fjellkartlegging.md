@@ -6,16 +6,14 @@ Begge stiene ender ved samme hytte. Den ene går på skrå tvers over kartet, de
 
 Kartet dere får, viser bare gråtoner. Først må dere gjøre dem om til høyder. Tre punkter holder vi skjult, slik at dere til slutt kan prøve hvor godt det går an å anslå en høyde ut fra terrenget rundt.
 
-[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Kart og gråtrapp](ark/fjellkartlegging.pdf) · [Startprogram](kode/fjellkartlegging.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Kart og gråtrapp](ark/fjellkartlegging.pdf) · <a href="notatboker/fjellkartlegging.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad med gråtoner før valsene flytter arket til neste rad.*
 
-## Finn hytta på kartet
+## Kom i gang
 
-[Kjør i nettleseren](nett/fjellkartlegging.qmd) med **Shift + Enter**, eller kjør `python fjellkartlegging.py` lokalt. Start i kodevinduet for uke 1. La `kilde = "raa"` stå. Da leser programmet et simulert opptak av hele arket og holder de tre punktene utenfor beregningene.
-
-Finn først hytta på kartet med stiene A og B. Se så på landskapet i den andre figuren. Hvor på hver sti tror dere det blir tyngst å gå? Sett et merke på kartet før dere begynner å regne.
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
 <details>
 <summary>Har dere et eget opptak? Slik går dere fra skanningen til 118 høyder</summary>
@@ -37,7 +35,7 @@ Les av begge motortellerne ved (0,0). Mål så hvor mange grader de endrer seg p
 
 Ved et stopp må minst tre påfølgende vinkelpar være like. De siste tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
 
-Følg [eksemplet med egen CSV-fil](nett/fjellkartlegging.qmd#opptak). Bruk fem målte lysverdier i rekkefølge fra 0 til 400 m. Etter at programmet har lagt tre punkter til side, skal dere ha 118 synlige punkter. Hvis skanningen svikter eller utstyret mangler, kan dere fortsette med `kilde = "sim"` og [den ferdige kartfila](kode/sim_fjellkartlegging.csv). Merk hvilken kilde dere bruker.
+Følg [eksemplet med egen CSV-fil](#opptak). Bruk fem målte lysverdier i rekkefølge fra 0 til 400 m. Etter at programmet har lagt tre punkter til side, skal dere ha 118 synlige punkter. Hvis skanningen svikter eller utstyret mangler, kan dere fortsette med `kilde = "sim"` og [den ferdige kartfila](kode/sim_fjellkartlegging.csv). Merk hvilken kilde dere bruker.
 
 </details>
 
@@ -57,7 +55,15 @@ Prøv selv med rute (2,2) på [kartet](kode/sim_fjellkartlegging.csv). I den sim
 
 Et tallpar $(i,j)$ angir **kolonne først, så rad**. Én centimeter på arket svarer til 100 m i terrenget. Punktet ligger derfor ved $x=100i$ og $y=100j$ meter. Pass på at rad 0 ligger øverst på arket og nederst i figuren.
 
-1. Sammenlign høyden i [utskriften](nett/fjellkartlegging.qmd#kart) med svaret deres. Øk `kolonne` fra 2 til 3 og la `rad` stå på 2. Hvor langt og i hvilken retning har dere flyttet dere på kartet?
+La `kilde = "raa"` stå. Programmet leser et simulert opptak av hele arket og holder tre punkter utenfor beregningene. I Python skriver vi raden først i `kart[rad, kolonne]`.
+
+::: {#python-1 .ukekode prosjekt="fjellkartlegging"}
+[Last ned fjellkartlegging.py](kode/fjellkartlegging.py){download="fjellkartlegging.py"}
+:::
+
+Finn først hytta på kartet med stiene A og B. Se så på landskapet i den andre figuren. Hvor på hver sti tror dere det blir tyngst å gå? Sett et merke på kartet før dere begynner å regne.
+
+1. Sammenlign høyden i utskriften med svaret deres. Øk `kolonne` fra 2 til 3 og la `rad` stå på 2. Hvor langt og i hvilken retning har dere flyttet dere på kartet?
 2. Finn de svarte kryssene ved (3,7), (4,8) og (2,9). Hvis et slikt punkt er med i utskriften, står det `nan` der.
 3. Bytt fra `nivaaer = 9` til `nivaaer = 5`. På hvilket kart er det lettest å se hvor en sti krysser mange høydekurver på kort avstand?
 
@@ -69,7 +75,11 @@ Et tallpar $(i,j)$ angir **kolonne først, så rad**. Én centimeter på arket s
 
 ### Regn på det første steget
 
-Begge stiene starter i (1,1) og ender i (9,9). Åpne [kodevinduet for uke 2](nett/fjellkartlegging.qmd#stier) eller kjør [stivalg.py](kode/stivalg.py). Les de fire naboene til midtpunktet som i [regneeksemplet](tangent.md). Kolonnene går mot høyre, og i utskriften øker radnummeret nedover.
+Begge stiene starter i (1,1) og ender i (9,9). Les de fire naboene til midtpunktet som i [regneeksemplet](tangent.md). Kolonnene går mot høyre, og i utskriften øker radnummeret nedover.
+
+::: {#python-2 .ukekode prosjekt="fjellkartlegging" program="stivalg"}
+[Last ned stivalg.py](kode/stivalg.py){download="stivalg.py"}
+:::
 
 Hvor mange meter er det fra venstre til høyre nabo? Bruk den avstanden til å anslå stigningen $g_x$. Finn $g_y$ på samme måte fra radene på hver side. Sammenlign gradienten deres med utskriften.
 
@@ -97,7 +107,11 @@ For de to bakkene, finn også gjennomsnittlig stigning i prosent fra høydeforsk
 
 ### Skriv ned anslaget før dere ser høyden
 
-Åpne [kodevinduet for uke 3](nett/fjellkartlegging.qmd#anslag) eller kjør [hoydeanslag.py](kode/hoydeanslag.py). Punktet (2,6) ligger i midten av utskriften. Bruk høyden i midten og de fire naboene til å lage et [tangentplan](tangent.md). Dere vil fram til (3,7). Regn først om flyttingen $(h,k)$ fra ruter til meter.
+Punktet (2,6) ligger i midten av utskriften. Bruk høyden i midten og de fire naboene til å lage et [tangentplan](tangent.md). Dere vil fram til (3,7). Regn først om flyttingen $(h,k)$ fra ruter til meter.
+
+::: {#python-3 .ukekode prosjekt="fjellkartlegging" program="hoydeanslag"}
+[Last ned hoydeanslag.py](kode/hoydeanslag.py){download="hoydeanslag.py"}
+:::
 
 $$
 H_{\text{anslag}}=H_{\text{start}}+g_x h+g_y k.
@@ -126,6 +140,10 @@ Hvis et avvik blir null, sjekk tallene før avrunding og prøv et annet punkt f�
 Vis kartet med stiene, kilden til høydene og de to avgjørende radene i stigningstabellen. Bruk anslaget, kontrollen og avvikene til å forklare hvor presist dere kan beskrive en bakke mellom målepunktene.
 
 **Til hver enkelt** · Hvorfor må dere dele på en annen lengde når stien går på skrå?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/fjellkartlegging.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

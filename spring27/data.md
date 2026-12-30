@@ -6,13 +6,13 @@ Hvordan vet dere at en kurve viser det dere målte? Begynn med én rad i en fil.
 
 ## Prøv et forsøk i nettleseren
 
-Velg **Kjør** ved prosjektet på [oversikten](index.md). Velg ukas overskrift. Hvert kodevindu kan kjøres for seg. Skriv inn egne valg på nytt når dere går videre til et nytt vindu. Har dere allerede lastet ned prosjektet, kan dere følge [oppskriften for egen maskin](#python-på-egen-maskin).
+Åpne prosjektet fra [oversikten](index.md) og finn uka dere jobber med. Kodevinduet står sammen med oppgaven. **Kjør** på oversikten tar dere rett til første kodevindu. Hvert kodevindu kan kjøres for seg. Skriv inn egne valg på nytt når dere går videre til et nytt vindu. Har dere allerede lastet ned prosjektet, kan dere følge [oppskriften for egen maskin](#python-på-egen-maskin).
 
 1. Klikk i koden og trykk **Shift + Enter**. Første gang kan det ta litt tid å hente Python.
 2. Se etter **SIMULERT OPPTAK** eller **SIMULERTE DATA** og et filnavn. Noen forsøk gir en tabell, andre viser også figurer.
 3. Finn en verdi dere kan forklare for hverandre. Prøv så endringen i oppgaven og kjør på nytt. Hva forandret seg?
 
-I [Robotens fart](nett/robotens_fart.qmd) kan dere for eksempel lete etter den første avstanden i [målefila](kode/raadata/sim_robotens_fart_1.csv). Avstanden til veggen er positiv fra første øyeblikk. Hvorfor står det likevel null i utskriften for hvor langt hjulene har rullet?
+I [Robotens fart](robotens_fart.md#python-4) kan dere for eksempel lete etter den første avstanden i [målefila](kode/raadata/sim_robotens_fart_1.csv). Avstanden til veggen er positiv fra første øyeblikk. Hvorfor står det likevel null i utskriften for hvor langt hjulene har rullet?
 
 ### Velg datakilde
 
@@ -30,6 +30,8 @@ De ferdige tabellene har semikolon mellom feltene. Opptakene fra EV3 har komma. 
 
 ### Bruk deres egen fil
 
+Bruk [Brick Studio](https://aacchhee.github.io/brickstudio/) til å [registrere målinger fra EV3](#fra-ev3-til-målefil) og lagre dem som CSV. Har dere allerede en fil, kan dere gå rett til kodevinduet i oppgaven.
+
 Åpne **Filer → Åpne filer** i kodevinduet. Velg én eller flere CSV-filer. Når listen viser filene, kan Python lese dem.
 
 - Skriv filnavnet slik det står i listen, også hvis dere har valgt samme fil flere ganger. Se **Egne målinger** under kodevinduene for å finne argumentene som hører til uka.
@@ -42,11 +44,11 @@ I [bølgeoppgaven](bolger.md) er det observasjonene fra videoen som kommer førs
 
 ## Vil dere endre en figur?
 
-Velg **Last ned Jupyter-notatbok** øverst på [en av Python-sidene](index.md). Notatboka inneholder både eksempeldataene, én kodecelle for hver uke og funksjonene som tegner figurene.
+Velg **Jupyter-notatbok** øverst i [prosjektet](index.md). Notatboka inneholder både eksempeldataene, én kodecelle for hver uke og funksjonene som tegner figurene.
 
 1. Åpne `.ipynb`-fila i JupyterLab eller i VS Code med Jupyter-utvidelsen. Velg en Python-kjerne med NumPy og Matplotlib og trykk **Kjør alle**.
 2. Under **Forsøket** velger dere cellen for uka deres. Notatboka starter med `kilde = "sim"`. Installer måleleseren som beskrevet nedenfor hvis dere vil bruke opptak.
-3. Gå til **Prosjektfunksjoner** hvis dere vil endre selve tegningen. I [Fjellkartlegging](nett/fjellkartlegging.qmd) kan dere finne `tegn_kart` og bytte `"o-"` med `"o--"`. Kjør cellen med funksjonen og deretter forsøket. Nå har begge stiene stiplede linjer.
+3. Gå til **Prosjektfunksjoner** hvis dere vil endre selve tegningen. I [Fjellkartlegging](fjellkartlegging.md#opptak) kan dere finne `tegn_kart` og bytte `"o-"` med `"o--"`. Kjør cellen med funksjonen og deretter forsøket. Nå har begge stiene stiplede linjer.
 
 Lagre notatboka under et eget navn for å ta vare på endringene.
 

@@ -8,7 +8,7 @@ toc: false
 
 Hvilken vei ville dere tatt til hytta? Hvorfor ser det ut som bilen rykker når den kjører jevnt? I hvert prosjekt skal dere bruke matematikk til å svare på et spørsmål og så finne ut hvor godt svaret holder.
 
-Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Klikk på navnet for å lese oppgaven eller på **Kjør** for å prøve et simulert forsøk i Python. Dere kan begynne med bare en datamaskin.
+Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Åpne prosjektet for å lese oppgaven og kjøre Python underveis. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin.
 
 [Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 
@@ -18,9 +18,9 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [Fjellkartlegging](fjellkartlegging.md) | Hvilken sti til hytta har den slakeste brattbakken? | [Kjør](nett/fjellkartlegging.qmd) |
-| [Lysfølger](lysfolger.md) | Hvilken liten dreining gir mer lys? | [Kjør](nett/lysfolger.qmd) |
-| [Kjørelengde](kjorelengde.md) | Hvor langt rygger bilen neste gang? | [Kjør](nett/kjorelengde.qmd) |
+| [Fjellkartlegging](fjellkartlegging.md) | Hvilken sti til hytta har den slakeste brattbakken? | [Kjør](fjellkartlegging.md#python-1) |
+| [Lysfølger](lysfolger.md) | Hvilken liten dreining gir mer lys? | [Kjør](lysfolger.md#python-1) |
+| [Kjørelengde](kjorelengde.md) | Hvor langt rygger bilen neste gang? | [Kjør](kjorelengde.md#python-1) |
 
 ## Stasjonære PDE-er og varmeledning {#b}
 
@@ -28,9 +28,9 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [Merker og smuss](merker_og_smuss.md) | Kan dere fjerne smuss og beholde merkene? | [Kjør](nett/merker_og_smuss.qmd) |
-| [Robotens fart](robotens_fart.md) | Når gir ultralyden og hjulene samme fart? | [Kjør](nett/robotens_fart.qmd) |
-| [Bilderekonstruksjon](bilderekonstruksjon.md) | Hva skjulte de ni pikslene? | [Kjør](nett/bilderekonstruksjon.qmd) |
+| [Merker og smuss](merker_og_smuss.md) | Kan dere fjerne smuss og beholde merkene? | [Kjør](merker_og_smuss.md#python-4) |
+| [Robotens fart](robotens_fart.md) | Når gir ultralyden og hjulene samme fart? | [Kjør](robotens_fart.md#python-4) |
+| [Bilderekonstruksjon](bilderekonstruksjon.md) | Hva skjulte de ni pikslene? | [Kjør](bilderekonstruksjon.md#python-4) |
 
 ## Transport og bølger {#c}
 
@@ -38,8 +38,8 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [Transportbånd](transportband.md) | Når kommer toppen til neste sensor? | [Kjør](nett/transportband.qmd) |
-| [Bølgepuls og stående bølger](bolger.md) | Gir en puls og en stående bølge samme bølgefart? | [Kjør](nett/bolger.qmd) |
+| [Transportbånd](transportband.md) | Når kommer toppen til neste sensor? | [Kjør](transportband.md#python-7) |
+| [Bølgepuls og stående bølger](bolger.md) | Gir en puls og en stående bølge samme bølgefart? | [Kjør](bolger.md#python-7) |
 
 ## Diskret matematikk {#d}
 
@@ -47,8 +47,8 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 | Prosjekt | Spørsmål | Python |
 | --- | --- | --- |
-| [Sorteringskarusell](sorteringskarusell.md) | Hva skjer med korteste vei når et stopp blir sperret? | [Kjør](nett/sorteringskarusell.qmd) |
-| [Ferje](ferje.md) | Hvor få turer trenger bonden for å få alle trygt over elva? | [Kjør](nett/ferje.qmd) |
+| [Sorteringskarusell](sorteringskarusell.md) | Hva skjer med korteste vei når et stopp blir sperret? | [Kjør](sorteringskarusell.md#python-10) |
+| [Ferje](ferje.md) | Hvor få turer trenger bonden for å få alle trygt over elva? | [Kjør](ferje.md#python-10) |
 
 ## Første matematikkdag
 

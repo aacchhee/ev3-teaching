@@ -6,16 +6,16 @@ Før dere planlegger ruta, skal dere undersøke hva som skjer ved et stopp. Tenk
 
 Gjennom fem uker skal dere bruke den samme skiva til to forskjellige oppgaver. Først skal dere avgjøre om dere vil godkjenne brikken som ligger foran sensoren. Så skal dere velge hvilke plasser skiva kan flytte seg til. Til slutt får dere prøve ruta dere har funnet.
 
-[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Skive](ark/sorteringskarusell.pdf) · [Startprogram](kode/sorteringskarusell.py) · [Kjør og mål](data.md)
+[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Skive](ark/sorteringskarusell.pdf) · <a href="notatboker/sorteringskarusell.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Karusell med tolv felt og en fast fargesensor over kanten](bilder/skive.png)
 *En fast sensor leser fargen på feltet under seg. Pekeren viser hvilken av de tolv plassene som er ved sensoren.*
 
-## Følg én runde på skiva
+## Kom i gang
 
-[Kjør i nettleseren](nett/sorteringskarusell.qmd) eller kjør `python sorteringskarusell.py` lokalt med `kilde = "raa"`. Legg [papirskiva](ark/sorteringskarusell.pdf) ved siden av den simulerte loggen. Sammenlign første og siste rad. Hvordan kan plassen være den samme når motorvinkelen er så forskjellig?
+Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-I uke 12 trenger dere bare papir. Python leser observasjoner og prøver logiske uttrykk. Hold forslagene i programmet adskilt fra styringen av skiva.
+Python leser observasjoner og prøver logiske uttrykk. Hold forslagene i programmet adskilt fra styringen av skiva.
 
 <details>
 <summary>Egne opptak · fargekoder, motorgrader og observerte stopp</summary>
@@ -46,11 +46,17 @@ I uke 14 bruker dere `rutefil` og `observerte` for å sjekke egne stopp mot hopp
 
 **Finn observasjonene der både fargen og plassen er tillatt.** I «Felles start» sorterte dere plater etter to egenskaper. Her er det én observasjon fra skiva som skal plasseres i diagrammet hver gang.
 
-[Kjør uke 10 i nettleseren](nett/sorteringskarusell.qmd#uke-10) · [sorteringskarusell.py](kode/sorteringskarusell.py)
-
 ### Les av skiva før dere innfører en sperre
 
 Start med nullmerket under sensoren. Tegn inn brikkene på papirskiva. Bruk [eksempelrunden](kode/sim_sorteringskarusell.csv) eller deres egen kalibreringsrunde med alle stopp åpne.
+
+Legg [papirskiva](ark/sorteringskarusell.pdf) ved siden av loggen.
+
+::: {#python-10 .ukekode prosjekt="sorteringskarusell"}
+[Last ned sorteringskarusell.py](kode/sorteringskarusell.py){download="sorteringskarusell.py"}
+:::
+
+Sammenlign første og siste rad. Hvordan kan plassen være den samme når motorvinkelen er så forskjellig?
 
 Følg ett felt om gangen. Sammenlign motorvinkel, plassnummer på skiva og farge. Sjekk returen til 0. I fila brukes navnene `rod`, `bla`, `gul`, `gronn`, `svart`, `tom` og `ukjent`.
 
@@ -73,8 +79,6 @@ Vis ett par dere vil godkjenne og ett dere vil avvise. Tegn et Venn-diagram med 
 
 **Finn et moteksempel, rett regelen og vis at rettelsen virker.** Som i «Felles start» om en sperret rapport er det nok med én mulig situasjon der forslaget gir feil svar.
 
-[Kjør uke 11 i nettleseren](nett/sorteringskarusell.qmd#uke-11) · [fargeregel.py](kode/fargeregel.py)
-
 ### Fra kravet til åtte rader
 
 En brikke skal godkjennes akkurat når den har tillatt farge **og** står på en åpen plass. La $r$ bety rød, $b$ blå og $a$ åpen plass. Funksjonen `forslag` bruker uttrykket
@@ -93,13 +97,15 @@ Forutsi svarene for **rød på 10**, **ukjent på 3** og **blå på 0**. Ved ege
 
 Sett nå `kontroll = True` for [den nye runden](kode/sim_sorteringskarusell_kontroll.csv). Sperren gjelder når dere vurderer loggen. Finn først svarene fra det gamle forslaget. Lagre dem før dere retter `return`-linjen og kjører samme kontroll en gang til.
 
+::: {#python-11 .ukekode prosjekt="sorteringskarusell" program="fargeregel"}
+[Last ned fargeregel.py](kode/fargeregel.py){download="fargeregel.py"}
+:::
+
 **Vis avgjørelsen** med lys eller et ja/nei-kort. Ta vare på sannhetstabellen, moteksemplet og forskjellene før og etter retting.
 
 ## Uke 12 · Finnes det et hopp som alltid virker?
 
 **Lag et kart over alle lovlige hopp.** Nå avgjør landingsplassen om dere får hoppe. Fargen på en eventuell brikke har ingen betydning for pilene i kartet.
-
-[Kjør uke 12 i nettleseren](nett/sorteringskarusell.qmd#uke-12) · [enkelthopp.py](kode/enkelthopp.py)
 
 ### Fra plass til plass på papir
 
@@ -108,6 +114,12 @@ Dere kan hoppe **+2 eller +5** felt framover. Dere får passere plass 10, men ik
 Bruk samme oppsett som for filer og lesere i «Felles start». Tegn én rad per åpen plass $s$ og én kolonne per hopp $h$. La $L(s,h)$ bety «hoppet fra $s$ med lengde $h$ lander på en åpen plass».
 
 Fyll inn målplassen når $L(s,h)$ er sann. Skriv en strek ellers. Husk at 0 er en plass. Tegn en pil for hver utfylte rute og merk pila med hopplengden.
+
+Velg ett hopp fra tabellen. Sjekk landingsplassen med `%`, som gir resten etter divisjon med 12. Er plassen åpen?
+
+::: {#python-12 .ukekode prosjekt="sorteringskarusell" program="enkelthopp"}
+[Last ned enkelthopp.py](kode/enkelthopp.py){download="enkelthopp.py"}
+:::
 
 ### Hva endres når dere bytter rekkefølge på kvantorene?
 
@@ -127,13 +139,15 @@ I hvilken av påstandene får dere velge et nytt hopp for hver startplass? Formu
 
 **Finn ut når skiva kommer tilbake til 0 hvis alle hopp er like lange.** Åpne alle plassene for denne undersøkelsen. Denne uka prøver dere også hopp på tre felt.
 
-[Kjør uke 13 i nettleseren](nett/sorteringskarusell.qmd#uke-13) · [fast_hopp.py](kode/fast_hopp.py)
-
 ### Forutsi den første returen
 
 Som for pekeren i «Felles start» bruker vi resten etter deling. Fra plass 0 er plassen etter $k$ hopp på $h$ felt lik resten når $kh$ deles på 12.
 
 Forutsi første retur for $h=2$, $3$ og $5$. Prøv så `hopp = 2`, `hopp = 3` og `hopp = 5`. Utskriften starter med steg 0. Tell hoppene fram til neste 0 i kolonnen for plass, og sammenlign med papirskiva.
+
+::: {#python-13 .ukekode prosjekt="sorteringskarusell" program="fast_hopp"}
+[Last ned fast_hopp.py](kode/fast_hopp.py){download="fast_hopp.py"}
+:::
 
 ### Hvorfor kommer skiva tilbake akkurat da?
 
@@ -151,8 +165,6 @@ Bruk samme resonnement på skiva med tolv felt. **Samle resultatene** i én rad 
 
 **Finn ut om en stengt plass gjør veien til 3 lengre.** Nå kan dere igjen velge mellom +2 og +5 for hvert hopp. Et hopp teller som én kant uansett lengde.
 
-[Kjør uke 14 i nettleseren](nett/sorteringskarusell.qmd#uke-14) · [hopprute.py](kode/hopprute.py)
-
 ### Finn rutene før dere prøver dem
 
 Bytt ut bryterkodene fra «Felles start» med plassnummer. Gjør [BFS og DFS for hånd](sok.md) fra 0 med +2 før +5 i begge søkene.
@@ -165,6 +177,10 @@ Bytt ut bryterkodene fra «Felles start» med plassnummer. Gjør [BFS og DFS for
 
 Bruk `sperret = set()` med alle plasser åpne og `sperret = {10}` med plass 10 stengt. Skriv **hopplengdene** i `rute`. Eksempelvis betyr `rute = [5, 2]` først fem og så to felt fram. Erstatt eksemplet med deres egen rute.
 
+::: {#python-14 .ukekode prosjekt="sorteringskarusell" program="hopprute"}
+[Last ned hopprute.py](kode/hopprute.py){download="hopprute.py"}
+:::
+
 Noter forventede stopp før dere prøver ruta. La en annen i gruppa følge hoppene på papirskiva eller sammenlign med et opptak av karusellen. Før opp faktisk plass ved hvert stopp og motorvinkel der dere har den. Marker første avvik eller dokumenter samsvar. Hva kan en papirprøve fortelle dere om slark?
 
 **Vil dere velge rute på en annen måte?** Undersøk hva som endres hvis dere vil dreie færrest mulig felt totalt.
@@ -174,6 +190,10 @@ Noter forventede stopp før dere prøver ruta. La en annen i gruppa følge hoppe
 Oppgi kilde. Bruk moteksemplet fra uke 11 til å vise hva dere rettet i fargeregelen. Forklar én periode fra uke 13 og bruk søketrærne til å begrunne rutevalgene. Vis de forutsagte stoppene ved siden av kontrollen og forklar eventuelle avvik.
 
 **Til hver enkelt** · Hvorfor kan en brikke bli avvist selv om stoppet er lovlig?
+
+## Egne målinger {#opptak}
+
+{{< include nett/_hjelp/sorteringskarusell.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>
