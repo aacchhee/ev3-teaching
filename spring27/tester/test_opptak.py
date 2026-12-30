@@ -29,7 +29,7 @@ class Opptak(unittest.TestCase):
                     skann("raa", "fjellkartlegging", "ark1", "", None, None, False)
 
     def test_ingen_automatisk_reserve(self):
-        for navn in ("fjellkartlegging", "bilderekonstruksjon", "kjorelengde", "merker_og_smuss", "lysfolger", "transportband", "bolger", "sorteringskarusell", "ferje"):
+        for navn in ("hopprute", "fjellkartlegging", "bilderekonstruksjon", "kjorelengde", "merker_og_smuss", "lysfolger", "transportband", "bolger", "sorteringskarusell", "ferje"):
             with self.subTest(navn=navn), self.assertRaises((FileNotFoundError, ValueError)):
                 start(navn, kilde="egen")
             start(navn, kilde="sim")

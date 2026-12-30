@@ -4,26 +4,52 @@ title: "Transportbånd"
 
 [Til oppgaven](../transportband.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/transportband.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Finn de to referansemerkene og den grå toppen i den øverste grafen. Når tror dere toppen passerer den andre sensoren? Grafen nederst viser to anslag.
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 7 · Bruk to svarte merker som klokke {#uke-7}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Bruk én fil per hastighet med begge sensorene i samme fil. Fyll inn `filer`, `avstand_mm`, `kalibrering` og `vindu` for forsøket. Hold målingene fra sensor 4 skjult til dere har gitt et anslag.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Finn de to høyeste toppene ved sensor 3. Hvor lang tid bruker papiret på å bevege seg de 30 millimeterne mellom dem?
 
 ::: {prosjekt="transportband"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [transportband.py](../kode/transportband.py) med [lokal Python](../data.md).
 :::
+
+Bytt til `forsok = "B"`. Hva skjer med avstanden mellom toppene på tidsaksen?
+
+## Uke 8 · Følg gråfeltet fram til sensor 4 {#uke-8}
+
+Den øverste grafen viser hva som passerer sensor 3. Nederst ser dere to anslag for den samme grå toppen ved sensor 4.
+
+::: {prosjekt="transportband" program="papirflyt"}
+Kjør [papirflyt.py](../kode/papirflyt.py) med [lokal Python](../data.md).
+:::
+
+Følg én verdi i `flytt`. Hvor mye kommer fra ruta til venstre? Sammenlign høyden og bredden på toppene i de to anslagene.
+
+## Uke 9 · Hva målte sensor 4? {#uke-9}
+
+Skriv inn innstillingene fra forrige uke. Noter forventet tid, høyde og bredde før dere åpner målingen.
+
+::: {prosjekt="transportband" program="utlop"}
+Kjør [utlop.py](../kode/utlop.py) med [lokal Python](../data.md).
+:::
+
+Sett `kontroll = True`. Hvilket anslag passer best til prikkene fra sensor 4? Gjenta med den andre farten.
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+Legg til `, filer={"A": "rolig.csv", "B": "rask.csv"}, avstand_mm=72, kalibrering=((7, 80), (9, 74)), vindu=(0, 2.875, 4.7)`.
+
+Oppgi svart og hvitt for sensor 3, så for sensor 4. I `vindu` skriver dere felles starttid, sluttid for sensor 3 og sluttid for sensor 4 i sekunder. Velg tidene på nytt når dere bytter opptak.
+
+Se [oppgaven](../transportband.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

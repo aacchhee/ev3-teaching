@@ -13,9 +13,9 @@ Dere skal finne ut hvilke avganger som er lovlige, tegne et kart over mulige tur
 
 ## Les én prøve ved kai
 
-[Kjør i nettleseren](nett/ferje.qmd) eller kjør `python ferje.py` lokalt med `kilde = "raa"`, `uke = 10` og `kontroll = False`. Programmet leser simulerte opptak og forsøksnotater. Hver prøve denne uka viser et valg ved kai. Om ferja faktisk kom fram, er et annet spørsmål.
+[Kjør i nettleseren](nett/ferje.qmd) eller kjør `python ferje.py` lokalt med `kilde = "raa"`. Programmet leser simulerte opptak og forsøksnotater. Hver prøve denne uka viser et valg ved kai. Om ferja faktisk kom fram, er et annet spørsmål.
 
-Legg [brikkene](ark/ferje.pdf) ved siden av utskriften. Velg en rad og vis hvor ferja ligger og hva som er om bord. Endre `uke` når dere går videre. Regelen dere skal teste i Python, brukes bare på datamaskinen. Den siste uka finner dere ruta med papir og brikker.
+Legg [brikkene](ark/ferje.pdf) ved siden av utskriften. Velg en rad og vis hvor ferja ligger og hva som er om bord. Regelen dere skal teste i Python, brukes bare på datamaskinen. Den siste uka finner dere ruta med papir og brikker.
 
 <details>
 <summary>Egne målinger · hvilken kai og hvilken last?</summary>
@@ -75,6 +75,8 @@ Ved tidsavbrudd, brudd i loggen eller feil etter ankomst er forsøket ufullstend
 
 **Lag en oversikt over alle trygge plasseringer av bonden, ulven, geita og kålen.** Når dere senere foreslår en overfart, skal dere kunne slå opp om det blir trygt på begge sider av elva.
 
+[Kjør uke 10 i nettleseren](nett/ferje.qmd#uke-10) · [ferje.py](kode/ferje.py)
+
 ### Fra bryter til elvebredd
 
 Finn en prøve fra hver kai i [tabellen med last og brytere](kode/sim_ferje.csv). En bryter viser 1 når den er trykket inn. Bakre bryter hører til venstre kai (V) og fremre til høyre kai (H). Hvilke verdier ser dere når ferja ligger ved V?
@@ -102,6 +104,8 @@ Hver fare gjelder også hvis den tredje lasten er der. Hvilke koder havner i beg
 
 **Lag en regel for avgang og finn ut hva som skal til for å bekrefte en ankomst.** Det er mulig å ha valgt en lovlig tur og likevel bli stående uten en ny bekreftet posisjon.
 
+[Kjør uke 11 i nettleseren](nett/ferje.qmd#uke-11) · [avgang.py](kode/avgang.py)
+
 ### Prøv avgangsregelen på papir
 
 Start ved en bekreftet kai i en trygg tilstand. Bonden må alltid være med og kan ha med høyst én annen. `tom` betyr at bonden reiser alene. Bruk to utsagn.
@@ -117,7 +121,7 @@ Som i «Felles start» om sperrede rapporter holder det med ett moteksempel. Kan
 
 ### Sjekk alle radene i Python
 
-Sett `uke = 11`. Bytt verdiene i `p, q = True, False` til dere har prøvd alle fire kombinasjonene. I tabellen kan dere bruke 1 for `True` og 0 for `False`. Ta vare på det første resultatet. Rett så `return`-linjen i `forslag` og prøv alle radene på nytt.
+Bytt verdiene i `p, q = True, False` til dere har prøvd alle fire kombinasjonene. I tabellen kan dere bruke 1 for `True` og 0 for `False`. Ta vare på det første resultatet. Rett så `return`-linjen i `forslag` og prøv alle radene på nytt.
 
 ### Hvilken hendelse kan endre koden?
 
@@ -137,11 +141,13 @@ Med `"raa"` ser dere hendelsene fra [forsøksnotatene](kode/sim_ferje_notat_kont
 
 **Lag en graf der dere kan følge en hel reise, én lovlig overfart om gangen.** En trygg plassering sier hvor alle er. Nå må dere også vise hvordan de kan komme dit.
 
+[Kjør uke 12 i nettleseren](nett/ferje.qmd#uke-12) · [bytt_bredd.py](kode/bytt_bredd.py)
+
 ### Fyll ut én rad per trygg kode
 
 Ta fram de trygge kodene fra uke 10. Bruk samme [tabelloppsett](tabell.md) som for filer og lesere i «Felles start». La hver rad være en trygg tilstand $s$ og lag fire kolonner for valgene tom, ulv, geit og kål.
 
-Velg en trygg `kode` og sett `uke = 12`. Programmet viser hvilken bit bonden ville fått etter en tur. Fyll ut raden selv.
+Velg en trygg `kode`. Programmet viser hvilken bit bonden ville fått etter en tur. Fyll ut raden selv.
 
 1. Finn bondens side. Er den valgte passasjeren tilgjengelig der?
 2. Snu bondens bit og eventuelt biten for passasjeren som blir med. Slå opp den foreslåtte sluttkoden i lista fra uke 10.
@@ -167,9 +173,11 @@ Formuler dem med egne ord. Hvilken påstand kan dere avkrefte med én rad som ba
 
 **Lag en rutetabell der to ferjer kan bruke samme kai uten å komme i veien for hverandre.** La brikkene ligge denne uka. Nå er det tidene som gjentar seg, slik plassene i minnet gjentok seg i «Felles start».
 
+[Kjør uke 13 i nettleseren](nett/ferje.qmd#uke-13) · [rutetabell.py](kode/rutetabell.py)
+
 ### Hvor lang tid tar en rundtur?
 
-Sett `uke = 13`. Åpne [ankomster og avganger](kode/sim_ferje_kai.csv) fra en egen turserie uten last. I utskriften står alle tidene i sekunder.
+Åpne [ankomster og avganger](kode/sim_ferje_kai.csv) fra en egen turserie uten last. I utskriften står alle tidene i sekunder.
 
 <details>
 <summary>Egen tomtur · hva må være med i opptaket?</summary>
@@ -217,6 +225,8 @@ Undersøk begge starttidene igjen med liggetiden tegnet inn. Velg så selv en st
 ## Uke 14 · Korteste rute for bonden
 
 **Finn en rute fra `0000` til `1111` og vis at ingen kan klare det med færre turer.** Bruk grafen fra uke 12. Som i «Felles start» skal dere følge bitene som endrer seg langs hver pil. Hvilke biter kan skifte samtidig her?
+
+[Kjør uke 14 i nettleseren](nett/ferje.qmd#uke-14) · [turplan.py](kode/turplan.py)
 
 ### Let i bredden og i dybden
 

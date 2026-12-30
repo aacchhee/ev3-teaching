@@ -17,7 +17,7 @@ TIPS = {
     "transportband": 'Bytt `".-"` med `".--"` på linjen med «Sensor 3» for å få en stiplet linje.',
     "bilderekonstruksjon": 'Prøv en annen farge enn `"skyblue"` i `set_bad` for å markere de ukjente rutene.',
     "ferje": 'Bytt `"teal"` med `"orange"` i `barh` for å endre fargen i rutetabellen for uke 13.',
-    "sorteringskarusell": 'Se hvordan `vis_karusell` finner neste plass ved et fast hopp i uke 13.',
+    "sorteringskarusell": 'Se hvordan `vis_rute` sjekker hvert hopp mot de sperrede plassene.',
 }
 
 
@@ -45,13 +45,12 @@ def bygg(navn, moduler):
 
     side = (ROT / "nett" / f"{navn}.qmd").read_text(encoding="utf-8")
     tittel = (ROT / f"{navn}.md").read_text(encoding="utf-8").splitlines()[0]
-    programmer = [navn, *re.findall(r'program="(\w+)"', side)]
     tips = TIPS.get(navn, 'Bytt `"o-"` med `"o--"` i `plot` for å få en stiplet linje mellom punktene.')
     legg(f"""{tittel}
 
 [Oppgave og ukeplan]({NETT}/{navn}.html) · [Python og egne målinger]({NETT}/data.html)
 
-Velg **Kjør alle** første gang. Gå deretter til [Forsøket](#forsok) og endre én ting om gangen.
+Velg **Kjør alle** første gang. Gå deretter til [Forsøket](#forsok) og velg ukas celle. Hver uke kan kjøres for seg når funksjonene er lastet inn.
 Eksempeldataene følger med. Du trenger Python 3, NumPy og Matplotlib.
 
 Vil du endre hvordan resultatet vises? Se [prosjektfunksjonene](#funksjoner).
@@ -86,18 +85,17 @@ Start med `kilde = "sim"` for å bruke ferdige tabeller.
 Med [CTMs måleleser]({NETT}/data.html#python-p%C3%A5-egen-maskin) installert kan du også bruke
 `"raa"` for simulerte opptak eller `"egen"` for egne målinger.
 Se [eksemplet i nettleseren]({NETT}/nett/{navn}.html) for valg av filer og innstillinger.""")
-    start = side.split("## Uke 1")[0].split("\n\n")[2].split("<details>")[0].strip()
-    if len(programmer) == 1:
-        legg(start.replace("Klikk i koden og trykk **Shift + Enter**.", "Kjør cellen under."))
-    for i, program in enumerate(programmer):
-        if len(programmer) > 1:
-            legg(["### Uke 1 · Finn høyden i én rute", "### Uke 2 · Velg sti",
-                  "### Uke 3 · Sjekk anslaget etter at du har skrevet det ned"][i])
-            legg(["Sammenlign rute (2,2) med (3,2). Bytt så `nivaaer` fra 9 til 5. Endret høydene seg?",
-                  "Finn stigningen fra naboene. Fjern så `# ` foran `vis_stier(kart)` og kjør igjen.",
-                  "Anslå høyden i (3,7) fra naboene rundt (2,6). Sett så `kontroll = True`."][i])
+    for deltekst in side.split("## Uke ")[1:]:
+        overskrift, innhold = deltekst.split("\n\n", 1)
+        tittel = overskrift.split(" {#")[0]
+        intro, blokk = innhold.split("::: {prosjekt=", 1)
+        valg, etter = blokk.split("\n:::", 1)
+        programvalg = re.search(r'program="(\w+)"', valg)
+        program = programvalg[1] if programvalg else navn
+        legg(f"### Uke {tittel}\n\n{intro}")
         s = kilde(program, moduler).replace('kilde = "raa"', 'kilde = "sim"')
         legg(s, kode=True)
+        legg(etter.split("## Egne målinger")[0])
     legg(f"[Andrey Chesnokov · Opphav og lisens]({NETT}/index.html#lisens)")
     bok = dict(nbformat=4, nbformat_minor=5, cells=celler,
                metadata=dict(kernelspec=dict(display_name="Python 3", language="python", name="python3")))

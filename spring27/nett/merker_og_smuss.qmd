@@ -4,26 +4,57 @@ title: "Merker og smuss"
 
 [Til oppgaven](../merker_og_smuss.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/merker_og_smuss.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Sammenlign prikkene med den stiplede kurven. Hvor ser dere spor etter smuss? Sett `steg = 0` og kjør igjen for å se hva glattingen gjorde.
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 4 · Finn de virkelige merkene {#uke-4}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Oppgi `omkrets_mm` og fortegn. I `ark` skal hvert spor ha filnavn og avstand til nullmerket i millimeter. Sett det rene sporet først i hvert par.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Den stiplede kurven følger det rene sporet. Prikkene viser hva sensoren ser i sporet med smuss.
 
 ::: {prosjekt="merker_og_smuss"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [merker_og_smuss.py](../kode/merker_og_smuss.py) med [lokal Python](../data.md).
 :::
+
+Finn en smal strek som bare synes i prikkene. Hvor ligger midten av nærmeste brede merke?
+
+## Uke 5 · Hva forsvinner når dere glatter? {#uke-5}
+
+Følg den samme streken mens dere prøver 0, 2, 8 og 32 steg. Hold terskelen fast.
+
+::: {prosjekt="merker_og_smuss" program="glatting"}
+Kjør [glatting.py](../kode/glatting.py) med [lokal Python](../data.md).
+:::
+
+Når slutter streken å telle som et treff? Kan dere fortsatt skille de to nærmeste merkene?
+
+## Uke 6 · Prøv regelen på nytt papir {#uke-6}
+
+Skriv inn innstillingene dere valgte. Hvor mange falske treff og tapte merker forventer dere på det nye arket?
+
+::: {prosjekt="merker_og_smuss" program="nytt_ark"}
+Kjør [nytt_ark.py](../kode/nytt_ark.py) med [lokal Python](../data.md).
+:::
+
+Sett `kontroll = True`. Sammenlign treffene med det rene sporet på det nye arket.
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+Legg til `, ark=[(("ren.csv", 0), ("smuss.csv", 0))], omkrets_mm=180`. Tallet etter hvert filnavn er avstanden i mm til nullmerket.
+
+I **uke 6** legger dere til et nytt par i samme liste. Skriv for eksempel dette over funksjonskallet og legg til `, ark=ark, omkrets_mm=180` i kallet.
+
+~~~python
+ark = [(("ren.csv", 0), ("smuss.csv", 0)),
+       (("ny_ren.csv", 0), ("ny_smuss.csv", 0))]
+~~~
+
+Se [oppgaven](../merker_og_smuss.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

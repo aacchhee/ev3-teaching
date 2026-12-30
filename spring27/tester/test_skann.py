@@ -26,8 +26,8 @@ class Skann(unittest.TestCase):
             for venstre in [0, 6]:
                 for kontroll in [False, True]:
                     valg = dict(forsok=ark, venstre=venstre, kontroll=kontroll)
-                    a, logg = start("bilderekonstruksjon", **valg)
-                    b, _ = start("bilderekonstruksjon", kilde="sim", **valg)
+                    a, logg = start("bildekontroll", **valg)
+                    b, _ = start("bildekontroll", kilde="sim", **valg)
                     self.assertIn("Arbeid 103 Kontroll 18", logg)
                     np.testing.assert_equal(a["rand"], b["rand"])
                     if kontroll:

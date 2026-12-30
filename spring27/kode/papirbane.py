@@ -3,8 +3,18 @@ from les import les, np, plt, vis
 from opptak import hent, maal
 
 
-def vis_transport(kilde, forsok, kontroll, dt, n, merkegrense, breddegrense, filer,
-                  avstand_mm, kalibrering, vindu, flytt):
+def flytt(u, inn, nu):
+    ny = u.copy()
+    ny[0] = inn
+    ny[1:] = (1-nu)*u[1:] + nu*u[:-1]
+    return ny
+
+
+def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0.35,
+                  flytt=flytt, kontroll=False, *, filer=None, avstand_mm=None,
+                  kalibrering=None, vindu=None):
+    filer = {"A": "", "B": "", **(filer or {})}
+
     def opptaksprofil(port):
         if forsok not in ("A", "B"):
             raise ValueError("Velg A eller B.")
@@ -60,6 +70,16 @@ def vis_transport(kilde, forsok, kontroll, dt, n, merkegrense, breddegrense, fil
     c = 30/(t2-t1)  # mm/s
     print("Senter av de svarte merkene (s)", round(t1, 4), round(t2, 4))
     print("Fart (mm/s)", round(c, 2), "Avstand (mm)", L)
+
+    if dt is None:
+        plt.figure()
+        plt.plot(t, s1, ".-", label="Sensor 3")
+        plt.axhline(merkegrense, color="grey", linestyle=":", label="Grense for svart")
+        plt.xlabel("Tid (s)")
+        plt.ylabel("Mørkhet")
+        plt.legend()
+        vis(kilde, "Transportbånd · " + forsok)
+        return dict(t=t, s1=s1, c=c, merker=merker)
 
     if n < 1 or L <= 0:
         raise ValueError("Avstand og antall intervaller må være positive.")

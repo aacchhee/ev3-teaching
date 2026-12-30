@@ -15,7 +15,7 @@ Dere skal først bruke pulsen til å forutsi når den kommer tilbake fra enden a
 
 **Arbeid med video eller simulerte observasjoner. La riggen stå frakoblet.**
 
-[Kjør i nettleseren](nett/bolger.qmd) eller kjør `python bolger.py` lokalt med `kilde = "raa"`. Da får dere simulerte bildetellinger og en motorlogg. Dere trenger ingen film for å bruke tabellene. La `kontroll`, `vis_modell` og `vis_knuter` stå på `False` foreløpig.
+[Kjør i nettleseren](nett/bolger.qmd) eller kjør `python bolger.py` lokalt med `kilde = "raa"`. Da får dere simulerte bildetellinger for pulsen på vei ut. Dere trenger ingen film for å bruke tabellen.
 
 I utskriften passerer pulsen merke A på første rad og merke B på siste rad. Radene imellom viser hvor den samme toppen var underveis. Finn igjen disse punktene i grafen.
 
@@ -53,6 +53,8 @@ Velg to målte tidspunkter i loggen og skriv dem i sekunder i `motortider`. Sjek
 
 **Finn bølgefarten og undersøk hvor mye ett bilde fra eller til betyr.** Dere skal bruke denne farten til å forutsi returen. Da må dere følge samme del av pulsen hele veien.
 
+[Kjør uke 7 i nettleseren](nett/bolger.qmd#uke-7) · [bolger.py](kode/bolger.py)
+
 ### Hva er det som flytter seg?
 
 Bruk «Utslag og hastighet» i PDE. Tegn først hvordan posisjonen til pulstoppen endrer seg med tiden. Tegn deretter hvordan utslaget ved ett fast merke endrer seg når pulsen passerer. Hvilken av de to skissene viser det samme som grafen i programmet?
@@ -80,6 +82,8 @@ Sjekk om punktene mellom A og B passer med denne farten. Hva blir resultatet hvi
 ## Uke 8 · Når og hvordan kommer pulsen tilbake?
 
 **Forutsi både bildet der pulsen passerer B på vei tilbake, og hvilken side av hvilelinja den ligger på da.** Det ene spørsmålet handler om reiseveien. Det andre handler om hva som skjer ved en fast ende.
+
+[Kjør uke 8 i nettleseren](nett/bolger.qmd#uke-8) · [returpuls.py](kode/returpuls.py)
 
 ### Før dere ser returen
 
@@ -109,7 +113,9 @@ Den nye grafen viser utslaget ved B. Finn midten av den første pulsen som komme
 
 **Finn et nytt mål for bølgefarten uten å bruke reisetiden fra A til B.** Denne gangen trenger dere frekvensen $f$ i Hz og bølgelengden $\lambda$ i meter.
 
-Sett `vis_knuter = True`. Se på «Stående bølger og drevet ende» i PDE. Har dere opptak ved flere frekvenser, se etter steder som nesten står stille gjennom flere hele svingninger. Det er ikke sikkert alle svingemønstrene er synlige. Velg et tydelig mønster med samme lengde og strekk som i pulsopptaket.
+[Kjør uke 9 i nettleseren](nett/bolger.qmd#uke-9) · [staende_bolger.py](kode/staende_bolger.py)
+
+Se på «Stående bølger og drevet ende» i PDE. Har dere opptak ved flere frekvenser, se etter steder som nesten står stille gjennom flere hele svingninger. Det er ikke sikkert alle svingemønstrene er synlige. Velg et tydelig mønster med samme lengde og strekk som i pulsopptaket.
 
 ### Hvor mange svingninger per sekund?
 

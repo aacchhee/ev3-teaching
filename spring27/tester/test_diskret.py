@@ -5,21 +5,22 @@ from opptak import les_opptak
 
 class Diskret(unittest.TestCase):
     def test_uker(self):
-        for prosjekt in ("sorteringskarusell", "ferje"):
-            for uke in range(10, 15):
-                for kilde in ("raa", "sim"):
-                    _, tekst = start(prosjekt, uke=uke, kilde=kilde)
-                    self.assertNotIn("_kontroll", tekst)
-                    if uke == 11:
-                        _, tekst = start(prosjekt, uke=uke, kilde=kilde, kontroll=True)
-                        self.assertIn("_kontroll", tekst)
+        for program in ("enkelthopp", "fast_hopp", "bytt_bredd", "turplan"):
+            start(program)
+        for program in ("ferje", "sorteringskarusell", "fargeregel", "avgang", "hopprute", "rutetabell"):
+            for kilde in ("raa", "sim"):
+                _, tekst = start(program, kilde=kilde)
+                self.assertNotIn("_kontroll", tekst)
+                if program in ("fargeregel", "avgang"):
+                    _, tekst = start(program, kilde=kilde, kontroll=True)
+                    self.assertIn("_kontroll", tekst)
         for kontroll in (False, True):
-            a, _ = start("sorteringskarusell", kontroll=kontroll, uke=11)
-            b, _ = start("sorteringskarusell", kilde="sim", kontroll=kontroll, uke=11)
+            a, _ = start("fargeregel", kontroll=kontroll)
+            b, _ = start("fargeregel", kilde="sim", kontroll=kontroll)
             for felt in ("motor_grad", "plass", "farge"):
                 np.testing.assert_equal(np.asarray(a["d"][felt]), b["d"][felt])
-        a, _ = start("ferje", uke=13)
-        b, _ = start("ferje", uke=13, kilde="sim")
+        a, _ = start("rutetabell")
+        b, _ = start("rutetabell", kilde="sim")
         np.testing.assert_allclose(a["d"]["tid_s"] - 0.2, b["d"]["tid_s"])
 
     def test_markorer(self):

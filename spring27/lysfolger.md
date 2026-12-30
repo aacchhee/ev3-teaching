@@ -15,7 +15,7 @@ Dere skal finne ut hvor stor forskjell dere kan stole på, tegne et kart over ly
 
 Skisser først hvordan dere tror lyset varierer når sensoren sveiper forbi lampa med hodet vannrett. Dette er et snitt gjennom lysflaten, slik dere så i «Visualisering» i Felles.
 
-[Kjør i nettleseren](nett/lysfolger.qmd) eller kjør `python lysfolger.py` lokalt med `kilde = "raa"` og `kontroll = False`. Begynn med grafen med to simulerte sveip. Flaten og nivåkurvene trenger dere først i uke 2.
+[Kjør i nettleseren](nett/lysfolger.qmd) eller kjør `python lysfolger.py` lokalt med `kilde = "raa"`. Grafen viser to simulerte sveip.
 
 <details>
 <summary>Egne målinger med lysfølgeren · opptak, vinkler og nullstilling</summary>
@@ -62,6 +62,8 @@ Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og
 
 **Bestem hvor stor en lysøkning må være før dere vil kalle den tydelig.** Dere skal bruke den samme grensen når dere tester bevegelsen i uke 3.
 
+[Kjør uke 1 i nettleseren](nett/lysfolger.qmd#uke-1) · [lysfolger.py](kode/lysfolger.py)
+
 ### Finn samme retning på vei ut og tilbake
 
 I simuleringen står lampa fast. Sensoren sveiper først den ene veien, så tilbake. Begge sveipene vises i stigende vinkelorden i utskriften. Hvordan ser dere i [måletabellen](kode/sim_lysfolger.csv) at sensoren har snudd?
@@ -79,6 +81,8 @@ Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter top
 ## Uke 2 · Hvor på lysflaten kan en liten dreining hjelpe?
 
 **Finn ut hvordan lyset endrer seg på hver side av ett punkt.** Sveipene viste hva som skjedde når sensoren svingte. Nå kan den også vippe. Vi kaller svingvinkelen $\alpha$, vippevinkelen $\beta$ og lysmålingen $I(\alpha,\beta)$.
+
+[Kjør uke 2 i nettleseren](nett/lysfolger.qmd#uke-2) · [lysflate.py](kode/lysflate.py)
 
 ### Les kartet over retninger
 
@@ -99,6 +103,8 @@ Velg et indre punkt med synlig stigning. Finn de to naboene langs svingaksen og 
 ## Uke 3 · Velg én bevegelse og prøv den
 
 **Bruk gradienten til å velge en retning og anslå hvor mye lys dere vinner.** Et godt valg bør gi en økning som dere også klarer å skille fra variasjonen mellom sveipene.
+
+[Kjør uke 3 i nettleseren](nett/lysfolger.qmd#uke-3) · [lyssteg.py](kode/lyssteg.py)
 
 ### Hvilken vei øker lyset?
 

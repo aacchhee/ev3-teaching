@@ -4,24 +4,54 @@ title: "Bølgepuls og stående bølger"
 
 [Til oppgaven](../bolger.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/bolger.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Følg pulstoppen fra første til siste rad. Hvor mange bilder går det fra merke A til merke B? Bruk opptaksfrekvensen til å finne tiden.
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne videoobservasjoner</summary>
+## Uke 7 · Hvor fort går pulsen? {#uke-7}
 
-Fyll inn `utreise`, `bilder_s`, `skala` og `lengde_m` fra videoen. Velg `kilde = "egen"`. Dere kan gjøre dette uten motorfil. La riggen stå frakoblet.
-
-Hvis dere har en motorlogg til filmen med stående bølger, åpne den med **Filer → Åpne filer**. Oppgi navnet i `motorfil`. Følg oppgaven for å samordne tidsrommene før dere sammenligner frekvensene med `vis_knuter = True`.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Velg to bilder av pulsen på vei ut. Hvor langt flytter toppen seg, og hvor mange bildeintervaller går det?
 
 ::: {prosjekt="bolger"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [bolger.py](../kode/bolger.py) med [lokal Python](../data.md).
 :::
+
+Regn ut farten i m/s. Hvor mye endrer svaret seg om dere teller ett intervall mer?
+
+## Uke 8 · Når kommer pulsen tilbake? {#uke-8}
+
+Bruk farten på vei ut til å anslå hvilket bilde som viser pulsen tilbake ved B. Tegn også hvilken vei den vil slå ut.
+
+::: {prosjekt="bolger" program="returpuls"}
+Kjør [returpuls.py](../kode/returpuls.py) med [lokal Python](../data.md).
+:::
+
+Sett først `kontroll = True` og sjekk bildet og fortegnet. Sett deretter `vis_modell = True`. Hva viser den loddrette aksen i hver av grafene?
+
+## Uke 9 · Fra knuter til bølgefart {#uke-9}
+
+Finn avstanden mellom to naboknuter. Hvor stor del av en bølgelengde er det?
+
+::: {prosjekt="bolger" program="staende_bolger"}
+Kjør [staende_bolger.py](../kode/staende_bolger.py) med [lokal Python](../data.md).
+:::
+
+Bruk frekvensen fra videoen og bølgelengden til å finne farten. Hvor godt stemmer den med den dere fant fra pulsen?
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+- **Uke 7 og 8** bruker `, bilder_s=120, skala=1000, lengde_m=1.1, utreise=[(12, 200, 40), (36, 700, 38)]`. Hver rad gir bildenummer, sted og utslag i piksler.
+- **Uke 8** trenger også returen ved kontroll, for eksempel `, retur=[(74, 700, -37), (98, 200, -36)]`.
+- **Uke 9** bruker `, knuter_px=[346, 596, 849], knuteskala=1000, telling=(36, 276, 120, 8)`. Oppgi første og siste bilde, bilder per sekund og antall veivrunder.
+
+Vil dere sammenligne med motoren? Velg **Filer → Åpne filer**. Når dere har sjekket at tidsrommene stemmer, legg til `, motorfil="motor.csv", motortider=(0, 2), veiv_per_runde=3, bekreftet=True`.
+
+Se [oppgaven](../bolger.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

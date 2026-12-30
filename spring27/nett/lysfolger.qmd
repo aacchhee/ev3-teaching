@@ -4,26 +4,54 @@ title: "Lysfølger"
 
 [Til oppgaven](../lysfolger.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/lysfolger.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Finn de to kurvene for lyset på vei ut og tilbake. Velg én vinkel og les av begge verdiene. Hvor godt stemmer de overens?
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 1 · Hvor like er sveipene? {#uke-1}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Sett filnavnene for de to sveipene i `filer`. Fyll inn nullpunkter og utveksling slik det står i oppgaven. Legg til `nett` når dere har målt i begge retninger og `steg` når dere skal prøve forutsigelsen.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Sensoren ser mot de samme vinklene på vei ut og tilbake. Velg én vinkel og les av begge lysverdiene.
 
 ::: {prosjekt="lysfolger"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [lysfolger.py](../kode/lysfolger.py) med [lokal Python](../data.md).
 :::
+
+Hvor stor er forskjellen i prosentpoeng? Finn vinkelen der de to kurvene ligger lengst fra hverandre.
+
+## Uke 2 · Flytt punktet på lysflaten {#uke-2}
+
+Finn den svarte prikken på nivåkurvekartet. Hvilken av de fire naboene får mest lys?
+
+::: {prosjekt="lysfolger" program="lysflate"}
+Kjør [lysflate.py](../kode/lysflate.py) med [lokal Python](../data.md).
+:::
+
+Prøv `i, j = 3, 3`. Hvor mange grader flyttet sensoren seg, og hvordan endret lyset seg?
+
+## Uke 3 · Prøv én bevegelse {#uke-3}
+
+Velg en prøve fra `"steg1"` til `"steg5"` i oppgaven. Bruk naboverdiene til å anslå endringen i lys fra midten av nettet.
+
+::: {prosjekt="lysfolger" program="lyssteg"}
+Kjør [lyssteg.py](../kode/lyssteg.py) med [lokal Python](../data.md).
+:::
+
+Skriv ned anslaget før dere setter `kontroll = True`. Sammenlign den målte endringen med variasjonen i de to sveipene.
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+- **Uke 1** bruker `, filer={"sveip1": "ut.csv", "sveip2": "tilbake.csv"}`.
+- **Uke 2** bruker `, filer={"nett": "nett.csv"}`.
+- **Uke 3** bruker `, filer={"nett": "nett.csv", "steg": "steg.csv"}, maal=[(0, 0), (5, 0)]`.
+
+Legg også til `, null=(30, 80), forhold=(3, -5)` hvis dere har samme nullpunkt i alle filene. Med nullbryter bruker dere i stedet ordboka `null` i oppgaven og legger til `, null=null`.
+
+Se [oppgaven](../lysfolger.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

@@ -13,9 +13,9 @@ Dere skal prøve å dempe disse utslagene med varmeligningen. Hvor mye kan dere 
 
 ## Se samme tur på to måter
 
-[Kjør i nettleseren](nett/robotens_fart.qmd) eller kjør `python robotens_fart.py` lokalt. La `kilde = "raa"` og `kontroll = False` stå. Da leser programmet [det første simulerte opptaket](kode/raadata/sim_robotens_fart_1.csv).
+[Kjør i nettleseren](nett/robotens_fart.qmd) eller kjør `python robotens_fart.py` lokalt. La `kilde = "raa"` stå. Da leser programmet [det første simulerte opptaket](kode/raadata/sim_robotens_fart_1.csv).
 
-Øverst ser dere avstanden til veggen, nederst farten bort fra den. Sett `steg = 0` og kjør igjen. Finn et lite hakk i avstandskurven. Hva skjedde med farten rett før og rett etter hakket?
+Øverst ser dere avstanden til veggen, nederst farten bort fra den. Finn et lite hakk i avstandskurven. Hva skjedde med farten rett før og rett etter hakket?
 
 <details>
 <summary>Egne turer · målekanaler, fortegn og tidshull</summary>
@@ -28,7 +28,7 @@ Velg avstand i mm på 4 og grader på B og C i Brick Studio. Prøv 50 ms. Regist
 
 **Les én rad før dere bruker hele fila**
 
-Sett `tur1` og `tur2` til filnavnene, `omkrets_mm` til eget mål og `kilde = "egen"`. I `fortegn` bruker dere −1 for en teller som avtar ved rygging og +1 for en som øker. Sjekk endringen fra første rad for hvert hjul.
+Sett `kilde = "egen"`. Legg inn filnavnet i `tur1` og eget mål i `omkrets_mm`. Ta med `tur2` når dere skal prøve innstillingene i uke 6. I `fortegn` bruker dere −1 for en teller som avtar ved rygging og +1 for en som øker. Sjekk endringen fra første rad for hvert hjul.
 
 Hvis første rad viser 150° og 130° og neste viser 110° og 92°, bruker vi 40° og 38° i kjøreretningen. Med omkrets 175 mm blir forflytningen $175(40+38)/720$ mm. Sjekk ett slikt intervall selv.
 
@@ -55,6 +55,8 @@ Hendelse 4 markerer bremsekommandoen i dette oppsettet. Finn siste endring i hju
 
 **Finn tidsrommet der bilen bremser.** Det skal dere bruke til å undersøke hvor godt beregningene fanger opp en rask endring. Først må dere vite hvor mange forskjellige målinger dere faktisk har i dette tidsrommet.
 
+[Kjør uke 4 i nettleseren](nett/robotens_fart.qmd#uke-4) · [robotens_fart.py](kode/robotens_fart.py)
+
 ### Hvor ofte får dere en ny avstand?
 
 Velg to rader etter hverandre i [den første turen](kode/sim_robotens_fart.csv). Trekk tidene fra hverandre. Gjør det samme noen steder rundt bremsingen. Sjekk fortegnene på vinkelendringene og se etter ujevne tidssteg.
@@ -70,6 +72,8 @@ Bruk `fra_s` og `til_s` til å markere et tidsrom som dekker bremsingen. Les av 
 ## Uke 5 · Hvilken glatting gir best samsvar med hjulene?
 
 **Velg tre innstillinger som dere vil prøve på tur 2.** En innstilling kan gi godt samsvar det meste av turen og likevel beskrive bremsingen dårlig. Derfor skal dere måle avviket to steder.
+
+[Kjør uke 5 i nettleseren](nett/robotens_fart.qmd#uke-5) · [fartskurver.py](kode/fartskurver.py)
 
 ### Regn ut to hastigheter i samme intervall
 
@@ -96,6 +100,8 @@ Lag en tabell med én rad per innstilling og to kolonner for avvik i mm/s. Den f
 ## Uke 6 · Holder rangeringen på neste tur?
 
 **Forutsi hvilken av de tre innstillingene som gir minst avvik på en ny tur.** Skriv ett valg for turen samlet og ett for bremsingen. Begrunn begge med det dere så i uke 5.
+
+[Kjør uke 6 i nettleseren](nett/robotens_fart.qmd#uke-6) · [kontrolltur.py](kode/kontrolltur.py)
 
 ### Prøv valgene uten å flytte grensene mellom forsøkene
 

@@ -13,9 +13,9 @@ Dere skal prøve to måter å flytte signalet på. Den ene forskyver hele kurven
 
 ## Finn det grå feltet i signalet
 
-[Kjør i nettleseren](nett/transportband.qmd) eller kjør `python transportband.py` lokalt med `kilde = "raa"` og `forsok = "A"`. Begge sensorene ligger i samme simulerte opptak. La `kontroll = False` stå så målingene fra sensor 4 forblir skjult.
+[Kjør i nettleseren](nett/transportband.qmd) eller kjør `python transportband.py` lokalt med `kilde = "raa"` og `forsok = "A"`. Begge sensorene ligger i samme simulerte opptak.Den første grafen viser bare sensor 3.
 
-Begynn med den øverste grafen. Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for den loddrette streken ligger den lavere, grå toppen. Det er den dere skal følge videre. Nederst ser dere to beregninger av hvordan den vil se ut ved sensor 4.
+Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for dem ligger en lavere topp. Den kommer fra gråfeltet dere skal følge videre.
 
 <details>
 <summary>Egne opptak · to sensorer med felles klokke</summary>
@@ -48,6 +48,8 @@ Arkkanten passerer sensorene til ulik tid. Behold samme klokke gjennom hele oppt
 
 **Finn én fart for hvert opptak fra sensor 3.** Dere kjenner avstanden mellom to merker på arket. Det dere mangler, er tiden det tar før det neste merket passerer samme sensor.
 
+[Kjør uke 7 i nettleseren](nett/transportband.qmd#uke-7) · [transportband.py](kode/transportband.py)
+
 ### Hvorfor blir svart en topp?
 
 Sensoren måler reflektert lys. Vi regner om avlesningen $R$ til mørkhet $u$ ved hjelp av målingene på hvitt papir $W$ og svart papir $S$.
@@ -77,6 +79,8 @@ Kjør også med `forsok = "B"`. Hva endrer seg i avstanden **i tid** mellom topp
 ## Uke 8 · To måter å forutsi den samme toppen på
 
 **Anslå når den grå toppen kommer, hvor mørk den blir og hvor lenge den varer.** Bruk begge hastighetene. La målingene fra sensor 4 ligge til dere har valgt hvilket anslag dere tror mest på.
+
+[Kjør uke 8 i nettleseren](nett/transportband.qmd#uke-8) · [papirflyt.py](kode/papirflyt.py)
 
 ### Første metode · flytt hele profilen
 
@@ -118,6 +122,8 @@ La radene for sensor 4 stå tomme. Halver så `dt` fra 0.0125 til 0.00625. Senso
 ## Uke 9 · Hva så den andre sensoren?
 
 **Finn ut hvilken metode som traff best på tid, og hvilken som traff best på form.** En kurve kan ha toppen på riktig sted selv om den er blitt for lav eller bred.
+
+[Kjør uke 9 i nettleseren](nett/transportband.qmd#uke-9) · [utlop.py](kode/utlop.py)
 
 ### Fyll inn de tomme radene
 

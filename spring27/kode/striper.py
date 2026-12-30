@@ -4,8 +4,12 @@ from varme import jevnt, glatt, sammenlign
 from kjore import stripe
 
 
-def vis_striper(kilde, kontroll, steg, terskel, r, h, ark, omkrets_mm, fortegn):
-    print("Ark", 1+int(kontroll), "steg (mm)", h, "glatting", steg, "terskel (%)", terskel)
+def vis_striper(kilde, steg=None, terskel=46, r=0.25, h=2, kontroll=False, *,
+                ark=(), omkrets_mm=None, fortegn=(1, 1)):
+    if kilde == "egen" and len(ark) <= int(kontroll):
+        raise ValueError("Legg inn et par med rent og skittent spor for hvert ark.")
+    if steg is not None:
+        print("Ark", 1+int(kontroll), "steg (mm)", h, "glatting", steg, "terskel (%)", terskel)
     if kilde == "sim":
         d = les(kilde, "merker_og_smuss_kontroll" if kontroll else "merker_og_smuss")
     elif kilde == "egen":
@@ -15,7 +19,7 @@ def vis_striper(kilde, kontroll, steg, terskel, r, h, ark, omkrets_mm, fortegn):
 
     def spor(navn):
         if kilde != "sim":
-            fil, merke = ark[int(kontroll)][int(navn == "smuss")]
+            fil, merke = ark[int(kontroll)][int(navn == "smuss")] if kilde == "egen" else ("", 0)
             return stripe(kilde, kontroll, navn, fil, merke, omkrets_mm, fortegn, h)
         velg = d["forsok"] == navn
         return jevnt(d["x_mm"][velg], d["lys_pct"][velg], h)
@@ -34,15 +38,22 @@ def vis_striper(kilde, kontroll, steg, terskel, r, h, ark, omkrets_mm, fortegn):
 
     x, lys = spor("smuss")
     xr, ren = spor("ren")
-    u = glatt(lys, r, steg)
+
     print("Ren stripe")
     grenser(xr, ren)
-    print("Stripe med smuss etter", steg, "steg")
-    grenser(x, u)
-    sammenlign(lys, r, steg, "prosentpoeng")
 
     plt.plot(xr, ren, "--", label="Ren")
     plt.plot(x, lys, ".", label="Med smuss")
+    if steg is None:
+        plt.xlabel("Sted (mm)")
+        plt.ylabel("Reflektert lys (%)")
+        plt.legend()
+        vis(kilde, "Merker og smuss · to spor")
+        return dict(x=x, lys=lys, xr=xr, ren=ren)
+    u = glatt(lys, r, steg)
+    print("Stripe med smuss etter", steg, "steg")
+    grenser(x, u)
+    sammenlign(lys, r, steg, "prosentpoeng")
     plt.plot(x, u, label="Glattet")
     plt.axhline(terskel, color="grey", label="Terskel")
     plt.xlabel("Sted (mm)")

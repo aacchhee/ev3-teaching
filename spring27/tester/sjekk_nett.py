@@ -1,5 +1,6 @@
 """Kontroller den ferdige CTM-utgaven før publisering på GitHub Pages."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -51,17 +52,27 @@ for navn, startuke in prosjekter.items():
     markor = "globalThis.qpyodideCellDetails = "
     skript = next(s for s in sider[program].select("script") if markor in s.get_text())
     celler, _ = json.JSONDecoder().raw_decode(skript.get_text().split(markor, 1)[1])
-    programmer = [navn]
-    if navn == "fjellkartlegging":
-        programmer.extend(["stivalg", "hoydeanslag"])
-    for eksempel in programmer:
-        start = Path("kode", f"{eksempel}.py").read_text(encoding="utf-8").strip()
-        assert "raise " not in start and "plt." not in start, eksempel
-        assert any(c["code"].strip() == "ny_runde()\n" + start
-                   and "csv" in c["options"].get("files", {}).get("extensions", [])
-                   for c in celler), program
+    side = Path("nett", f"{navn}.qmd").read_text(encoding="utf-8")
+    programmer = [navn, *re.findall(r'program="(\w+)"', side)]
+    assert len(set(programmer)) == len(programmer) == len(uker), navn
+    vinduer = [c for c in celler if c["code"].startswith("ny_runde()")]
+    assert len(vinduer) == len(uker), navn
     assert sider[program].select_one(f'a[download][href$="/{navn}.ipynb"]'), program
     bok = json.loads((rot / "notatboker" / f"{navn}.ipynb").read_text(encoding="utf-8"))
-    assert bok["nbformat"] == 4 and len(bok["cells"]) > len(programmer), program
+    assert bok["nbformat"] == 4
+    deler = ["".join(c["source"]) for c in bok["cells"]]
+    kapitler = [i for i, tekst in enumerate(deler) if tekst.startswith("### Uke ")]
+    assert len(kapitler) == len(uker), navn
+    for uke, eksempel, vindu, i in zip(uker, programmer, vinduer, kapitler):
+        start = Path("kode", f"{eksempel}.py").read_text(encoding="utf-8").strip()
+        assert all(uttrykk not in start for uttrykk in ("raise ", "plt.", "uke =")), eksempel
+        assert vindu["code"].strip() == "ny_runde()\n" + start, eksempel
+        assert "csv" in vindu["options"].get("files", {}).get("extensions", []), eksempel
+        assert deler[i].startswith(f"### Uke {uke} · "), eksempel
+        assert deler[i+1] == re.sub(r"^from (?!numpy )\w+ import .*\n", "", start, flags=re.M).strip().replace(
+            'kilde = "raa"', 'kilde = "sim"'), eksempel
+        if navn != "fjellkartlegging":
+            assert kapittel.select_one(f'a[href$="nett/{navn}.html#uke-{uke}"]'), eksempel
+            assert kapittel.select_one(f'a[href$="kode/{eksempel}.py"]'), eksempel
 assert (rot / "coi-serviceworker.js").is_file()
 print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} interaktive prosjekter.")

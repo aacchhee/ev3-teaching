@@ -22,7 +22,10 @@ def start(navn, **valg):
     for felt, verdi in valg.items():
         tekst, antall = re.subn("^" + felt + " = .*", lambda m: f"{felt} = {verdi!r}",
                                 tekst, count=1, flags=re.M)
-        assert antall == 1, felt
+        if antall == 0:
+            # Egne målinger angis som navngitte argumenter i funksjonskallet.
+            assert valg.get("kilde") == "egen" and tekst.rstrip().endswith(")"), felt
+            tekst = tekst.rstrip()[:-1] + f", {felt}={verdi!r})"
     ns = {}
     try:
         with redirect_stdout(StringIO()) as logg:
@@ -36,8 +39,8 @@ class Biltest(unittest.TestCase):
     def test_samme_turer(self):
         for kontroll in (False, True):
             for steg in (0, 3, 16, 32):
-                a, logg = start("robotens_fart", kontroll=kontroll, steg=steg)
-                b, _ = start("robotens_fart", kontroll=kontroll, steg=steg, kilde="sim")
+                a, logg = start("kontrolltur", kontroll=kontroll, steg=steg)
+                b, _ = start("kontrolltur", kontroll=kontroll, steg=steg, kilde="sim")
                 self.assertNotIn("sim_robotens_fart_1" if kontroll else "sim_robotens_fart_2", logg)
                 for key in ("t", "s", "sh", "u", "midt", "v", "vh", "feil"):
                     np.testing.assert_allclose(a[key], b[key], rtol=0, atol=1e-9)

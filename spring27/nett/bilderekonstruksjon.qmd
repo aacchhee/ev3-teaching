@@ -4,26 +4,52 @@ title: "Bilderekonstruksjon"
 
 [Til oppgaven](../bilderekonstruksjon.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/bilderekonstruksjon.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Finn de ni lyseblå rutene til venstre. Sammenlign dem med de samme rutene til høyre. Hvilke av nabopunktene kan ha påvirket det første anslaget?
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 4 · Tegn kanten rundt hullet {#uke-4}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Legg de to filnavnene i `filer`, ett for hvert ark. Fyll inn `null` og `trinn` for B og C. Velg skanning med `forsok` og utsnitt med `venstre`.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+De blå rutene er skjult. Tegn de 16 rutene langs kanten og la de ni i midten stå tomme.
 
 ::: {prosjekt="bilderekonstruksjon"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [bilderekonstruksjon.py](../kode/bilderekonstruksjon.py) med [lokal Python](../data.md).
 :::
+
+Bytt til `forsok = "ark2"`. Hvor stor er forskjellen i samme rute? Gjenta med `venstre = 6` for å se den andre overgangen.
+
+## Uke 5 · Fyll én rute for hånd {#uke-5}
+
+Finn den første ukjente ruta i tabellen «Start». Regn ut gjennomsnittet av naboene over, under og på hver side.
+
+::: {prosjekt="bilderekonstruksjon" program="naboverdier"}
+Kjør [naboverdier.py](../kode/naboverdier.py) med [lokal Python](../data.md).
+:::
+
+Stemmer svaret med tabellen etter ett steg? Prøv fem steg og se hvor mye rutene fremdeles endrer seg.
+
+## Uke 6 · Se under masken {#uke-6}
+
+Velg samme skanning, utsnitt og antall steg som i rekonstruksjonen deres. Marker hvor dere tror feilen er størst.
+
+::: {prosjekt="bilderekonstruksjon" program="bildekontroll"}
+Kjør [bildekontroll.py](../kode/bildekontroll.py) med [lokal Python](../data.md).
+:::
+
+Sett `kontroll = True`. Et positivt tall i avvikskartet betyr at målingen var lysere enn anslaget. Traff dere på plasseringen?
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+Legg til `, filer={"ark1": "forste.csv", "ark2": "andre.csv"}, null=(25, 80), trinn=(32, -21)`.
+
+Skriv motor B først og motor C sist i begge parene. Bruk avlesningene i første rute som `null` og endringen per kolonne og rad som `trinn`. Ta med fortegnene.
+
+Se [oppgaven](../bilderekonstruksjon.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

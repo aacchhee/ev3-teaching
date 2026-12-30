@@ -4,7 +4,11 @@ from les import les, np, plt, vis, ruter
 from stopp import skann
 
 
-def vis_bilde(kilde, forsok, venstre, steg, kontroll, filer, null, trinn, nabosnitt):
+def vis_bilde(kilde, forsok, venstre, steg=None, nabosnitt=None, kontroll=False,
+              *, filer=None, null=None, trinn=None):
+    if filer is None:
+        filer = {"ark1": "", "ark2": ""}
+
     def utsnitt(navn):
         if venstre not in (0, 6) or forsok not in ("ark1", "ark2"):
             raise ValueError("Velg ark1 eller ark2 og venstre 0 eller 6.")
@@ -16,12 +20,22 @@ def vis_bilde(kilde, forsok, venstre, steg, kontroll, filer, null, trinn, nabosn
             ark = skann(kilde, "bilderekonstruksjon", forsok, filer[forsok], null, trinn, navn == "bilderekonstruksjon_kontroll")
         return ark[3:8, venstre:venstre+5].copy()
 
-    if steg < 1:
+    if steg is not None and steg < 1:
         raise ValueError("Velg minst ett steg.")
     rand = utsnitt("bilderekonstruksjon")
     indre = np.s_[1:4, 1:4]
     if not np.isnan(rand[indre]).all() or np.isfinite(rand).sum() != 16:
         raise ValueError("Behold bare de 16 randpunktene i utsnittet.")
+    if steg is None:
+        print("Målt lys (%). De ni tomme rutene er merket nan.")
+        print(rand)
+        tegn_bilder(kilde, forsok, venstre, [("Kjent (%)", rand)])
+        return dict(rand=rand)
+    if nabosnitt is None:
+        def nabosnitt(u, i, j):
+            vannrett = u[j, i-1] + u[j, i+1]
+            loddrett = u[j-1, i] + u[j+1, i]
+            return (vannrett + loddrett) / 4
     u = rand.copy()
     u[indre] = np.nanmean(rand)
     print("Start (%)", u, sep="\n")
@@ -43,9 +57,19 @@ def vis_bilde(kilde, forsok, venstre, steg, kontroll, filer, null, trinn, nabosn
         print("Målt minus anslått i de ni rutene (prosentpoeng)")
         print((original[indre] - u[indre]).round(2))
         bilder += [("Original (%)", original), ("Målt − anslag (pp)", original-u)]
-    rader = len(bilder)//2
-    fig, akser = plt.subplots(rader, 2, figsize=(7, 3.5*rader), constrained_layout=True)
-    fig.suptitle(f"{forsok} · kolonne {venstre}–{venstre+4} · {steg} steg")
+    tegn_bilder(kilde, forsok, venstre, bilder, steg)
+    svar = dict(rand=rand, u=u)
+    if kontroll:
+        svar["original"] = original
+    return svar
+
+
+def tegn_bilder(kilde, forsok, venstre, bilder, steg=None):
+    kolonner = min(2, len(bilder))
+    rader = len(bilder) // kolonner
+    fig, akser = plt.subplots(rader, kolonner, squeeze=False, figsize=(3.5*kolonner, 3.5*rader), constrained_layout=True)
+    tittel = f"{forsok} · kolonne {venstre}–{venstre+4}"
+    fig.suptitle(tittel if steg is None else f"{tittel} · {steg} steg")
     for ax, (navn, bilde) in zip(akser.flat, bilder):
         if "pp" in navn:
             p = ax.imshow(bilde, cmap="coolwarm", vmin=-50, vmax=50)
@@ -58,7 +82,3 @@ def vis_bilde(kilde, forsok, venstre, steg, kontroll, filer, null, trinn, nabosn
         ax.set_title(navn)
         fig.colorbar(p, ax=ax, shrink=0.6)
     vis(kilde, "Bilderekonstruksjon · " + forsok)
-    svar = dict(rand=rand, u=u)
-    if kontroll:
-        svar["original"] = original
-    return svar

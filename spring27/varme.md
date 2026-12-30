@@ -18,9 +18,10 @@ $$
 M_{\text{ny}}=M+r(V-2M+H).
 $$
 
-Med 8, 20 og 12 og $r=0{,}25$ blir den nye verdien $20+0{,}25(8-40+12)=15$. Lim inn denne linjen rett under `kilde = "raa"` i startprogrammet og kjør det igjen.
+Med 8, 20 og 12 og $r=0{,}25$ blir den nye verdien $20+0{,}25(8-40+12)=15$. Prøv dette øverst i kodevinduet for uke 5 i Merker og smuss eller Robotens fart. I Jupyter er `glatt` allerede definert, så der trenger dere bare den siste linjen.
 
 ```python
+from varme import glatt
 print(glatt([8, 20, 12], 0.25, 1))
 ```
 

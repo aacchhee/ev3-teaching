@@ -3,9 +3,8 @@ from les import les, np, plt, vis
 from opptak import hent, maal, avsluttet
 
 
-def vis_bolger(kilde, kontroll, vis_modell, vis_knuter, bilder_s, skala, lengde_m,
-               utreise, retur, knuter_px, knuteskala, telling, motorfil, port,
-               veiv_per_runde, motortider, bekreftet):
+def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=None,
+               lengde_m=None, utreise=(), retur=()):
     def video(navn, observasjoner):
         if kilde in ("sim", "raa"):
             d = les("sim", navn)
@@ -82,63 +81,67 @@ def vis_bolger(kilde, kontroll, vis_modell, vis_knuter, bilder_s, skala, lengde_
         plt.title("Modell · utslag ved B over tid")
         plt.xlabel("Tid i opptaket (s)")
         plt.ylabel("Relativt utslag ved siste merke")
-    if vis_knuter:
-        if kilde == "egen":
-            if len(knuter_px) < 2 or telling is None or np.any(np.diff(knuter_px) <= 0):
-                raise ValueError("Oppgi naboknuter i rekkefølge og telling fra video.")
-            steder = np.array(knuter_px) / maal(knuteskala, "knuteskala")
-            start, slutt, frekvens, antall = telling
-            if start % 1 or slutt % 1:
-                raise ValueError("Bruk hele bildenummer.")
-            varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")
-            f_video = maal(antall, "veivrunder") / varighet
-        else:
-            knuter = les("sim", "bolger_knuter")
-            steder = knuter["x_px"]/knuter["px_per_m"]
-            notat = les("sim", "bolger_telling")
-            varighet = np.diff(notat["bilde"])[0] / notat["fps"][0]
-            f_video = np.diff(notat["veivrunder"])[0] / varighet
-            motortider = notat["tid_s"]
-            veiv_per_runde = notat["veiv_per_motorrunde"][0]
-            bekreftet = True
-        print("Knuter (m)", steder, "Frekvens fra video (Hz)", f_video)
-        if kilde != "egen" or motorfil:
-            if not bekreftet or motortider is None:
-                raise ValueError("Bekreft begge endepunkter mot video før sammenligning.")
-            if kilde == "sim":
-                motor = les("sim", "bolger_motor")
-                tm, v = motor["tid_s"], motor["motor_grad"]
-            else:
-                motor = hent(kilde, "bolger_motor", motorfil, port)
-                if "v_ferdig" in motor or "v_fase" in motor or motor["merker"]:
-                    avsluttet(motor)
-                    if (port != "A_deg" or veiv_per_runde != 3 or "v_fase" not in motor
-                            or motor["v_fase"][-1] != 2 or np.any(motor["v_fase"] == 3)
-                            or [kode for _, kode, _ in motor["merker"]] != [1, 2]
-                            or not any(abs(motor[port][-1]-motor[port][0]-120*n) <= 2 for n in range(12, 17))):
-                        raise ValueError("Sjekk A, utveksling, antall runder, start og brems.")
-                tm, v = motor["tid_s"], motor[port]
-            a, b = motortider
-            if not (tm[0] <= a < b <= tm[-1]) or not np.isclose(b-a, varighet, rtol=0, atol=0.001):
-                raise ValueError("Bruk samme tidsrom i video og motorlogg.")
-            if not np.isin([a, b], tm).all():
-                raise ValueError("Velg to målte tidspunkter i motorloggen.")
-            valgt = (tm >= a) & (tm <= b)
-            runder = abs(v[valgt][-1] - v[valgt][0])/360
-            f_motor = runder * maal(veiv_per_runde, "utveksling") / (b-a)
-            print("Veivrunder per motorrunde", veiv_per_runde)
-            print("Motorgrader ved start og slutt", v[valgt][0], v[valgt][-1])
-            print("Frekvens fra motor (Hz)", f_motor)
-            plt.figure()
-            plt.plot(tm[valgt], v[valgt], "o-")
-            plt.xlabel("Tid i vinkelopptaket (s)")
-            plt.ylabel("Motorvinkel (grader)")
     vis(kilde, "Bølgepuls og stående bølger")
     svar = dict(x=x, t=t)
     if vis_modell:
         svar["signal"] = signal
-    if vis_knuter:
-        svar["steder"] = steder
-        if kilde != "egen" or motorfil:
-            svar["f_motor"] = f_motor
+    return svar
+
+
+def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="",
+               port="A_deg", veiv_per_runde=None, motortider=None, bekreftet=False):
+    if kilde == "egen":
+        if len(knuter_px) < 2 or telling is None or np.any(np.diff(knuter_px) <= 0):
+            raise ValueError("Oppgi naboknuter i rekkefølge og telling fra video.")
+        steder = np.array(knuter_px) / maal(knuteskala, "knuteskala")
+        start, slutt, frekvens, antall = telling
+        if start % 1 or slutt % 1:
+            raise ValueError("Bruk hele bildenummer.")
+        varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")
+        f_video = maal(antall, "veivrunder") / varighet
+    else:
+        knuter = les("sim", "bolger_knuter")
+        steder = knuter["x_px"]/knuter["px_per_m"]
+        notat = les("sim", "bolger_telling")
+        varighet = np.diff(notat["bilde"])[0] / notat["fps"][0]
+        f_video = np.diff(notat["veivrunder"])[0] / varighet
+        motortider = notat["tid_s"]
+        veiv_per_runde = notat["veiv_per_motorrunde"][0]
+        bekreftet = True
+    print("Knuter (m)", steder, "Frekvens fra video (Hz)", f_video)
+    if kilde != "egen" or motorfil:
+        if not bekreftet or motortider is None:
+            raise ValueError("Bekreft begge endepunkter mot video før sammenligning.")
+        if kilde == "sim":
+            motor = les("sim", "bolger_motor")
+            tm, v = motor["tid_s"], motor["motor_grad"]
+        else:
+            motor = hent(kilde, "bolger_motor", motorfil, port)
+            if "v_ferdig" in motor or "v_fase" in motor or motor["merker"]:
+                avsluttet(motor)
+                if (port != "A_deg" or veiv_per_runde != 3 or "v_fase" not in motor
+                        or motor["v_fase"][-1] != 2 or np.any(motor["v_fase"] == 3)
+                        or [kode for _, kode, _ in motor["merker"]] != [1, 2]
+                        or not any(abs(motor[port][-1]-motor[port][0]-120*n) <= 2 for n in range(12, 17))):
+                    raise ValueError("Sjekk A, utveksling, antall runder, start og brems.")
+            tm, v = motor["tid_s"], motor[port]
+        a, b = motortider
+        if not (tm[0] <= a < b <= tm[-1]) or not np.isclose(b-a, varighet, rtol=0, atol=0.001):
+            raise ValueError("Bruk samme tidsrom i video og motorlogg.")
+        if not np.isin([a, b], tm).all():
+            raise ValueError("Velg to målte tidspunkter i motorloggen.")
+        valgt = (tm >= a) & (tm <= b)
+        runder = abs(v[valgt][-1] - v[valgt][0])/360
+        f_motor = runder * maal(veiv_per_runde, "utveksling") / (b-a)
+        print("Veivrunder per motorrunde", veiv_per_runde)
+        print("Motorgrader ved start og slutt", v[valgt][0], v[valgt][-1])
+        print("Frekvens fra motor (Hz)", f_motor)
+        plt.figure()
+        plt.plot(tm[valgt], v[valgt], "o-")
+        plt.xlabel("Tid i vinkelopptaket (s)")
+        plt.ylabel("Motorvinkel (grader)")
+    vis(kilde, "Stående bølger")
+    svar = dict(steder=steder, f_video=f_video)
+    if kilde != "egen" or motorfil:
+        svar["f_motor"] = f_motor
     return svar

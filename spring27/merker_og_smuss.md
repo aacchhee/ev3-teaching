@@ -13,9 +13,9 @@ Dere skal bruke varmeligningen til å glatte ut små utslag i lysmålingene. Utf
 
 ## Finn sporene på arket
 
-[Kjør i nettleseren](nett/merker_og_smuss.qmd) eller kjør `python merker_og_smuss.py` lokalt med `kilde = "raa"`. Det simulerte opptaket følger de to sporene på [øvingsarket](ark/merker_og_smuss.pdf). La `kontroll = False` stå.
+[Kjør i nettleseren](nett/merker_og_smuss.qmd) eller kjør `python merker_og_smuss.py` lokalt med `kilde = "raa"`. Det simulerte opptaket følger de to sporene på [øvingsarket](ark/merker_og_smuss.pdf).
 
-Sett `steg = 0` og kjør igjen. Den stiplede kurven viser det rene sporet. Prikkene viser sporet med smuss. Finn et sted der prikkene faller mens den stiplede kurven holder seg høyt. Hva ville bilen ha telt der?
+Den stiplede kurven viser det rene sporet. Prikkene viser sporet med smuss. Finn et sted der prikkene faller mens den stiplede kurven holder seg høyt. Hva ville bilen ha telt der?
 
 <details>
 <summary>Egne striper · fra fire opptak til avstander langs arket</summary>
@@ -42,6 +42,8 @@ Kontroller sluttmerket med linjal. Programmet slår sammen avlesninger fra samme
 
 **Lag en oversikt over merkene som bilen skal finne.** Dere trenger både antallet og plasseringen. Ellers kan det være vanskelig å oppdage om en flekk har tatt plassen til et ekte merke i tellingen.
 
+[Kjør uke 4 i nettleseren](nett/merker_og_smuss.qmd#uke-4) · [merker_og_smuss.py](kode/merker_og_smuss.py)
+
 ### Følg samme sted på to spor
 
 I [eksempeldataene](kode/sim_merker_og_smuss.csv) er hjulvinklene allerede gjort om til mm. Finn samme sted i seriene `ren` og `smuss`. Har dere egne målinger, sjekk at nullmerkene stemmer overens før dere sammenligner.
@@ -57,6 +59,8 @@ Bruk linjal til å finne midtpunktet i hvert bredt merke. Uten utstyr bruker der
 ## Uke 5 · Hvor mye kan dere glatte uten å miste et merke?
 
 **Finn en regel som fjerner falske treff og samtidig bevarer de brede merkene.** Prøv den først på den smale streken og de to nabomerkene dere fant i uke 4.
+
+[Kjør uke 5 i nettleseren](nett/merker_og_smuss.qmd#uke-5) · [glatting.py](kode/glatting.py)
 
 ### Hva gjør ett steg med en smal strek?
 
@@ -83,6 +87,8 @@ Avtal en toleranse i mm ut fra hvor presist dere fant midtpunktene. Toleransen m
 ## Uke 6 · Virker regelen på et annet ark?
 
 **Nå skal dere undersøke om regelen holder når merkene flytter på seg.** Skriv ned `steg`, `terskel` og toleransen i mm. Behold alle tre uendret gjennom prøven.
+
+[Kjør uke 6 i nettleseren](nett/merker_og_smuss.qmd#uke-6) · [nytt_ark.py](kode/nytt_ark.py)
 
 ### Forutsi hva bilen vil finne
 

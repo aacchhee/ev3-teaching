@@ -13,7 +13,7 @@ Dere skal sammenligne tre mål for kjørelengde, undersøke én innstilling om g
 
 ## Finn den første turen
 
-[Kjør i nettleseren](nett/kjorelengde.qmd) eller kjør `python kjorelengde.py` lokalt. Med `kilde = "raa"` leser programmet simulerte opptak og forsøksnotater. La `kontroll = False` stå til uke 3.
+[Kjør i nettleseren](nett/kjorelengde.qmd) eller kjør `python kjorelengde.py` lokalt. Med `kilde = "raa"` leser programmet simulerte opptak og forsøksnotater.
 
 Finn `tur1` i utskriften og i [måletabellen](kode/sim_kjorelengde.csv). I tabellen står to avstander til veggen. I utskriften står én kjørelengde fra ultralyd. Hvordan henger de tre tallene sammen?
 
@@ -48,6 +48,8 @@ Hvis bilen er opptatt eller ekkoet svikter, ta vare på originalene og fortsett 
 
 **Finn ut hvor stor forskjell det kan bli selv med samme innstilling.** Sammenlign først tre måter å måle én tur på. Se så hvor likt bilen kjører når dere gjentar turen.
 
+[Kjør uke 1 i nettleseren](nett/kjorelengde.qmd#uke-1) · [kjorelengde.py](kode/kjorelengde.py)
+
 ### Fra full stans til full stans
 
 Ta med hele bremsestrekningen. Bruk én tur til å regne ut kjørelengden for hånd og sammenlign med utskriften.
@@ -74,6 +76,8 @@ Vi bruker $p$ for størrelsen på pådraget i prosent og $t$ for planlagt kjøre
 
 **Velg hvordan dere ville justert bilen ved merket på gulvet.** Dere kan enten øke pådraget med fem prosentpoeng eller forlenge kjøretiden med 0,1 s. Hvor mange ekstra millimeter venter dere i hvert tilfelle?
 
+[Kjør uke 2 i nettleseren](nett/kjorelengde.qmd#uke-2) · [lengdeflate.py](kode/lengdeflate.py)
+
 ### Se på ett snitt om gangen
 
 Flaten viser kjørelengden $s(p,t)$ fra ultralyd. Finn tabellen med tre rader og tre kolonner. Sjekk at midtverdien er gjennomsnittet av gjentakelsene fra uke 1.
@@ -94,6 +98,8 @@ Gang hver stigning med den foreslåtte endringen i riktig enhet. Hvilken justeri
 ## Uke 3 · Hvor stopper bilen på neste tur?
 
 **Forutsi kjørelengden ved en ny kombinasjon og prøv anslaget på to turer.** To forsøk gir dere en mulighet til å se om bilen bommer omtrent like mye begge gangene.
+
+[Kjør uke 3 i nettleseren](nett/kjorelengde.qmd#uke-3) · [lengdeanslag.py](kode/lengdeanslag.py)
 
 ### Før dere åpner kontrollen
 

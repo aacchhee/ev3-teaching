@@ -4,8 +4,8 @@ from varme import jevnt, glatt, sammenlign
 from opptak import bil, hent, filsti
 
 
-def vis_fart(kilde, kontroll, steg, r, h, fra_s, til_s, tur1, tur2, omkrets_mm, fortegn,
-             periode_ms, del_s, fart):
+def vis_fart(kilde, fra_s, til_s, steg=None, r=0.25, h=0.05, kontroll=False, fart=None,
+             *, tur1="", tur2="", omkrets_mm=None, fortegn=(-1, -1), periode_ms=50, del_s=None):
     nr = 2 if kontroll else 1
     if kilde == "sim":
         d = les("sim", "robotens_fart_kontroll" if kontroll else "robotens_fart")
@@ -42,7 +42,8 @@ def vis_fart(kilde, kontroll, steg, r, h, fra_s, til_s, tur1, tur2, omkrets_mm, 
         if bremser and not d["tid_s"][0] < ms / 1000 < d["tid_s"][-1]:
             raise ValueError("Ta med bremsekommandoen i utsnittet.")
 
-    print("Omkrets (mm), h (s), r og antall steg", np.ravel(d["omkrets_mm"])[0], h, r, steg)
+    if steg is not None:
+        print("Omkrets (mm), h (s), r og antall steg", np.ravel(d["omkrets_mm"])[0], h, r, steg)
     # Begge vinkler er nå positive bort fra veggen.
     hjul = d["omkrets_mm"] * (b + c) / 720
     print("Første punkt (s, mm, mm fra hjul)", d["tid_s"][0], d["avstand_mm"][0], hjul[0])
@@ -50,6 +51,25 @@ def vis_fart(kilde, kontroll, steg, r, h, fra_s, til_s, tur1, tur2, omkrets_mm, 
     print("Målinger og ulike avstander i utsnittet", sum(i), len(np.unique(d["avstand_mm"][i])))
     t, s = jevnt(d["tid_s"], d["avstand_mm"], h)
     sh = np.interp(t, d["tid_s"], hjul)
+    if steg is None:
+        midt = (t[1:] + t[:-1])/2
+        fig, (pos, graf) = plt.subplots(2, 1, sharex=True, figsize=(8, 7), constrained_layout=True)
+        pos.plot(d["tid_s"], d["avstand_mm"], ".-", label="Målt ved veggen")
+        pos.set_ylabel("Avstand (mm)")
+        graf.plot(midt, np.diff(s)/h, ".-", label="Fart fra ultralyd")
+        graf.plot(midt, np.diff(sh)/h, label="Fart fra hjul")
+        graf.set_xlabel("Tid (s)")
+        graf.set_ylabel("Fart bort fra veggen (mm/s)")
+        if not i.any():
+            print("Flytt utsnittet inn på turen med fra_s og til_s.")
+        for akse in (pos, graf):
+            akse.axvspan(fra_s, til_s, color="grey", alpha=0.15)
+            akse.legend()
+        vis(kilde, "Robotens fart · første tur")
+        return dict(t=t, s=s, sh=sh, midt=midt)
+    if fart is None:
+        def fart(avstand, h):
+            return np.diff(avstand) / h
     u = glatt(s, r, steg)
     midt = (t[1:] + t[:-1])/2
     v = fart(u, h)

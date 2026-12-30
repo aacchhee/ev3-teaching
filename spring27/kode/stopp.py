@@ -62,7 +62,7 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
     return bilde
 
 
-def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
+def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None, *, sveip=False):
     if kilde == "raa":
         null, forhold = (30, 80), (3, -5)
     if null is None or forhold is None or 0 in forhold or not np.isfinite(forhold).all():
@@ -76,13 +76,13 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None):
         if maal is None or np.shape(maal) != (2, 2):
             raise ValueError("Skriv planlagt start og slutt som to vinkelpar.")
         plan = {prove: maal}
-    else:
+    elif sveip:
         plan = {"sveip1": [(a, 0) for a in alfa], "sveip2": [(a, 0) for a in reversed(alfa)]}
-        if kilde == "raa" or filer["nett"]:
-            plan["nett"] = [(a, b) for b in beta for a in alfa]
+    else:
+        plan = {"nett": [(a, b) for b in beta for a in alfa]}
     rader = []
     for navn, retninger in plan.items():
-        d = hent(kilde, "lysfolger_" + navn, filer["steg" if prove else navn],
+        d = hent(kilde, "lysfolger_" + navn, filer.get("steg" if prove else navn, ""),
                  "C_deg", "B_deg", "p3_ambient_pct")
         referanse = null.get("steg" if prove else navn) if isinstance(null, dict) else null
         if np.shape(referanse) != (2,) or not np.isfinite(referanse).all():

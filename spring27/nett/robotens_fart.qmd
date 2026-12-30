@@ -4,26 +4,52 @@ title: "Robotens fart"
 
 [Til oppgaven](../robotens_fart.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/robotens_fart.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Se på avstanden øverst og farten nederst. Sett `steg = 0` og kjør igjen. Hvorfor endrer den nederste grafen seg så mye når den øverste ser nesten lik ut?
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 4 · Når bremser bilen? {#uke-4}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Skriv filnavnet i `tur1`. Oppgi `omkrets_mm` og sjekk hvilken vei hver hjulteller går. I `tur2` legger dere en annen tur som skal brukes til kontroll.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Finn et lite hakk i avstandskurven. Hva skjer med farten rett før og rett etter hakket?
 
 ::: {prosjekt="robotens_fart"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [robotens_fart.py](../kode/robotens_fart.py) med [lokal Python](../data.md).
 :::
+
+Flytt det grå feltet med `fra_s` og `til_s` til det dekker bremsingen. Noter tidene.
+
+## Uke 5 · Fra avstand til fart {#uke-5}
+
+Bruk tidsrommet dere valgte. `np.diff` trekker hver avstand fra den neste. Hvorfor deler vi på `h`?
+
+::: {prosjekt="robotens_fart" program="fartskurver"}
+Kjør [fartskurver.py](../kode/fartskurver.py) med [lokal Python](../data.md).
+:::
+
+Prøv 0, 3, 16 og 32 steg. Hvilket valg gir minst avvik under bremsingen? Og på hele turen?
+
+## Uke 6 · Sammenlign på tur nummer to {#uke-6}
+
+Skriv inn innstillingene fra forrige uke. Hvilken av de tre dere valgte, tror dere vil gi minst avvik på neste tur?
+
+::: {prosjekt="robotens_fart" program="kontrolltur"}
+Kjør [kontrolltur.py](../kode/kontrolltur.py) med [lokal Python](../data.md).
+:::
+
+Sett `kontroll = True`. Sjekk at det grå feltet dekker bremsingen på den nye turen. Behold samme felt mens dere prøver alle tre innstillingene.
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+Legg til `, tur1="tur.csv", omkrets_mm=176`. I **uke 6** legger dere også til `, tur2="ny_tur.csv"`.
+
+Hvis begge tellerne øker når bilen rygger, legg til `, fortegn=(1, 1)`. Bruk `, periode_ms=50` for en måleperiode på 50 ms. Med `, del_s=(0.1, 3.8)` velger dere en sammenhengende del av opptaket i sekunder.
+
+Se [oppgaven](../robotens_fart.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

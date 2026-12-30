@@ -13,9 +13,9 @@ Dere skal bruke Laplaces ligning til å fylle begge hullene og så løfte på ma
 
 ## Se hva som mangler
 
-[Kjør i nettleseren](nett/bilderekonstruksjon.qmd) eller kjør `python bilderekonstruksjon.py` lokalt med `kilde = "raa"`. Programmet har to simulerte opptak av [det samme bildet](ark/bilderekonstruksjon.pdf). La `kontroll = False` stå.
+[Kjør i nettleseren](nett/bilderekonstruksjon.qmd) eller kjør `python bilderekonstruksjon.py` lokalt med `kilde = "raa"`. Programmet har to simulerte opptak av [det samme bildet](ark/bilderekonstruksjon.pdf).
 
-De lyseblå rutene i venstre bilde er skjult. Til høyre ser dere et første forsøk på å fylle dem. Se på den ytterste raden i begge bildene. Hva har programmet beholdt uendret?
+De lyseblå rutene i bildet er skjult. Finn dem igjen i tabellen, der de er merket `nan`. Hvor mange målinger langs kanten har dere å bygge på?
 
 <details>
 <summary>Egne skanninger · fra 121 stopp til en ramme rundt hvert hull</summary>
@@ -47,6 +47,8 @@ Velg `kilde = "egen"`, skriv to ulike filnavn i `filer` og velg `forsok` før hv
 
 **Finn ut hvor godt de to skanningene stemmer overens før dere fyller hullene.** Hvis arket har flyttet seg litt, kan en lys rute havne på den mørke siden av kanten. Da vil to målinger av samme rute kunne bli svært ulike.
 
+[Kjør uke 4 i nettleseren](nett/bilderekonstruksjon.qmd#uke-4) · [bilderekonstruksjon.py](kode/bilderekonstruksjon.py)
+
 ### Finn de to rammene
 
 Hvert utsnitt består av fem rader og fem kolonner. De 16 punktene langs ytterkanten utgjør **randen**. Innenfor ligger et hull på tre ganger tre punkter. Begge utsnittene går fra rad 3 til rad 7 på arket.
@@ -69,6 +71,8 @@ Sjekk i [arbeidstabellen](kode/sim_bilderekonstruksjon.csv) at kolonnene er ordn
 ## Uke 5 · Ni ukjente og fire naboer
 
 **Lag et forslag til de ni manglende verdiene i hvert utsnitt.** Dere skal også avgjøre når det er liten vits i å regne en runde til. Her får dere bruk for sammenligningen av de to skanningene.
+
+[Kjør uke 5 i nettleseren](nett/bilderekonstruksjon.qmd#uke-5) · [naboverdier.py](kode/naboverdier.py)
 
 ### Hvordan fyller vi én rute?
 
@@ -97,6 +101,8 @@ Gjenta med `venstre = 6`. Lagre begge rekonstruksjonene. Marker hvor dere tror d
 ## Uke 6 · Hva lå under masken?
 
 **Undersøk om en liten endring i siste runde også betyr at bildet stemmer med originalen.** Nå trenger dere de ni målingene som ble lagt til side for akkurat det utsnittet dere reparerte.
+
+[Kjør uke 6 i nettleseren](nett/bilderekonstruksjon.qmd#uke-6) · [bildekontroll.py](kode/bildekontroll.py)
 
 ### Les avvikskartet
 

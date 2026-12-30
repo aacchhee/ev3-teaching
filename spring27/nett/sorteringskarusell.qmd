@@ -4,26 +4,79 @@ title: "Sorteringskarusell"
 
 [Til oppgaven](../sorteringskarusell.md) · [Python på egen maskin](../data.md#python-på-egen-maskin) · <a href="../notatboker/sorteringskarusell.ipynb" download>Last ned Jupyter-notatbok (.ipynb)</a>
 
-Klikk i koden og trykk **Shift + Enter**. Start med `uke = 10`. Sammenlign første og siste rad. Hvordan kan plassen være den samme når motoren har dreid så langt? Bytt ukenummer etter hvert som dere går videre.
+Hver uke har sitt eget kodevindu. Klikk i koden og trykk **Shift + Enter**. Dere kan begynne rett på den uka dere er i. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-<details>
-<summary>Slik bruker dere egne CSV-filer</summary>
+## Uke 10 · Følg en hel runde {#uke-10}
 
-Velg **Filer → Åpne filer**. Bruk filnavnene slik de står i lista, også når dere har lastet inn samme fil flere ganger.
-
-Legg filnavn og avleste plasser i `runder`. Fyll inn fargekodene i `farger` og antall motorgrader per plass med fortegn i `grader`.
-
-Sett `kilde = "egen"` og kjør på nytt. Sjekk filnavnet i utskriften.
-
-Filene i nettleseren er midlertidige. Lagre arbeidet før dere starter Python på nytt eller forlater siden.
-
-</details>
-
-Skriv ned hva dere venter å finne **før** dere setter `kontroll = True`.
+Legg papirskiva ved siden av loggen. Følg pekeren fra rad til rad.
 
 ::: {prosjekt="sorteringskarusell"}
-Kodevinduet krever nettutgaven med CTM. Bruk [lokal Python](../data.md) hvis vinduet mangler.
+Kjør [sorteringskarusell.py](../kode/sorteringskarusell.py) med [lokal Python](../data.md).
 :::
+
+Sammenlign første og siste rad. Hva har endret seg selv om pekeren står på samme plass?
+
+## Uke 11 · Finn en rad som avslører feilen {#uke-11}
+
+Fyll først ut kravet i sannhetstabellen. Finn en farge og en plass der forslaget gir feil svar.
+
+::: {prosjekt="sorteringskarusell" program="fargeregel"}
+Kjør [fargeregel.py](../kode/fargeregel.py) med [lokal Python](../data.md).
+:::
+
+Sett `kontroll = True` og lagre svarene for den nye runden. Rett så `return` og sjekk de samme radene på nytt.
+
+## Uke 12 · Sjekk ett hopp {#uke-12}
+
+Lag hopptabellen på papir. Velg en rad og finn landingsplassen med fingeren på skiva.
+
+::: {prosjekt="sorteringskarusell" program="enkelthopp"}
+Kjør [enkelthopp.py](../kode/enkelthopp.py) med [lokal Python](../data.md).
+:::
+
+Bruk programmet til å kontrollere én beregning. Hva mer må dere vite for å avgjøre om hoppet er tillatt?
+
+## Uke 13 · Når er dere tilbake på 0? {#uke-13}
+
+Alle plassene er åpne. Gjett hvor mange hopp dere trenger før dere kommer tilbake til start.
+
+::: {prosjekt="sorteringskarusell" program="fast_hopp"}
+Kjør [fast_hopp.py](../kode/fast_hopp.py) med [lokal Python](../data.md).
+:::
+
+Finn første retur etter steg 0. Gjenta med `hopp = 3` og `hopp = 5`. Hvilke plasser besøker dere?
+
+## Uke 14 · Prøv deres egen rute {#uke-14}
+
+Finn en rute på papir først. Skriv inn hopplengdene i riktig rekkefølge. Eksemplet viser to hopp fra plass 0.
+
+::: {prosjekt="sorteringskarusell" program="hopprute"}
+Kjør [hopprute.py](../kode/hopprute.py) med [lokal Python](../data.md).
+:::
+
+Bruk `sperret = set()` for å åpne alle plassene. Kommer dere til plass 3 i begge tilfeller?
+
+## Egne målinger {#opptak}
+
+<details>
+<summary>Slik bruker dere egne målinger</summary>
+
+Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+
+- **Uke 10 og 11** bruker `, farger=farger, grader=-90, runder=runder`. Skriv listene over funksjonskallet. Ta med andre runde når dere skal kontrollere regelen.
+- **Uke 14** bruker `, farger=farger, grader=-90, rutefil="rute.csv", observerte=[0, 5, 7]`. Før opp plassene dere faktisk leste av.
+
+~~~python
+farger = {5: "rod", 2: "bla", 6: "tom"}
+runder = [("runde1.csv", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]),
+          ("runde2.csv", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0])]
+~~~
+
+Uke 12 og 13 bruker bare tallene fra papirskiva.
+
+Se [oppgaven](../sorteringskarusell.md) for måleoppsettet. Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
+
+</details>
 
 <details>
 <summary>Se funksjonene og endre dem selv</summary>

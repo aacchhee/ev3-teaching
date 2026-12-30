@@ -26,10 +26,10 @@ class Utvidet(unittest.TestCase):
                 self.assertTrue(np.isnan(d["v_fase"][0]))
                 self.assertEqual(d["v_fase"][1], 0)
                 self.assertEqual([m[1] for m in d["merker"]], [7, 4])
-                a, logg = start("robotens_fart", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
+                a, logg = start("kontrolltur", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
                              **{f"tur{nr}": str(fil)})
                 self.assertIn("Bremsekommando (s) 3.0", logg)
-                b, _ = start("robotens_fart", kontroll=nr == 2)
+                b, _ = start("kontrolltur", kontroll=nr == 2)
                 for navn in ("t", "sh", "v", "vh", "feil"):
                     np.testing.assert_equal(a[navn], b[navn])
 
