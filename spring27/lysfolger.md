@@ -2,14 +2,32 @@
 
 **Hvor bør sensoren peke for å få mer lys?**
 
-Tenk dere at sensoren peker rett fram. Dere svinger den litt til høyre, og avlesningen stiger fra 40 til 42 %. Ville dere beholdt den nye retningen? Det kommer an på hvor mye avlesningene pleier å variere når sensoren peker samme vei.
-
-Dere skal finne ut hvor stor forskjell dere kan stole på, tegne et kart over lyset rundt en lampe og bruke kartet til å velge én liten bevegelse. Til slutt får dere to nye målinger som viser om dreiningen hjalp.
+Et solcellepanel gir mest strøm når det peker mot sola. Her er sola en bordlampe, og panelet er en lyssensor som to motorer kan dreie. Etter tre uker skal dere kunne velge én liten bevegelse og si på forhånd hvor mye mer lys den gir.
 
 [Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · <a href="notatboker/lysfolger.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Lysfølger med dreiefot, vippbart hode og fri kabelbue](bilder/lys.png)
 *Foten svinger sensoren fra side til side. Leddet i hodet vipper den opp og ned.*
+
+## Før dere begynner
+
+**Målingen.** Én motor svinger sensoren til siden, og en annen vipper den opp og ned. Begge vinklene måles i grader. Sensoren gir et tall i prosent, og et høyere tall betyr mer lys. Tallet varierer litt selv når sensoren peker samme vei. I eksempeldataene ga svingvinkelen 10° verdiene 68, 66 og 67 %. Ville dere beholdt en ny retning hvis lyset økte fra 40 til 42 %?
+
+**Matematikken.** Lyset er en funksjon av to variabler, $I(\alpha,\beta)$, der $\alpha$ er sving og $\beta$ er vipp. Dette er et utsnitt av målingene, avrundet til hele prosent.
+
+| | $\alpha=-30°$ | $\alpha=-20°$ | $\alpha=-10°$ |
+| --- | ---: | ---: | ---: |
+| $\beta=-10°$ | 22 | 28 | 34 |
+| $\beta=0°$ | 27 | 35 | 46 |
+| $\beta=10°$ | 28 | 39 | 52 |
+
+Følg den midterste raden. Lyset øker med 19 prosentpoeng på 20°. Det er omtrent 1 prosentpoeng per grad sving. Den midterste kolonnen viser på samme måte hva vipping gir. De to stigningene utgjør til sammen **gradienten**. Den peker i retningen der lyset øker raskest.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 1 | Hvor mye varierer to like målinger? | Snitt gjennom en flate |
+| 2 | Hvor på lysflaten kan en liten dreining hjelpe? | Flate og nivåkurver |
+| 3 | Hvilken bevegelse gir mer lys, og hvor mye? | Gradient og lineær tilnærming |
 
 ## Kom i gang
 
@@ -140,7 +158,7 @@ Tegn steget som en pil på nivåkurvekartet. Skriv ned anslaget i prosentpoeng o
 
 Sett nå `kontroll = True`. Bruk begge de nye målingene i [kontrollserien](kode/sim_lysfolger_kontroll.csv). Trekk lyset før bevegelsen fra lyset etterpå.
 
-Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å passere grensen deres fra uke 1? Det er to ulike spørsmål. Se tilbake på åpningsspørsmålet om en økning på to prosentpoeng.
+Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å passere grensen deres fra uke 1? Det er to ulike spørsmål. Se tilbake på spørsmålet i innledningen om en økning fra 40 til 42 %.
 
 **Vil dere undersøke mer?** Tenk dere at sensoren nærmer seg startpunktet fra motsatt side. Hvordan kunne slark i tannhjulene påvirket konklusjonen?
 

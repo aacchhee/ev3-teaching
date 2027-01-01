@@ -2,14 +2,24 @@
 
 **En i turfølget vil helst unngå bratte motbakker. Hvilken sti til hytta vil dere anbefale?**
 
-Begge stiene ender ved samme hytte. Den ene går på skrå tvers over kartet, den andre tar en omvei. For å velge mellom dem skal dere finne den bratteste motbakken på hver sti og se hvilken av de to bakkene som er slakest.
-
-Kartet dere får, viser bare gråtoner. Først må dere gjøre dem om til høyder. Tre punkter holder vi skjult, slik at dere til slutt kan prøve hvor godt det går an å anslå en høyde ut fra terrenget rundt.
+Dere har et trykt kart der lyse felt ligger høyt og mørke felt lavt. En LEGO-skanner leser kartet rute for rute, og dere gjør gråtonene om til høyder. To stier går til samme hytte. Etter tre uker skal dere kunne si hvilken av dem som har den slakeste brattbakken, og anslå høyden i et punkt vi har holdt skjult.
 
 [Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Kart og gråtrapp](ark/fjellkartlegging.pdf) · <a href="notatboker/fjellkartlegging.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad med gråtoner før valsene flytter arket til neste rad.*
+
+## Før dere begynner
+
+**Målingen.** Skanneren lyser på papiret og måler hvor mye lys som kommer tilbake, i prosent. På en **gråtrapp** kjenner vi høyden for fem felt. Der svarer 43 % til 200 m og 61 % til 300 m. En rute på 52 % ligger midt mellom og får høyden 250 m. Kartet har 11 rader og 11 kolonner. Fra én rute til den neste er det 1 cm på arket og 100 m i terrenget.
+
+**Matematikken.** Høyden er en funksjon av to variabler, $H(x,y)$. Stiger bakken 20 m på 100 m, er stigningen 0,20 eller 20 %. Men stigningen avhenger av hvilken vei dere går. Rett opp er det brattest, og på skrå blir det slakere. **Gradienten** består av stigningen i $x$-retning og stigningen i $y$-retning. Fra de to tallene kan dere regne ut hvor bratt det er langs en sti, uansett hvilken vei den går.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 1 | Hvor høyt er et grått felt? | Flate og nivåkurver |
+| 2 | Hvor ligger den bratteste motbakken? | Gradient og retningsderivert |
+| 3 | Hvor høyt ligger det skjulte punktet? | Tangentplan |
 
 ## Kom i gang
 

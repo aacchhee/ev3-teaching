@@ -8,7 +8,7 @@ toc: false
 
 Hvilken vei ville dere tatt til hytta? Hvorfor ser det ut som bilen rykker når den kjører jevnt? I hvert prosjekt skal dere bruke matematikk til å svare på et spørsmål og så finne ut hvor godt svaret holder.
 
-Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Åpne prosjektet for å lese oppgaven og kjøre Python underveis. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin.
+Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Åpne prosjektet for å lese oppgaven og kjøre Python underveis. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin. Dere trenger ikke ha brukt EV3 eller Python før. De første programmene er ferdige, og dere endrer bare noen tall.
 
 [EV3 med Python](ev3.md) · [Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 

@@ -2,14 +2,30 @@
 
 **Sensor 3 har nettopp sett et grått felt på et ark som glir forbi. Når kommer feltet til sensor 4, og hvor lenge vil det være synlig der?**
 
-De to sensorene sitter langs samme spor. Arket har to svarte merker med kjent avstand og et grått felt lenger bak. Fra de svarte merkene kan dere finne farten. Den skal dere bruke til å forutsi hva den neste sensoren vil se.
-
-Dere skal prøve to måter å flytte signalet på. Den ene forskyver hele kurven i tid. Den andre regner ut hvordan mørkheten flytter seg et lite steg om gangen. Vil de gi toppen samme form?
+En LEGO-maskin trekker et papirark forbi to lyssensorer med jevn fart. Sensorene har navn etter inngangene de er koblet til, 3 og 4. Det sensor 3 ser nå, ser sensor 4 litt senere. Dere skal bruke målingene fra sensor 3 til å forutsi hele kurven fra sensor 4.
 
 [Velg prosjekt](valg.md) · [Papirmater og skisse](utstyr/skanner.md) · [Mønster](ark/transportband.pdf) · <a href="notatboker/transportband.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![To faste lysmålere over samme spor på arket mellom føringene](bilder/mating.png)
 *Arket passerer først sensor 3 og deretter sensor 4. Avstanden mellom lysflekkene bestemmer hvor langt mønsteret må flytte seg.*
+
+## Før dere begynner
+
+**Målingen.** Sensorene måler hvor mye lys papiret sender tilbake. Vi regner det om til **mørkhet**, der 0 er hvitt papir og 1 er svart. Arket har to svarte merker med 30 mm mellom midtpunktene. Går det 1,0 s fra det ene til det andre passerer sensor 3, er farten 30 mm/s. Med 72 mm mellom sensorene bruker mønsteret da 72/30 = 2,4 s på veien til sensor 4.
+
+**Matematikken.** Mørkheten $u(x,t)$ avhenger av både sted og tid. Et mønster som flytter seg med farten $c$ uten å endre form, oppfyller **transportligningen**
+
+$$
+u_t+cu_x=0.
+$$
+
+Den kan vi løse på to måter. Vi kan forskyve hele kurven i tid, slik vi gjorde med de 2,4 sekundene. Vi kan også dele veien i små ruter og regne ett lite tidssteg om gangen, der hver rute får en del av verdien fra naboen bak. Det er slik dataprogrammer regner når farten ikke er den samme overalt. Vil de to måtene gi toppen samme form?
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 7 | Hvor fort beveger papiret seg? | Fart fra to merker |
+| 8 | Når kommer toppen, og hvilken form har den? | Karakteristikker og oppstrømsmetoden |
+| 9 | Hva så den andre sensoren? | Avvik mellom modell og måling |
 
 ## Kom i gang
 

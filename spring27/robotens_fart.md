@@ -2,14 +2,32 @@
 
 **Hvor fort rygger bilen idet den begynner å bremse?**
 
-Ultralydsensoren forteller hvor langt det er til veggen. Skal dere finne farten, må dere trekke to avstander fra hverandre og dele på tiden mellom målingene. Da kan selv en liten feil i avstanden gi et stort utslag i farten.
-
-Dere skal prøve å dempe disse utslagene med varmeligningen. Hvor mye kan dere glatte ut før selve bremsingen blir vanskelig å se? Bruk hjulene til å sammenligne, og prøv valget på en ny tur.
+En LEGO-bil rygger bort fra en vegg og bremser. En sensor måler avstanden til veggen 20 ganger i sekundet, og fra avstandene skal dere finne farten. Små målefeil gjør fartskurven hakkete. Etter tre uker skal dere kunne dempe hakkene uten at bremsingen forsvinner.
 
 [Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · <a href="notatboker/robotens_fart.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Mens bilen rygger, måler sensoren avstanden til veggen og motortellerne følger hvert sitt hjul.*
+
+## Før dere begynner
+
+**Målingen.** Ultralydsensoren foran på bilen måler avstanden til veggen i millimeter. Motorene teller samtidig hvor mange grader hjulene har dreid, og det gir en egen fart. Dermed kan dere kontrollere den ene farten mot den andre.
+
+**Matematikken.** Fart er endring i avstand delt på tid. Øker avstanden fra 200 til 205 mm på 0,05 s, er farten 5/0,05 = 100 mm/s. Blir den siste avstanden målt 1 mm for lang, får vi 120 mm/s. Én millimeter feil i avstanden gir 20 mm/s feil i farten. Jo kortere tid det er mellom målingene, desto verre blir det.
+
+Derfor **glatter** vi avstandene først. Hver verdi $M$ flyttes et stykke mot naboene $V$ og $H$.
+
+$$
+M_{\text{ny}}=M+\tfrac14\,(V-2M+H)
+$$
+
+Ligger én verdi 4 mm for høyt mellom to riktige naboer på samme nivå, er feilen 2 mm etter ett steg. Regelen er ett tidssteg i **varmeligningen** $u_\tau=\kappa u_{xx}$, som beskriver hvordan varme jevner seg ut i en stav. Glatter dere for lenge, jevnes også selve bremsingen ut.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 4 | Når endrer bilen fart? | Derivasjon av måledata |
+| 5 | Hvilken glatting gir best samsvar med hjulene? | Varmeligningen som filter |
+| 6 | Holder rangeringen på neste tur? | Kontroll mot nye målinger |
 
 ## Kom i gang
 

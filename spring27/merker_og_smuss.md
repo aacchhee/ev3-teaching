@@ -2,14 +2,32 @@
 
 **Hvordan kan bilen skille et ekte merke fra en flekk på papiret?**
 
-På et rent ark ser sensoren et mørkt felt hver gang den passerer et av de brede merkene. En smal strek av smuss kan være like mørk. Hvis bilen teller alt som er mørkt, kan den derfor telle feil.
-
-Dere skal bruke varmeligningen til å glatte ut små utslag i lysmålingene. Utfordringen er å få bort smusset og fortsatt se skillet mellom to merker som ligger tett. På et nytt ark skal dere klare å finne hvert merke én gang.
+En LEGO-bil kjører over en papirstripe og teller brede, svarte merker. En smal strek av smuss kan være like mørk som et merke, og da teller bilen én for mye. Dere skal lage en regel som overser smusset uten å miste noen merker. Til slutt prøver dere regelen på et nytt ark.
 
 [Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/merker_og_smuss.pdf) · <a href="notatboker/merker_og_smuss.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Fargesensor på høyre side foran hjulet, rett over en stripet prøve](bilder/stripe.png)
 *Sensoren foran hjulet leser ett spor om gangen. Høyden over papiret må være den samme over begge sporene.*
+
+## Før dere begynner
+
+**Målingen.** Fargesensoren under bilen lyser på papiret og måler hvor mye lys som kommer tilbake. I eksempeldataene gir hvitt papir rundt 76 % og svart rundt 8 %. Hjulene måler hvor langt bilen har kommet, så hver lysverdi får et sted i millimeter. Bilen teller et merke når verdiene ligger under en grense dere velger, en **terskel**.
+
+**Matematikken.** Smusset er smalt, og merkene er brede. Det kan vi utnytte ved å **glatte** målingene. Da flytter vi hver verdi $M$ et stykke mot naboene $V$ og $H$.
+
+$$
+M_{\text{ny}}=M+\tfrac14\,(V-2M+H)
+$$
+
+En smal strek med verdiene 80, 10, 80 får ny midtverdi $10+\tfrac14\,(80-20+80)=45$. Midt i et bredt merke er alle tre verdiene 10, og der skjer det ingenting. Streken blekner altså mye raskere enn merket.
+
+Regelen er ett tidssteg i **varmeligningen** $u_\tau=\kappa u_{xx}$. Den beskriver hvordan varme jevner seg ut i en stav. Her er det lysverdiene som jevner seg ut. Glatter dere for lenge, flyter også to nabomerker sammen.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 4 | Hvor ligger de ekte merkene? | Jevnt rutenett |
+| 5 | Hvor mye kan dere glatte uten å miste et merke? | Varmeligningen og Eulers metode |
+| 6 | Virker regelen på et annet ark? | Kontroll mot nye målinger |
 
 ## Kom i gang
 

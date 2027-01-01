@@ -2,14 +2,26 @@
 
 **Ni piksler midt i et bilde er borte. Kan dere tegne dem inn igjen hvis dere bare får se rammen rundt?**
 
-Se for dere to bilder. I det ene går mørkt gradvis over i lyst. I det andre går det en skarp kant gjennom bildet. Dere får se like mange piksler i begge rammene. Hvilket bilde ville dere helst ha fått i oppgave å reparere?
-
-Dere skal bruke Laplaces ligning til å fylle begge hullene og så løfte på masken og se hva som faktisk sto der. To skanninger av samme ark lar dere undersøke om dere får samme resultat begge gangene.
+En LEGO-skanner leser et gråtonebilde rute for rute. Så skjuler vi ni ruter, og dere regner dere fram til dem ut fra de 16 rutene rundt. På samme måte kan man reparere en ripe i et gammelt fotografi. Dere prøver på to steder. Det ene har en jevn overgang fra mørkt til lyst, det andre en skarp kant. Hvilket tror dere blir lettest?
 
 [Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Bilde](ark/bilderekonstruksjon.pdf) · <a href="notatboker/bilderekonstruksjon.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad om gangen. Hvert stopp gir lysverdien til én piksel i bildet.*
+
+## Før dere begynner
+
+**Målingen.** Hver rute i bildet er én **piksel**. Skanneren lyser på papiret og måler hvor mye lys som kommer tilbake, i prosent. Mørke ruter gir lave tall, lyse gir høye. Arket er skannet to ganger, så dere kan se hvor mye en måling varierer før dere vurderer en rekonstruksjon.
+
+**Matematikken.** Når vi ikke vet noe annet, er det rimelig at en rute ligner på naboene. Vi setter den lik gjennomsnittet av naboene til venstre, til høyre, over og under. Med naboene 20, 30, 30 og 40 blir verdien 30.
+
+Alle de ni rutene har minst to naboer som også er skjult. Derfor begynner vi med en gjetning for alle ni og regner runde etter runde til tallene slutter å endre seg. Da har vi en tilnærmet løsning av **Laplaces ligning**, $u_{xx}+u_{yy}=0$. Den samme ligningen gir temperaturen inne i en plate når vi bare kjenner temperaturen langs kanten. Rutene rundt hullet kaller vi **randen**.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 4 | Ligger kanten på samme sted begge gangene? | Randverdier |
+| 5 | Hvordan fyller vi ni ukjente ruter? | Laplaces ligning og iterasjon |
+| 6 | Hva lå under masken? | Avvik mellom modell og måling |
 
 ## Kom i gang
 

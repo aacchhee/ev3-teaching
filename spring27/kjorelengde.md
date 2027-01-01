@@ -1,15 +1,33 @@
 # Kjørelengde
 
-**Bilen stopper litt før merket på gulvet. Vil dere gi den mer pådrag eller la den rygge litt lenger?**
+**Bilen stopper litt før merket på gulvet. Bør motorene jobbe hardere eller litt lenger?**
 
-Begge endringene kan hjelpe. For å velge trenger dere å vite hvor mange millimeter en liten endring gir. For å treffe merket trenger dere også å vite hvor likt bilen kjører fra gang til gang.
-
-Dere skal sammenligne tre mål for kjørelengde, undersøke én innstilling om gangen og forutsi hvor bilen stanser når dere endrer begge samtidig.
+En LEGO-bil rygger bort fra en vegg og stopper. Dere bestemmer hvor hardt motorene jobber og hvor lenge. Etter tre uker skal dere kunne velge en innstilling dere aldri har prøvd, og si på forhånd hvor mange millimeter bilen kommer til å kjøre.
 
 [Velg prosjekt](valg.md) · [Kjørebase og skisse](utstyr/bil.md) · <a href="notatboker/kjorelengde.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Ultralydsensoren foran måler avstanden til veggen mens bilen rygger bort fra den.*
+
+## Før dere begynner
+
+**Målingen.** Hvor hardt motorene jobber, kaller vi **pådrag**. Det oppgis i prosent av full styrke. En ultralydsensor foran på bilen måler avstanden til veggen. Starter bilen 300 mm fra veggen og stopper ved 435 mm, har den kjørt 135 mm. To turer med samme innstilling gir ikke helt samme svar. Tre like turer i eksempeldataene ga 135, 128 og 129 mm.
+
+**Matematikken.** Kjørelengden avhenger av to ting samtidig, pådraget $p$ og kjøretiden $t$. Derfor er den en funksjon av to variabler, $s(p,t)$. Vi kjenner den bare der vi har målt. Her er kjørelengdene i mm. Tallet i midten er gjennomsnittet av de tre like turene.
+
+| | $p=25$ % | $p=35$ % | $p=45$ % |
+| --- | ---: | ---: | ---: |
+| $t$ = 0,8 s | 74 | 100 | 127 |
+| $t$ = 1,0 s | 92 | 131 | 166 |
+| $t$ = 1,2 s | 115 | 158 | 204 |
+
+Bortover i tabellen endrer vi bare pådraget. I den øverste raden kjører bilen 26 mm lenger når pådraget øker fra 25 til 35 %. Det er 2,6 mm per prosentpoeng. Nedover endrer vi bare tiden. Slike stigninger i én retning om gangen heter **partiellderiverte**. Med to av dem kan dere anslå en tur som mangler i tabellen.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 1 | Hvor likt kjører bilen fra tur til tur? | Gjennomsnitt og variasjon |
+| 2 | Hva gir mest utslag på kjørelengden? | Snitt og partiellderiverte |
+| 3 | Hvor stopper bilen på neste tur? | Tangentplan |
 
 ## Kom i gang
 

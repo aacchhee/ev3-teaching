@@ -2,14 +2,28 @@
 
 **Hvor få hopp trenger karusellen for å komme fra plass 0 til plass 3 hvis den ikke får stoppe på plass 10?**
 
-Før dere planlegger ruta, skal dere undersøke hva som skjer ved et stopp. Tenk dere en blå brikke som passerer lesepunktet. Blå er en av fargene dere vil ha. Spiller det da noen rolle hvilken plass brikken står på?
-
-Gjennom fem uker skal dere bruke den samme skiva til to forskjellige oppgaver. Først skal dere avgjøre om dere vil godkjenne brikken som ligger foran sensoren. Så skal dere velge hvilke plasser skiva kan flytte seg til. Til slutt får dere prøve ruta dere har funnet.
+En rund skive har tolv plasser med fargede brikker, nummerert fra 0 til 11. En motor dreier skiva, og en fast sensor leser fargen på brikken foran seg. Først skal dere lage en regel for hvilke brikker som skal godkjennes. Så skal dere finne den korteste ruta når skiva bare kan hoppe 2 eller 5 plasser fram om gangen, og én plass er stengt.
 
 [Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Skive](ark/sorteringskarusell.pdf) · <a href="notatboker/sorteringskarusell.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Karusell med tolv felt og en fast fargesensor over kanten](bilder/skive.png)
 *En fast sensor leser fargen på feltet under seg. Pekeren viser hvilken av de tolv plassene som er ved sensoren.*
+
+## Før dere begynner
+
+**Målingen.** Sensoren gir en fargekode, og motoren teller hvor mange grader den har dreid. I eksempeldataene er 90 motorgrader én plass. Har motoren dreid 450°, står skiva på plass 5. Etter plass 11 kommer plass 0 igjen, så 1080° er tilbake ved plass 0.
+
+**Matematikken.** Skiva står på en av tolv plasser, og det finnes ikke noe mellom dem. En brikke er godkjent eller ikke. Slike problemer hører til **diskret matematikk**. I stedet for å derivere teller vi, sorterer og undersøker tilfeller.
+
+Plassen etter et hopp finner vi med rest. Fem plasser fram fra plass 9 gir 14, og resten når vi deler på 12, er 2. Tegn en prikk for hver plass og en pil for hvert lovlige hopp. Da har dere en **graf**, og spørsmålet øverst handler om å finne den korteste veien i den.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 10 | Hvilke observasjoner består begge kontrollene? | Mengder og snitt |
+| 11 | Kan én rad avsløre en feil i regelen? | Sannhetstabell og moteksempel |
+| 12 | Finnes det et hopp som alltid virker? | Kvantorer og grafer |
+| 13 | Hvor mange hopp tar en runde? | Rest og største felles divisor |
+| 14 | Hva er den korteste veien til plass 3? | Bredde-først-søk |
 
 ## Kom i gang
 
