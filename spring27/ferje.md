@@ -2,14 +2,28 @@
 
 **Hvor få turer trenger bonden for å få ulven, geita og kålen trygt over elva?**
 
-Bonden har plass til én av dem om gangen. Blir ulven og geita igjen på samme bredd uten bonden, går det galt. Det samme gjelder geita og kålen. En tur som ser grei ut fra kaia, kan dermed skape problemer på den bredden ferja forlater.
-
-Dere skal finne ut hvilke avganger som er lovlige, tegne et kart over mulige turer og bruke kartet til å finne en korteste rute. Underveis låner vi ferja til et annet spørsmål. Kan to ferjer med ulike rutetider dele én kai?
+Bonden har plass til én av dem om gangen. Blir ulven og geita igjen på samme bredd uten bonden, går det galt. Det samme gjelder geita og kålen. Dere skal løse gåten slik en datamaskin kan gjøre det, med en regel for hva som er trygt og et kart over alle mulige turer. Underveis undersøker dere også om to ferjer med ulike rutetider kan dele én kai.
 
 [Velg prosjekt](valg.md) · [Ferje, skisse og brytere](utstyr/ferje.md) · [Brikker](ark/ferje.pdf) · <a href="notatboker/ferje.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Ferje med et gult kort i lasteplassen, en lav bryter foran og en høy bak](bilder/ferje.png)
 *Kortet i lasterommet viser hvem som blir med bonden. Bryterne foran og bak viser hvilken kai ferja er i kontakt med.*
+
+## Før dere begynner
+
+**Målingen.** En LEGO-ferje går mellom venstre og høyre kai. En trykkbryter i hver ende viser 1 når ferja ligger inntil kaia, og ellers 0. En fargesensor leser kortet i lasterommet og viser hvem som er med. Målingene forteller hva ferja gjorde. Selve ruta finner dere med papirbrikker.
+
+**Matematikken.** Hvor alle er, skriver vi med fire sifre i rekkefølgen bonde, ulv, geit, kål. Sifferet 0 betyr venstre side, og 1 betyr høyre. Alle starter i `0000` og skal til `1111`. Tar bonden med seg geita først, får vi `1010`.
+
+Det finnes bare $2^4=16$ slike koder, og ikke alle er trygge. Tegn en prikk for hver trygge kode og en pil for hver lovlige tur. Da har dere en **graf**, og gåten handler om å finne den korteste veien fra `0000` til `1111`. Slike problemer hører til **diskret matematikk**. I stedet for å derivere teller vi, sorterer og undersøker tilfeller.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 10 | Hvem kan være igjen på samme bredd? | Mengder og koder med 0 og 1 |
+| 11 | Når får ferja gå? | Logikk og sannhetstabell |
+| 12 | Hvilke turer er mulige fra hver bredd? | Kvantorer og grafer |
+| 13 | Kan to ferjer dele en kai? | Perioder og største felles divisor |
+| 14 | Hva er den korteste ruta? | Bredde-først-søk |
 
 ## Kom i gang
 

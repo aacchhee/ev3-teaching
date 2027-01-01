@@ -2,14 +2,32 @@
 
 **Hvordan måler dere farten til en bølge som ser ut til å stå stille?**
 
-Når en enkelt puls går langs en snor, kan dere følge toppen fra ett merke til det neste. I en stående bølge svinger snora fram og tilbake, men noen punkter holder seg nesten helt i ro. Disse punktene kalles knuter.
-
-Dere skal først bruke pulsen til å forutsi når den kommer tilbake fra enden av snora. Så skal dere finne bølgefarten på nytt, denne gangen ut fra knutene og rytmen i svingningene. Hvor godt stemmer de to svarene overens?
+En snor er festet i den ene enden, og en mekanisme med veiv beveger den andre. Ett enkelt rykk sender en **puls** bortover snora. Går veiva jevnt rundt, kan snora svinge fram og tilbake uten at bølgen ser ut til å flytte seg. Det er en **stående bølge**. Dere skal finne bølgefarten på begge måter og se om svarene stemmer.
 
 [Velg prosjekt](valg.md) · [Skisse og bildetelling](utstyr/bolge.md) · <a href="notatboker/bolger.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
 
 ![Mekanisme med veiv, forbindelsesstang og to parallelle glidestenger](bilder/bolge.webp)
 *Veiva gjør en rotasjon om til en bevegelse på tvers av snora. I opptaket kan dere telle veivrunder og følge utslaget.*
+
+## Før dere begynner
+
+**Målingen.** Dere måler i en film. Eksempeldataene har 120 bilder i sekundet. Da svarer 6 bilder til 6/120 = 0,05 s. Stedet langs snora leser dere av i piksler og regner om til meter. Flytter pulsen seg 0,15 m på 6 bilder, er farten 3 m/s.
+
+**Matematikken.** Snoras utslag $u(x,t)$ er avstanden fra hvilestillingen. Både pulsen og den stående bølgen følger **bølgeligningen**
+
+$$
+u_{tt}=c^2u_{xx},
+$$
+
+der $c$ er bølgefarten. Den avhenger av snora og hvor stramt den er spent, ikke av hvordan vi setter den i bevegelse. Derfor venter vi samme $c$ begge gangene.
+
+I en stående bølge er det noen punkter som nesten ikke beveger seg. De heter **knuter**, og det er en halv bølgelengde mellom to naboknuter. Er avstanden 0,3 m, er bølgelengden $\lambda$ = 0,6 m. Svinger snora $f=5$ ganger i sekundet, er farten $c=f\lambda=3$ m/s.
+
+| Uke | Spørsmål | Matematikk |
+| ---- | ----------- | ------------ |
+| 7 | Hvor fort går pulsen fra A til B? | Utslag som funksjon av sted og tid |
+| 8 | Når og hvordan kommer pulsen tilbake? | Bølgeligningen og faste ender |
+| 9 | Kan knutene gi dere samme fart? | Stående bølger |
 
 ## Kom i gang
 
