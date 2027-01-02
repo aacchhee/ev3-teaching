@@ -44,6 +44,12 @@ class Skanner(unittest.TestCase):
         return les_kart("egen", fil=fil, null=self.null["ark1"], trinn=(102.3, 102.3),
                         graatrapp=[6, 24, 43, 61, 80], kontroll=kontroll)
 
+    def test_automatisk_null_uten_maalevinduer(self):
+        fil = self.filer["ark1"]
+        lagre(fil, [rad for rad in skanning(self.null["ark1"]) if rad[-1] != 1])
+        with self.assertRaisesRegex(ValueError, "0 målevinduer"):
+            les_kart("egen", fil=fil, graatrapp=[6, 24, 43, 61, 80])
+
     def test_kart(self):
         rader = skanning(self.null["ark1"])
         # En grads forskyvning gir fortsatt bare ett målepunkt i dette vinduet.

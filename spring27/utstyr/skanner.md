@@ -23,7 +23,7 @@ Før hvert forsøk, også etter Tilbake, stiller dere vogna 4 mm fra merket. Bry
 2. Sammenlign begge bakhjørnene med merkene. Trykk **Tilbake** når EV3 spør `50 mm? Hoyre`.
 3. Gjør det samme én gang til. Er avviket jevnt, øker dere `tillegg` med antall mm som mangler, eller trekker fra det som er for mye. Hold dere innenfor 3–20 mm. Stopp ved sluring eller skjevhet.
 
-Ved selve målingen svarer dere med høyre knapp innen 10 s, men bare hvis begge hjørnene treffer innen 1 mm.
+Ved selve målingen trykker og slipper dere høyre knapp innen 10 s, men bare hvis begge hjørnene treffer innen 1 mm.
 
 ### Gjør klar målingen
 

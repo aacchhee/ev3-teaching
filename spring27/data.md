@@ -16,7 +16,7 @@ I [Robotens fart](robotens_fart.md#python-4) måler sensoren 259 mm til veggen i
 
 ### Egne målinger i nettleseren
 
-Under **Egne målinger** på prosjektsiden åpner dere robotprogrammet i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Programmet har allerede valgt riktige sensorer og riktig tid. Når roboten er ferdig, velger dere **Send til prosjektet** og går tilbake til prosjektsiden. Der ligger opptaket klart.
+Under **Egne målinger** på prosjektsiden åpner dere robotprogrammet i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Programmet har allerede valgt riktige sensorer og riktig tid. Bruk programmet fra riktig prosjektside, særlig når dere deler skanner mellom to prosjekter. Når roboten er ferdig, åpner dere **Registrer data**, velger **Oppdater** og så **Send til prosjektet**. Gå tilbake til prosjektsiden for å se opptaket.
 
 - Bruk samme nettleser på samme maskin hele veien. Opptakene blir liggende til dere sletter dem.
 - Skal opptaket over på en annen maskin, velger dere **Lagre kopi** på den ene og **Hent en CSV-fil fra datamaskinen** på den andre.
@@ -54,7 +54,7 @@ Endre verdien til høyre for likhetstegnet. Bruk punktum i desimaltall, for ekse
 
 ### Egne målinger på egen maskin
 
-Åpne programmet i mappa `robot` med **Åpne kode** i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Programmet har allerede valgt riktige sensorer og riktig tid. Når roboten er ferdig, velger dere navn og **Lagre CSV**. Legg fila i mappa `opptak`. Skriv målene i `maalinger.py` eller i den samme cellen i notatboka.
+Åpne programmet i mappa `robot` med **Åpne kode** i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Programmet har allerede valgt riktige sensorer og riktig tid. Når roboten er ferdig, åpner dere **Registrer data**, velger **Oppdater** og deretter navn og **Lagre CSV**. Legg fila i mappa `opptak`. Skriv målene i `maalinger.py` eller i den samme cellen i notatboka.
 
 ### Vil dere endre en figur?
 

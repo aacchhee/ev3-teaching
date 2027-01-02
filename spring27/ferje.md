@@ -44,7 +44,7 @@ Vent med dette til ferja er klar. Uke 12 og 14 klarer dere med papir og brikker.
 
 1. **Bygg** [ferja og kaiene](https://aacchhee.github.io/brickstudio/?view=guides&robot=farmers-ferry&lang=nb) og [sjekk begge bryterne](utstyr/ferje.md).
 2. **Finn fargekodene.** Åpne [robotprogrammet](robot/ferje.py) i Brick Studio. Med `forsok = 0` viser EV3 fargekoden i lasterommet. Mål hver brikke og tomt rom tre ganger. Skriv kodene øverst i robotprogrammet.
-3. **Ta opp én prøve om gangen.** Velg `forsok = 1` og skriv hvor bonden, ulven, geita og kålen er i `b`, `u`, `g` og `k`. Velg **Registrer data** og så **Kjør kode og registrer**. Last og loss for hånd når ferja står stille. Kall opptaket `prove1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. De neste heter `prove2`, `prove3` og så videre.
+3. **Ta opp én prøve om gangen.** Velg `forsok = 1` og skriv hvor bonden, ulven, geita og kålen er i `b`, `u`, `g` og `k`. Start ved kai på bondens side med valgt last (geita på første tur). Velg **Registrer data** og så **Kjør kode og registrer**. Ved oransje lys trykker og slipper dere midtknappen innen 15 s. Vent på oransje lys etter ankomst før dere losser og bekrefter tom lomme på samme måte. Kall opptaket `prove1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. De neste heter `prove2`, `prove3` og så videre.
 4. **Skriv inn kodene.** Legg de samme fargekodene i `farger`, for eksempel `{6: "tom", 5: "ulv", 4: "geit", 2: "kaal"}`. Skriv navnene på opptakene for uke 10 og for uke 11. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="ferje" program="maalinger"}
@@ -53,7 +53,7 @@ Vent med dette til ferja er klar. Uke 12 og 14 klarer dere med papir og brikker.
 <details>
 <summary>Hvis en prøve ikke vil være med</summary>
 
-- En prøve er enten et avvist valg eller en hel overfart. Ved tidsavbrudd tar dere et nytt opptak fra siste bekreftede kode.
+- En prøve er enten et avvist valg eller en hel overfart. Sjekk at `v_feilkode = 0` og at `v_ferdig` er 2 for avvist valg eller 1 for fullført tur. Ved tidsavbrudd tar dere et nytt opptak fra siste bekreftede kode.
 - Avgangsbryteren skal være inne fra dere velger last til valget er avgjort. Ved en overfart slipper den før bryteren på den andre siden slår inn.
 - Den nærmeste målingen må være innen 75 ms fra hver hendelse. Ligger hendelsen midt mellom to målinger, må de vise samme brytere og farge-ID og ligge høyst 100 ms fra hverandre.
 - Fargen må være den samme helt til ferja er framme. Losser dere tidligere, regnes turen ikke som fullført. En kode dere ikke har skrevet inn, blir `ukjent`.

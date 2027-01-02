@@ -40,7 +40,7 @@ Vent med dette til skanneren er klar.
 
 1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [kartet og gråtrappa](ark/fjellkartlegging.pdf) i 100 %.
 2. **Mål gråtrappa.** Legg en løs kopi under sensor 3 i samme høyde som under skanningen. Les av reflektert lys i de fem feltene i [Port View](data.md#port-view) på EV3.
-3. **Skann kartet.** Åpne [robotprogrammet](robot/fjellkartlegging.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `kart` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
+3. **Skann kartet.** Åpne [robotprogrammet](robot/fjellkartlegging.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `kart` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
 4. **Skriv inn målene.** Fyll inn de fem lysverdiene fra gråtrappa, i rekkefølge fra 0 til 400 m. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="fjellkartlegging" program="maalinger"}

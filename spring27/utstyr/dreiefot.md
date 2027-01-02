@@ -13,7 +13,7 @@ Robotprogrammet velger selv hva som skal måles. Bruk **Tilbake** på EV3 for å
 Åpne [robotprogrammet til Lysfølger](../robot/lysfolger.py) i Brick Studio.
 
 1. Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Åpne [Port View](../data.md#port-view) på EV3 og velg grader på C. Hold hodet vannrett og drei det sakte mot bryteren til port 1 akkurat viser 1. Merk av stillingen. Drei 5° tilbake. Nå skal port 1 vise 0, og C skal ha endret seg med −15°. Stopp ellers.
-2. Sett `forsok` til 1 eller 2 for hvert sitt sveip, 3 for nettet eller 4 for ett kontrollsteg. For kontrollsteget setter dere `a0` og `b0` til nettpunktet og `a1` og `b1` til målet i grader. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
+2. Sett `forsok` til 1 eller 2 for hvert sitt sveip, 3 for nettet eller 4 for ett kontrollsteg. For kontrollsteget setter dere `a0` og `b0` til et indre nettpunkt (bruk vinklene fra utskriften) og `a1` og `b1` til målet innenfor ±60° sving og ±40° vipp. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
 3. Start med vannrett hode ved første kontakt med bryteren. Velg **Kjør kode og registrer**. Når lyset blir oransje, drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midtknappen innen 22 s fra programstart og slipp innen 24 s.
 4. Vent til hodet har kommet tilbake og programmet er ferdig. Gå så tilbake til [prosjektet](../lysfolger.md#opptak).
 

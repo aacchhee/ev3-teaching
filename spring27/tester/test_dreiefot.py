@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from test_bil import plt, start, unittest
-from lysmaling import vis_lys
+from lysmaling import _lysdata, vis_lys
 
 
 def lysfil(c0, b0, punkter):
@@ -47,6 +47,13 @@ class Dreiefot(unittest.TestCase):
         self.addCleanup(mappe.cleanup)
         self.rot = Path(mappe.name)
         self.addCleanup(plt.close, "all")
+
+    def test_ufullstendig_kontrollsteg(self):
+        steg = self.rot / "steg.csv"
+        for felt, verdier in (("v_a1", "15"), ("v_a0,v_b0,v_a1,v_b1", "0,0,15,")):
+            steg.write_text(f"elapsed_ms,B_deg,{felt}\n0,0,{verdier}\n50,0,{verdier}\n")
+            with self.assertRaisesRegex(ValueError, "a0, b0, a1 og b1"):
+                _lysdata("egen", {"steg": steg}, None, None, prove=True)
 
     def test_lys_med_ulike_nullpar_og_avrundet_vipp(self):
         nett, steg = self.rot / "nett.csv", self.rot / "steg.csv"

@@ -49,9 +49,14 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
             raise ValueError("Skanningen ble ikke ferdig. De to siste radene skal ha v_ready = 2.")
         if any(np.any(d[k][klar == 2] != 10) for k in ("v_row", "v_col")):
             raise ValueError("Skanningen skal ende i rute (10,10).")
+        # Ett målevindu per rute. En grads bevegelse kan dele ett vindu i to grupper.
+        grenser = np.flatnonzero(np.diff(np.r_[False, klar == 1, False]))
+        vinduer = grenser.reshape(-1, 2)
+        if len(vinduer) != 121:
+            raise ValueError(f"Fant {len(vinduer)} målevinduer med v_ready = 1. Vi trenger 121.")
         if null is None:
             # Skanningen går fra rute (0,0) til (10,10). Endringen delt på ti gir ett trinn.
-            klare = np.flatnonzero(klar == 1)[[0, -1]]
+            klare = [vinduer[0, 0], vinduer[-1, 1] - 1]
             null, slutt = np.column_stack([d["B_deg"], d["C_deg"]])[klare]
             trinn = (slutt - null) / 10
             print("Nullpunkt (grader B, C)", null, "Trinn per rute", trinn)
@@ -60,11 +65,6 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
         raise ValueError(f"Mål null og trinn med fortegn for B og C i {ark}.")
     indeks = stopp(d, ["B_deg", "C_deg"], "p3_light_pct")
     if automatisk:
-        # Ett målevindu per rute. En grads bevegelse kan dele ett vindu i to grupper.
-        grenser = np.flatnonzero(np.diff(np.r_[False, klar == 1, False]))
-        vinduer = grenser.reshape(-1, 2)
-        if len(vinduer) != 121:
-            raise ValueError(f"Fant {len(vinduer)} målevinduer med v_ready = 1. Vi trenger 121.")
         for fra, til in vinduer:
             if any(np.ptp(d[k][fra:til]) != 0 for k in ("v_row", "v_col")):
                 raise ValueError("Sjekk v_row og v_col. Ruten skal være den samme under hele stoppet.")

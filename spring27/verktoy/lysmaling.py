@@ -14,7 +14,7 @@ def _lysdata(kilde, filer, null, forhold, *, sveip=False, prove=None, maal=None)
     vipp = range(-30, 31, 10)
     if kilde == "egen" and prove and maal is None:
         d = hent(kilde, "", (filer or {}).get("steg", ""))
-        if "v_a1" not in d:
+        if any(k not in d or not np.isfinite(d[k][-1]) for k in ("v_a0", "v_b0", "v_a1", "v_b1")):
             raise ValueError("Ta med a0, b0, a1 og b1 i opptaket av kontrollsteget.")
         maal = [(d["v_a0"][-1], d["v_b0"][-1]), (d["v_a1"][-1], d["v_b1"][-1])]
     if kilde == "egen" and forhold is None:

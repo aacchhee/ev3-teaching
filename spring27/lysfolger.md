@@ -47,7 +47,7 @@ Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, 
 Vent med dette til lysfølgeren er klar.
 
 1. **Bygg** [lysfølgeren](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb) og gjør [sjekkene før første sveip](utstyr/dreiefot.md). Kabelen må kunne følge hodet hele veien.
-2. **Ta opp.** Åpne [robotprogrammet](robot/lysfolger.py) i Brick Studio og velg forsøk etter tabellen. Velg **Registrer data** og så **Kjør kode og registrer**. Følg [startrekkefølgen](utstyr/dreiefot.md). Gi opptaket navnet fra tabellen og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
+2. **Ta opp.** Åpne [robotprogrammet](robot/lysfolger.py) i Brick Studio og velg forsøk etter tabellen. Still hodet vannrett ved første kontakt med bryteren. Velg **Registrer data** og så **Kjør kode og registrer**. Følg straks [startrekkefølgen](utstyr/dreiefot.md). Gi opptaket navnet fra tabellen og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
 
    | Uke | Skriv i robotprogrammet | Navn på opptaket |
    | --- | --- | --- |

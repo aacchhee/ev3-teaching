@@ -41,7 +41,7 @@ Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, 
 Vent med dette til skanneren er klar.
 
 1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [bildet](ark/bilderekonstruksjon.pdf) i 100 %.
-2. **Skann bildet to ganger.** Åpne [robotprogrammet](robot/bilderekonstruksjon.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `ark1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Still vogna tilbake til 4 mm fra bryteren, legg inn arket på nytt og skann en gang til. Det opptaket heter `ark2`.
+2. **Skann bildet to ganger.** Åpne [robotprogrammet](robot/bilderekonstruksjon.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `ark1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Still vogna tilbake til 4 mm fra bryteren, legg inn arket på nytt og skann en gang til. Det opptaket heter `ark2`.
 3. **Bytt til egne målinger.** Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="bilderekonstruksjon" program="maalinger"}
