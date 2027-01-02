@@ -42,7 +42,7 @@ Bruk [Brick Studio](https://aacchhee.github.io/brickstudio/) til å [registrere 
 
 ## Fra bygg til målefil
 
-Åpne modellen i Brick Studio og finn **Modellfiler** nederst. Last ned Python-fila med **Download raw file** på GitHub og velg **Åpne kode** i Brick Studio. Velg **Registrer data → Kjør kode og registrer**. Bruk innstillingene i utstyrslenken for prosjektet. For transportbåndet henter dere kursfila direkte her.
+For transportbåndet må dere laste ned `C1_kurs.py` fra tabellen. For de andre EV3-opptakene finner dere programmet under **Modellfiler** i Brick Studio eller via **Download raw file** på GitHub. Velg **Åpne kode** i Brick Studio. Velg **Registrer data → Kjør kode og registrer**. Bruk innstillingene i utstyrslenken for prosjektet.
 
 | Utstyr | Program | Ta vare på |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Med en hjulomkrets på 175 mm gir [hjulprøven](utstyr/bil.md) en forflytning p�
 <details>
 <summary>Opptak med programvariabler og hendelser</summary>
 
-Vanlige sensor- og motorkanaler sammen med egne notater er nok til å begynne. CTMs måleleser (`ctm_data`) kan også lese programvariabler og hendelser. Hva dere kan ta opp, avhenger av versjonen av Brick Studio og programmet på stasjonen.
+Følg kanalvalget på utstyrssiden før dere starter. Flere prosjekter krever programvariabler for å kontrollere at forsøket er fullført. CTMs måleleser (`ctm_data`) kan også lese programvariabler og hendelser. Hva dere kan ta opp, avhenger av versjonen av Brick Studio og programmet på stasjonen.
 
 Et tomt felt betyr at verdien er ukjent. Tallet 0 kan være en gyldig måling. Et hendelsesmerke har tid og tilstand, men ingen sensorverdier. Behold rekkefølgen mellom merker med samme tid og se etter en entydig avlesning i nærheten.
 
@@ -174,12 +174,13 @@ Sjekk navn og betydning i stasjonsprogrammet før dere bruker disse eksemplene.
 
 | Prosjekt | Eksempler på felt og hendelser |
 | --- | --- |
-| Fjellkartlegging, Bilderekonstruksjon | `v_row` og `v_col` er rad og fysisk kolonne 0–10. `v_ready` er 1 når vogna står klar. |
+| Fjellkartlegging, Bilderekonstruksjon | `v_row` og `v_col` er rad og fysisk kolonne 0–10. `v_ready` er 1 når vogna står klar og 2 ved fullført skanning. |
 | Kjørelengde | `v_power_pct` og `v_duration_s` er avtalt pådrag og planlagt tid. Behold målebånd og stoppmåte separat. |
 | Merker og smuss, Robotens fart | Ingen nødvendige tilleggsfelt. Behold egne mål for hjul og startmerke. |
-| Lysfølger | `v_ready` er 1 i ro. Kontroller retning mot vinkelplanen. |
-| Transportbånd, bølger | Ingen nødvendige tilleggsfelt. Et merke i et program kan ikke bekrefte tidspunktet i en video. |
-| Sorteringskarusell | `v_place` er plassen ved stopp. Kode 1 er stopp, 2 godkjent og 3 avvist. |
+| Lysfølger | Ta med `v_ferdig`. `v_ready` er 1 i ro. Kontroller retning mot vinkelplanen. |
+| Transportbånd | Velg reflektert lys på 3 og 4, grader på C og variablene `fart`, `vei` og `godkjent`. Sjekk `v_fart` (10 eller 20), `v_vei` for målevinduene og `v_godkjent = 1` på begge de siste radene. |
+| Bølger | Bruk video. Et merke i et program kan ikke bekrefte tidspunktet i en video. |
+| Sorteringskarusell | Ta med `v_ready` og `v_ferdig`. `v_place` er plassen ved stopp. Kode 1 er stopp, 2 godkjent og 3 avvist. |
 | Ferje | `v_b`, `v_u`, `v_g`, `v_k` er de fire bitene før hendelsen. For `v_cargo` betyr 0 tom, 1 ulv, 2 geit, 3 kål og 4 ukjent. Se [hendelsene i Ferje](ferje.md). |
 
 Se også [Brick Studio om opptak](https://github.com/aacchhee/brickstudio/blob/main/classroom/README.md#record-measurements) og [beskrivelsen av CSV-formatet](https://github.com/aacchhee/ev3-libs/blob/main/CAPTURE.md). Sjekk på enheten at opptak, kanalvalg, tidsoppløsning og eksport virker.
