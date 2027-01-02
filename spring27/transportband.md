@@ -44,7 +44,7 @@ Mål samme svarte og hvite felt med begge sensorene. I `kalibrering` skriver der
 
 **Ta ett opptak per fart**
 
-Bruk [C1_kurs.py](kode/C1_kurs.py) i Brick Studio. Dette er [C1](https://github.com/aacchhee/ev3-models/blob/61e1cef5/robots/paper-conveyor/C1.py) med et ekstra signal etter siste kontroll og 0,3 s til å lese det av ([GPLv3](GPL-3.0.txt)). Start med `fart = 10` for A. Legg inn samme ark på nytt og gjenta med `fart = 20` for B.
+Velg **Modellfiler** nederst i byggeveiledningen. Last ned [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py) med **Download raw file** og velg **Åpne kode** i Brick Studio. Hvis `godkjent` mangler, har dere en eldre versjon. Last ned programmet på nytt før opptak. Start med `fart = 10` for A. Legg inn samme ark på nytt og gjenta med `fart = 20` for B.
 
 Velg **Kjør kode og registrer**. Ta med reflektert lys på 3 og 4, grader på C og variablene `fart`, `vei` og `godkjent`. Bruk 25 ms og 60 s uten hendelser. Kontroller at `v_godkjent` er 1 i minst de to siste radene. Ved feil eller manglende sluttfelt fra eldre opptak, behold fila og ta forsøket på nytt.
 

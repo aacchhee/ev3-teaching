@@ -5,7 +5,7 @@ Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista.
 
 Legg til `, filer={"A": "rolig.csv", "B": "rask.csv"}, avstand_mm=72, kalibrering=((7, 80), (9, 74))`.
 
-Oppgi svart og hvitt for sensor 3, så for sensor 4. Bruk [C1_kurs.py](/kode/C1_kurs.py) og ta med grader på C, begge lysspor og `fart`, `vei` og `godkjent`. Programmet finner tidsvinduet fra matingen. Vil dere overstyre det, legg til `, vindu=(start, slutt3, slutt4)` og erstatt navnene med sekunder fra hvert opptak.
+Oppgi svart og hvitt for sensor 3, så for sensor 4. Bruk [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py) og ta med grader på C, begge lysspor og `fart`, `vei` og `godkjent`. Programmet finner tidsvinduet fra matingen. Vil dere overstyre det, legg til `, vindu=(start, slutt3, slutt4)` og erstatt navnene med sekunder fra hvert opptak.
 
 Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
 

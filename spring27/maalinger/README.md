@@ -18,7 +18,7 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 | Kjørelengde | Ultralydavstand og begge hjulvinklene | Noter pådrag, kjøretid, stoppmåte og målebåndavstand for hver tur. |
 | Merker og smuss | Reflektert lys og begge hjulvinklene | Knytt lyset til kjørelengde og lag jevne avstandsintervaller. |
 | Robotens fart | Ultralydavstand og begge hjulvinklene | Mål hjulomkrets. Undersøk manglende ekko og tidssteg før dere beregner fart. |
-| Transportbånd | Reflektert lys 3 og 4, C°, `fart, vei, godkjent` · 25 ms, 60 s | Bruk [C1_kurs.py](../kode/C1_kurs.py). Ta én fil per fart. Vent med spor 4 til kontrollen. |
+| Transportbånd | Reflektert lys 3 og 4, C°, `fart, vei, godkjent` · 25 ms, 60 s | Bruk [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py). Ta én fil per fart. Vent med spor 4 til kontrollen. |
 | Bølgepuls og stående bølger | Film håndhjulet og snora. La motoren stå uten kabel. | Noter opptaksfrekvens, målestokk, toppene ved A og B, retur, knuter og ti runder. |
 | Sorteringskarusell | Farge-ID 3, C°, `place, ready, ferdig`, hendelser · 50 ms, 270 s | Noter fortegn, plassnumre og sperrer. |
 | Ferje | Trykk 1 og 2, farge-ID 3, B°, C° | Velg variabler og hendelser etter [typen tur](../utstyr/ferje.md). Skill mellom tomt og ukjent. |

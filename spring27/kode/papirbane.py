@@ -14,7 +14,7 @@ def sjekk_mating(d, forsok):
     """Kontroller kursprogrammet før vi viser noen av lysmålingene."""
     for felt in ("C_deg", "v_fart", "v_godkjent"):
         if felt not in d:
-            raise ValueError(f"Mangler {felt}. Bruk C1_kurs.py med grader på C, fart og godkjent.")
+            raise ValueError(f"Mangler {felt}. Hent C1.py under Modellfiler og registrer grader på C, fart, vei og godkjent.")
     tid = d["elapsed_ms"]
     status = d["v_godkjent"]
     fart = d["v_fart"]

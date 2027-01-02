@@ -42,13 +42,13 @@ Bruk [Brick Studio](https://aacchhee.github.io/brickstudio/) til å [registrere 
 
 ## Fra bygg til målefil
 
-For transportbåndet må dere laste ned `C1_kurs.py` fra tabellen. For de andre EV3-opptakene finner dere programmet under **Modellfiler** i Brick Studio eller via **Download raw file** på GitHub. Velg **Åpne kode** i Brick Studio. Velg **Registrer data → Kjør kode og registrer**. Bruk innstillingene i utstyrslenken for prosjektet.
+For EV3-opptakene finner dere programmet under **Modellfiler** i Brick Studio eller via **Download raw file** på GitHub. Velg **Åpne kode** i Brick Studio. Velg **Registrer data → Kjør kode og registrer**. Bruk innstillingene i utstyrslenken for prosjektet.
 
 | Utstyr | Program | Ta vare på |
 | --- | --- | --- |
 | [Papirskanner](utstyr/skanner.md) | [A1_B2.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-scanner/A1_B2.py) | Ett kart og to skanninger av samme bilde. Finn nullpunkt i hver fil. |
 | [Lysfølger](utstyr/dreiefot.md) | [A2.py](https://github.com/aacchhee/ev3-models/blob/main/robots/light-follower/A2.py) | To sveip, ett nett og ett kontrollsteg. |
-| [Transportbånd](utstyr/skanner.md) | [C1_kurs.py](kode/C1_kurs.py) | A ved 10 og B ved 20. Begge lysspor i hver fil. |
+| [Transportbånd](utstyr/skanner.md) | [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py) | A ved 10 og B ved 20. Begge lysspor i hver fil. |
 | [Bølgemaskin](utstyr/bolge.md) | Håndhjul og video. La motoren stå uten kabel. | Puls med retur og stående bølge med ti hele runder. Ingen CSV kreves. |
 | [Sorteringskarusell](utstyr/dreiefot.md) | [D1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/sorting-carousel/D1.py) | Filene og de observerte plassene i hver runde og rute. |
 | [Ferje](utstyr/ferje.md) | [D3.py](https://github.com/aacchhee/ev3-models/blob/main/robots/farmers-ferry/D3.py) | Én fil per forsøk med last eller avvisning, og én fil for seks tomme rundturer. |
