@@ -153,6 +153,8 @@ I eksemplet er det en motor som dreier veiva. Da kan dere sjekke frekvensen på 
 
 ### Hvor lang er en bølge?
 
+Med egne målinger setter dere null ved det bevegelige øyet. Skriv inn knutene i piksler fra dette punktet i `knuter_px`, med det faste festet til slutt. Sjekk at siste verdi delt på `knuteskala` gir snorlengden. I `telling` skriver dere første og siste bildenummer, bilder per sekund og antall hele runder. Fra første til ellevte vending mot høyre er det ti runder.
+
 Tegn knutene fra utskriften på en tallinje i meter. Mål avstanden mellom hvert par av **naboknuter**. Hvis avstandene spriker litt, hvilken verdi vil dere bruke for $d$? Begrunn valget.
 
 Bruk $\lambda=2d$ og regn ut bølgefarten $f\lambda$. Finn avviket fra $c$ i uke 7 i m/s. Hvilken av de to metodene stoler dere mest på, og hvorfor?

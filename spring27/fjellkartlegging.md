@@ -40,7 +40,7 @@ Vent med dette til skanneren er klar.
 
 1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [kartet og gråtrappa](ark/fjellkartlegging.pdf) i 100 %.
 2. **Mål gråtrappa.** Legg en løs kopi under sensor 3 i samme høyde som under skanningen. Les av reflektert lys i de fem feltene i [Port View](data.md#port-view) på EV3.
-3. **Skann kartet.** Åpne [robotprogrammet](robot/fjellkartlegging.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `kart` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
+3. **Skann kartet.** Åpne [robotprogrammet](robot/fjellkartlegging.py) i Brick Studio. Sjekk at `tillegg` har verdien dere fant under innmatingen. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `kart` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
 4. **Skriv inn målene.** Fyll inn de fem lysverdiene fra gråtrappa, i rekkefølge fra 0 til 400 m. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="fjellkartlegging" program="maalinger"}
@@ -50,10 +50,10 @@ Vent med dette til skanneren er klar.
 <summary>Hvis skanningen ikke vil være med</summary>
 
 - Skanneren stopper 121 steder. Programmet legger tre av dem til side, så dere får 118 høyder i kartet.
-- Ved hvert stopp måler sensoren tre ganger. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
+- EV3 sjekker lyset fem ganger per stopp, i alt 605 ganger. Brick Studio registrerer hvert 25. ms. Python sjekker de tre siste stabile målingene i hvert målevindu og bruker den siste. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
 - Alle feltene på kartet må ligge mellom den mørkeste og den lyseste verdien på gråtrappa. Mål gråtrappa på nytt hvis programmet sier noe annet.
 
-Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
+Med `egne=False` bruker dere et simulert rutenett. Her er ett trinn +32° på B og −21° på C, uten robotens statusfelt. På skanneren skal begge motorene vise omtrent +102° per 10 mm ved testen i Port View. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 

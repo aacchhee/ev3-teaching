@@ -48,13 +48,27 @@
     const velger = lag("input");
     Object.assign(velger, {type: "file", accept: ".csv", multiple: true, hidden: true});
     velger.onchange = async () => {
-      for (const fil of velger.files) {
-        const name = fil.name.replace(/\.csv$/i, "").replace(/[^\w-]+/g, "_").slice(0, 40);
-        const source = await fil.text();
-        await lager("readwrite", hylle => hylle.put({project: location.pathname, name, original: fil.name, source, saved: Date.now()}));
+      try {
+        const eksisterende = new Map((await hent()).map(rad => [rad.name, rad]));
+        for (const fil of velger.files) {
+          const name = fil.name.replace(/\.csv$/i, "");
+          if (!/^[A-Za-z0-9_-]{1,40}$/.test(name) || !/\.csv$/i.test(fil.name)) {
+            melding.textContent = "Bruk opptaksnavnet fra oppgaven og endelsen .csv. Sjekk " + fil.name;
+            return;
+          }
+          const gammel = eksisterende.get(name);
+          const source = await fil.text();
+          if (gammel && gammel.source !== source && !confirm(`Erstatte opptaket ${name} med ${fil.name}?`)) continue;
+          const rad = {project: gammel?.project ?? location.pathname, name, original: fil.name, source, saved: Date.now()};
+          await lager("readwrite", hylle => hylle.put(rad));
+          eksisterende.set(name, rad);
+          await vis();
+        }
+      } catch {
+        melding.textContent = "Kunne ikke hente opptaket. Sjekk fila og lagringsplassen i nettleseren.";
+      } finally {
+        velger.value = "";
       }
-      velger.value = "";
-      vis();
     };
     const fra = lag("button", "Hent en CSV-fil fra datamaskinen", () => velger.click());
     fra.type = "button";

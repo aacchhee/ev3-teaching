@@ -4,7 +4,7 @@
 
 ## Bygg og første måling
 
-Legg like 2 mm tykke pappbiter under alle åtte røde føtter. Før et papir under den loddrette akslingen. Den skal gå fri gjennom hele bevegelsen. Sjekk med motorene frakoblet.
+Legg like 2 mm tykke pappbiter under alle åtte røde føtter. Før et papir under den loddrette akslingen. Den skal gå fri gjennom hele bevegelsen. Sjekk med motorene frakoblet. Koble dem til igjen før dere slår på EV3 og åpner Port View. La motorene stå i ro uten kjørende program når dere leser av nullpunktet.
 
 Robotprogrammet velger selv hva som skal måles. Bruk **Tilbake** på EV3 for å avbryte.
 

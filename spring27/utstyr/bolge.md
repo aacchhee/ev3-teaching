@@ -6,7 +6,7 @@
 
 Følg byggeveiledningen i Brick Studio. Bruk det svarte håndhjulet på 8L-akslingen. Motoren er bare en støtte og skal stå uten ledning.
 
-1. Fest alle tre føttene til en stiv plate. Spenn fast plata ved en kant slik at snora går fritt over et åpent spenn. Spenn fast det andre snorfestet for seg. Fest endene i samme høyde med 2,4 m mellom dem. Juster nedhenget midt på til 120 ±4 mm.
+1. Se fra håndhjulet. Det røde øyet skal være til venstre. Sjekk plasseringen før en voksen borer eller skjærer. Akselen og snora går gjennom samme vegg. Fest alle tre føttene til en stiv plate. Spenn fast plata ved en kant slik at snora går fritt over et åpent spenn. Spenn fast det andre snorfestet for seg. Fest endene i samme høyde med 2,4 m mellom dem. Juster nedhenget midt på til 120 ±4 mm.
 2. La den myke snora på 1–2 mm gå fritt gjennom sporet med sentrum 29 mm over plata. Sett en tydelig prikk oppå det røde øyet. Lukk dekselet og drei hjulet sakte. Sjekk klaringen og at slaget er 16 mm. Stopp ved berøring, glidning, skrapelyd eller flytting av akslingene.
 3. Merk A og B 0,45 og 1,05 m fra øyet. Legg målestokker ved merkene i lokal snorhøyde uten å berøre snora. Film rett ovenfra med 120 bilder/s. Sjekk at begge merkene og prikken er synlige samtidig. Kontroller målestokken ved A, B og knutene. Hvis perspektivet gir ulike skalaer, flytt kameraet lenger unna og sjekk på nytt.
 

@@ -41,7 +41,7 @@ Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, 
 Vent med dette til skanneren er klar.
 
 1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [bildet](ark/bilderekonstruksjon.pdf) i 100 %.
-2. **Skann bildet to ganger.** Åpne [robotprogrammet](robot/bilderekonstruksjon.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `ark1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Still vogna tilbake til 4 mm fra bryteren, legg inn arket på nytt og skann en gang til. Det opptaket heter `ark2`.
+2. **Skann bildet to ganger.** Åpne [robotprogrammet](robot/bilderekonstruksjon.py) i Brick Studio. Sjekk at `tillegg` har verdien dere fant under innmatingen. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `ark1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Still vogna tilbake til 4 mm fra bryteren, legg inn arket på nytt og skann en gang til. Det opptaket heter `ark2`.
 3. **Bytt til egne målinger.** Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="bilderekonstruksjon" program="maalinger"}
@@ -50,10 +50,10 @@ Vent med dette til skanneren er klar.
 <details>
 <summary>Hvis skanningen ikke vil være med</summary>
 
-- Skanneren stopper 121 steder. Programmet skjuler 18 av dem, så dere ser 103.
-- Ved hvert stopp måler sensoren tre ganger. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
+- Skanneren stopper 121 steder. Programmet holder 18 av dem utenfor, så 103 er tilgjengelige på hele arket. I hvert utsnitt på 5 × 5 ser dere 16 kjente verdier.
+- EV3 sjekker lyset fem ganger per stopp, i alt 605 ganger. Brick Studio registrerer hvert 25. ms. Python sjekker de tre siste stabile målingene i hvert målevindu og bruker den siste. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
 
-Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
+Med `egne=False` bruker dere et simulert rutenett. Her er ett trinn +32° på B og −21° på C, uten robotens statusfelt. På skanneren skal begge motorene vise omtrent +102° per 10 mm ved testen i Port View. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 

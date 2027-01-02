@@ -44,7 +44,7 @@ Vent med dette til karusellen er klar.
 
 1. **Bygg** [karusellen](https://aacchhee.github.io/brickstudio/?view=guides&robot=sorting-carousel&lang=nb) og gjør [sjekkene før første runde](utstyr/dreiefot.md). Skriv ut [skiva](ark/sorteringskarusell.pdf) i 100 %.
 2. **Finn fargekodene.** Les av fargekoden for hver brikke og for en tom plass i [Port View](data.md#port-view) på EV3. Alle tomme plasser skal gi samme kode, 6 eller 7. Skriv den koden i `tom` i robotprogrammet.
-3. **Ta opp en hel runde.** Åpne [robotprogrammet](robot/sorteringskarusell.py) i Brick Studio og la `forsok = 1` stå. Still pekeren på 0 fra 11 før hver runde. Velg **Registrer data** og så **Kjør kode og registrer**. Ved oransje lys trykker dere på midtknappen innen 12 s fra start og slipper innen 14 s. Se etter at pekeren viser 0, 1, 2 og så videre til 11 og tilbake til 0. Stans hvis skiva forskyver seg. Kall opptaket `runde1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. I uke 11 tar dere en ny runde og kaller den `runde2`.
+3. **Ta opp en hel runde.** Åpne [robotprogrammet](robot/sorteringskarusell.py) i Brick Studio og la `forsok = 1` stå. Sjekk at `tom` og `fortegn` fortsatt stemmer etter at dere åpnet programmet. Still pekeren på 0 fra 11 før hver runde. Velg **Registrer data** og så **Kjør kode og registrer**. Ved oransje lys trykker dere på midtknappen innen 12 s fra start og slipper innen 14 s. Se etter at pekeren viser 0, 1, 2 og så videre til 11 og tilbake til 0. Stans hvis skiva forskyver seg. Kall opptaket `runde1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. I uke 11 tar dere en ny runde og kaller den `runde2`.
 4. **Skriv inn kodene.** Legg fargekodene i `farger`. Gir rødt kode 5 og tom plass kode 6, skriver dere `{5: "rod", 6: "tom"}`. De andre navnene er `bla`, `gul`, `gronn` og `svart`. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="sorteringskarusell" program="maalinger"}
@@ -53,7 +53,7 @@ Vent med dette til karusellen er klar.
 <details>
 <summary>Hvis en runde ikke vil være med</summary>
 
-- Drei fra 0 til 1 for hånd med strømmen av. Går motortelleren opp 90°, bruker dere `fortegn = 1` i robotprogrammet. Går den ned 90°, bruker dere `fortegn = -1`.
+- Stopp robotprogrammet. Åpne [Port View](data.md#port-view) på EV3, velg grader på C og drei fra 0 til 1 for hånd. Går motortelleren opp 90°, bruker dere `fortegn = 1` i robotprogrammet. Går den ned 90°, bruker dere `fortegn = -1`.
 - La `sperre = -1` stå når dere tar opp hele runder. Da er alle plassene åpne.
 - De tre siste målingene ved hvert stopp må gi samme farge. En kode dere ikke har skrevet inn, blir `ukjent`.
 
@@ -111,7 +111,7 @@ $$
 
 ### Prøv den gamle og den nye regelen på samme logg
 
-Forutsi svarene for **rød på 10**, **ukjent på 3** og **blå på 0**. Med egen karusell legger dere blå på 0 og rød på 10 før dere tar opp `runde2`. Prøv ukjent bare i tabellen.
+Forutsi svarene for **rød på 10**, **ukjent på 3** og **blå på 0**. Med egen karusell legger dere blå på 0 og rød på 10 før dere tar opp `runde2`. Prøv ukjent bare i tabellen. Eksemplene bruker to tenkte oppsett med ulike tomme plasser. På deres egen skive beholder dere de andre brikkene der de er. Sjekk plassene mot det dere selv så på pekeren.
 
 Sett nå `kontroll = True` for å lese den nye runden. Sperren gjelder når dere vurderer loggen. Finn først svarene fra det gamle forslaget. Lagre dem før dere retter `return`-linjen og kjører samme kontroll en gang til.
 

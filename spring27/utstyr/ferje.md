@@ -34,7 +34,7 @@ Ferja snur aldri. Fronten peker mot H hele tiden. Derfor er det bryteren bak som
 
 Legg ut 60–80 cm blått papir som bakgrunn, to rette føringer og to faste kaier. Hvor langt ferja går, avhenger av hvor bryterne får kontakt. Det kan dere måle med to blyantmerker.
 
-1. Med motorene frakoblet skyver dere ferja forsiktig mot hver kai. Sjekk at riktig bryter treffer og slipper. Les av 1 og 2 hver for seg.
+1. Stopp robotprogrammet og la motorledningene stå i B og C. Åpne [Port View](../data.md#port-view) og skyv ferja forsiktig mot hver kai. Sjekk at riktig bryter treffer og slipper. Les av 1 og 2 hver for seg.
 2. Merk av samme punkt på ferja ved første kontakt i hver ende. Mål avstanden mellom merkene i mm og gjenta i motsatt retning. Noter hjulvinklene.
 3. Sjekk fri plass, stoppstrekning og hvor langt bryterne kan trykkes inn. Stopp hvis begge er inne samtidig eller posisjonen er uklar.
 

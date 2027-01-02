@@ -17,11 +17,15 @@ Koble til motorene igjen. Åpne [Port View](../data.md#port-view) på EV3 og vel
 
 ### Prøv innmatingen
 
+Koble til motorene igjen også på transportbåndet. Velg programmet fra prosjektsiden dere skal bruke.
+
 Før hvert forsøk, også etter Tilbake, stiller dere vogna 4 mm fra merket. Bryteren skal være ute. På transportbåndet forblir vogna låst. Legg arket inn på nytt hver gang.
 
 1. Start robotprogrammet. Trykk og slipp midtknappen innen 8 s. Arket går inn 50 mm og stopper.
 2. Sammenlign begge bakhjørnene med merkene. Trykk **Tilbake** når EV3 spør `50 mm? Hoyre`.
 3. Gjør det samme én gang til. Er avviket jevnt, øker dere `tillegg` med antall mm som mangler, eller trekker fra det som er for mye. Hold dere innenfor 3–20 mm. Stopp ved sluring eller skjevhet.
+
+Noter verdien av `tillegg`. Åpner dere robotprogrammet på nytt, må dere skrive inn verdien igjen. Prøv innmatingen på nytt etter hver justering.
 
 Ved selve målingen trykker og slipper dere høyre knapp innen 10 s, men bare hvis begge hjørnene treffer innen 1 mm.
 

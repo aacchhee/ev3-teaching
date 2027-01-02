@@ -57,7 +57,7 @@ Vi ber motoren dreie 30 grader med farten satt til 15 %. Telleren øker med 30 i
 **Når dere har bygd lysfølgeren,** kan dere prøve én kort bevegelse. Pek først ut hvilken vei dere tror hodet vil gå.
 
 1. Slå av EV3 før dere kobler til motoren på C. Sjekk at hodet har plass til å svinge begge veier, og at ledningene ligger fritt.
-2. Slå på EV3. Velg **Koble til EV3** i Brick Studio. Sett farten tilbake til 15 og velg **Sjekk**. Da blir programmet kontrollert uten at motoren starter.
+2. Slå på EV3. Følg [oppskriften for Bluetooth](data.md#egne-målinger-i-nettleseren) og velg **Koble til EV3** i Brick Studio. Sett farten tilbake til 15 og velg **Sjekk**. Da blir programmet kontrollert uten at motoren starter.
 3. Hold fingrene unna tannhjulene og ha **Tilbake** på EV3 innen rekkevidde for å stoppe. Velg **Kjør på roboten** én gang.
 
 Gikk hodet den veien dere ventet? Mål med gradskive. Tannhjulene kan gi hodet en annen vinkel enn motoren.

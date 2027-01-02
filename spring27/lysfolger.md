@@ -134,7 +134,7 @@ $$
 \Delta I\approx I_\alpha h+I_\beta k.
 $$
 
-Med egne målinger velger dere et lite steg som holder begge vinklene innenfor området dere har målt. Skriv punktet fra uke 2 i `a0` og `b0` og målet i `a1` og `b1` i robotprogrammet. Minst én vinkel må endres mer enn 2°. I eksemplet velger dere **én** av disse prøvene fra (0°, 0°).
+Med egne målinger velger dere et lite steg som holder begge vinklene innenfor området dere har målt. Kopier også `i, j` fra uke 2 til koden for uke 3. Dette er kolonne og rad, mens roboten trenger vinkler i grader. Skriv vinklene for punktet fra uke 2 i `a0` og `b0` og målet i `a1` og `b1` i robotprogrammet. Minst én vinkel må endres mer enn 2°. I eksemplet velger dere **én** av disse prøvene fra (0°, 0°).
 
 | Prøve | Sving $h$ | Vipp $k$ |
 | --- | ---: | ---: |

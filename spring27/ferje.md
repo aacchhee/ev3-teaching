@@ -43,7 +43,7 @@ Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, 
 Vent med dette til ferja er klar. Uke 12 og 14 klarer dere med papir og brikker.
 
 1. **Bygg** [ferja og kaiene](https://aacchhee.github.io/brickstudio/?view=guides&robot=farmers-ferry&lang=nb) og [sjekk begge bryterne](utstyr/ferje.md).
-2. **Finn fargekodene.** Åpne [robotprogrammet](robot/ferje.py) i Brick Studio. Med `forsok = 0` viser EV3 fargekoden i lasterommet. Mål hver brikke og tomt rom tre ganger. Skriv kodene øverst i robotprogrammet.
+2. **Finn fargekodene.** Åpne [robotprogrammet](robot/ferje.py) i Brick Studio. Med `forsok = 0` viser EV3 fargekoden i lasterommet. Mål hver brikke og tomt rom tre ganger. Skriv kodene øverst i robotprogrammet. Sjekk også `mot_h` fra trilletesten. Noter verdiene og legg dem inn igjen hvis dere åpner programmet på nytt.
 3. **Ta opp én prøve om gangen.** Velg `forsok = 1` og skriv hvor bonden, ulven, geita og kålen er i `b`, `u`, `g` og `k`. Start ved kai på bondens side med valgt last (geita på første tur). Velg **Registrer data** og så **Kjør kode og registrer**. Ved oransje lys trykker og slipper dere midtknappen innen 15 s. Vent på oransje lys etter ankomst før dere losser og bekrefter tom lomme på samme måte. Kall opptaket `prove1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. De neste heter `prove2`, `prove3` og så videre.
 4. **Skriv inn kodene.** Legg de samme fargekodene i `farger`, for eksempel `{6: "tom", 5: "ulv", 4: "geit", 2: "kaal"}`. Skriv navnene på opptakene for uke 10 og for uke 11. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 

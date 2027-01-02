@@ -74,7 +74,7 @@ for navn, startuke in prosjekter.items():
     assert len(vinduer) == len(uker), navn
     robot = (rot / f"robot/{navn}.py").is_file()
     assert robot == (navn != "bolger"), navn
-    for valg in (f'section#opptak a[href$="program=/ev3-teaching/robot/{navn}.py"]', "#egne .opptak"):
+    for valg in (f'section#opptak a[target="_blank"][href$="program=/ev3-teaching/robot/{navn}.py"]', "#egne .opptak"):
         assert bool(kapittel.select_one(valg)) == robot, (navn, valg)
     assert bool(sider[oppgave].select_one('script[src$="opptak.js"]')) == robot, navn
     for nr, (uke, vindu) in enumerate(zip(uker, vinduer), 3):

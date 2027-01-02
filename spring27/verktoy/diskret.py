@@ -137,6 +137,14 @@ def kai(kilde, fil, koder, rundturer=6):
     if not len(kontakt) or kontakt[0] or rundturer < 2 or kontakt[-1] != 1 or (
             type_.count("ankomst") != 2*rundturer+1 or type_.count("avgang") != 2*rundturer):
         raise ValueError("Ufullstendig rutetid. Sjekk antall hele rundturer fra og til V.")
+    if "v_ferdig" in d:
+        # Hvert strekk mellom to kaier krever at begge hjulene ruller.
+        kanter = np.flatnonzero(np.diff(kontakt)) + 1
+        for hjul in ("B_deg", "C_deg"):
+            if hjul in d:
+                for fra, til in zip(kanter[1::2], kanter[2::2]):
+                    if not np.isfinite(d[hjul][fra:til+1]).all() or np.ptp(d[hjul][fra:til+1]) == 0:
+                        raise ValueError(f"Sjekk {hjul}. Hjulet må rulle mellom kaiene.")
     return dict(tid_s=np.array(tid), kai=np.array(sted), hendelse=np.array(type_))
 
 
@@ -148,6 +156,11 @@ def ferjestatus(d, forventet):
     feil = d.get("v_feilkode")
     if feil is None or not np.all(feil[-2:] == 0) or np.any(feil[np.isfinite(feil)] != 0):
         raise ValueError("Ufullstendig forsøk. Sjekk feilkoden.")
+
+
+def utrygg(bits):
+    bonde, ulv, geit, kaal = bits
+    return bonde != geit and geit in (ulv, kaal)
 
 
 def logg(d, notat, koder, *, bare_valg=False):
@@ -179,6 +192,8 @@ def logg(d, notat, koder, *, bare_valg=False):
         i = naer(t, ms, (front, bak, d["p3_color_id"]))
         fra, til = (bak, front) if forrige[0] == "0" else (front, bak)
         if kode == 1:
+            if d.get("merker") and utrygg(forrige):
+                raise ValueError("Utrygg startkode. Sjekk hvem som er igjen uten bonden.")
             if last is not None or not fra[i]:
                 raise ValueError("Sjekk valg og avgangskai.")
             valg = i
@@ -219,6 +234,8 @@ def logg(d, notat, koder, *, bare_valg=False):
                     if bits[j] != forrige[0]:
                         raise ValueError("Lasten var på feil side.")
                     bits[j] = bits[0]
+                if d.get("merker") and utrygg(bits):
+                    raise ValueError("Utrygg overfart. Sjekk last og startkode. Siste bekreftede kode er " + tilstand)
                 tilstand = "".join(bits)
             avgang = last = None
         rader.append((ms, HENDELSE[kode], forrige, passasjer, front[i], bak[i]))

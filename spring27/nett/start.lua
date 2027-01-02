@@ -87,6 +87,11 @@ function Link(el)
   local program = el.target:match("^[%./]*robot/([%w_]+%.py)$")
   if program then
     el.target = studio .. program
+  end
+  if el.target:match("^https://aacchhee%.github%.io/brickstudio/") then
+    -- Behold studentens endringer i kodecellene på prosjektsiden.
+    el.attributes.target = "_blank"
+    el.attributes.rel = "noopener"
     return el
   end
 end

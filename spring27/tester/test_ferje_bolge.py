@@ -90,6 +90,15 @@ class Ferje(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "avgangskaia"):
             start("ferje/uke11", kontrollproever=[(fil, avvist)], **valg)
 
+    def test_ulv_alene_paa_foerste_tur(self):
+        with TemporaryDirectory() as mappe:
+            fil = Path(mappe) / "ulv.csv"
+            # Bytt geit med ulv i farge, last og sluttkode.
+            tekst = TUR.replace(",0,2,0,0", ",0,1,0,0").replace(",1,0,1,0,2,0,", ",1,1,0,0,1,0,")
+            fil.write_text(tekst.replace(",1,4,", ",1,5,").replace(",0,4,", ",0,5,"))
+            with self.assertRaisesRegex(ValueError, "Utrygg overfart"):
+                start("ferje/uke11", kilde="egen", kontroll=True, farger=FARGER, kontrollproever=[(str(fil), [])])
+
     def test_seks_rundturer(self):
         rader = tomtur()
         with TemporaryDirectory() as mappe:
@@ -99,6 +108,13 @@ class Ferje(unittest.TestCase):
             svar, _ = start("ferje/uke13", **valg)
             self.assertEqual(sum(svar["d"]["hendelse"] == "ankomst"), 13)
             self.assertEqual(sum(svar["d"]["hendelse"] == "avgang"), 12)
+            stille = [rader[0].replace("v_feilkode", "B_deg,C_deg,v_feilkode")]
+            for rad in rader[1:]:
+                startfelt, feil, ferdig = rad.rsplit(",", 2)
+                stille.append(f"{startfelt},0,0,{feil},{ferdig}")
+            fil.write_text("\n".join(stille))
+            with self.assertRaisesRegex(ValueError, "Hjulet"):
+                start("ferje/uke13", **valg)
             fil.write_text("\n".join(rader[:40] + rader[43:]))
             with self.assertRaisesRegex(ValueError, "Tidshull"):
                 start("ferje/uke13", **valg)
@@ -123,6 +139,17 @@ class Bolge(unittest.TestCase):
             self.assertNotIn("Retur", tekst)
             with self.assertRaises(ValueError):
                 start("bolger/uke8", kontroll=True, retur=retur, **valg)
+
+    def test_knuter_og_telling(self):
+        valg = dict(egne=True, knuteskala=800, lengde_m=2.4, knuter_px=[960, 4800], telling=[35, 497, 120, 10])
+        with self.assertRaisesRegex(ValueError, "utenfor snora"):
+            vis_knuter(valg)
+        valg["knuter_px"] = [960, 1921]
+        vis_knuter(valg)
+        for antall in (None, 1.5, np.nan):
+            valg["telling"][-1] = antall
+            with self.assertRaises(ValueError):
+                vis_knuter(valg)
 
     def test_haandhjul_uten_motor(self):
         valg = dict(kilde="egen", knuteskala=1000, telling=(36, 498, 120, 10))

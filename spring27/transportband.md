@@ -46,7 +46,7 @@ Vent med dette til transportbåndet er klart.
 
 1. **Bygg** [transportbåndet](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-conveyor&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [mønsteret](ark/transportband.pdf) i 100 %.
 2. **Mål på båndet.** Mål avstanden mellom de to lysflekkene langs sporet. Les av reflektert lys på samme svarte og hvite felt med begge sensorene i [Port View](data.md#port-view) på EV3.
-3. **Ta opp ved to hastigheter.** Åpne [robotprogrammet](robot/transportband.py) i Brick Studio og la `fart = 10` stå. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Kall opptaket `A` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Legg inn samme ark på nytt, sett `fart = 20` og kall det neste opptaket `B`. Vent med å se på sensor 4 til uke 9.
+3. **Ta opp ved to hastigheter.** Åpne [robotprogrammet](robot/transportband.py) i Brick Studio og la `fart = 10` stå. Sjekk at `tillegg` har verdien dere fant under innmatingen. Velg **Registrer data** og så **Kjør kode og registrer**. Trykk og slipp midtknappen innen 8 s. Ved `50 mm? Hoyre` skal begge bakhjørnene være innen 1 mm fra merkene. Trykk og slipp høyre knapp innen 10 s hvis begge treffer, ellers **Tilbake**. Kall opptaket `A` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Legg inn samme ark på nytt, sett `fart = 20` og kall det neste opptaket `B`. Vent med å se på sensor 4 til uke 9.
 4. **Skriv inn målene.** Fyll inn avstanden i mm og lyset på svart og hvitt for hver sensor. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
 
 ::: {#egne .ukekode prosjekt="transportband" program="maalinger"}
@@ -59,7 +59,7 @@ Vent med dette til transportbåndet er klart.
 - I uke 9 sjekker dere at begge sporene viser to svarte merker, et grått felt og hvitt papir til slutt.
 - Ved ujevn mating legger dere inn arket på nytt og tar et nytt opptak.
 
-Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
+Med `egne=False` bruker dere simulerte spor ved 40 og 60 mm/s med en annen motorskalering og uten robotens statusfelt. Bruk dem til å prøve regnemetoden. På roboten skal `fart` fortsatt være 10 for A og 20 for B. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 

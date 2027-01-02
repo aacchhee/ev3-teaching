@@ -7,8 +7,8 @@ def puls(bilder_s, skala, lengde_m, utreise, retur, **_):
     return dict(bilder_s=bilder_s, skala=skala, lengde_m=lengde_m, utreise=utreise, retur=retur)
 
 
-def staaende(knuteskala, knuter_px, telling, **_):
-    return dict(knuteskala=knuteskala, knuter_px=knuter_px, telling=telling)
+def staaende(knuteskala, knuter_px, telling, lengde_m, **_):
+    return dict(lengde_m=lengde_m, knuteskala=knuteskala, knuter_px=knuter_px, telling=telling)
 
 
 @med_maalinger(puls)
@@ -112,7 +112,7 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
 
 
 @med_maalinger(staaende)
-def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="",
+def vis_knuter(kilde, *, lengde_m=None, knuter_px=(), knuteskala=None, telling=None, motorfil="",
                port="A_deg", veiv_per_runde=None, motortider=None, bekreftet=False):
     if kilde == "egen":
         knuter = np.asarray(knuter_px, dtype=float)
@@ -120,9 +120,19 @@ def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="
                 or np.any(knuter < 0) or np.any(np.diff(knuter) <= 0)):
             raise ValueError("Oppgi minst to naboknuter fra venstre mot høyre, målt fra nullpunktet.")
         steder = knuter / maal(knuteskala, "knuteskala")
+        if lengde_m is not None:
+            ende = maal(lengde_m, "lengde i m") * knuteskala
+            if knuter[-1] > ende + 1:
+                raise ValueError("En knute ligger utenfor snora. Sjekk nullpunkt, lengde og knuteskala.")
+            if knuter[-1] < ende - 1:
+                print("Sjekk at det faste festet er siste knute. Forventet posisjon (px)", round(ende, 1))
         if np.shape(telling) != (4,):
             raise ValueError("Oppgi første og siste bilde, bilder per sekund og antall veivrunder.")
         start, slutt, frekvens, antall = telling
+        if any(not isinstance(tall, (int, float, np.number)) or not np.isfinite(tall) for tall in telling):
+            raise ValueError("Fyll inn alle fire tallene i telling.")
+        if antall % 1:
+            raise ValueError("Tell hele veivrunder mellom to vendinger i samme retning.")
         if start < 0 or start % 1 or slutt % 1:
             raise ValueError("Bruk hele bildenummer fra 0 og oppover.")
         varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")

@@ -127,7 +127,7 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None, *, 
             referanse = (d["C_deg"][0] - 195, d["B_deg"][0])
         if np.shape(referanse) != (2,) or not np.isfinite(referanse).all():
             raise ValueError("Fyll inn eget nullpar for " + navn)
-        print(navn, "null (motorgrader C, B)", referanse, "utveksling", forhold)
+        print(navn, "null (motorgrader C, B)", tuple(map(float, referanse)), "utveksling", forhold)
         if "v_ferdig" in d or "v_ready" in d:
             avsluttet(d)
             if ("v_ready" not in d or "p1_pressed" not in d or d["p1_pressed"][0] != 1
