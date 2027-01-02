@@ -1,4 +1,4 @@
-"""Behold bokmerker og nedlastingslenker fra de første utgavene av nettstedet."""
+"""Send gamle adresser videre til prosjektsidene."""
 from pathlib import Path
 from shutil import copyfile
 
@@ -10,9 +10,10 @@ navn = {
 }
 
 
-def omdiriger(mappe, gammel, ny):
-    if (mappe / f"{ny}.html").is_file():
-        (mappe / f"{gammel}.html").write_text(f'''<!doctype html>
+def omdiriger(gammel, ny):
+    fil = rot / f"{gammel}.html"
+    fil.parent.mkdir(exist_ok=True)
+    fil.write_text(f'''<!doctype html>
 <html lang="nb"><meta charset="utf-8"><title>Robotprosjekter</title>
 <script>location.replace("{ny}.html" + location.search + location.hash)</script>
 <meta http-equiv="refresh" content="0; url={ny}.html">
@@ -21,9 +22,11 @@ def omdiriger(mappe, gammel, ny):
 
 
 for gammel, ny in navn.items():
-    for mappe in (rot, rot / "nett"):
-        omdiriger(mappe, gammel, ny)
-    for monster in ("ark/{}*.pdf", "kode/{}.py", "kode/sim_{}*.csv", "kode/raadata/sim_{}*.csv"):
-        for fil in rot.glob(monster.format(ny)):
+    if (rot / f"{ny}.html").is_file():
+        omdiriger(gammel, ny)
+        omdiriger(f"nett/{gammel}", f"../{ny}")
+        omdiriger(f"nett/{ny}", f"../{ny}")
+        for fil in rot.glob(f"ark/{ny}*.pdf"):
             copyfile(fil, fil.with_name(fil.name.replace(ny, gammel, 1)))
-omdiriger(rot / "utstyr", "h25", "dreiefot")
+if (rot / "utstyr/dreiefot.html").is_file():
+    omdiriger("utstyr/h25", "dreiefot")

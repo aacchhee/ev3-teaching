@@ -4,16 +4,18 @@
 
 ## Bygg og første måling
 
+Skriv ut begge [malene til ferja](https://github.com/aacchhee/ev3-models/raw/main/robots/farmers-ferry/templates.pdf) i 100 % og sjekk at streken er 50 mm. Ark 1 gir lomme og kort, og ark 2 gir malene til kaiene.
+
 Til en tur på 700 mm trenger dere to glatte lister på 957 × 12 × 30 mm. Fest dem parallelt med 166 mm mellom innsiden av listene. Mål i begge ender og på midten. Fest bakre kai midt på banen og fremre kai 56 mm til venstre sett bakfra. Start med 933 mm mellom kaiflatene. Bruk malene i byggeveiledningen og sjekk at bryterne treffer før nedre sensorstøtte foran eller kulehjulstøtten bak treffer stoppklossen. Stopp før knappen går i bunn.
 
-1. Velg **Bare registrer** med trykk på 1 og 2, farge-ID på 3 og grader på B og C. Prøv hver bryter både inne og ute. Trill 100 mm mot 1. B og C skal begge øke ca. 205°. Synker begge tilsvarende, sett `mot_h = -1` i `D3.py`. Stopp hvis de er uenige.
-2. Velg **Modellfiler → D3.py → Åpne kode**. Bruk `forsok = 0` til å lese hver farge. Trykk og slipp midtknappen innen 15 s når lyset er oransje. Start på nytt for hver avlesning. Prøv hvert kort og tom lomme tre ganger. Erstatt nullene i `tom`, `ulv`, `geit` og `kaal` med fire ulike, stabile koder fra 1 til 7.
-3. Velg forsøk i koden. Åpne **Registrer data** på nytt etter at dere har endret programmet. Behold de fem kanalene fra punkt 1 og velg tid, hendelser og variabler for forsøket.
+1. Åpne [Port View](../data.md#port-view) på EV3 og velg grader på B og C. Prøv begge bryterne. De skal vise 1 inne og 0 ute. Trill så ferja 100 mm framover, mot bryter 1. B og C skal begge øke med ca. 205°. Synker begge like mye, setter dere `mot_h = -1` i robotprogrammet. Stopp hvis de er uenige.
+2. Åpne [robotprogrammet til Ferje](../robot/ferje.py) i Brick Studio. Kjør det med `forsok = 0` uten å registrere. Trykk og slipp midtknappen innen 15 s når lyset er oransje. Da viser EV3 fargekoden. Start på nytt for hver avlesning. Prøv ulv, geit, kål og tom lomme tre ganger hver. Det grå kortet er bare til å teste at ferja avviser en ukjent farge. Erstatt nullene i `tom`, `ulv`, `geit` og `kaal` med fire ulike, stabile koder fra 1 til 7.
+3. Velg forsøk i koden. Programmet velger selv hva som skal måles.
 
-- Én overfart med `forsok = 1` bruker 20 ms og 80 s med hendelser og `b, u, g, k, cargo, feilkode, ferdig`. Bruk siste bekreftede side for hver brikke. La b, u, g og k angi siste side for bonde, ulv, geit og kål (V = 0, H = 1). Legg inn geita på første tur. Bekreft ved kai, vent på oransje lys etter ankomst før dere losser og bekreft tom lomme.
-- Seks rundturer uten last med `forsok = 2` og `b = 0` bruker 50 ms og 510 s uten hendelser og med `feilkode, ferdig`. Begynn med begge bryterne ute og skyv ferja inn til V før dere bekrefter. Gjenta ved manglende ankomst.
+- **Én overfart** er `forsok = 1`. Bruk siste bekreftede side for hver brikke. La b, u, g og k angi siste side for bonde, ulv, geit og kål (V = 0, H = 1). Legg inn geita på første tur. Bekreft ved kai, vent på oransje lys etter ankomst før dere losser og bekreft tom lomme.
+- **Seks rundturer uten last** er `forsok = 2` og `b = 0`. Start opptaket med begge bryterne ute. Når lyset er oransje, skyver dere ferja inn til V så bryter 2 slår inn, og trykker og slipper midtknappen, alt innen 15 s. Gjenta ved manglende ankomst.
 
-Kontroller portene. Velg **Kjør kode og registrer**. Bekreft med midtknappen når lyset er oransje og avbryt med Tilbake ved behov. Når forsøket er ferdig, velger dere **Oppdater → Lagre CSV**. Behold hele fila uendret og følg [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+Bekreft med midtknappen når lyset er oransje og avbryt med Tilbake ved behov. Gå tilbake til [prosjektet](../ferje.md#opptak) når forsøket er ferdig.
 
 ## Oppsett
 
@@ -54,8 +56,6 @@ Last og loss for hånd mens ferja står stille. Bonden følger alltid med. Sjekk
 | Etter lossing | Sensoren viser fargekoden for tom bunn. |
 
 **Endre tilstandskoden først ved bekreftet ankomst.** Ved tidsavbrudd, manglende kontakt eller motstridende signaler stanser dere og beholder siste bekreftede kode. Sjekk plasseringen før neste prøve. Slå av motorene før dere løsner en fastkjørt ferje.
-
-Ta vare på [opptaket](../data.md). For hver hendelse trenger dere tidspunkt, begge bryterverdiene, last, koden rett før hendelsen og hva som skjedde.
 
 [Velg prosjekt](../valg.md) · [Tilbake til ferjeoppgaven](../ferje.md)
 

@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from test_bil import np, start, unittest
+from test_bil import VERKTOY, np, start, unittest
 from bolgemaling import vis_knuter
 
 FARGER = {6: "tom", 5: "ulv", 4: "geit", 2: "kaal"}
@@ -29,6 +29,16 @@ AVVIST = FELT + """0,0,0,0,1,5,0,0,,,,,,,
 """
 
 
+def tomtur():
+    rader = ["elapsed_ms,p1_pressed,p2_pressed,p3_color_id,v_feilkode,v_ferdig", "0,0,0,6,,"]
+    for i in range(1, 128):
+        etappe, fase = divmod(i-1, 10)
+        kai = etappe % 2
+        foran, bak = (kai, 1-kai) if fase < 3 or etappe == 12 else (0, 0)
+        rader.append(f"{50*i},{foran},{bak},6,0,{int(i >= 126)}")
+    return rader
+
+
 class Ferje(unittest.TestCase):
     def test_flere_opptak_med_merkede_hendelser(self):
         with TemporaryDirectory() as mappe:
@@ -37,45 +47,61 @@ class Ferje(unittest.TestCase):
             valg = dict(kilde="egen", kontroll=True, farger=FARGER, kontrollproever=[(str(a), []), (str(b), [])])
             a.write_text(AVVIST)
             b.write_text(TUR)
-            svar, _ = start("avgang", **valg)
+            svar, _ = start("ferje/uke11", **valg)
             self.assertEqual(list(svar["d"]["hendelse"]), ["valg", "avvist", "valg", "avgang", "ankomst"])
             b.write_text(TUR.replace("40,0,0,0,0,4,", "40,0,0,0,0,6,"))
             with self.assertRaisesRegex(ValueError, "prøve 2.*Lasten.*0000"):
-                start("avgang", **valg)
+                start("ferje/uke11", **valg)
             b.write_text(AVVIST.replace("60,0,0,0,1,5,", "60,0,0,1,0,5,"))
             with self.assertRaisesRegex(ValueError, "prøve 2.*avvisning"):
-                start("avgang", **valg)
+                start("ferje/uke11", **valg)
             b.write_text(AVVIST)
             with self.assertRaisesRegex(ValueError, "samme innhold"):
-                start("avgang", **valg)
+                start("ferje/uke11", **valg)
+
+    def test_merke_midt_mellom_to_maalinger(self):
+        with TemporaryDirectory() as mappe:
+            fil = Path(mappe) / "ferje.csv"
+            valg = dict(kilde="egen", kontroll=True, farger=FARGER, kontrollproever=[(str(fil), [])])
+            for tekst in (AVVIST.replace("22,", "30,"), TUR.replace("92,", "90,")):
+                fil.write_text(tekst)
+                start("ferje/uke11", **valg)
+            for tekst in (TUR.replace("21,", "30,"),
+                          TUR.replace("92,", "90,").replace("100,0,0,1,0,4,", "100,0,0,1,0,6,")):
+                fil.write_text(tekst)
+                with self.assertRaisesRegex(ValueError, "Uklart"):
+                    start("ferje/uke11", **valg)
+
+    def test_hendelser_uten_sluttkontroll(self):
+        with TemporaryDirectory() as mappe:
+            fil = Path(mappe) / "mangler.csv"
+            for antall in (1, 2):
+                fil.write_text("\n".join(rad.rsplit(",", antall)[0] for rad in TUR.splitlines()[:-2]) + "\n")
+                with self.assertRaisesRegex(ValueError, "ferdig og feilkode"):
+                    start("ferje/uke11", kilde="egen", kontroll=True, farger=FARGER, kontrollproever=[(str(fil), [])])
 
     def test_egne_notater(self):
-        fil = "raadata/sim_ferje_proeve2.csv"
+        fil = str(VERKTOY / "raadata/sim_ferje_proeve2.csv")
         valg = dict(kilde="egen", kontroll=True, farger={6: "tom", 2: "geit"})
         notat = [(200, 1, "0000", "geit"), (400, 3, "0000", "geit"), (3800, 4, "0000", "geit")]
-        svar, _ = start("avgang", kontrollproever=[(fil, notat)], **valg)
+        svar, _ = start("ferje/uke11", kontrollproever=[(fil, notat)], **valg)
         self.assertEqual(svar["d"]["hendelse"][-1], "ankomst")
         avvist = [notat[0], (3800, 2, "0000", "geit")]
         with self.assertRaisesRegex(ValueError, "avgangskaia"):
-            start("avgang", kontrollproever=[(fil, avvist)], **valg)
+            start("ferje/uke11", kontrollproever=[(fil, avvist)], **valg)
 
     def test_seks_rundturer(self):
-        rader = ["elapsed_ms,p1_pressed,p2_pressed,p3_color_id,v_feilkode,v_ferdig", "0,0,0,6,,"]
-        for i in range(1, 128):
-            etappe, fase = divmod(i-1, 10)
-            kai = etappe % 2
-            foran, bak = (kai, 1-kai) if fase < 3 or etappe == 12 else (0, 0)
-            rader.append(f"{50*i},{foran},{bak},6,0,{int(i >= 126)}")
+        rader = tomtur()
         with TemporaryDirectory() as mappe:
             fil = Path(mappe) / "tomtur.csv"
             valg = dict(kilde="egen", farger=FARGER, tomtur=str(fil), rundturer=6)
             fil.write_text("\n".join(rader))
-            svar, _ = start("rutetabell", **valg)
+            svar, _ = start("ferje/uke13", **valg)
             self.assertEqual(sum(svar["d"]["hendelse"] == "ankomst"), 13)
             self.assertEqual(sum(svar["d"]["hendelse"] == "avgang"), 12)
             fil.write_text("\n".join(rader[:40] + rader[43:]))
             with self.assertRaisesRegex(ValueError, "Tidshull"):
-                start("rutetabell", **valg)
+                start("ferje/uke13", **valg)
 
 
 class Bolge(unittest.TestCase):
@@ -83,7 +109,7 @@ class Bolge(unittest.TestCase):
         valg = dict(kilde="egen", bilder_s=120, skala=1000, lengde_m=2.4, vis_modell=True)
         for fortegn in (1, -1):
             ut = [(19, 450, 8*fortegn), (31, 1050, 8*fortegn)]
-            svar, _ = start("returpuls", utreise=ut, kontroll=True, retur=[(85, 1050, -7*fortegn)], **valg)
+            svar, _ = start("bolger/uke8", utreise=ut, kontroll=True, retur=[(85, 1050, -7*fortegn)], **valg)
             signal = np.asarray(svar["signal"]) * fortegn
             self.assertGreater(signal[0], 0.9)
             self.assertLess(signal.min(), -0.9)
@@ -93,14 +119,14 @@ class Bolge(unittest.TestCase):
     def test_vent_med_retur_og_sjekk_merke_b(self):
         valg = dict(kilde="egen", bilder_s=120, skala=1000, lengde_m=2.4, utreise=[(19, 450, 8), (31, 1050, 8)])
         for retur in [[(85, 2550, 7)], [(85, 450, 7)], [(30, 1050, 7)]]:
-            _, tekst = start("returpuls", retur=retur, **valg)
+            _, tekst = start("bolger/uke8", retur=retur, **valg)
             self.assertNotIn("Retur", tekst)
             with self.assertRaises(ValueError):
-                start("returpuls", kontroll=True, retur=retur, **valg)
+                start("bolger/uke8", kontroll=True, retur=retur, **valg)
 
     def test_haandhjul_uten_motor(self):
         valg = dict(kilde="egen", knuteskala=1000, telling=(36, 498, 120, 10))
-        svar, _ = start("staende_bolger", knuter_px=[1200, 2400], **valg)
+        svar, _ = start("bolger/uke9", knuter_px=[1200, 2400], **valg)
         self.assertNotIn("f_motor", svar)
         self.assertAlmostEqual(svar["f_video"], 1200/462)
         for knuter in [[np.nan, 2400], [-1, 2400], [1200, 1200]]:

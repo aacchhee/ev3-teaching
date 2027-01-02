@@ -1,12 +1,12 @@
 # Transportbånd
 
-[Transportbånd i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-conveyor&lang=nb)
-
 **Sensor 3 har nettopp sett et grått felt på et ark som glir forbi. Når kommer feltet til sensor 4, og hvor lenge vil det være synlig der?**
 
 En LEGO-maskin trekker et papirark forbi to lyssensorer med jevn fart. Sensorene har navn etter inngangene de er koblet til, 3 og 4. Det sensor 3 ser nå, ser sensor 4 litt senere. Dere skal bruke målingene fra sensor 3 til å forutsi hele kurven fra sensor 4.
 
-[Velg prosjekt](valg.md) · [Papirmater og skisse](utstyr/skanner.md) · [Mønster](ark/transportband.pdf) · <a href="notatboker/transportband.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Transportbåndet](utstyr/skanner.md) · [Mønster](ark/transportband.pdf)
+:::
 
 ![To faste lysmålere over samme spor på arket mellom føringene](bilder/mating.png)
 *Arket passerer først sensor 3 og deretter sensor 4. Avstanden mellom lysflekkene bestemmer hvor langt mønsteret må flytte seg.*
@@ -31,32 +31,35 @@ Den kan vi løse på to måter. Vi kan forskyve hele kurven i tid, slik vi gjord
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/transportband.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til transportbåndet er klart.
+
+1. **Bygg** [transportbåndet](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-conveyor&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [mønsteret](ark/transportband.pdf) i 100 %.
+2. **Mål på båndet.** Mål avstanden mellom de to lysflekkene langs sporet. Les av reflektert lys på samme svarte og hvite felt med begge sensorene i [Port View](data.md#port-view) på EV3.
+3. **Ta opp ved to hastigheter.** Åpne [robotprogrammet](robot/transportband.py) i Brick Studio og la `fart = 10` stå. Velg **Registrer data** og så **Kjør kode og registrer**. Kall opptaket `A` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Legg inn samme ark på nytt, sett `fart = 20` og kall det neste opptaket `B`. Vent med å se på sensor 4 til uke 9.
+4. **Skriv inn målene.** Fyll inn avstanden i mm og lyset på svart og hvitt for hver sensor. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="transportband" program="maalinger"}
+:::
 
 <details>
-<summary>Egne opptak · to sensorer med felles klokke</summary>
+<summary>Hvis et opptak ikke vil være med</summary>
 
-Følg [skissen for papirmateren](utstyr/skanner.md). Koble fra B og lås vogna. Sjekk at begge sensorene leser samme spor i samme høyde. Mål avstanden mellom lysflekkene langs sporet og skriv den i `avstand_mm`.
+- Bekreft papirkanten på EV3 når programmet spør. Da vet programmet hvor arket er, og det finner selv riktig tidsrom for hver sensor.
+- Begge sporene må vise to svarte merker, et grått felt og hvitt papir til slutt.
+- Ved ujevn mating legger dere inn arket på nytt og tar et nytt opptak.
 
-**Kalibrer sensorene hver for seg**
-
-Mål samme svarte og hvite felt med begge sensorene. I `kalibrering` skriver dere to par (svart, hvitt), først for 3 og så for 4.
-
-**Ta ett opptak per fart**
-
-Velg **Modellfiler** nederst i byggeveiledningen. Last ned [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py) med **Download raw file** og velg **Åpne kode** i Brick Studio. Hvis `godkjent` mangler, har dere en eldre versjon. Last ned programmet på nytt før opptak. Start med `fart = 10` for A. Legg inn samme ark på nytt og gjenta med `fart = 20` for B.
-
-Velg **Kjør kode og registrer**. Ta med reflektert lys på 3 og 4, grader på C og variablene `fart`, `vei` og `godkjent`. Bruk 25 ms og 60 s uten hendelser. Kontroller at `v_godkjent` er 1 i minst de to siste radene. Ved feil eller manglende sluttfelt fra eldre opptak, behold fila og ta forsøket på nytt.
-
-Velg **Oppdater → Lagre CSV** etter hver tur. Sett `kilde = "egen"` og legg begge navnene i `filer`. Bruk samme tidsnull for begge sensorene.
-
-**Velg tidsvindu uten å røpe kontrollmålingen**
-
-Programmet finner tidene fra `v_vei` etter at dere har bekreftet papirkanten. Det starter ved 6 mm og avslutter ved 102 mm for sensor 3 og ved 102 mm pluss sensoravstanden for 4. Det sjekker at begge sporene har to svarte merker, grått og hvitt igjen. Vent til uke 9 med å vise spor 4.
-
-Vil dere velge selv, oppgi `vindu` med tre tider i sekunder fra samme fil. Bruk posisjonene over til å finne felles start, slutt for 3 og slutt for 4. Velg på nytt ved bytte av fart.
-
-Arkkanten passerer sensorene til ulik tid. Behold samme klokke gjennom hele opptaket. Ved ujevn mating eller manglende sensor, bevar filene og fortsett med `kilde = "sim"`. Merk kilden.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -72,12 +75,11 @@ $$
 u=\frac{W-R}{W-S}.
 $$
 
-Prøv for hånd med $W=70$, $S=10$ og $R=25$. Hva får dere når avlesningen er akkurat lik referansen for hvitt? Og for svart? Kontroller én rad i [tabellen for sensor 3](kode/sim_transportband.csv) mot grafen.
+Prøv for hånd med $W=70$, $S=10$ og $R=25$. Hva får dere når avlesningen er akkurat lik referansen for hvitt? Og for svart? Utskriften viser avlesningene på svart og hvitt for sensor 3. Hvilken $R$ svarer til $u=0{,}5$ på grafen?
 
 Start med `forsok = "A"`. Begge sensorene ligger i samme opptak. Den første grafen viser bare sensor 3.
 
-::: {#python-7 .ukekode prosjekt="transportband"}
-[Last ned transportband.py](kode/transportband.py){download="transportband.py"}
+::: {#python-7 .ukekode prosjekt="transportband" program="uke7"}
 :::
 
 Finn de to høye toppene som svarer til de svarte merkene på [arket](ark/transportband.pdf). Til høyre for dem ligger en lavere topp. Den kommer fra gråfeltet dere skal følge videre.
@@ -121,8 +123,7 @@ $$
 
 Med $\nu=0{,}4$, verdi 0,2 i punktet og 0,7 hos venstre nabo blir neste verdi 0,4. Regn ett steg med deres eget $\nu$. Bruk utskriften til å sjekke Couranttallet.
 
-::: {#python-8 .ukekode prosjekt="transportband" program="papirflyt"}
-[Last ned papirflyt.py](kode/papirflyt.py){download="papirflyt.py"}
+::: {#python-8 .ukekode prosjekt="transportband" program="uke8"}
 :::
 
 Finn linjen med `ny[1:]`. Her er `u[1:]` alle punktene unntatt det første, og `u[:-1]` de tilhørende venstre naboene. Hvilken vekt får hver av dem?
@@ -149,10 +150,9 @@ La radene for sensor 4 stå tomme. Halver så `dt` fra 0.0125 til 0.00625. Senso
 
 ### Fyll inn de tomme radene
 
-Sett `kontroll = True` for å vise [sensor 4](kode/sim_transportband_kontroll.csv). Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8. Hvis en topp ikke når grensen, oppgi at bredden ikke kan måles ved denne grensen.
+Sett `kontroll = True` for å vise sensor 4. Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8. Hvis en topp ikke når grensen, oppgi at bredden ikke kan måles ved denne grensen.
 
-::: {#python-9 .ukekode prosjekt="transportband" program="utlop"}
-[Last ned utlop.py](kode/utlop.py){download="utlop.py"}
+::: {#python-9 .ukekode prosjekt="transportband" program="uke9"}
 :::
 
 Regn ut målt minus beregnet for hver størrelse. Oppgi avvik i tid og bredde i sekunder. Mørkheten er uten enhet. Hvilke avvik endrer seg mest når farten endres?
@@ -165,13 +165,9 @@ Legg de to beregningene med ulikt tidssteg fra **samme opptak** ved siden av hve
 
 ## Vis fram reisen mellom sensorene
 
-Vis kilden og kalibreringen. Bruk profilen med begge anslagene, kontrollmålingen og avvikene ved de to hastighetene til å forklare hvilken metode dere ville valgt.
+Si om målingene er egne eller simulerte. Vis avlesningene på svart og hvitt. Bruk profilen med begge anslagene, kontrollmålingen og avvikene ved de to hastighetene til å forklare hvilken metode dere ville valgt.
 
 **Til hver enkelt** · Hvorfor bruker dere venstre nabo? Hva kan to referansemerker fortelle om farten mellom dem?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/transportband.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

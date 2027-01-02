@@ -1,12 +1,12 @@
 # Merker og smuss
 
-[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
-
 **Hvordan kan bilen skille et ekte merke fra en flekk på papiret?**
 
 En LEGO-bil kjører over en papirstripe og teller brede, svarte merker. En smal strek av smuss kan være like mørk som et merke, og da teller bilen én for mye. Dere skal lage en regel som overser smusset uten å miste noen merker. Til slutt prøver dere regelen på et nytt ark.
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · [Øvingsark](ark/merker_og_smuss.pdf) · <a href="notatboker/merker_og_smuss.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Bilen og hjulprøven](utstyr/bil.md) · [Øvingsark](ark/merker_og_smuss.pdf)
+:::
 
 ![Fargesensor på høyre side foran hjulet, rett over en stripet prøve](bilder/stripe.png)
 *Sensoren foran hjulet leser ett spor om gangen. Høyden over papiret må være den samme over begge sporene.*
@@ -33,26 +33,33 @@ Regelen er ett tidssteg i **varmeligningen** $u_\tau=\kappa u_{xx}$. Den beskriv
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/merker_og_smuss.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til bilen er klar.
+
+1. **Bygg** [bilen med fargesensoren ned](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb) og gjør [hjulprøven](utstyr/bil.md). Skriv ut [øvingsarket](ark/merker_og_smuss.pdf) og tape det fast. Sjekk at sensoren skiller lyst papir fra svart.
+2. **Ta opp ett spor.** Sett bilen slik at lysflekken er 12 mm før nullmerket. Åpne [robotprogrammet](robot/merker_og_smuss.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Kall opptaket av det rene sporet `ren` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Gjør det samme med det andre sporet og kall det `smuss`. Vent med det nye arket til uke 6. Der heter opptakene `ny_ren` og `ny_smuss`.
+3. **Skriv inn målene.** Fyll inn hjulomkretsen i mm. Endre `start_mm` hvis lysflekken startet et annet sted. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="merker_og_smuss" program="maalinger"}
+:::
 
 <details>
-<summary>Egne striper · fra fire opptak til avstander langs arket</summary>
+<summary>Hvis et spor ikke vil være med</summary>
 
-Bruk en [bil med fargesensor](utstyr/bil.md). Gjør hjulprøven og sjekk at sensoren skiller lyst papir fra svart ved samme høyde. Fest arket og bruk samme start for begge sporene.
+- Bilen må kjøre hele sporet fra 0 til 240 mm. Kontroller sluttmerket med linjal.
+- Sier programmet at det er hull langs arket, har bilen hoppet over mer enn 4 mm mellom to målinger. Sjekk at verken hjulene eller arket glir, og kjør på nytt.
 
-**Én fil per spor**
-
-Velg reflektert lys på 3 og grader på B og C. Ingen programvariabler trengs. Prøv 25 ms mellom målingene. Start før nullmerket og fortsett forbi 240 mm. Les det rene sporet først og sporet med smuss etterpå. Vent med de to opptakene av det nye arket til uke 6.
-
-**Hvor er null på hvert spor?**
-
-Sett `kilde = "egen"`. Oppgi målt hjulomkrets i `omkrets_mm` og sjekk `fortegn` for begge hjulene. Bruk +1 når telleren øker langs sporet og −1 når den avtar.
-
-I `ark` står først et par for øvingsarket og så et par for det nye arket. Hvert par har det rene sporet først. Skriv for eksempel `("min fil.csv", 12)` for ett spor hvis lysflekken passerte nullmerket etter 12 mm kjøring.
-
-**Sjekk måleavstanden**
-
-Kontroller sluttmerket med linjal. Programmet slår sammen avlesninger fra samme sted. Er det mer enn 4 mm mellom målingene, kjør saktere og ta et nytt opptak. Hvis signalet har hull eller bilen er opptatt, behold råfilene og fortsett med `kilde = "sim"`. Merk kilden.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -62,12 +69,9 @@ Kontroller sluttmerket med linjal. Programmet slår sammen avlesninger fra samme
 
 ### Følg samme sted på to spor
 
-I [eksempeldataene](kode/sim_merker_og_smuss.csv) er hjulvinklene allerede gjort om til mm. Finn samme sted i seriene `ren` og `smuss`. Har dere egne målinger, sjekk at nullmerkene stemmer overens før dere sammenligner.
+Programmet gjør hjulvinklene om til mm langs arket. Da kan dere finne samme sted på det rene sporet og på sporet med smuss. Eksemplet følger de to sporene på [øvingsarket](ark/merker_og_smuss.pdf).
 
-Det simulerte opptaket følger de to sporene på [øvingsarket](ark/merker_og_smuss.pdf).
-
-::: {#python-4 .ukekode prosjekt="merker_og_smuss"}
-[Last ned merker_og_smuss.py](kode/merker_og_smuss.py){download="merker_og_smuss.py"}
+::: {#python-4 .ukekode prosjekt="merker_og_smuss" program="uke4"}
 :::
 
 Den stiplede kurven viser det rene sporet. Prikkene viser sporet med smuss. Finn et sted der prikkene faller mens den stiplede kurven holder seg høyt. Hva ville bilen ha telt der?
@@ -88,8 +92,7 @@ Bruk linjal til å finne midtpunktet i hvert bredt merke. Uten utstyr bruker der
 
 Velg tre nabomålinger med den smale streken i midten. Regn ut ny midtverdi for hånd med [varmemalen](varme.md). Hvordan bidrar det lyse papiret på hver side?
 
-::: {#python-5 .ukekode prosjekt="merker_og_smuss" program="glatting"}
-[Last ned glatting.py](kode/glatting.py){download="glatting.py"}
+::: {#python-5 .ukekode prosjekt="merker_og_smuss" program="uke5"}
 :::
 
 Følg deretter forsøket med halvert tidssteg i malen. Sammenlign ved **lik diffusjonstid**. Les av den største forskjellen i prosentpoeng. I neste forsøk skal dere i stedet la glattingen virke lenger.
@@ -120,10 +123,9 @@ Se på [det nye arket](ark/merker_og_smuss-ny.pdf). Hvilke merker tror dere bile
 
 ### Sammenlign med den nye referansen
 
-Skriv inn verdiene dere valgte for `steg`, `terskel`, `r` og `h`. Sett nå `kontroll = True` for å lese [den nye serien](kode/sim_merker_og_smuss_kontroll.csv) eller egne opptak. Bruk det rene sporet på **det nye arket** som referanse. Koble treff til merker på samme måte som i uke 5.
+Skriv inn verdiene dere valgte for `steg`, `terskel`, `r` og `h`. Sett nå `kontroll = True` for å lese opptakene av det nye arket. Bruk det rene sporet på **det nye arket** som referanse. Koble treff til merker på samme måte som i uke 5.
 
-::: {#python-6 .ukekode prosjekt="merker_og_smuss" program="nytt_ark"}
-[Last ned nytt_ark.py](kode/nytt_ark.py){download="nytt_ark.py"}
+::: {#python-6 .ukekode prosjekt="merker_og_smuss" program="uke6"}
 :::
 
 Før opp avviket i mm for hvert par som treffets midtpunkt minus merkets midtpunkt. Hvor mye skilte hvert av de to feiltallene seg fra det dere ventet? Pek ut på kurven hvor regelen eventuelt sviktet.
@@ -132,13 +134,9 @@ Før opp avviket i mm for hvert par som treffets midtpunkt minus merkets midtpun
 
 ## Vis hvordan bilen teller
 
-Vis datakilden og kurvene som fikk dere til å velge regelen. Bruk anslaget og kontrolltabellen til å forklare hvilke merker som var vanskeligst å finne.
+Si om målingene er egne eller simulerte. Vis kurvene som fikk dere til å velge regelen. Bruk anslaget og kontrolltabellen til å forklare hvilke merker som var vanskeligst å finne.
 
 **Til hver enkelt** · Kan riktig antall treff skjule to ulike feil?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/merker_og_smuss.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

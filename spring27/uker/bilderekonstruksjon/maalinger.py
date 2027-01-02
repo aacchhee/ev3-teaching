@@ -1,0 +1,1 @@
+maalinger = dict(egne=False)

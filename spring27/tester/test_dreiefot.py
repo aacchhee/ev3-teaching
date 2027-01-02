@@ -73,13 +73,13 @@ class Dreiefot(unittest.TestCase):
         valg = dict(kilde="egen", grader=-90, farger={2: "bla", 6: "tom"},
                     runder=[(str(en), sett), (str(to), sett)])
         en.write_text(skivefil(range(13), -90))
-        a, _ = start("sorteringskarusell", **valg)
+        a, _ = start("sorteringskarusell/uke10", **valg)
         self.assertEqual(a["d"]["motor_grad"][-1], -1080)
         to.write_text(en.read_text())
         with self.assertRaisesRegex(ValueError, "samme innhold"):
-            start("fargeregel", kontroll=True, **valg)
+            start("sorteringskarusell/uke11", kontroll=True, **valg)
         to.write_text(skivefil(range(13), -90, 0))
-        b, _ = start("fargeregel", kontroll=True, **valg)
+        b, _ = start("sorteringskarusell/uke11", kontroll=True, **valg)
         self.assertEqual(b["d"]["farge"][0], "ukjent")
 
     def test_merke_mellom_to_maalinger(self):
@@ -88,11 +88,11 @@ class Dreiefot(unittest.TestCase):
                     rutefil=str(fil), observerte=[0, 5, 7])
         tekst = skivefil([0, 5, 7], 90)
         fil.write_text(tekst)
-        _, logg = start("hopprute", **valg)
+        _, logg = start("sorteringskarusell/uke14", **valg)
         self.assertIn("Beregnet stopp 7", logg)
         for rute in ([5, 5], [5]):
             with self.assertRaisesRegex(ValueError, "avvik ved hopp 2"):
-                start("hopprute", rute=rute, **valg)
+                start("sorteringskarusell/uke14", rute=rute, **valg)
         for feil, melding in [
             (tekst.replace("175,1,1,,,0,1,0", "175,1,1,,,0,0,1"), "målevinduet"),
             (tekst.replace("200,0,0,2,30,0,1", "200,0,0,2,30,1,1"), "v_place"),
@@ -101,4 +101,4 @@ class Dreiefot(unittest.TestCase):
         ]:
             fil.write_text(feil)
             with self.assertRaisesRegex(ValueError, melding):
-                start("hopprute", **valg)
+                start("sorteringskarusell/uke14", **valg)

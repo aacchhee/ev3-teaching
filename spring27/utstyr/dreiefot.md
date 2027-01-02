@@ -6,29 +6,27 @@
 
 Legg like 2 mm tykke pappbiter under alle åtte røde føtter. Før et papir under den loddrette akslingen. Den skal gå fri gjennom hele bevegelsen. Sjekk med motorene frakoblet.
 
-Velg programmet under **Modellfiler** i Brick Studio og trykk **Åpne kode**. Kontroller portene. Bruk **Tilbake** på EV3 for å avbryte.
+Robotprogrammet velger selv hva som skal måles. Bruk **Tilbake** på EV3 for å avbryte.
 
-### Start lysfølgeren med `A2.py`
+### Start lysfølgeren
 
-1. Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Velg **Bare registrer** og sjekk at bryter 1 har sluppet etter 5° og at C da viser en endring på −15°. Stopp ellers.
+Åpne [robotprogrammet til Lysfølger](../robot/lysfolger.py) i Brick Studio.
+
+1. Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Åpne [Port View](../data.md#port-view) på EV3 og velg grader på C. Hold hodet vannrett og drei det sakte mot bryteren til port 1 akkurat viser 1. Merk av stillingen. Drei 5° tilbake. Nå skal port 1 vise 0, og C skal ha endret seg med −15°. Stopp ellers.
 2. Sett `forsok` til 1 eller 2 for hvert sitt sveip, 3 for nettet eller 4 for ett kontrollsteg. For kontrollsteget setter dere `a0` og `b0` til nettpunktet og `a1` og `b1` til målet i grader. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
-3. Velg trykk 1, omgivelseslys 3, grader på B og C og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser.
-4. Start med vannrett hode ved første kontakt med bryteren. Velg **Kjør kode og registrer**. Når lyset blir oransje, drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midtknappen innen 22 s fra programstart og slipp innen 24 s.
-5. Vent til hodet har kommet tilbake og programmet er ferdig. Lagre hele CSV-fila uendret. Noter [et eget nullpar for hver fil](../lysfolger.md#opptak).
+3. Start med vannrett hode ved første kontakt med bryteren. Velg **Kjør kode og registrer**. Når lyset blir oransje, drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midtknappen innen 22 s fra programstart og slipp innen 24 s.
+4. Vent til hodet har kommet tilbake og programmet er ferdig. Gå så tilbake til [prosjektet](../lysfolger.md#opptak).
 
-### Start karusellen med `D1.py`
+### Start karusellen
+
+Åpne [robotprogrammet til Sorteringskarusell](../robot/sorteringskarusell.py) i Brick Studio.
 
 1. Skriv ut skiva i 100 %. Kontrollstreken må være 100 mm på `sorteringskarusell.pdf` og 50 mm på `disc.svg`. Fest skiva med 0 mot EV3 og kontroller at den går fritt tre runder med brikkene på.
-2. Velg **Bare registrer**. Drei fra 0 til 1 for hånd. Sett `fortegn = 1` for +90° på C eller `fortegn = -1` for −90°. Stopp ved andre utslag. Sjekk at alle tomme felt gir samme kode 6 eller 7. Sett `tom` til denne koden. Ved behov dekker dere de tomme feltene med matt hvitt papir og måler på nytt.
+2. Åpne [Port View](../data.md#port-view) på EV3 og velg fargekode på 3 og grader på C. Legg på brikkene som i byggeveiledningen og les av de tomme plassene 2, 4, 7 og 9. Alle skal gi samme kode, 6 eller 7. Sett `tom` til denne koden. Ved behov dekker dere de tomme feltene med matt hvitt papir og måler på nytt. Drei så skiva fra 0 til 1 for hånd. Sett `fortegn = 1` hvis C øker med 90°, og `fortegn = -1` hvis C synker med 90°. Stopp ved andre utslag.
 3. Sett `forsok = 1` for en kalibreringsrunde. For faste hopp bruker dere `forsok = 2` med hopplengden i `hopp` og antallet i `ganger`. For en egen rute bruker dere `forsok = 3` og legger hopplengdene i `rute`. Behold `sperre = -1` unntatt når dere prøver ruta med plass 10 stengt. Da setter dere `sperre = 10`.
-4. Velg farge-ID på 3, grader på C og variablene `place`, `ready` og `ferdig`. Bruk 50 ms og 270 s med hendelser.
-5. Still inn 0 fra 11. Velg **Kjør kode og registrer**. Når lyset blir oransje, bekreft med midtknappen innen 12 s fra programstart og slipp innen 14 s. Noter plassene dere ser, også ved retur til 0. Lagre hele CSV-fila uendret etter hver runde eller rute.
-
-Følg [måleveiledningen](../data.md) for å åpne filene i kodevinduet. Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+4. Still inn 0 fra 11. Velg **Kjør kode og registrer**. Når lyset blir oransje, bekreft med midtknappen innen 12 s fra programstart og slipp innen 14 s. Noter plassene dere ser, også ved retur til 0. Gå så tilbake til [prosjektet](../sorteringskarusell.md#opptak).
 
 ## Oppsett
-
-[Prosjektvalg](../valg.md) · [Opptak og CSV](../data.md)
 
 På [lysfølgeren](../lysfolger.md) sitter sensoren på den bevegelige armen. På [sorteringskarusellen](../sorteringskarusell.md) står sensoren stille mens brikkene dreier forbi. Velg oppsettet som passer til det dere vil måle.
 
@@ -55,7 +53,7 @@ For å finne vinkelen på armen trekker dere nullverdien fra motortelleren og de
 
 ### Følger lystoppen med lampa?
 
-Sjekk at ledningene ligger fritt og at bevegelsen holder seg innenfor stopperne. Kjør det automatiske sveipet langs én akse. La motoren flytte hodet mellom punktene. Ta opp begge motorvinklene og lysstyrken samtidig.
+Sjekk at ledningene ligger fritt og at bevegelsen holder seg innenfor stopperne. Kjør det automatiske sveipet langs én akse. La motoren flytte hodet mellom punktene. 
 
 - Vent til avlesningen er stabil ved hvert stopp. Sjekk at sensoren peker dit dere ventet.
 - Flytt lampa og gjenta sveipet. Hvor er toppen nå? Hvis kurven er flat eller måleren går i metning, endrer dere avstanden eller skjermer for sidelys med svart papir.

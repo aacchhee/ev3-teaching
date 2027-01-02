@@ -1,8 +1,8 @@
 # Hvilket spørsmål vil dere undersøke?
 
-[Start her](index.md) · [Slik kjører dere første program](data.md)
+[Start her](index.md) · [Python og målinger](data.md)
 
-Hva vil dere sitte igjen med etter ukene i modulen? Velg et prosjekt ut fra det dere har lyst til å lage eller undersøke. Klikk på prosjektnavnet og prøv første uke med simulerte data. Alt dere trenger for å begynne, er en datamaskin.
+Hva vil dere sitte igjen med etter ukene i modulen? Velg et prosjekt ut fra det dere har lyst til å lage eller undersøke. Klikk på prosjektnavnet og prøv første uke med eksempelmålingene. Alt dere trenger for å begynne, er en datamaskin.
 
 Når dere skal måle selv, finner dere oppsett og utskrifter i siste kolonne. Skriv ut på A4 i faktisk størrelse. Mål kontrollstreken før dere begynner. Den skal være 100 mm.
 
@@ -29,7 +29,7 @@ Begynn med «Funksjoner av flere variabler» og «Derivasjon i flere variabler»
 | Prosjekt | Dette lager dere | Utstyr når dere måler |
 | --- | --- | --- |
 | [Transportbånd](transportband.md) | En forutsigelse av hva sensor 4 vil se | [Papirmater, to fargesensorer](utstyr/skanner.md), [mønster](ark/transportband.pdf) |
-| [Bølgepuls og stående bølger](bolger.md) | To anslag på bølgefarten i samme snor | [Opptak eller tabell med bildenummer og vinkler](utstyr/bolge.md) |
+| [Bølgepuls og stående bølger](bolger.md) | To anslag på bølgefarten i samme snor | [Bølgemaskin med håndhjul, snor og kamera](utstyr/bolge.md) |
 
 ## Diskret matematikk · uke 10–14
 

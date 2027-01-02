@@ -1,18 +1,14 @@
 project:
   type: website
-  pre-render: nett/notatboker.py
+  pre-render: nett/pakker.py
   post-render: nett/omdiriger.py
   render:
     - "*.md"
     - "utstyr/*.md"
-    - "nett/*.qmd"
   resources:
-    - "notatboker/*.ipynb"
+    - "pakker/*.zip"
+    - "robot/*.py"
     - "ark/*.pdf"
-    - "kode/*.py"
-    - "kode/requirements.txt"
-    - "kode/sim_*.csv"
-    - "kode/raadata/*.csv"
     - "CC-BY-SA-4.0.txt"
 
 lang: nb

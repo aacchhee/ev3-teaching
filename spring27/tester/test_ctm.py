@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from test_bil import KODE, np, start, unittest
+from test_bil import VERKTOY, np, start, unittest
 from diskret import logg
 from kjore import innstilling
 from opptak import les_opptak
@@ -11,7 +11,7 @@ from opptak import les_opptak
 class Utvidet(unittest.TestCase):
     def test_tur_uten_falske_maalinger(self):
         for nr in (1, 2):
-            linjer = (KODE / f"raadata/sim_robotens_fart_{nr}.csv").read_text().splitlines()
+            linjer = (VERKTOY / f"raadata/sim_robotens_fart_{nr}.csv").read_text().splitlines()
             tekst = ["elapsed_ms,event,event_seq,p4_range_mm,B_deg,C_deg,v_fase"]
             for i, rad in enumerate(linjer[1:]):
                 tid, verdier = rad.split(",", 1)
@@ -26,21 +26,21 @@ class Utvidet(unittest.TestCase):
                 self.assertTrue(np.isnan(d["v_fase"][0]))
                 self.assertEqual(d["v_fase"][1], 0)
                 self.assertEqual([m[1] for m in d["merker"]], [7, 4])
-                a, logg = start("kontrolltur", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
+                a, logg = start("robotens_fart/uke6", kilde="egen", kontroll=nr == 2, omkrets_mm=176,
                              **{f"tur{nr}": str(fil)})
                 self.assertIn("Bremsekommando (s) 3.0", logg)
-                b, _ = start("kontrolltur", kontroll=nr == 2)
+                b, _ = start("robotens_fart/uke6", kontroll=nr == 2)
                 for navn in ("t", "sh", "v", "vh", "feil"):
                     np.testing.assert_equal(a[navn], b[navn])
 
                 for slutt in (18, 50, 62):
                     fil.write_text("\n".join(tekst[:slutt]))
                     with self.assertRaises(ValueError):
-                        start("robotens_fart", kilde="egen", omkrets_mm=176, tur1=str(fil))
+                        start("robotens_fart/uke4", kilde="egen", omkrets_mm=176, tur1=str(fil))
                 tekst[-1] = tekst[-1][:-1] + "9"
                 fil.write_text("\n".join(tekst))
                 with self.assertRaisesRegex(ValueError, "Avbrutt tur"):
-                    start("robotens_fart", kilde="egen", omkrets_mm=176, tur1=str(fil))
+                    start("robotens_fart/uke4", kilde="egen", omkrets_mm=176, tur1=str(fil))
 
     def test_samtidige_hendelser(self):
         tekst = """elapsed_ms,event,event_seq,p1_pressed,p2_pressed,p3_color_id,v_b,v_u,v_g,v_k,v_cargo
@@ -67,7 +67,7 @@ class Utvidet(unittest.TestCase):
             innstilling(d, "v_duration_s", 1)
 
     def test_valg_er_ikke_en_ferdig_tur(self):
-        d = les_opptak(KODE / "raadata/sim_ferje_test0.csv")
+        d = les_opptak(VERKTOY / "raadata/sim_ferje_test0.csv")
         valg = [(0, 1, "0000", "tom")]
         with self.assertRaisesRegex(ValueError, "Ufullstendig"):
             logg(d, valg, {6: "tom"})
@@ -92,7 +92,7 @@ class Utvidet(unittest.TestCase):
 
     def test_tomtur_ma_ha_alle_anloep(self):
         from diskret import kai
-        fil = KODE / "raadata/sim_ferje_kai.csv"
+        fil = VERKTOY / "raadata/sim_ferje_kai.csv"
         self.assertEqual(len(kai("egen", fil, {6: "tom"}, 3)["kai"]), 13)
         with self.assertRaisesRegex(ValueError, "Ufullstendig"):
             kai("egen", fil, {6: "tom"})

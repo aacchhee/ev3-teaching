@@ -5,7 +5,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from test_bil import KODE, np, start, unittest
+from test_bil import VERKTOY, np, start, unittest
 from terreng import les_kart
 
 
@@ -62,12 +62,12 @@ class Skanner(unittest.TestCase):
                     filer={k: str(f) for k, f in self.filer.items()})
         for i, navn in enumerate(self.filer):
             for venstre in (0, 6):
-                a, logg = start("bildekontroll", **valg, forsok=navn, venstre=venstre, kontroll=True)
+                a, logg = start("bilderekonstruksjon/uke6", **valg, forsok=navn, venstre=venstre, kontroll=True)
                 self.assertIn("Arbeid 103 Kontroll 18", logg)
                 self.assertEqual(a["original"][1, 1], 15 + 2*(venstre+1) + 3*4 + i)
         self.filer["ark2"].write_bytes(self.filer["ark1"].read_bytes())
         with self.assertRaises(ValueError):
-            start("bilderekonstruksjon", **valg)
+            start("bilderekonstruksjon/uke4", **valg)
 
     def test_ufullstendig_eller_ustabilt(self):
         rader = skanning(self.null["ark1"])
@@ -89,7 +89,7 @@ class Skanner(unittest.TestCase):
             self.kart(rader)
 
     def test_manuell(self):
-        fil = KODE / "raadata/sim_fjellkartlegging_ark1.csv"
+        fil = VERKTOY / "raadata/sim_fjellkartlegging_ark1.csv"
         kart = les_kart("egen", fil=fil, null=(25, 80), trinn=(32, -21),
                         graatrapp=[6, 24, 43, 61, 80])
         np.testing.assert_equal(kart, les_kart("sim"))

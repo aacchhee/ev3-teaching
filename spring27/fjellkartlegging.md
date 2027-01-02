@@ -1,12 +1,12 @@
 # Fjellkartlegging
 
-[Papirskanner i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb)
-
 **En i turfølget vil helst unngå bratte motbakker. Hvilken sti til hytta vil dere anbefale?**
 
 Dere har et trykt kart der lyse felt ligger høyt og mørke felt lavt. En LEGO-skanner leser kartet rute for rute, og dere gjør gråtonene om til høyder. To stier går til samme hytte. Etter tre uker skal dere kunne si hvilken av dem som har den slakeste brattbakken, og anslå høyden i et punkt vi har holdt skjult.
 
-[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Kart og gråtrapp](ark/fjellkartlegging.pdf) · <a href="notatboker/fjellkartlegging.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Skanneren](utstyr/skanner.md) · [Kart og gråtrapp](ark/fjellkartlegging.pdf)
+:::
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad med gråtoner før valsene flytter arket til neste rad.*
@@ -25,29 +25,35 @@ Dere har et trykt kart der lyse felt ligger høyt og mørke felt lavt. En LEGO-s
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/fjellkartlegging.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til skanneren er klar.
+
+1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [kartet og gråtrappa](ark/fjellkartlegging.pdf) i 100 %.
+2. **Mål gråtrappa.** Legg en løs kopi under sensor 3 i samme høyde som under skanningen. Les av reflektert lys i de fem feltene i [Port View](data.md#port-view) på EV3.
+3. **Skann kartet.** Åpne [robotprogrammet](robot/fjellkartlegging.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `kart` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
+4. **Skriv inn målene.** Fyll inn de fem lysverdiene fra gråtrappa, i rekkefølge fra 0 til 400 m. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="fjellkartlegging" program="maalinger"}
+:::
 
 <details>
-<summary>Har dere et eget opptak? Slik går dere fra skanningen til 118 høyder</summary>
+<summary>Hvis skanningen ikke vil være med</summary>
 
-Følg [skissen for skanneren](utstyr/skanner.md). Mål de fem feltene på en løs kopi av gråtrappa med sensor 3 i samme høyde som under skanningen. Skriv målingene i rekkefølge fra 0 til 400 m. Skann kartarket uten påtegninger. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
+- Skanneren stopper 121 steder. Programmet legger tre av dem til side, så dere får 118 høyder i kartet.
+- Ved hvert stopp måler sensoren tre ganger. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
+- Alle feltene på kartet må ligge mellom den mørkeste og den lyseste verdien på gråtrappa. Mål gråtrappa på nytt hvis programmet sier noe annet.
 
-**Hvilke avlesninger hører til kartet?**
-
-Åpne `A1_B2.py` i Brick Studio og velg **Kjør kode og registrer**. Velg motorgrader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`. Bruk 25 ms og 300 s uten hendelser. Noter filnavnet ved siden av de fem lysverdiene.
-
-- Behold hele originalfila. I første rad er programvariablene tomme. Bare avlesninger med `v_ready = 1` hører til et målepunkt. De to siste radene skal begge ha `v_ready = 2`. Vogna stanser i rute (10,10).
-- Har dere et manuelt opptak uten programvariabler, må det bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
-
-**Hvor ligger et stopp?**
-
-Finn første stabile stopp med `v_ready = 1`, `v_col = 0` og `v_row = 0`. Bruk `B_deg` og `C_deg` der som `null`. Finn endringen i B fra (0,0) til (10,0) og endringen i C fra (0,0) til (0,10). Del begge på ti. Da har dere `trinn` i grader per rute med fortegn. På denne skanneren venter vi omtrent +102° på begge motorene.
-
-**Er det én verdi i hver rute?**
-
-De tre siste vinkelparene ved hvert automatisk stopp skal være like. De tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
-
-Følg [eksemplet med egen CSV-fil](#opptak). Bruk fem målte lysverdier i rekkefølge fra 0 til 400 m. Etter at programmet har lagt tre punkter til side, skal dere ha 118 synlige punkter. Hvis skanningen svikter eller utstyret mangler, kan dere fortsette med `kilde = "sim"` og [den ferdige kartfila](kode/sim_fjellkartlegging.csv). Merk hvilken kilde dere bruker.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -57,20 +63,25 @@ Følg [eksemplet med egen CSV-fil](#opptak). Bruk fem målte lysverdier i rekkef
 
 ### Hvor høyt er et grått felt?
 
-På [gråtrappa](kode/sim_fjellkartlegging_skala.csv) kjenner dere både lysmålingen og høyden for fem felt. For en lysmåling mellom to felt antar vi at høyden øker jevnt fra det ene til det andre.
+På gråtrappa kjenner dere både lysmålingen og høyden for fem felt. Her er feltene i eksemplet.
+
+| Høyde | 0 m | 100 m | 200 m | 300 m | 400 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lys | 6 % | 24 % | 43 % | 61 % | 80 % |
+
+For en lysmåling mellom to felt antar vi at høyden øker jevnt fra det ene til det andre.
 
 Tenk for eksempel at 10 og 30 % svarer til 0 og 100 m. Da er 15 % en firedel av veien fra 10 til 30 %, og høyden blir 25 m.
 
-Prøv selv med rute (2,2) på [kartet](kode/sim_fjellkartlegging.csv). I den simulerte tabellen står det 29 %. Hvilke to felt på gråtrappa trenger dere for å regne ut høyden?
+Prøv selv med rute (2,2) på kartet. I eksemplet måler sensoren 29 % der. Hvilke to felt på gråtrappa trenger dere for å regne ut høyden?
 
 ### Fra arket til figuren
 
 Et tallpar $(i,j)$ angir **kolonne først, så rad**. Én centimeter på arket svarer til 100 m i terrenget. Punktet ligger derfor ved $x=100i$ og $y=100j$ meter. Pass på at rad 0 ligger øverst på arket og nederst i figuren.
 
-La `kilde = "raa"` stå. Programmet leser et simulert opptak av hele arket og holder tre punkter utenfor beregningene. I Python skriver vi raden først i `kart[rad, kolonne]`.
+Programmet leser opptaket av hele arket og holder tre punkter utenfor beregningene. I Python skriver vi raden først i `kart[rad, kolonne]`.
 
-::: {#python-1 .ukekode prosjekt="fjellkartlegging"}
-[Last ned fjellkartlegging.py](kode/fjellkartlegging.py){download="fjellkartlegging.py"}
+::: {#python-1 .ukekode prosjekt="fjellkartlegging" program="uke1"}
 :::
 
 Finn først hytta på kartet med stiene A og B. Se så på landskapet i den andre figuren. Hvor på hver sti tror dere det blir tyngst å gå? Sett et merke på kartet før dere begynner å regne.
@@ -89,8 +100,7 @@ Finn først hytta på kartet med stiene A og B. Se så på landskapet i den andr
 
 Begge stiene starter i (1,1) og ender i (9,9). Les de fire naboene til midtpunktet som i [regneeksemplet](tangent.md). Kolonnene går mot høyre, og i utskriften øker radnummeret nedover.
 
-::: {#python-2 .ukekode prosjekt="fjellkartlegging" program="stivalg"}
-[Last ned stivalg.py](kode/stivalg.py){download="stivalg.py"}
+::: {#python-2 .ukekode prosjekt="fjellkartlegging" program="uke2"}
 :::
 
 Hvor mange meter er det fra venstre til høyre nabo? Bruk den avstanden til å anslå stigningen $g_x$. Finn $g_y$ på samme måte fra radene på hver side. Sammenlign gradienten deres med utskriften.
@@ -121,8 +131,7 @@ For de to bakkene, finn også gjennomsnittlig stigning i prosent fra høydeforsk
 
 Punktet (2,6) ligger i midten av utskriften. Bruk høyden i midten og de fire naboene til å lage et [tangentplan](tangent.md). Dere vil fram til (3,7). Regn først om flyttingen $(h,k)$ fra ruter til meter.
 
-::: {#python-3 .ukekode prosjekt="fjellkartlegging" program="hoydeanslag"}
-[Last ned hoydeanslag.py](kode/hoydeanslag.py){download="hoydeanslag.py"}
+::: {#python-3 .ukekode prosjekt="fjellkartlegging" program="uke3"}
 :::
 
 $$
@@ -133,7 +142,7 @@ Skriv ned anslaget i meter. Vil dere også prøve et punkt lenger unna, bruk **s
 
 ### Sammenlign tre høyder
 
-Sett først nå `kontroll = True` og les av [kontrollmålingen](kode/sim_fjellkartlegging_kontroll.csv). Finn også den opprinnelige høyden før kartet ble avrundet til gråtoner. I formelen under bruker dere **kolonne og rad for kontrollpunktet**, altså indeksene. På kalkulatoren er $e^x$ det samme som `exp(x)`.
+Sett først nå `kontroll = True` og les av kontrollmålingen. Finn også den opprinnelige høyden før kartet ble avrundet til gråtoner. I formelen under bruker dere **kolonne og rad for kontrollpunktet**, altså indeksene. På kalkulatoren er $e^x$ det samme som `exp(x)`.
 
 $$
 \begin{aligned}
@@ -149,13 +158,9 @@ Hvis et avvik blir null, sjekk tallene før avrunding og prøv et annet punkt f�
 
 ## Vis fram stivalget
 
-Vis kartet med stiene, kilden til høydene og de to avgjørende radene i stigningstabellen. Bruk anslaget, kontrollen og avvikene til å forklare hvor presist dere kan beskrive en bakke mellom målepunktene.
+Vis kartet med stiene, si om høydene er egne eller simulerte, og vis de to avgjørende radene i stigningstabellen. Bruk anslaget, kontrollen og avvikene til å forklare hvor presist dere kan beskrive en bakke mellom målepunktene.
 
 **Til hver enkelt** · Hvorfor må dere dele på en annen lengde når stien går på skrå?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/fjellkartlegging.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>
