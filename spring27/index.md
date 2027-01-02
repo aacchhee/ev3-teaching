@@ -8,9 +8,9 @@ toc: false
 
 Hvilken vei ville dere tatt til hytta? Hvorfor ser det ut som bilen rykker når den kjører jevnt? I hvert prosjekt skal dere bruke matematikk til å svare på et spørsmål og så finne ut hvor godt svaret holder.
 
-Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Åpne prosjektet for å lese oppgaven og kjøre Python underveis. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin. Dere trenger ikke ha brukt EV3 eller Python før. De første programmene er ferdige, og dere endrer bare noen tall.
+Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i modulen. Alt dere trenger, står på prosjektsiden. Der leser dere oppgaven, kjører Python og henter inn egne målinger. **Kjør** tar dere rett til det første kodevinduet. Dere kan begynne med bare en datamaskin. Dere trenger ikke ha brukt EV3 eller Python før. De første programmene er ferdige, og dere endrer bare noen tall.
 
-[EV3 med Python](ev3.md) · [Utstyr og utskrifter](valg.md) · [Python og egne målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
+[EV3 med Python](ev3.md) · [Utstyr og utskrifter](valg.md) · [Python og målinger](data.md) · [Notatark (PDF)](ark/Notat.pdf) · [Matematikk 2](https://aacchhee.github.io/ingmat2_ntnu/imag2024/)
 
 ## Flervariabelanalyse {#a}
 
@@ -52,10 +52,10 @@ Velg **ett prosjekt i hver modul**. Følg det samme prosjektet gjennom ukene i m
 
 ## Første matematikkdag
 
-Begynn med spørsmålet i prosjektet etter fellesinnføringen. Dere trenger ingen data fra en tidligere modul. Lag én mappe til forsøksnotater, kode og figurer.
+Begynn med spørsmålet i prosjektet etter fellesinnføringen. Dere trenger ingen data fra en tidligere modul. Lag én mappe til notater og figurer.
 
 1. **Gjett før dere kjører.** Tegn grafen dere venter å se, eller legg ut en mulig rute med brikker. Hva kunne fått dere til å ombestemme dere?
-2. **Prøv eksemplet.** Kjør programmet i nettleseren eller [på egen maskin](data.md#python-på-egen-maskin). Finn igjen én rad fra måletabellen i figuren eller utskriften. Hva betyr tallene?
+2. **Prøv eksemplet.** Kjør programmet på prosjektsiden eller [på egen maskin](data.md#på-egen-maskin). Finn igjen ett tall fra utskriften i figuren. Hva betyr tallene?
 3. **Bytt én ting.** Prøv endringen som er foreslått i kapitlet. Legg resultatene ved siden av hverandre og forklar forskjellen til en annen i gruppa.
 
 ## Når dere deler utstyr
@@ -64,11 +64,11 @@ Avtal hvem som følger utstyret, hvem som leser av og hvem som kontrollerer logg
 
 To eller tre grupper kan jobbe samtidig på ulike stasjoner.
 
-- **Mens dere venter** kan dere lage en tom måletabell, regne ett eksempel for hånd og prøve koden med simulerte data.
+- **Mens dere venter** kan dere lage en tom måletabell, regne ett eksempel for hånd og prøve koden med eksempelmålingene.
 - **Mellom forsøkene** ser dere over enhetene og tegner den første figuren. Hva må dere måle en gang til?
-- **Før dere gir plassen videre** lagrer dere den opprinnelige målefila. En ferdigbygd skanner kan bli stående.
+- **Før dere gir plassen videre** sjekker dere at opptaket har kommet fram til prosjektsiden. En ferdigbygd skanner kan bli stående.
 
-Hvis en måling mangler, ta vare på det dere har. Fortsett fra samme sted med den simulerte tabellen. Merk figurene med datakilde og noter hva dere fortsatt må undersøke på utstyret.
+Hvis en måling mangler, ta vare på det dere har. Fortsett fra samme sted med eksempelmålingene. Merk figurene med datakilde og noter hva dere fortsatt må undersøke på utstyret.
 
 ## Hva skal dere kunne forklare?
 

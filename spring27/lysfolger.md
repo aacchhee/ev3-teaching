@@ -1,12 +1,12 @@
 # Lysfølger
 
-[Lysfølger i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb)
-
 **Hvor bør sensoren peke for å få mer lys?**
 
 Et solcellepanel gir mest strøm når det peker mot sola. Her er sola en bordlampe, og panelet er en lyssensor som to motorer kan dreie. Etter tre uker skal dere kunne velge én liten bevegelse og si på forhånd hvor mye mer lys den gir.
 
-[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · <a href="notatboker/lysfolger.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Lysfølgeren og vinklene](utstyr/dreiefot.md)
+:::
 
 ![Lysfølger med dreiefot, vippbart hode og fri kabelbue](bilder/lys.png)
 *Foten svinger sensoren fra side til side. Leddet i hodet vipper den opp og ned.*
@@ -33,42 +33,42 @@ Følg den midterste raden. Lyset øker med 19 prosentpoeng på 20°. Det er omtr
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/lysfolger.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til lysfølgeren er klar.
+
+1. **Bygg** [lysfølgeren](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb) og gjør [sjekkene før første sveip](utstyr/dreiefot.md). Kabelen må kunne følge hodet hele veien.
+2. **Ta opp.** Åpne [robotprogrammet](robot/lysfolger.py) i Brick Studio og velg forsøk etter tabellen. Velg **Registrer data** og så **Kjør kode og registrer**. Følg [startrekkefølgen](utstyr/dreiefot.md). Gi opptaket navnet fra tabellen og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}.
+
+   | Uke | Skriv i robotprogrammet | Navn på opptaket |
+   | --- | --- | --- |
+   | 1 | `forsok = 1` | `ut` |
+   | 1 | `forsok = 2` | `tilbake` |
+   | 2 | `forsok = 3` | `nett` |
+   | 3 | `forsok = 4` og vinklene `a0`, `b0`, `a1` og `b1` | `steg` |
+
+3. **Bytt til egne målinger.** Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres. Programmet leser vinklene og nullpunktet fra opptakene.
+
+::: {#egne .ukekode prosjekt="lysfolger" program="maalinger"}
+:::
 
 <details>
-<summary>Egne målinger med lysfølgeren · opptak, vinkler og nullstilling</summary>
+<summary>Hvis et sveip ikke vil være med</summary>
 
-Før det automatiske sveipet sjekker dere at kabelen kan følge hodet hele veien mellom [stopperne](utstyr/dreiefot.md). Ikke flytt hodet for hånd mellom målepunktene.
+- Hvert opptak starter med vannrett hode akkurat der bryteren slår inn. Derfra finner programmet nullpunktet.
+- Hodet sveiper fra −60° til 60° i steg på 15°. I uke 2 vipper det også, i sju trinn fra −40° til 40°. Vinklene får avvike med høyst 1°.
+- La programmet kjøre helt ferdig, også returen. Ikke flytt hodet for hånd underveis.
 
-**Hvilke filer trenger dere?**
-
-Med `A2.py` følger dere [startrekkefølgen for lysfølgeren](utstyr/dreiefot.md). Velg bryter 1, omgivelseslys på 3, motorgrader på C og B og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser. Sjekk minst tre stabile avlesninger per stopp. Sett `kilde = "egen"` i kodevinduet og legg filnavnene inn i `filer` etter hvert.
-
-| Uke | Opptak | Navn i `filer` |
-| --- | --- | --- |
-| 1 | `forsok = 1` og deretter `forsok = 2` i hver sin fil | `sveip1` og `sveip2` |
-| 2 | `forsok = 3` med alle 63 vinkelparene i én fil | `nett` |
-| 3 | `forsok = 4` med én bevegelse og nettet fra uke 2 | `steg` og `nett` |
-
-I uke 3 setter dere `a0` og `b0` til det indre nettpunktet dere valgte med `i, j`. Sett `a1` og `b1` til målet i `A2.py`. Minst én vinkel må endres mer enn 2°. Bruk de samme vinkelparene i `maal` når dere [leser filene](#opptak).
-
-**Fra motorgrader til retning**
-
-Sjekk første kontakt med vannrett hode i hver fil. Les `C_deg` og `B_deg` fra raden ved 0 ms. De første tellerverdiene $C_0,B_0$ gir nullparet $(C_0-195,B_0)$. Hvis C viser 30 og B viser 80, blir paret `(-165, 80)`. Kontroller mot gradskiva.
-
-Gi programmet et eget nullpar per fil. Bytt ut eksempeltallene og legg til `"steg"` når dere kommer til kontrollen.
-
-~~~python
-null = {
-    "sveip1": (-165, 80),
-    "sveip2": (-155, 75),
-    "nett": (-170, 78),
-}
-~~~
-
-Med denne ordboka velger programmet −3 og +5 motorgrader per grad, sving fra −60° til 60° i steg på 15° og sju vippevinkler fra −40° til 40°. Sjekk at bryteren forblir ute etter at den slipper. Behold returen og minst to sluttrader med `v_ferdig = 1`. Simuleringen har andre vinkler og motsatte fortegn.
-
-Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og fortsett på samme sted med `kilde = "sim"`. Merk hvilke målinger som er simulerte.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -78,12 +78,11 @@ Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og
 
 ### Finn samme retning på vei ut og tilbake
 
-I simuleringen står lampa fast. Sensoren sveiper først den ene veien, så tilbake. Begge sveipene vises i stigende vinkelorden i utskriften. Hvordan ser dere i [måletabellen](kode/sim_lysfolger.csv) at sensoren har snudd?
+Lampa står fast. Sensoren sveiper først den ene veien, så tilbake. I utskriften står begge sveipene fra minste til største vinkel. Da kan dere sammenligne dem rad for rad.
 
 Skisser først hvordan dere tror lyset varierer når sensoren sveiper forbi lampa med hodet vannrett. Dette er et snitt gjennom lysflaten, slik dere så i «Visualisering» i Felles.
 
-::: {#python-1 .ukekode prosjekt="lysfolger"}
-[Last ned lysfolger.py](kode/lysfolger.py){download="lysfolger.py"}
+::: {#python-1 .ukekode prosjekt="lysfolger" program="uke1"}
 :::
 
 Sammenlign de to kurvene med skissen. Ved hvilken vinkel får sensoren mest lys på vei ut og på vei tilbake?
@@ -92,11 +91,11 @@ Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter top
 
 ### Hva teller som en forbedring?
 
-1. Finn `sveip1` og `sveip2` i tabellen. Velg tre vinkler, gjerne én nær toppen og én på hver side.
+1. Finn `sveip1` og `sveip2` i utskriften. Velg tre vinkler, gjerne én nær toppen og én på hver side.
 2. Les av lyset i begge sveipene ved **samme vinkel**. Regn ut absoluttverdien av forskjellen for hånd. Forskjellen mellom 40 og 42 % er to prosentpoeng.
 3. Sammenlign med resten av kurvene. Hvilken grense i prosentpoeng ville dere satt hvis dere bare fikk prøve den nye retningen én gang?
 
-**Lagre kurvene og begrunnelsen for grensen.** Noter hva som skjedde da dere flyttet lampa, eller hvilken prøve dere fortsatt mangler dersom dere bruker simuleringen.
+**Lagre kurvene og begrunnelsen for grensen.** Noter hva som skjedde da dere flyttet lampa, eller hvilken prøve dere fortsatt mangler hvis dere bruker eksemplet.
 
 ## Uke 2 · Hvor på lysflaten kan en liten dreining hjelpe?
 
@@ -104,15 +103,14 @@ Med en lysfølger kan dere begynne med lampeprøven i utstyrsguiden. Flytter top
 
 ### Les kartet over retninger
 
-Finn `nett` i [måletabellen](kode/sim_lysfolger.csv). I simuleringen kombinerer vi ni svingvinkler med sju vippevinkler. Velg én vippevinkel og følg den tilhørende raden over flaten. Hvor i nivåkurvekartet ligger det samme snittet?
+Nettet kombinerer ni svingvinkler med sju vippevinkler. Velg én vippevinkel og følg den tilhørende raden over flaten. Hvor i nivåkurvekartet ligger det samme snittet?
 
-::: {#python-2 .ukekode prosjekt="lysfolger" program="lysflate"}
-[Last ned lysflate.py](kode/lysflate.py){download="lysflate.py"}
+::: {#python-2 .ukekode prosjekt="lysfolger" program="uke2"}
 :::
 
 Ved egne målinger stopper lysfølgeren automatisk ved hvert vinkelpar i planen. Sammenlign det største vinkelavviket i utskriften med avstanden mellom stoppene. Programmet tillater høyst 1° feil.
 
-Er avviket lite i forhold til steget, bruker dere de planlagte vinklene i nettet slik at radene passer sammen. Behold målte vinkler i råfila. Gjenta sveipet hvis avviket er for stort.
+Er avviket lite i forhold til steget, bruker dere de planlagte vinklene i nettet slik at radene passer sammen. Gjenta sveipet hvis avviket er for stort.
 
 ### Undersøk den svarte prikken
 
@@ -120,7 +118,7 @@ Prøv `i, j = 3, 3`. Python teller fra 0. Første tall velger svingkolonne, andr
 
 Velg et indre punkt med synlig stigning. Finn de to naboene langs svingaksen og de to langs vippeaksen i utskriften. Hvor store er forskjellene mellom naboene sammenlignet med variasjonen fra uke 1?
 
-**Lagre flaten og nivåkurvene.** Merk av punktet dere vil bruke videre. De simulerte kontrollene starter alle i sentrum (0°, 0°), så sett da `i, j = 4, 3` igjen.
+**Lagre flaten og nivåkurvene.** Merk av punktet dere vil bruke videre. Kontrollene i eksemplet starter alle i sentrum (0°, 0°), så sett da `i, j = 4, 3` igjen.
 
 ## Uke 3 · Velg én bevegelse og prøv den
 
@@ -136,7 +134,7 @@ $$
 \Delta I\approx I_\alpha h+I_\beta k.
 $$
 
-Ved egne målinger velger dere et lite steg som holder begge vinklene innenfor området dere har målt. I simuleringen velger dere **én** av disse prøvene fra (0°, 0°).
+Med egne målinger velger dere et lite steg som holder begge vinklene innenfor området dere har målt. Skriv punktet fra uke 2 i `a0` og `b0` og målet i `a1` og `b1` i robotprogrammet. Minst én vinkel må endres mer enn 2°. I eksemplet velger dere **én** av disse prøvene fra (0°, 0°).
 
 | Prøve | Sving $h$ | Vipp $k$ |
 | --- | ---: | ---: |
@@ -148,13 +146,12 @@ Ved egne målinger velger dere et lite steg som holder begge vinklene innenfor o
 
 Tegn steget som en pil på nivåkurvekartet. Skriv ned anslaget i prosentpoeng og bytt ut `"steg1"` i `prove = "steg1"` med navnet dere valgte.
 
-::: {#python-3 .ukekode prosjekt="lysfolger" program="lyssteg"}
-[Last ned lyssteg.py](kode/lyssteg.py){download="lyssteg.py"}
+::: {#python-3 .ukekode prosjekt="lysfolger" program="uke3"}
 :::
 
 ### Var det verdt å flytte sensoren?
 
-Sett nå `kontroll = True`. Bruk begge de nye målingene i [kontrollserien](kode/sim_lysfolger_kontroll.csv). Trekk lyset før bevegelsen fra lyset etterpå.
+Sett nå `kontroll = True`. Bruk begge de nye målingene i utskriften. Trekk lyset før bevegelsen fra lyset etterpå.
 
 Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å passere grensen deres fra uke 1? Det er to ulike spørsmål. Se tilbake på spørsmålet i innledningen om en økning fra 40 til 42 %.
 
@@ -162,13 +159,9 @@ Hvor langt var den målte endringen fra anslaget? Var økningen stor nok til å 
 
 ## Vis fram bevegelsen
 
-Vis kilden, de to sveipene og nivåkurvene med pilen deres. Sammenlign anslag, kontroll og avvik med variasjonen dere fant. Hva har dere grunnlag for å si om lys, og hva kan dere si om elektrisk effekt?
+Si om målingene er egne eller simulerte. Vis de to sveipene og nivåkurvene med pilen deres. Sammenlign anslag, kontroll og avvik med variasjonen dere fant. Hva har dere grunnlag for å si om lys, og hva kan dere si om elektrisk effekt?
 
 **Til hver enkelt** · Hvordan kan en positiv målt endring være for liten til å trekke en konklusjon?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/lysfolger.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

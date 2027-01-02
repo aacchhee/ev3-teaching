@@ -2,6 +2,6 @@ __pycache__/
 /.quarto/
 **/*.quarto_ipynb
 _site/
-kode/egen_*.csv
+/opptak/
 _extensions
-/notatboker/
+/pakker/

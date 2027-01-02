@@ -133,7 +133,28 @@ main .ukekode {
   scroll-margin-top: min(13rem, 25vh);
   margin-block: 1.25rem;
 }
-main .ukekode > p:last-child {
-  font-size: .9rem;
-  margin-top: .4rem;
+
+/* Opptakene fra Brick Studio står samlet over cellen med egne mål. Filpanelet til Python trengs ikke. */
+main .ukekode .qpyodide-files {
+  display: none;
+}
+main .opptak {
+  border: 1px solid #b7c6d4;
+  border-radius: .4rem;
+  padding: .75rem 1rem;
+  margin-bottom: .75rem;
+}
+main .opptak > :last-child, main .opptak p:empty {
+  margin: 0;
+}
+main .opptak ul {
+  list-style: none;
+  padding: 0;
+}
+main .opptak button {
+  border: 0;
+  background: none;
+  color: #164f80;
+  text-decoration: underline;
+  padding: .25rem .5rem;
 }

@@ -9,7 +9,7 @@ To tidligere forslag til robotprosjekter i IMAG2024 ligger her som referanse.
 - **Versjon 1:** [oversikt over prosjektene](g2024/IMAG2024.md)
 - **Versjon 2:** [oversikt over prosjektene](g2024-v2/README.md)
 
-For en lokal HTML-utgave av studentprosjektene kan du kjøre `quarto render spring27` fra rotmappa. Åpne `spring27/_site/index.html`.
+Nettstedet ligger på <https://aacchhee.github.io/ev3-teaching/>. [Slik bygger og tester du det](spring27/maalinger/README.md).
 
 ## Versjon 1
 

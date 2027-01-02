@@ -1,8 +1,9 @@
 """Kontroller den ferdige CTM-utgaven før publisering på GitHub Pages."""
+import io
 import json
-import re
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
+import zipfile
 
 from bs4 import BeautifulSoup
 
@@ -25,6 +26,8 @@ for fil in [*rot.glob("*.html"), *rot.glob("utstyr/*.html"), *rot.glob("nett/*.h
 for fil, side in sider.items():
     for tag in side.select("a[href], link[href], img[src], script[src]"):
         url = urlsplit(tag.get("href") or tag.get("src") or "")
+        for program in parse_qs(url.query).get("program", []):  # Åpnes i Brick Studio
+            assert (rot / program.removeprefix("/ev3-teaching/")).is_file(), (fil, program)
         if url.scheme or url.netloc:
             continue
         sti = (fil.parent / unquote(url.path)).resolve() if url.path else fil
@@ -46,53 +49,51 @@ lenker = {((rot / urlsplit(a["href"]).path).resolve(), urlsplit(a["href"]).fragm
           for a in tabeller}
 
 
-def kodevinduer(fil, antall):
+def kodevinduer(fil):
     markor = "globalThis.qpyodideCellDetails = "
     skript = next(s for s in sider[fil].select("script") if markor in s.get_text())
-    celler, _ = json.JSONDecoder().raw_decode(skript.get_text().split(markor, 1)[1])
-    assert len(celler) == antall + 1 and "def ny_runde():" in celler[0]["code"], fil
-    return celler[1:]
+    return json.JSONDecoder().raw_decode(skript.get_text().split(markor, 1)[1])[0]
 
 
 for navn, startuke in prosjekter.items():
     uker = range(startuke, startuke + (5 if startuke == 10 else 3))
     oppgave = rot / f"{navn}.html"
-    program = rot / "nett" / f"{navn}.html"
     assert {(oppgave, ""), (oppgave, f"python-{startuke}")} <= lenker, navn
     kapittel = sider[oppgave].find("main")
-    assert kapittel.select_one("img[alt]"), oppgave
-    assert not kapittel.select(f'a[href*="nett/{navn}.html"]'), oppgave
-    assert len(kapittel.select(".ukekode")) == len(uker), oppgave
-    for fil in (oppgave, program):
-        assert sider[fil].select_one(f'a[download][href$="/{navn}.ipynb"]'), fil
-        assert len(sider[fil].select("section#opptak details")) >= 2, fil
+    assert kapittel.select_one("img[alt]"), navn
+    assert kapittel.select_one('details:not([open]) a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), navn
     overskrifter = [h.get_text(strip=True).split(" · ")[0] for h in kapittel.select("h2")
                     if h.get_text(strip=True).startswith("Uke ")]
-    assert overskrifter == [f"Uke {uke}" for uke in uker], oppgave
-    assert kapittel.select_one('details:not([open]) a[href="https://creativecommons.org/licenses/by-sa/4.0/"]'), oppgave
-    vinduer = kodevinduer(oppgave, len(uker))
-    frittstaende = kodevinduer(program, len(uker))
-    assert [v["code"] for v in vinduer] == [v["code"] for v in frittstaende], navn
-    side = Path("nett", f"{navn}.qmd").read_text(encoding="utf-8")
-    programmer = [navn, *re.findall(r'program="(\w+)"', side)]
-    assert len(set(programmer)) == len(programmer) == len(uker), navn
-    bok = json.loads((rot / "notatboker" / f"{navn}.ipynb").read_text(encoding="utf-8"))
-    assert bok["nbformat"] == 4
-    deler = ["".join(c["source"]) for c in bok["cells"]]
-    kapitler = [i for i, tekst in enumerate(deler) if tekst.startswith("### Uke ")]
-    assert len(kapitler) == len(uker), navn
-    for uke, eksempel, vindu, i in zip(uker, programmer, vinduer, kapitler):
-        start = Path("kode", f"{eksempel}.py").read_text(encoding="utf-8").strip()
-        assert all(uttrykk not in start for uttrykk in ("raise ", "plt.", "uke =")), eksempel
-        assert vindu["code"].strip() == "ny_runde()\n" + start, eksempel
-        assert "csv" in vindu["options"].get("files", {}).get("extensions", []), eksempel
-        assert deler[i].startswith(f"### Uke {uke} · "), eksempel
-        assert deler[i+1] == re.sub(r"^from (?!numpy )\w+ import .*\n", "", start, flags=re.M).strip().replace(
-            'kilde = "raa"', 'kilde = "sim"'), eksempel
-        # Ett redigerbart vindu i riktig uke, med tilhørende fil like under.
-        felt = kapittel.select_one(f"section.level2[id^='uke-{uke}-'] .ukekode#python-{uke}")
-        assert felt and not felt.find_parent("details"), eksempel
-        assert felt.select_one(f"#qpyodide-insertion-location-{uke-startuke+2}"), eksempel
-        assert felt.select_one(f'a[download][href$="kode/{eksempel}.py"]'), eksempel
+    assert overskrifter == [f"Uke {uke}" for uke in uker], navn
+
+    # Alt i nettleseren: én celle med måling, ett program per uke og lenke til robotprogrammet.
+    klargjoring, maalinger, *vinduer = kodevinduer(oppgave)
+    assert klargjoring["options"]["context"] == "setup", navn
+    assert "csv" in maalinger["options"]["files"]["extensions"] and maalinger["options"]["autorun"] == "true", navn
+    assert kapittel.select_one("section#opptak #egne #qpyodide-insertion-location-2"), navn
+    assert len(vinduer) == len(uker), navn
+    robot = (rot / f"robot/{navn}.py").is_file()
+    assert robot == (navn != "bolger"), navn
+    for valg in (f'section#opptak a[href$="program=/ev3-teaching/robot/{navn}.py"]', "#egne .opptak"):
+        assert bool(kapittel.select_one(valg)) == robot, (navn, valg)
+    assert bool(sider[oppgave].select_one('script[src$="opptak.js"]')) == robot, navn
+    for nr, (uke, vindu) in enumerate(zip(uker, vinduer), 3):
+        assert kapittel.select_one(f"section.level2[id^='uke-{uke}-'] .ukekode#python-{uke} "
+                                   f"#qpyodide-insertion-location-{nr}"), (navn, uke)
+        assert "files" not in vindu["options"], (navn, uke)
+
+    # Alt på egen maskin: de samme programmene ligger i én ZIP-fil, i notatboka og som filer.
+    nedlastinger = {a["href"] for a in kapittel.select("a[href$='.zip'], a[href$='.ipynb'], a[href$='.py']")
+                    if not urlsplit(a["href"]).netloc}
+    assert nedlastinger == {f"pakker/{navn}.zip"}, (navn, nedlastinger)
+    with zipfile.ZipFile(io.BytesIO((rot / f"pakker/{navn}.zip").read_bytes())) as pakke:
+        def les(fil):
+            return pakke.read(f"{navn}/{fil}").decode("utf-8")
+        bok = json.loads(les(f"{navn}.ipynb"))
+        koder = ["".join(c["source"]) for c in bok["cells"] if c["cell_type"] == "code"]
+        filer = [les(f) for f in ("maalinger.py", *(f"uke{uke}.py" for uke in uker))]
+    vis = [v["code"].strip() for v in (maalinger, *vinduer)]
+    assert koder == vis, navn
+    assert [f.replace("from maalinger import maalinger\n", "").strip() for f in filer] == vis, navn
 assert (rot / "coi-serviceworker.js").is_file()
-print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} interaktive prosjekter.")
+print(f"Kontrollert {len(sider)} sider og {len(prosjekter)} prosjekter, på siden og i ZIP-filene.")

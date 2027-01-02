@@ -1,12 +1,12 @@
 # Sorteringskarusell
 
-[Sorteringskarusell i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=sorting-carousel&lang=nb)
-
 **Hvor få hopp trenger karusellen for å komme fra plass 0 til plass 3 hvis den ikke får stoppe på plass 10?**
 
 En rund skive har tolv plasser med fargede brikker, nummerert fra 0 til 11. En motor dreier skiva, og en fast sensor leser fargen på brikken foran seg. Først skal dere lage en regel for hvilke brikker som skal godkjennes. Så skal dere finne den korteste ruta når skiva bare kan hoppe 2 eller 5 plasser fram om gangen, og én plass er stengt.
 
-[Velg prosjekt](valg.md) · [Dreiefot og skisse](utstyr/dreiefot.md) · [Skive](ark/sorteringskarusell.pdf) · <a href="notatboker/sorteringskarusell.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Karusellen og fargene](utstyr/dreiefot.md) · [Skive](ark/sorteringskarusell.pdf)
+:::
 
 ![Karusell med tolv felt og en fast fargesensor over kanten](bilder/skive.png)
 *En fast sensor leser fargen på feltet under seg. Pekeren viser hvilken av de tolv plassene som er ved sensoren.*
@@ -29,32 +29,35 @@ Plassen etter et hopp finner vi med rest. Fem plasser fram fra plass 9 gir 14, o
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
 
-Python leser observasjoner og prøver logiske uttrykk. Hold forslagene i programmet adskilt fra styringen av skiva.
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/sorteringskarusell.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til karusellen er klar.
+
+1. **Bygg** [karusellen](https://aacchhee.github.io/brickstudio/?view=guides&robot=sorting-carousel&lang=nb) og gjør [sjekkene før første runde](utstyr/dreiefot.md). Skriv ut [skiva](ark/sorteringskarusell.pdf) i 100 %.
+2. **Finn fargekodene.** Les av fargekoden for hver brikke og for en tom plass i [Port View](data.md#port-view) på EV3. Alle tomme plasser skal gi samme kode, 6 eller 7. Skriv den koden i `tom` i robotprogrammet.
+3. **Ta opp en hel runde.** Åpne [robotprogrammet](robot/sorteringskarusell.py) i Brick Studio og la `forsok = 1` stå. Velg **Registrer data** og så **Kjør kode og registrer**. Se etter at pekeren viser 0, 1, 2 og så videre til 11 og tilbake til 0. Stans hvis skiva forskyver seg. Kall opptaket `runde1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. I uke 11 tar dere en ny runde og kaller den `runde2`.
+4. **Skriv inn kodene.** Legg fargekodene i `farger`. Gir rødt kode 5 og tom plass kode 6, skriver dere `{5: "rod", 6: "tom"}`. De andre navnene er `bla`, `gul`, `gronn` og `svart`. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="sorteringskarusell" program="maalinger"}
+:::
 
 <details>
-<summary>Egne opptak · fargekoder, motorgrader og observerte stopp</summary>
+<summary>Hvis en runde ikke vil være med</summary>
 
-Følg [skissen for karusellen](utstyr/dreiefot.md). Sjekk at skiva går fritt med strømmen av. Legg på og ta av brikker når skiva står stille. Stans hvis skiva forskyver seg i forhold til pekeren.
+- Drei fra 0 til 1 for hånd med strømmen av. Går motortelleren opp 90°, bruker dere `fortegn = 1` i robotprogrammet. Går den ned 90°, bruker dere `fortegn = -1`.
+- La `sperre = -1` stå når dere tar opp hele runder. Da er alle plassene åpne.
+- De tre siste målingene ved hvert stopp må gi samme farge. En kode dere ikke har skrevet inn, blir `ukjent`.
 
-**Hva ser sensoren?**
-
-Med `D1.py` registrerer dere grader på C, farge-ID på 3, variablene `place`, `ready` og `ferdig` og hendelser. Velg 50 ms og 270 s. De siste tre målingene i ro ved hvert stopp skal ha samme ID. Sjekk at alle tomme plasser gir samme kode, 6 eller 7, og sett `tom` i `D1.py` til den koden. Ukjente avlesninger beholder dere som `ukjent`.
-
-Skriv de målte kodene i `farger`. Eksemplet `{5: "rod", 6: "tom"}` passer hvis prøvene gir 5 for rødt og 6 for tom plass. Legg inn de andre kodene dere har identifisert.
-
-**Hvor langt er ett felt?**
-
-Mål motorgrader per felt og skriv verdien med fortegn i `grader`. Drei for hånd fra 0 til 1 med **Bare registrer**. For +90° på C bruker dere `fortegn = 1` i `D1.py` og `grader = 90` her. For −90° bruker dere `fortegn = -1` og `grader = -90`. Stopp ved andre utslag. Still 0 fra 11 igjen før start.
-
-Sett `kilde = "egen"`. I `runder` skriver dere ett par for første runde. Legg til et nytt par når dere skal sjekke regelen i uke 11. Et par består av filnavnet og lista over plasser dere faktisk leste av. Begynn ved 0, gå gjennom de elleve andre plassene og avslutt ved 0.
-
-**Sjekk loggen fra D1.py**
-
-Bruk `forsok = 1` og `sperre = -1` for begge kalibreringsrundene. Det skal være ett stoppmerke med `event = 1` per besøk, også ved start og retur til 0. Se etter minst to sluttrader med `v_ferdig = 1`. Sammenlign stoppene med avlesningene ved pekeren.
-
-I uke 14 bruker dere `rutefil` og `observerte` for å sjekke egne stopp mot hoppene dere valgte. Ved feil på skiva eller manglende utstyr, bevar målingene og fortsett med `kilde = "sim"` og papirskiva. Merk kilden.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -64,17 +67,16 @@ I uke 14 bruker dere `rutefil` og `observerte` for å sjekke egne stopp mot hopp
 
 ### Les av skiva før dere innfører en sperre
 
-Start med nullmerket under sensoren. Tegn inn brikkene på papirskiva. Bruk [eksempelrunden](kode/sim_sorteringskarusell.csv) eller deres egen kalibreringsrunde med alle stopp åpne.
+Start med nullmerket under sensoren. Tegn inn brikkene på papirskiva. Bruk eksempelrunden eller deres egen runde med alle stopp åpne.
 
 Legg [papirskiva](ark/sorteringskarusell.pdf) ved siden av loggen.
 
-::: {#python-10 .ukekode prosjekt="sorteringskarusell"}
-[Last ned sorteringskarusell.py](kode/sorteringskarusell.py){download="sorteringskarusell.py"}
+::: {#python-10 .ukekode prosjekt="sorteringskarusell" program="uke10"}
 :::
 
 Sammenlign første og siste rad. Hvordan kan plassen være den samme når motorvinkelen er så forskjellig?
 
-Følg ett felt om gangen. Sammenlign motorvinkel, plassnummer på skiva og farge. Sjekk returen til 0. I fila brukes navnene `rod`, `bla`, `gul`, `gronn`, `svart`, `tom` og `ukjent`.
+Følg ett felt om gangen. Sammenlign motorvinkel, plassnummer på skiva og farge. Sjekk returen til 0. I utskriften står fargene som `rod`, `bla`, `gul`, `gronn`, `svart`, `tom` og `ukjent`.
 
 Hver rad gir et par (farge, plass). Hele samlingen av observasjoner i runden er universet deres. Bruk **radnummeret** som navn på observasjonen. Da kan dere også holde de to avlesningene på plass 0 fra hverandre.
 
@@ -109,12 +111,11 @@ $$
 
 ### Prøv den gamle og den nye regelen på samme logg
 
-Forutsi svarene for **rød på 10**, **ukjent på 3** og **blå på 0**. Ved egen kalibrering kan dere legge blå på 0 og rød på 10. Hold alle plassene åpne under selve kalibreringsrunden og prøv ukjent bare i tabellen.
+Forutsi svarene for **rød på 10**, **ukjent på 3** og **blå på 0**. Med egen karusell legger dere blå på 0 og rød på 10 før dere tar opp `runde2`. Prøv ukjent bare i tabellen.
 
-Sett nå `kontroll = True` for [den nye runden](kode/sim_sorteringskarusell_kontroll.csv). Sperren gjelder når dere vurderer loggen. Finn først svarene fra det gamle forslaget. Lagre dem før dere retter `return`-linjen og kjører samme kontroll en gang til.
+Sett nå `kontroll = True` for å lese den nye runden. Sperren gjelder når dere vurderer loggen. Finn først svarene fra det gamle forslaget. Lagre dem før dere retter `return`-linjen og kjører samme kontroll en gang til.
 
-::: {#python-11 .ukekode prosjekt="sorteringskarusell" program="fargeregel"}
-[Last ned fargeregel.py](kode/fargeregel.py){download="fargeregel.py"}
+::: {#python-11 .ukekode prosjekt="sorteringskarusell" program="uke11"}
 :::
 
 **Vis avgjørelsen** med lys eller et ja/nei-kort. Ta vare på sannhetstabellen, moteksemplet og forskjellene før og etter retting.
@@ -133,8 +134,7 @@ Fyll inn målplassen når $L(s,h)$ er sann. Skriv en strek ellers. Husk at 0 er 
 
 Velg ett hopp fra tabellen. Sjekk landingsplassen med `%`, som gir resten etter divisjon med 12. Er plassen åpen?
 
-::: {#python-12 .ukekode prosjekt="sorteringskarusell" program="enkelthopp"}
-[Last ned enkelthopp.py](kode/enkelthopp.py){download="enkelthopp.py"}
+::: {#python-12 .ukekode prosjekt="sorteringskarusell" program="uke12"}
 :::
 
 ### Hva endres når dere bytter rekkefølge på kvantorene?
@@ -161,8 +161,7 @@ Som for pekeren i «Felles start» bruker vi resten etter deling. Fra plass 0 er
 
 Forutsi første retur for $h=2$, $3$ og $5$. Prøv så `hopp = 2`, `hopp = 3` og `hopp = 5`. Utskriften starter med steg 0. Tell hoppene fram til neste 0 i kolonnen for plass, og sammenlign med papirskiva.
 
-::: {#python-13 .ukekode prosjekt="sorteringskarusell" program="fast_hopp"}
-[Last ned fast_hopp.py](kode/fast_hopp.py){download="fast_hopp.py"}
+::: {#python-13 .ukekode prosjekt="sorteringskarusell" program="uke13"}
 :::
 
 ### Hvorfor kommer skiva tilbake akkurat da?
@@ -193,25 +192,20 @@ Bytt ut bryterkodene fra «Felles start» med plassnummer. Gjør [BFS og DFS for
 
 Bruk `sperret = set()` med alle plasser åpne og `sperret = {10}` med plass 10 stengt. Skriv **hopplengdene** i `rute`. Eksempelvis betyr `rute = [5, 2]` først fem og så to felt fram. Erstatt eksemplet med deres egen rute.
 
-::: {#python-14 .ukekode prosjekt="sorteringskarusell" program="hopprute"}
-[Last ned hopprute.py](kode/hopprute.py){download="hopprute.py"}
+::: {#python-14 .ukekode prosjekt="sorteringskarusell" program="uke14"}
 :::
 
 Noter forventede stopp før dere prøver ruta. La en annen i gruppa følge hoppene på papirskiva eller sammenlign med et opptak av karusellen. Før opp faktisk plass ved hvert stopp og motorvinkel der dere har den. Marker første avvik eller dokumenter samsvar. Hva kan en papirprøve fortelle dere om slark?
 
-Med karusellen velger dere `forsok = 3` i `D1.py` og skriver hopplengdene i `rute`. Bruk `sperre = -1` for åpne plasser og `sperre = 10` for stengt plass 10. Lagre én fil per rute. Velg riktig fil og bruk de samme hoppene i [kodevinduet](#python-14).
+**Med egen karusell** åpner dere [robotprogrammet](robot/sorteringskarusell.py) igjen. Velg `forsok = 3` og skriv hopplengdene i `rute`. Bruk `sperre = 10` når plass 10 er stengt. Kall opptaket `rute`. Skriv plassene dere så ved pekeren i `rute` under [Egne målinger](#opptak), og bruk de samme hoppene i kodevinduet over.
 
 **Vil dere velge rute på en annen måte?** Undersøk hva som endres hvis dere vil dreie færrest mulig felt totalt.
 
 ## Vis fram regelen og ruta
 
-Oppgi kilde. Bruk moteksemplet fra uke 11 til å vise hva dere rettet i fargeregelen. Forklar én periode fra uke 13 og bruk søketrærne til å begrunne rutevalgene. Vis de forutsagte stoppene ved siden av kontrollen og forklar eventuelle avvik.
+Si om målingene er egne eller simulerte. Bruk moteksemplet fra uke 11 til å vise hva dere rettet i fargeregelen. Forklar én periode fra uke 13 og bruk søketrærne til å begrunne rutevalgene. Vis de forutsagte stoppene ved siden av kontrollen og forklar eventuelle avvik.
 
 **Til hver enkelt** · Hvorfor kan en brikke bli avvist selv om stoppet er lovlig?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/sorteringskarusell.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

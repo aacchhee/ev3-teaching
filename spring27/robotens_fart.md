@@ -1,12 +1,12 @@
 # Robotens fart
 
-[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
-
 **Hvor fort rygger bilen idet den begynner å bremse?**
 
 En LEGO-bil rygger bort fra en vegg og bremser. En sensor måler avstanden til veggen 20 ganger i sekundet, og fra avstandene skal dere finne farten. Små målefeil gjør fartskurven hakkete. Etter tre uker skal dere kunne dempe hakkene uten at bremsingen forsvinner.
 
-[Velg prosjekt](valg.md) · [Bil og skisse](utstyr/bil.md) · <a href="notatboker/robotens_fart.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Bilen og hjulprøven](utstyr/bil.md)
+:::
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Mens bilen rygger, måler sensoren avstanden til veggen og motortellerne følger hvert sitt hjul.*
@@ -33,39 +33,34 @@ Ligger én verdi 4 mm for høyt mellom to riktige naboer på samme nivå, er fei
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/robotens_fart.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til bilen er klar.
+
+1. **Bygg** [bilen med ultralyd foran](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb). Gjør [hjulprøven og ekkosjekken](utstyr/bil.md). Fronten skal vende mot veggen, med fri bane bak.
+2. **Kjør to like turer.** Åpne [robotprogrammet](robot/robotens_fart.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Kall opptaket `tur1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Kjør én gang til fra samme merke uten å endre programmet og kall opptaket `tur2`. Vent med å se på den til uke 6.
+3. **Skriv inn målet.** Fyll inn hjulomkretsen i mm. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="robotens_fart" program="maalinger"}
+:::
 
 <details>
-<summary>Egne turer · målekanaler, fortegn og tidshull</summary>
+<summary>Hvis en tur ikke vil være med</summary>
 
-Bruk en [kjørebase med ultralyd](utstyr/bil.md). Fronten skal peke mot veggen, og banen bak bilen skal være fri. Sjekk ekkoet i ro ved to avstander med 100 mm forskjell. Mål hjulomkretsen som i hjulprøven.
+- Hele turen må være med, fra bilen står stille før start til den har stanset igjen.
+- Viser sensoren 2550 mm, mangler ekkoet. Sjekk at veggen er hard og rett, og kjør turen på nytt.
+- Programmet skriver når roboten fikk beskjed om å bremse. Hjulene ruller litt til. Når står de helt stille?
 
-**To turer med samme forløp**
-
-Velg avstand i mm på 4 og grader på B og C i Brick Studio. Prøv 50 ms. Registrer fra ro, gjennom fartsendringene og hele bremsingen, til minst ett sekund etter full stans. Ha minst tre avlesninger i ro i hver ende. Lagre én CSV per tur. Legg tur 2 til side til uke 6.
-
-**Les én rad før dere bruker hele fila**
-
-Sett `kilde = "egen"`. Legg inn filnavnet i `tur1` og eget mål i `omkrets_mm`. Ta med `tur2` når dere skal prøve innstillingene i uke 6. I `fortegn` bruker dere −1 for en teller som avtar ved rygging og +1 for en som øker. Sjekk endringen fra første rad for hvert hjul.
-
-Hvis første rad viser 150° og 130° og neste viser 110° og 92°, bruker vi 40° og 38° i kjøreretningen. Med omkrets 175 mm blir forflytningen $175(40+38)/720$ mm. Sjekk ett slikt intervall selv.
-
-**Hvilken del av opptaket kan dere bruke?**
-
-Sett `periode_ms` til ønsket måleintervall. Hvis utskriften varsler mulig ekkotap (2550 mm) eller et gap over 1,75 ganger perioden, se etter tidene i originalen. Bruk `del_s` med start og slutt i sekunder til å velge en sammenhengende del uten slike feil.
-
-Mangler selve bremsingen, rett opp sensoren og mål på nytt. Behold originalene. Med `kilde = "sim"` kan dere fortsette med den ferdige tabellen.
-
-</details>
-
-<details>
-<summary>Valgfri sjekk · hvor lenge rullet bilen etter bremsekommandoen?</summary>
-
-Vanlige opptak trenger verken programvariabler eller hendelser. Hvis de er med, sjekk hva de betyr i programmet på stasjonen.
-
-Hvis programmet registrerer `v_fase`, sjekk kodene mot programmet. I dette eksemplet betyr 0 venting, 1–3 ulike fartsnivåer, 4 bremsing og 9 avbrutt tur. Fasene fra 0 til 4 skal da komme i rekkefølge. En avbrutt tur må gjentas selv om fila kan åpnes.
-
-Hendelse 4 markerer bremsekommandoen i dette oppsettet. Finn siste endring i hjulvinklene og sammenlign tidspunktene. Ta med både kommandoen og stansen i utsnittet dere velger.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -75,16 +70,13 @@ Hendelse 4 markerer bremsekommandoen i dette oppsettet. Finn siste endring i hju
 
 ### Hvor ofte får dere en ny avstand?
 
-Velg to rader etter hverandre i [den første turen](kode/sim_robotens_fart.csv). Trekk tidene fra hverandre. Gjør det samme noen steder rundt bremsingen. Sjekk fortegnene på vinkelendringene og se etter ujevne tidssteg.
+Kjør programmet under. Utskriften viser radene i det grå feltet, med tid, avstand til veggen og hvor mange grader hvert hjul har dreid. Velg to rader etter hverandre og trekk tidene fra hverandre. Flytt det grå feltet med `fra_s` og `til_s` og gjør det samme noen steder rundt bremsingen. Er tidsstegene jevne?
 
 Når en avstand gjentas på flere rader, hva vet dere da om bilens bevegelse mellom avlesningene? Sammenlign med endringene i hjulvinklene på de samme radene.
 
 ### Legg det grå feltet over bremsingen
 
-La `kilde = "raa"` stå for å lese [det første simulerte opptaket](kode/raadata/sim_robotens_fart_1.csv).
-
-::: {#python-4 .ukekode prosjekt="robotens_fart"}
-[Last ned robotens_fart.py](kode/robotens_fart.py){download="robotens_fart.py"}
+::: {#python-4 .ukekode prosjekt="robotens_fart" program="uke4"}
 :::
 
 Øverst ser dere avstanden til veggen, nederst farten bort fra den. Finn et lite hakk i avstandskurven. Hva skjedde med farten rett før og rett etter hakket?
@@ -111,8 +103,7 @@ Skriv inn tidsrommet fra uke 4 i `fra_s` og `til_s`. I funksjonen `fart` trekker
 2. Finn farten $\Delta s/h$ fra den glattede avstanden. Programmet tegner hver fart midt i intervallet og bruker de samme endepunktene for hjulene.
 3. Velg et positivt antall steg og se etter «Største forskjell med halvert tidssteg» i utskriften. Her sammenlignes to beregninger ved lik diffusjonstid. Hvor stor er forskjellen i mm?
 
-::: {#python-5 .ukekode prosjekt="robotens_fart" program="fartskurver"}
-[Last ned fartskurver.py](kode/fartskurver.py){download="fartskurver.py"}
+::: {#python-5 .ukekode prosjekt="robotens_fart" program="uke5"}
 :::
 
 ### Sammenlign hele turen og bremsingen
@@ -131,10 +122,9 @@ Lag en tabell med én rad per innstilling og to kolonner for avvik i mm/s. Den f
 
 ### Prøv valgene uten å flytte grensene mellom forsøkene
 
-Sett nå `kontroll = True` og åpne [tur 2](kode/sim_robotens_fart_kontroll.csv). Sjekk at det grå feltet dekker bremsingen på denne turen. Bruk samme utsnitt for alle tre innstillingene og fyll ut de to avvikskolonnene på nytt.
+Sett nå `kontroll = True` for å lese tur 2. Sjekk at det grå feltet dekker bremsingen på denne turen. Bruk samme utsnitt for alle tre innstillingene og fyll ut de to avvikskolonnene på nytt.
 
-::: {#python-6 .ukekode prosjekt="robotens_fart" program="kontrolltur"}
-[Last ned kontrolltur.py](kode/kontrolltur.py){download="kontrolltur.py"}
+::: {#python-6 .ukekode prosjekt="robotens_fart" program="uke6"}
 :::
 
 ### Se etter tegn til forsinkelse
@@ -145,13 +135,9 @@ Sammenlign rangeringen med det dere ventet. På hvilken kurve begynner farten å
 
 ## Vis fram bremsingen
 
-Vis kilden, fartskurvene og avvikene i mm/s. Bruk rangeringen før og etter kontrollen til å forklare hvilken innstilling dere ville valgt for å studere bremsingen.
+Si om målingene er egne eller simulerte. Vis fartskurvene og avvikene i mm/s. Bruk rangeringen før og etter kontrollen til å forklare hvilken innstilling dere ville valgt for å studere bremsingen.
 
 **Til hver enkelt** · Hvorfor er det usikkerhet også i farten dere finner fra hjulene?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/robotens_fart.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

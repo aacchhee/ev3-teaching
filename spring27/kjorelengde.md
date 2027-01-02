@@ -1,12 +1,12 @@
 # Kjørelengde
 
-[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
-
 **Bilen stopper litt før merket på gulvet. Bør motorene jobbe hardere eller litt lenger?**
 
 En LEGO-bil rygger bort fra en vegg og stopper. Dere bestemmer hvor hardt motorene jobber og hvor lenge. Etter tre uker skal dere kunne velge en innstilling dere aldri har prøvd, og si på forhånd hvor mange millimeter bilen kommer til å kjøre.
 
-[Velg prosjekt](valg.md) · [Kjørebase og skisse](utstyr/bil.md) · <a href="notatboker/kjorelengde.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Bilen og hjulprøven](utstyr/bil.md)
+:::
 
 ![Kjørebase med to runde ultralydøyne foran mellom hjulene](bilder/avstand.png)
 *Ultralydsensoren foran måler avstanden til veggen mens bilen rygger bort fra den.*
@@ -33,32 +33,34 @@ Bortover i tabellen endrer vi bare pådraget. I den øverste raden kjører bilen
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/kjorelengde.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til bilen er klar.
+
+1. **Bygg** [bilen med ultralyd foran](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb). Gjør [hjulprøven og ekkosjekken](utstyr/bil.md). Fronten skal vende mot veggen, med fri bane bak.
+2. **Ta opp én tur.** Åpne [robotprogrammet](robot/kjorelengde.py) i Brick Studio. Skriv inn pådrag fra 15 til 25 % og kjøretid fra 1 til 2 s. Velg **Registrer data** og så **Kjør kode og registrer**. Etter turen kaller dere opptaket `tur1` og velger [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Gjør det samme for hver tur.
+3. **Skriv inn målene.** Fyll inn hjulomkretsen og hvor langt bilen flyttet seg ifølge målebåndet, begge i mm. La `None` stå for turer dere ikke har tatt ennå. Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="kjorelengde" program="maalinger"}
+:::
 
 <details>
-<summary>Egne turer · klargjøring, målebånd og én fil per tur</summary>
+<summary>Hvis en tur ikke vil være med</summary>
 
-Gjør hjulprøven og sjekk [ultralydsensoren foran på bilen](utstyr/bil.md) ved to kjente avstander. Fronten skal vende mot veggen, med fri bane bak bilen og god plass til å bremse.
+- Hele turen må være med, fra bilen står stille før start til den har stanset igjen.
+- Bruk samme startmerke, underlag og stoppmåte på alle turene.
+- Viser sensoren 2550 mm, mangler ekkoet. Sjekk at veggen er hard og rett, og kjør turen på nytt.
 
-**Hva må dere registrere?**
-
-Velg ultralyd på 4 og motorgrader på B og C. Prøv 50 ms mellom avlesningene. Få med minst tre avlesninger i ro både før start og etter bremsing. Bruk samme startmerke, underlag og stoppmåte hver gang.
-
-Noter planlagt pådrag og varighet fra programmet, stoppmåten og hvor langt et fast punkt på bilen flyttet seg ifølge målebåndet. Behold tid for siste avlesning, avstandene i ro og endringene i begge motorvinklene med fortegn.
-
-**Hvordan kobler dere notatene til opptakene?**
-
-Sett `kilde = "egen"`, fyll inn målt hjulomkrets i `omkrets_mm` og sjekk `fortegn` for B og C mot kjøreretningen. Legg én rad per tur i `turer`. Dette eksemplet viser rekkefølgen filnavn, pådrag i prosent, planlagt tid i sekunder og forflytning målt med målebånd i mm.
-
-~~~python
-turer = [
-    ("tur 1.csv", 25, 0.8, 76),
-]
-~~~
-
-Hvis opptaket inneholder faste verdier for `v_power_pct` og `v_duration_s`, kan dere skrive `None` på de to plassene. Legg to nye opptak i `nye_turer` først etter anslaget i uke 3.
-
-Hvis bilen er opptatt eller ekkoet svikter, ta vare på originalene og fortsett med `kilde = "sim"`. Merk hvilke turer som er simulerte.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -76,15 +78,14 @@ Ta med hele bremsestrekningen. Bruk én tur til å regne ut kjørelengden for h�
 | Hjul | Finn gjennomsnittlig antall omdreininger for de to hjulene og gang med omkretsen. Bruk [hjulprøven](utstyr/bil.md). |
 | Målebånd | Les hvor langt det samme punktet på bilen har flyttet seg langs banen. |
 
-Med `kilde = "raa"` leser programmet simulerte opptak og forsøksnotater.
+Eksemplet har elleve simulerte turer.
 
-::: {#python-1 .ukekode prosjekt="kjorelengde"}
-[Last ned kjorelengde.py](kode/kjorelengde.py){download="kjorelengde.py"}
+::: {#python-1 .ukekode prosjekt="kjorelengde" program="uke1"}
 :::
 
-Finn `tur1` i utskriften og i [måletabellen](kode/sim_kjorelengde.csv). I tabellen står to avstander til veggen. I utskriften står én kjørelengde fra ultralyd. Hvordan henger de tre tallene sammen?
+Finn `tur1` i utskriften. Der står avstanden til veggen ved start og slutt, og kjørelengden fra ultralyd. Hvordan henger de tre tallene sammen?
 
-På eksempelturene teller begge hjulene ned når bilen rygger. Derfor står det et minustegn foran omkretsen i Python. Hva ville dere sjekket først hvis bare ett av de tre målene skilte seg ut?
+Begge hjulene teller ned når bilen rygger. Derfor står det et minustegn foran omkretsen i Python. Hva ville dere sjekket først hvis bare ett av de tre målene skilte seg ut?
 
 ### Finn turene som hører sammen
 
@@ -104,8 +105,7 @@ Vi bruker $p$ for størrelsen på pådraget i prosent og $t$ for planlagt kjøre
 
 Flaten viser kjørelengden $s(p,t)$ fra ultralyd. Finn tabellen med tre rader og tre kolonner. Sjekk at midtverdien er gjennomsnittet av gjentakelsene fra uke 1.
 
-::: {#python-2 .ukekode prosjekt="kjorelengde" program="lengdeflate"}
-[Last ned lengdeflate.py](kode/lengdeflate.py){download="lengdeflate.py"}
+::: {#python-2 .ukekode prosjekt="kjorelengde" program="uke2"}
 :::
 
 Start med `fast_tid = True`. Finn igjen punktene fra snittet i midterste rad. Lagre figuren. Bytt til `fast_tid = False` og kjør igjen. Hva står nå på den vannrette aksen, og hvilken verdi holdes fast? Finn dette snittet i tabellen og lagre det også.
@@ -129,8 +129,7 @@ Gang hver stigning med den foreslåtte endringen i riktig enhet. Hvilken justeri
 
 Bruk gjennomsnittet i midten av tabellen som $s_0$. I simuleringen går dere fra 35 % i 1,0 s til 40 % i 1,1 s. Med egne data velger dere en ny kombinasjon nær midten og innenfor måleområdet. Kjør først med `kontroll = False` for å se tabellen.
 
-::: {#python-3 .ukekode prosjekt="kjorelengde" program="lengdeanslag"}
-[Last ned lengdeanslag.py](kode/lengdeanslag.py){download="lengdeanslag.py"}
+::: {#python-3 .ukekode prosjekt="kjorelengde" program="uke3"}
 :::
 
 Finn endringene $\Delta p$ i prosentpoeng og $\Delta t$ i sekunder. Bruk [tangentplanet](tangent.md) og skriv ned anslaget i mm.
@@ -141,7 +140,7 @@ $$
 
 ### Var feilen større enn variasjonen mellom turene?
 
-Bruk nå to nye turer ved den valgte kombinasjonen, eller åpne [kontrollturene](kode/sim_kjorelengde_kontroll.csv) med `kontroll = True`. Regn ut målt minus anslått kjørelengde for hver tur. Sammenlign fortegnene og størrelsen på avvikene med spennet fra uke 1.
+Sett nå `kontroll = True`. Eksemplet har to nye turer ved den valgte kombinasjonen. Har dere egne målinger, tar dere opp to nye turer og kaller dem `ny1` og `ny2`. Regn ut målt minus anslått kjørelengde for hver tur. Sammenlign fortegnene og størrelsen på avvikene med spennet fra uke 1.
 
 Se også på forholdet mellom hjul, ultralyd og målebånd i den første serien. Kan dere skille hjulspinn fra feil i hjulomkretsen med disse målene?
 
@@ -149,13 +148,9 @@ Se også på forholdet mellom hjul, ultralyd og målebånd i den første serien.
 
 ## Vis hvor bilen skulle stoppe
 
-Før opp kilde, måletabell og flate. Bruk de to snittene til å forklare anslaget og vis hvor bilen faktisk stanset på begge kontrollturene. Hva sier avvikene om hvor presist dere kan treffe et merke?
+Vis måletabellen og flaten, og si om målingene er egne eller simulerte. Bruk de to snittene til å forklare anslaget og vis hvor bilen faktisk stanset på begge kontrollturene. Hva sier avvikene om hvor presist dere kan treffe et merke?
 
 **Til hver enkelt** · Hvorfor kan dere ikke bare velge den største av de to deriverte?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/kjorelengde.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

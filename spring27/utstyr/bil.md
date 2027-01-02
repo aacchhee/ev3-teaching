@@ -6,10 +6,10 @@
 
 Bruk den samme kjørebasen med venstre motor på B og høyre på C. Trill bilen for hånd. Se etter kabel ved støttehjulet. Lad batteriet før dere monterer sensorene.
 
-- Med ultralyd på 4 rygger bilen bort fra veggen. Hold 1,2 m fri bak bilen. Begge tellerne skal gå ned. Velg millimeter på 4 og grader på B og C, 50 ms og 12 s. Bruk `A3.py` én gang per kombinasjon av pådrag og tid, og `B1b.py` to ganger fra samme merke.
-- Med fargesensoren ned på 3 kjører bilen framover. Begge tellerne skal øke. Sjekk omtrent 8 mm klaring under sensorhuset og samme høyde over begge arkene. Begynn med lysflekken 12 mm før null. Bruk `B1a.py` med reflektert lys på 3 og grader på B og C, 25 ms og 25 s. Lagre ett rent og ett tilsmusset spor per ark.
+- **Ultralyd på 4.** Bilen rygger bort fra veggen. Hold 1,2 m fri bak bilen. Sett fronten 200 mm fra veggen.
+- **Fargesensor ned på 3.** Bilen kjører framover. Sjekk omtrent 8 mm klaring under sensorhuset og samme høyde over begge arkene. Begynn med lysflekken 12 mm før nullmerket.
 
-Last ned [A3.py](../kode/A3.py), [B1a.py](../kode/B1a.py) eller [B1b.py](../kode/B1b.py) og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+Robotprogrammet til [Kjørelengde](../robot/kjorelengde.py), [Robotens fart](../robot/robotens_fart.py) eller [Merker og smuss](../robot/merker_og_smuss.py) åpnes i Brick Studio og velger selv hva som skal måles. Start med midtknappen og avbryt med Tilbake.
 
 ## Oppsett
 
@@ -47,7 +47,7 @@ Monter [ultralydmodulen foran](https://github.com/aacchhee/ev3-models/blob/main/
 
 **Sjekk ekkoet i ro.** Mål avstanden til veggen, flytt bilen 100 mm og mål igjen. Sammenlign endringen med målebåndet. Får dere sprang i avstanden, se etter skrå flater eller hindringer som kan sende ekkoet feil vei.
 
-**Prøv en kort tur.** Bilen rygger bort fra veggen. Hold banen tom og sett av plass til bremsingen. Ta opp avstand og begge motorvinkler fra før start til etter full stans. Øker avstanden mens begge hjulene ruller? Bruk samme underlag og stoppmåte på alle turene.
+**Prøv en kort tur.** Bilen rygger bort fra veggen. Hold banen tom og sett av plass til bremsingen. Øker avstanden mens begge hjulene ruller? Bruk samme underlag og stoppmåte på alle turene.
 
 ## Merker og smuss · Langs papirstripa
 
@@ -59,11 +59,11 @@ papir  0 mm ──────████────·────████
 
 Monter [fargesensoren med øyet ned](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/driving-base/color-down/BUILD.md) og koble den til 3. Fest det hvite, matte papiret med tape langs kantene. Legg til papir i begge ender så bilen får plass til å kjøre inn og ut av sporet.
 
-1. Plasser lysflekken midt i sporet med fri sikt under sensoren. Velg **reflektert lys** og hold høyden fast. Kan dere skille hvitt papir, et bredt svart felt og en smal strek?
-2. Registrer lyset og begge hjulvinklene. Finn kjørelengden med hjulprøven. Trekk fra lengden bilen har kjørt når lysflekken når nullmerket.
+1. Plasser lysflekken midt i sporet med fri sikt under sensoren og hold høyden fast. Kan dere skille hvitt papir, et bredt svart felt og en smal strek?
+2. Kjør hele sporet. Programmet finner kjørelengden med hjulprøven og trekker fra de 12 mm før nullmerket.
 3. Bruk linjal til å sjekke at sluttmerket havner ved 240 mm. Hvis papiret glir, fest det bedre. Hvis en smal strek faller mellom målingene, prøv en langsommere tur. Å fylle store hull i etterkant kan gi falske treff.
 
-[Velg prosjekt](../valg.md) · [Opptak og CSV](../data.md)
+[Velg prosjekt](../valg.md)
 
 <details>
 <summary>Om kjørebasen og kildene</summary>

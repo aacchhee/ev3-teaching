@@ -79,7 +79,7 @@ Prøv én linje om gangen i Brick Studio. Sjekk portene mot [utstyrsskissene](va
 
 I Brick Studio styrer dere roboten. I kodevinduene på prosjektsidene regner dere på målingene.
 
-Da [den simulerte lysfølgeren](kode/sim_lysfolger.csv) passerte 10°, målte den 68 % på vei ut og 66 % på vei tilbake. Klikk i koden her og trykk **Shift + Enter**.
+Da en simulert lysfølger passerte 10°, målte den 68 % på vei ut og 66 % på vei tilbake. Klikk i koden her og trykk **Shift + Enter**.
 
 ```{.pyodide-python}
 lys = [68, 66]
@@ -89,4 +89,4 @@ print(forskjell, "prosentpoeng")
 
 Nå er `lys` en **liste**. Første tall er `lys[0]`, andre er `lys[1]`. Med `abs` får vi størrelsen på forskjellen, her to prosentpoeng. Ved −10° målte sensoren 46 % og 47 %. Bytt ut tallene og kjør igjen. Hvor var forskjellen minst?
 
-[Prøv hele sveipet](lysfolger.md#python-1) · [Ta opp egne målinger og lagre CSV](data.md#fra-ev3-til-målefil) · [Tilbake til prosjektene](index.md)
+[Prøv hele sveipet](lysfolger.md#python-1) · [Ta opp egne målinger](lysfolger.md#opptak) · [Tilbake til prosjektene](index.md)

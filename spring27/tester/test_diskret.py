@@ -1,30 +1,30 @@
-from test_bil import start, np, unittest, KODE
+from test_bil import VERKTOY, np, start, unittest
 from diskret import logg, naer
 from opptak import les_opptak
 
 
 class Diskret(unittest.TestCase):
     def test_uker(self):
-        for program in ("enkelthopp", "fast_hopp", "bytt_bredd", "turplan"):
+        for program in ("sorteringskarusell/uke12", "sorteringskarusell/uke13", "ferje/uke12", "ferje/uke14"):
             start(program)
-        for program in ("ferje", "sorteringskarusell", "fargeregel", "avgang", "hopprute", "rutetabell"):
+        for program in ("ferje/uke10", "sorteringskarusell/uke10", "sorteringskarusell/uke11", "ferje/uke11", "sorteringskarusell/uke14", "ferje/uke13"):
             for kilde in ("raa", "sim"):
                 _, tekst = start(program, kilde=kilde)
                 self.assertNotIn("_kontroll", tekst)
-                if program in ("fargeregel", "avgang"):
+                if program in ("sorteringskarusell/uke11", "ferje/uke11"):
                     _, tekst = start(program, kilde=kilde, kontroll=True)
                     self.assertIn("_kontroll", tekst)
         for kontroll in (False, True):
-            a, _ = start("fargeregel", kontroll=kontroll)
-            b, _ = start("fargeregel", kilde="sim", kontroll=kontroll)
+            a, _ = start("sorteringskarusell/uke11", kontroll=kontroll)
+            b, _ = start("sorteringskarusell/uke11", kilde="sim", kontroll=kontroll)
             for felt in ("motor_grad", "plass", "farge"):
                 np.testing.assert_equal(np.asarray(a["d"][felt]), b["d"][felt])
-        a, _ = start("rutetabell")
-        b, _ = start("rutetabell", kilde="sim")
+        a, _ = start("ferje/uke13")
+        b, _ = start("ferje/uke13", kilde="sim")
         np.testing.assert_allclose(a["d"]["tid_s"] - 0.2, b["d"]["tid_s"])
 
     def test_markorer(self):
-        d = les_opptak(KODE / "raadata/sim_ferje_proeve2.csv")
+        d = les_opptak(VERKTOY / "raadata/sim_ferje_proeve2.csv")
         koder = {6: "tom", 2: "geit"}
         felt = dict(v_b=0, v_u=0, v_g=0, v_k=0, v_cargo=2)
         d["merker"] = [(200, 1, felt), (200, 2, felt)]
@@ -45,3 +45,5 @@ class Diskret(unittest.TestCase):
                 logg(d, [], koder)
         with self.assertRaises(ValueError):
             naer(d["elapsed_ms"], 25)
+        with self.assertRaises(ValueError):
+            naer(np.array([0, 120]), 60, (np.array([1, 1]),))

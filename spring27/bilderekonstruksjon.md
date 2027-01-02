@@ -1,12 +1,12 @@
 # Bilderekonstruksjon
 
-[Papirskanner i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb)
-
 **Ni piksler midt i et bilde er borte. Kan dere tegne dem inn igjen hvis dere bare får se rammen rundt?**
 
 En LEGO-skanner leser et gråtonebilde rute for rute. Så skjuler vi ni ruter, og dere regner dere fram til dem ut fra de 16 rutene rundt. På samme måte kan man reparere en ripe i et gammelt fotografi. Dere prøver på to steder. Det ene har en jevn overgang fra mørkt til lyst, det andre en skarp kant. Hvilket tror dere blir lettest?
 
-[Velg prosjekt](valg.md) · [Skanner og skisse](utstyr/skanner.md) · [Bilde](ark/bilderekonstruksjon.pdf) · <a href="notatboker/bilderekonstruksjon.ipynb" download>Jupyter-notatbok</a> · [Kjør og mål](data.md)
+::: {.nett}
+[Velg prosjekt](valg.md) · [Skanneren](utstyr/skanner.md) · [Bildet](ark/bilderekonstruksjon.pdf)
+:::
 
 ![Bevegelig målehode på tvers av et rutet ark i skanneren](bilder/skanner.png)
 *Målehodet leser én rad om gangen. Hvert stopp gir lysverdien til én piksel i bildet.*
@@ -27,34 +27,33 @@ Alle de ni rutene har minst to naboer som også er skjult. Derfor begynner vi me
 
 ## Kom i gang
 
-Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
+::: {.nett}
+Alt skjer her på siden. Klikk i et kodevindu og trykk **Shift + Enter**. Eksempelmålinger ligger klare, så dere kan gå rett til uka dere jobber med.
+
+Vil dere heller jobbe på egen maskin? [Last ned hele prosjektet](pakker/bilderekonstruksjon.zip). Der ligger de samme oppgavene som Jupyter-notatbok og som vanlige Python-filer.
+:::
+::: {.maskin}
+Klikk i en kodecelle og trykk **Shift + Enter**. Eksempelmålinger følger med, så dere kan gå rett til uka dere jobber med.
+:::
+
+### Egne målinger {#opptak}
+
+Vent med dette til skanneren er klar.
+
+1. **Bygg** [papirskanneren](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) og gjør [sjekkene før første ark](utstyr/skanner.md). Skriv ut [bildet](ark/bilderekonstruksjon.pdf) i 100 %.
+2. **Skann bildet to ganger.** Åpne [robotprogrammet](robot/bilderekonstruksjon.py) i Brick Studio. Velg **Registrer data** og så **Kjør kode og registrer**. Det tar inntil fem minutter. Stans ved skjev mating, fastkjøring eller strekk i kabelen. Kall opptaket `ark1` og velg [**Send til prosjektet**]{.nett}[**Lagre CSV**. Legg fila i mappa `opptak`]{.maskin}. Still vogna tilbake til 4 mm fra bryteren, legg inn arket på nytt og skann en gang til. Det opptaket heter `ark2`.
+3. **Bytt til egne målinger.** Bytt `egne=False` til `egne=True` og kjør cellen. Nå bruker alle ukene målingene deres.
+
+::: {#egne .ukekode prosjekt="bilderekonstruksjon" program="maalinger"}
+:::
 
 <details>
-<summary>Egne skanninger · fra 121 stopp til en ramme rundt hvert hull</summary>
+<summary>Hvis skanningen ikke vil være med</summary>
 
-Følg [skissen for skanneren](utstyr/skanner.md). Sjekk at dere kan skille mørkt, grått og lyst med sensor 3. Skann samme bilde to ganger. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
+- Skanneren stopper 121 steder. Programmet skjuler 18 av dem, så dere ser 103.
+- Ved hvert stopp måler sensoren tre ganger. Lyset kan variere med høyst fire prosentpoeng. Mangler et punkt, sjekk nullstilling, stopp og mating.
 
-**Hvilke avlesninger hører til bildet?**
-
-Åpne `A1_B2.py` i Brick Studio og velg **Kjør kode og registrer**. Velg motorgrader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`. Bruk 25 ms og 300 s uten hendelser.
-
-- Behold begge originalfilene. I første rad er programvariablene tomme. Bare avlesninger med `v_ready = 1` hører til en piksel. De to siste radene skal begge ha `v_ready = 2`.
-- Vogna stanser i rute (10,10). Før neste skanning må dere stille den tilbake til startposisjonen 4 mm fra bryterkontakten som vist på [skissen](utstyr/skanner.md). Legg inn arket på nytt. Noter hvilket filnavn som hører til hver skanning.
-- Har dere manuelle opptak uten programvariabler, skal hver fil bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
-
-**Hvor ligger et stopp?**
-
-Finn første stabile stopp med `v_ready = 1`, `v_col = 0` og `v_row = 0` i **hver fil**. Skriv ned `B_deg` og `C_deg` der som `null`. Tellerne kan ha ulike startverdier de to gangene.
-
-Finn endringen i B fra (0,0) til (10,0) og endringen i C fra (0,0) til (0,10). Del begge på ti. Da har dere `trinn` i grader per rute med fortegn. På denne skanneren venter vi omtrent +102° på begge motorene.
-
-**Er det én verdi i hver rute?**
-
-De tre siste vinkelparene ved hvert automatisk stopp skal være like. De tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
-
-**To opptak av samme bilde**
-
-Følg [eksemplet med to CSV-filer](#opptak). Velg `forsok` før hver kjøring. Sjekk at hver skanning har 103 synlige og 18 skjulte punkter. Hvis arket glir eller riggen er opptatt, ta vare på filene og fortsett med `kilde = "sim"`. Merk hvilken kilde dere bruker.
+Med `egne=False` er dere tilbake til eksempelmålingene. Skriv på figurene hvilke målinger som er simulerte.
 
 </details>
 
@@ -71,14 +70,13 @@ Hvert utsnitt består av fem rader og fem kolonner. De 16 punktene langs ytterka
 | `venstre = 0` · jevn overgang | 0–4 | Kolonne 1–3 |
 | `venstre = 6` · skarp kant | 6–10 | Kolonne 7–9 |
 
-Sjekk i [arbeidstabellen](kode/sim_bilderekonstruksjon.csv) at kolonnene er ordnet etter sted, også på radene der målehodet gikk motsatt vei.
+Målehodet leser annenhver rad motsatt vei. Programmet ordner kolonnene etter sted på arket.
 
 ### Tegn det dere faktisk kjenner
 
-Prøv de to simulerte skanningene av [det samme bildet](ark/bilderekonstruksjon.pdf).
+Eksemplet har to skanninger av [det samme bildet](ark/bilderekonstruksjon.pdf).
 
-::: {#python-4 .ukekode prosjekt="bilderekonstruksjon"}
-[Last ned bilderekonstruksjon.py](kode/bilderekonstruksjon.py){download="bilderekonstruksjon.py"}
+::: {#python-4 .ukekode prosjekt="bilderekonstruksjon" program="uke4"}
 :::
 
 De lyseblå rutene i bildet er skjult. Finn dem igjen i tabellen, der de er merket `nan`. Hvor mange målinger langs kanten har dere å bygge på?
@@ -105,8 +103,7 @@ På et kvadratisk gitter uten kilder bruker vi en tilnærming der hvert indre pu
 
 Start med `venstre = 0` og `steg = 1`. I tabellen «Start» har alle ni hull fått gjennomsnittet av de 16 randverdiene. Finn ruta i andre rad og andre kolonne **i denne tabellen**. Hvilke av naboene er målt, og hvilke er foreløpige anslag?
 
-::: {#python-5 .ukekode prosjekt="bilderekonstruksjon" program="naboverdier"}
-[Last ned naboverdier.py](kode/naboverdier.py){download="naboverdier.py"}
+::: {#python-5 .ukekode prosjekt="bilderekonstruksjon" program="uke5"}
 :::
 
 Regn ut neste verdi for hånd. Finn igjen de fire leddene i koden og sjekk mot samme plass i tabellen etter ett steg.
@@ -127,10 +124,9 @@ Gjenta med `venstre = 6`. Lagre begge rekonstruksjonene. Marker hvor dere tror d
 
 ### Les avvikskartet
 
-Behold `forsok`, `venstre` og antall steg fra rekonstruksjonen. Sett `kontroll = True` for å hente [de skjulte punktene](kode/sim_bilderekonstruksjon_kontroll.csv) fra samme skanning. Legg originalen, rekonstruksjonen og avvikskartet ved siden av hverandre.
+Behold `forsok`, `venstre` og antall steg fra rekonstruksjonen. Sett `kontroll = True` for å hente de skjulte punktene fra samme skanning. Legg originalen, rekonstruksjonen og avvikskartet ved siden av hverandre.
 
-::: {#python-6 .ukekode prosjekt="bilderekonstruksjon" program="bildekontroll"}
-[Last ned bildekontroll.py](kode/bildekontroll.py){download="bildekontroll.py"}
+::: {#python-6 .ukekode prosjekt="bilderekonstruksjon" program="uke6"}
 :::
 
 Avviket i hver rute er målt minus anslått verdi. Hvor ble bildet for lyst, og hvor ble det for mørkt? Lå den største feilen der dere hadde satt merket?
@@ -145,13 +141,9 @@ Gjenta med den andre skanningen og samme regel for når dere stopper. Sammenlign
 
 ## Vis fram bildene
 
-Vis kilden og begge bildeparene. Bruk anslagene, kontrollmålingene og avvikskartene til å forklare hvilke detaljer dere klarte å gjenskape.
+Si om målingene er egne eller simulerte. Vis begge bildeparene. Bruk anslagene, kontrollmålingene og avvikskartene til å forklare hvilke detaljer dere klarte å gjenskape.
 
 **Til hver enkelt** · Hvordan kan siste oppdatering være liten selv om bildet er feil?
-
-## Egne målinger {#opptak}
-
-{{< include nett/_hjelp/bilderekonstruksjon.md >}}
 
 <details>
 <summary>Om modellen og bildekilder</summary>

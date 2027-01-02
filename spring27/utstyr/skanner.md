@@ -6,14 +6,31 @@
 
 Bruk fire like 1 mm tykke pappbiter under beina. Før vogna og valsene gjennom hele bevegelsen for hånd med motorene frakoblet. Prøv bryteren. Ingen kabel skal strammes. Legg forkanten på arket inntil begge dekkene med trykksiden opp. La sensor 2 være fri. Etter trinn 68 legger dere stiv glatt kartong på 210 × 254 × 0,5 mm midt over begge rampene. Legg den korte kanten 48 mm før valseakselen. Støtt den ytre kanten på to faste stabler på ca. 97 mm. Fest kartongen til støttene. Sjekk 7–8 mm mellom linsa og arket gjennom hele bevegelsen. Stopp hvis arket bøyer seg eller hekter.
 
-Mål arklengden og trekk fra 50 mm. Merk av denne avstanden fra akselen på begge sider av kartongen. For 297 mm blir det 247 mm fra akselen eller 55 mm fra ytterkanten. Sammenlign **begge bakhjørnene** med merkene når arket stopper. Slik kan dere sjekke matingen selv om føringen dekker en strek på arket.
+Mål arklengden og trekk fra 50 mm. Merk av denne avstanden fra akselen på begge sider av kartongen. For 297 mm blir det 247 mm fra akselen eller 55 mm fra ytterkanten. Forleng begge merkene med faste teipbiter utenfor arket før dere legger det inn. Sammenlign **begge bakhjørnene** med merkene når arket stopper. Slik kan dere sjekke matingen selv om føringen dekker en strek på arket.
 
-På skanneren må dere før hvert forsøk, også etter Tilbake, stille B for hånd 4 mm fra første elektriske kontakt med 1. Kontroller at bryteren er ute. På transportbåndet forblir vogna låst. Prøv to ganger med automatisk innmating. Trykk Tilbake ved spørsmålet om 50 mm. Ved jevnt avvik øker dere `tillegg` med antall mm som mangler, eller trekker fra det som er for mye. Hold dere innenfor 3–20 mm. Legg inn arket på nytt og sjekk igjen. Stopp ved sluring eller skjevhet. Bekreft med høyre knapp innen 10 s bare hvis begge hjørnene treffer innen 1 mm.
+### Sjekk motorene og bryteren på skanneren
 
-- **Kart og bilde.** Skyv vogna til bryter 1 akkurat slår inn, og trekk den 4 mm tilbake. Åpne [A1_B2.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-scanner/A1_B2.py) fra Modellfiler i Brick Studio. Velg grader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`, 25 ms og 300 s. La hendelser stå av. Skann kartet én gang og samme bilde to ganger. Legg inn arket på nytt før hver skanning og behold tre ulike filer. Finn nullparet fra første stabile stopp og mål endringen i grader per 10 mm. Les fila med `les_kart` eller `vis_bilde` med `kilde="egen"`. Gjenta ved manglende eller doble stopp. Dere trenger 121 ulike ruter og minst to avsluttende målinger med `v_ready = 2`.
-- **Transportbånd.** Koble fra B i begge ender. Sett på begge låsene og bruk kabelen fra B på 4. Velg **Modellfiler** nederst i byggeveiledningen. Last ned [C1.py](https://github.com/aacchhee/ev3-models/blob/main/robots/paper-conveyor/C1.py) med **Download raw file** og velg **Åpne kode** i Brick Studio. Velg **Kjør kode og registrer**, reflektert lys på 3 og 4, grader på C og variablene `fart`, `vei` og `godkjent`. Bruk 25 ms og 60 s uten hendelser. Ta én fil med `fart = 10` (A) og én med `fart = 20` (B). Sjekk at de to siste radene har `v_godkjent = 1`. Vent med å se lyskurven fra 4 til dere har skrevet ned anslaget. Ta av sensor 4 og festet og fjern begge låsene før dere kobler til B igjen.
+Koble til motorene igjen. Åpne [Port View](../data.md#port-view) på EV3 og velg grader på B og C.
 
-Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+1. Flytt vogna 10 mm bort fra bryteren og drei papiret 10 mm i materetningen, begge deler for hånd. B og C skal begge øke med omtrent 102°.
+2. Skyv vogna sakte mot bryteren til port 1 akkurat viser 1. Merk av stillingen på ramma.
+
+### Prøv innmatingen
+
+Før hvert forsøk, også etter Tilbake, stiller dere vogna 4 mm fra merket. Bryteren skal være ute. På transportbåndet forblir vogna låst. Legg arket inn på nytt hver gang.
+
+1. Start robotprogrammet. Trykk og slipp midtknappen innen 8 s. Arket går inn 50 mm og stopper.
+2. Sammenlign begge bakhjørnene med merkene. Trykk **Tilbake** når EV3 spør `50 mm? Hoyre`.
+3. Gjør det samme én gang til. Er avviket jevnt, øker dere `tillegg` med antall mm som mangler, eller trekker fra det som er for mye. Hold dere innenfor 3–20 mm. Stopp ved sluring eller skjevhet.
+
+Ved selve målingen svarer dere med høyre knapp innen 10 s, men bare hvis begge hjørnene treffer innen 1 mm.
+
+### Gjør klar målingen
+
+- **Kart og bilde.** Skann kartet én gang og samme bilde to ganger. Legg inn arket på nytt før hver skanning.
+- **Transportbånd.** Koble fra B i begge ender. Sett på begge låsene og bruk kabelen fra B på 4. Ta ett opptak med `fart = 10` og ett med `fart = 20`. Når dere er ferdige, tar dere av sensor 4 og festet og fjerner begge låsene før dere kobler til B igjen.
+
+Robotprogrammet til [Fjellkartlegging](../robot/fjellkartlegging.py), [Bilderekonstruksjon](../robot/bilderekonstruksjon.py) eller [Transportbånd](../robot/transportband.py) åpnes i Brick Studio og velger selv hva som skal måles. Trykk og slipp midtknappen innen 8 s for å starte. Avbryt med Tilbake.
 
 ## Oppsett
 
@@ -60,9 +77,9 @@ Legg arket rett under føringene over begge dekkene. Se at verken ledningen elle
 
 1. Sjekk vogn B, mating C, nullbryter 1, arkdetektor 2 og reflektert lys på 3. Treffer vogna samme merke når den går tilbake til null?
 2. Bruk en løs kopi av gråtrappa. Mål de fem feltene i samme høyde og sjekk at dere kan skille dem fra hverandre. Høydetallene gjelder bare fjellkartet.
-3. Ta én stabil verdi ved hvert stopp. Sjekk tid, rad og kolonne mot motorvinklene og kontroller ytterfeltene.
+3. Følg hodet over de to første radene. Stopper det 11 ganger i hver rad?
 
-Hodet leser annenhver rad baklengs. Nummerer etter **sted** på arket. Venstre kolonne er alltid 0, også når hodet kommer dit sist. Har dere 11 ulike punkter i hver av de 11 radene? Gjenta skanningen hvis kantene er forskjøvet.
+Hodet leser annenhver rad baklengs. Programmet nummererer etter **sted** på arket. Venstre kolonne er alltid 0, også når hodet kommer dit sist. Gjenta skanningen hvis kantene er forskjøvet.
 
 ## Transportbånd · Følg samme merke to ganger
 
@@ -72,15 +89,13 @@ Koble fra B og lås vogna. Sensor 3 leser først, så sensor 4. Bruk arket med t
 
 - Sjekk at begge lysflekkene treffer midt i sporet, med samme målehøyde.
 - Mål avstanden mellom flekkene langs sporet. På tegningen er den 72 mm. Bruk deres eget mål i programmet.
-- Velg reflektert lys på begge sensorer. Mål det samme svarte og hvite feltet under hver av dem. Skriv ned egne referanser for hver sensor.
+- Mål det samme svarte og hvite feltet under hver av dem. Skriv ned egne referanser for hver sensor.
 
-### Én fil og én klokke
+### Én klokke for begge sensorene
 
-Start [opptaket](../data.md) før første merke. Fortsett til hele gråfeltet har passert begge sensorene. Behold begge kanalene i én originalfil med samme tidsnull. En tidsforskjell forsvinner hvis dere nullstiller klokka idet merket når hver sensor.
+Begge sensorene måles i samme opptak. Hva ville skjedd med tidsforskjellen hvis hver sensor startet sin egen klokke idet merket nådde den?
 
-Velg et tidsvindu med hvitt papir både før første merke og etter gråfeltet. Avslutt vinduet for hver sensor før arkkanten når den. Vent med å vise kanal 4 til dere har skrevet ned anslaget.
-
-[Velg prosjekt](../valg.md) · [Opptak og CSV](../data.md)
+[Velg prosjekt](../valg.md)
 
 <details>
 <summary>Om skanneren og kildene</summary>

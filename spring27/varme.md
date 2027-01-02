@@ -1,6 +1,6 @@
 # Samme naboregel for to måleserier
 
-[Merker og smuss](merker_og_smuss.md) · [Robotens fart](robotens_fart.md) · [Felles kode](kode/varme.py)
+[Merker og smuss](merker_og_smuss.md) · [Robotens fart](robotens_fart.md)
 
 En enkelt måling ligger mye høyere enn begge naboene. Er det en detalj dere vil beholde, eller en forstyrrelse? Prøv først hva som skjer med én topp. Så kan dere undersøke hvor mye av signalet som forsvinner når dere gjentar regnestykket.
 
@@ -18,16 +18,23 @@ $$
 M_{\text{ny}}=M+r(V-2M+H).
 $$
 
-Med 8, 20 og 12 og $r=0{,}25$ blir den nye verdien $20+0{,}25(8-40+12)=15$. Prøv dette øverst i kodevinduet for uke 5 i Merker og smuss eller Robotens fart. I Jupyter er `glatt` allerede definert, så der trenger dere bare den siste linjen.
+Med 8, 20 og 12 og $r=0{,}25$ blir den nye verdien $20+0{,}25(8-40+12)=15$. Prøv dette øverst i kodevinduet for uke 5 i Merker og smuss eller Robotens fart.
 
 ```python
-from varme import glatt
+from verktoy.varme import glatt
 print(glatt([8, 20, 12], 0.25, 1))
 ```
 
 Bytt til tre nabomålinger fra deres egen serie. Regn ut midtverdien for hånd og sammenlign med utskriften. De to endeverdiene blir stående.
 
-Se på linjen med `ny[i]` i [funksjonen `glatt`](kode/varme.py). Hvor finner dere de to naboene? Hvorfor henter vi alle tre verdiene fra **forrige** steg, selv når vi allerede har regnet ut en ny verdi til venstre?
+Slik står regelen i programmet til begge prosjektene.
+
+~~~python
+V, M, H = u[i-1], u[i], u[i+1]
+ny[i] = M + r*(V - 2*M + H)
+~~~
+
+Hvor finner dere de to naboene? Hvorfor henter vi alle tre verdiene fra **forrige** steg, selv når vi allerede har regnet ut en ny verdi til venstre?
 
 ## Hvilken klokke er det som går?
 
