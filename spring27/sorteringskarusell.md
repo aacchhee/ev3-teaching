@@ -40,19 +40,19 @@ Følg [skissen for karusellen](utstyr/dreiefot.md). Sjekk at skiva går fritt me
 
 **Hva ser sensoren?**
 
-Registrer grader på C og farge-ID på 3, for eksempel hvert 50. ms. De siste tre radene i ro ved hvert stopp skal ha samme ID. Bruk en egen gjenkjennelig farge for tom plass. Ukjente avlesninger beholder dere som `ukjent`.
+Med `D1.py` registrerer dere grader på C, farge-ID på 3, variablene `place`, `ready` og `ferdig` og hendelser. Velg 50 ms og 270 s. De siste tre målingene i ro ved hvert stopp skal ha samme ID. Sjekk at alle tomme plasser gir samme kode, 6 eller 7, og sett `tom` i `D1.py` til den koden. Ukjente avlesninger beholder dere som `ukjent`.
 
 Skriv de målte kodene i `farger`. Eksemplet `{5: "rod", 6: "tom"}` passer hvis prøvene gir 5 for rødt og 6 for tom plass. Legg inn de andre kodene dere har identifisert.
 
 **Hvor langt er ett felt?**
 
-Mål motorgrader per felt og skriv verdien med fortegn i `grader`. Drei for hånd fra 0 til 1 med Bare registrering. For omtrent +90° på C bruker dere fortegn = 1 i D1.py og grader = 90 her. For −90° bruker dere fortegn = −1 og grader = −90. Stopp ved andre utslag. Still 0 fra 11 igjen før start.
+Mål motorgrader per felt og skriv verdien med fortegn i `grader`. Drei for hånd fra 0 til 1 med **Bare registrer**. For +90° på C bruker dere `fortegn = 1` i `D1.py` og `grader = 90` her. For −90° bruker dere `fortegn = -1` og `grader = -90`. Stopp ved andre utslag. Still 0 fra 11 igjen før start.
 
 Sett `kilde = "egen"`. I `runder` skriver dere ett par for første runde. Legg til et nytt par når dere skal sjekke regelen i uke 11. Et par består av filnavnet og lista over plasser dere faktisk leste av. Begynn ved 0, gå gjennom de elleve andre plassene og avslutt ved 0.
 
-**Hvis loggen har programvariabler og hendelser**
+**Sjekk loggen fra D1.py**
 
-Med `place`, `ready`, `ferdig` og hendelser skal det være ett stoppmerke per besøkt plass og to sluttrader med `v_ferdig = 1`. Sammenlign stoppene med avlesningene ved pekeren.
+Bruk `forsok = 1` og `sperre = -1` for begge kalibreringsrundene. Det skal være ett stoppmerke med `event = 1` per besøk, også ved start og retur til 0. Se etter minst to sluttrader med `v_ferdig = 1`. Sammenlign stoppene med avlesningene ved pekeren.
 
 I uke 14 bruker dere `rutefil` og `observerte` for å sjekke egne stopp mot hoppene dere valgte. Ved feil på skiva eller manglende utstyr, bevar målingene og fortsett med `kilde = "sim"` og papirskiva. Merk kilden.
 
@@ -198,6 +198,8 @@ Bruk `sperret = set()` med alle plasser åpne og `sperret = {10}` med plass 10 s
 :::
 
 Noter forventede stopp før dere prøver ruta. La en annen i gruppa følge hoppene på papirskiva eller sammenlign med et opptak av karusellen. Før opp faktisk plass ved hvert stopp og motorvinkel der dere har den. Marker første avvik eller dokumenter samsvar. Hva kan en papirprøve fortelle dere om slark?
+
+Med karusellen velger dere `forsok = 3` i `D1.py` og skriver hopplengdene i `rute`. Bruk `sperre = -1` for åpne plasser og `sperre = 10` for stengt plass 10. Lagre én fil per rute. Velg riktig fil og bruk de samme hoppene i [kodevinduet](#python-14).
 
 **Vil dere velge rute på en annen måte?** Undersøk hva som endres hvis dere vil dreie færrest mulig felt totalt.
 

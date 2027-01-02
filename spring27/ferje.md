@@ -34,7 +34,9 @@ Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + E
 <details>
 <summary>Egne målinger · hvilken kai og hvilken last?</summary>
 
-Bruk [skissen for ferja](utstyr/ferje.md). Velg trykk foran på 1, trykk bak på 2 og farge-ID på 3. Prøv 50 ms mellom avlesningene. Sjekk at hver kai treffer og slipper riktig bryter. Last og loss for hånd ved full stans.
+Bruk [skissen og opptaksvalgene for ferja](utstyr/ferje.md). Velg trykk foran på 1, trykk bak på 2 og farge-ID på 3. Sjekk at hver kai treffer og slipper riktig bryter. Last og loss for hånd ved full stans.
+
+Med **Bare registrer** kan dere prøve 50 ms og notere hendelser selv. Med **D3.py** tar dere også opp motorgrader på B og C. Velg 20 ms og 80 s med hendelser for én prøve eller 50 ms og 510 s uten hendelser for seks rundturer. Velg programvariablene som står i skissen.
 
 Mål fargekodene for tom bunn og for hver av de tre brikkene. Sett `kilde = "egen"` og legg de målte kodene inn i `farger`. Med hvit bunn og rødt, gult og blått kort kan oppsettet for eksempel se slik ut hvis målingene stemmer.
 
@@ -73,13 +75,13 @@ Hver hendelse har fire opplysninger i rekkefølge. De er tid i ms fra opptakssta
 
 **Med markører i opptaket**
 
-Hvis opptaket inneholder [markører med alle fem tilstandsvariablene](data.md) og kodene i tabellen, bruker dere en tom notatliste, for eksempel `("prøve 1.csv", [])`. Bruk `kontrollproever` til de nye forsøkene etter forutsigelsen i uke 11.
+Hvis opptaket inneholder [markører med alle fem tilstandsvariablene](data.md) og kodene i tabellen, bruker dere en tom notatliste, for eksempel `("prøve 1.csv", [])`. Med `D3.py` velger dere også `feilkode` og `ferdig`. Bruk `kontrollproever` til de nye forsøkene etter forutsigelsen i uke 11.
 
 Med avslutningsfeltene skal de to siste måleradene vise `v_feilkode = 0`. Et avvist valg har merkene 1, 2 og `v_ferdig = 2`. En fullført tur har merkene 1, 3, 4 og `v_ferdig = 1`.
 
 **Stemmer hendelsene med bryterne?**
 
-Finn nærmeste måling for hver hendelse. Hvis to avlesninger ligger like nær eller den nærmeste er mer enn 75 ms unna, må dere avklare tidspunktet. Ved en overfart skal avgangsbryteren slippe før riktig målbryter går fra 0 til 1.
+Finn nærmeste måling for hver hendelse. Hvis to avlesninger ligger like nær eller den nærmeste er mer enn 75 ms unna, må dere avklare tidspunktet. Avgangsbryteren skal være inne fra valg til beslutning. Ved en overfart skal den slippe før riktig målbryter går fra 0 til 1. Sjekk at fargekoden holder seg helt fram til kontakt med målkaia.
 
 Ved tidsavbrudd, brudd i loggen eller feil etter ankomst er forsøket ufullstendig. Behold originalfila og siste bekreftede kode. Prøv videre på papir hvis dere er usikre på hvor ferja er.
 
@@ -155,7 +157,7 @@ Med `"raa"` ser dere hendelsene fra [forsøksnotatene](kode/sim_ferje_notat_kont
 
 1. Finn avgangssiden og sjekk lastvalget. Se særlig etter en last på feil side.
 2. Finn en fullført tur. Hvilken bryter skal gå fra 0 til 1 for å bekrefte ankomsten?
-3. Finn et tidsavbrudd. En avbrutt tur gir ingen ny bekreftet kode. Hva skal da stå i «Etter»?
+3. Finn et tidsavbrudd i den simulerte serien. Bruk `kilde = "raa"` eller `kilde = "sim"` til denne delen. En avbrutt tur gir ingen ny bekreftet kode. Hva skal da stå i «Etter»?
 
 **Vis ett godkjent og ett avvist valg** med brikkene. Ta vare på regelen, sannhetstabellen og kodene før og etter hver hendelse.
 

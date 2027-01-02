@@ -31,6 +31,8 @@ def les_kart(kilde="raa", *, fil="", null=None, trinn=None, graatrapp=None, kont
         lys = skann(kilde, "fjellkartlegging", "ark1", fil, null, trinn, kontroll)
     if np.nanmin(lys) < min(lysverdier) or np.nanmax(lys) > max(lysverdier):
         raise ValueError("Måling utenfor gråtrappa.")
+    if not kontroll and np.nanmin(lys) == np.nanmax(lys):
+        raise ValueError("Alle rutene har samme lysverdi. Sjekk kartarket og sensor 3.")
     kart = np.interp(lys, lysverdier, meter)
     punkter = np.isfinite(kart) if kontroll else np.isnan(kart)
     if {(x, y) for y, x in np.argwhere(punkter)} != hull:

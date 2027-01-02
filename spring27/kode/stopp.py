@@ -34,14 +34,40 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
     d = hent(kilde, prosjekt + "_" + ark, fil, "B_deg", "C_deg", "p3_light_pct")
     if kilde == "raa":
         null, trinn = (25, 80), (32, -21)
-    if null is None or trinn is None or not np.isfinite([null, trinn]).all() or 0 in trinn:
-        raise ValueError("Mål null og trinn med fortegn for B og C.")
-    if kilde == "egen" and any(k in d for k in ("v_ready", "v_row", "v_col")):
-        klar = d.get("v_ready")
-        if (klar is None or len(klar) < 3 or not np.all(klar[-2:] == 2)
-                or np.any(klar[np.flatnonzero(klar == 2)[0]:] != 2)):
-            raise ValueError("Skanningen ble ikke ferdig. Behold hele opptaket til ready viser 2.")
+    if (np.shape(null) != (2,) or np.shape(trinn) != (2,)
+            or not np.isfinite([null, trinn]).all() or 0 in trinn):
+        raise ValueError(f"Mål null og trinn med fortegn for B og C i {ark}.")
+    variabler = {"v_ready", "v_row", "v_col"}
+    automatisk = kilde == "egen" and not variabler.isdisjoint(d)
+    if automatisk:
+        if not variabler.issubset(d):
+            raise ValueError("Velg alle tre variablene row, col og ready i A1_B2.py.")
+        klar = d["v_ready"]
+        if d["elapsed_ms"][0] != 0 or not all(np.isnan(d[k][0]) for k in variabler):
+            raise ValueError("Behold hele opptaket fra første rad med tomme programvariabler.")
+        kjent = klar[np.isfinite(klar)]
+        if len(kjent) < 3 or kjent[0] != 0 or not np.isin(kjent, [0, 1, 2]).all():
+            raise ValueError("Sjekk v_ready. Verdiene skal starte på 0 og bare være 0, 1 eller 2.")
+        if not np.all(klar[-2:] == 2) or np.any(np.diff((klar == 2).astype(int)) < 0):
+            raise ValueError("Skanningen ble ikke ferdig. De to siste radene skal ha v_ready = 2.")
+        if any(np.any(d[k][klar == 2] != 10) for k in ("v_row", "v_col")):
+            raise ValueError("Skanningen skal ende i rute (10,10).")
     indeks = stopp(d, ["B_deg", "C_deg"], "p3_light_pct")
+    if automatisk:
+        # Ett målevindu per rute. En grads bevegelse kan dele ett vindu i to grupper.
+        grenser = np.flatnonzero(np.diff(np.r_[False, klar == 1, False]))
+        vinduer = grenser.reshape(-1, 2)
+        if len(vinduer) != 121:
+            raise ValueError(f"Fant {len(vinduer)} målevinduer med v_ready = 1. Vi trenger 121.")
+        for fra, til in vinduer:
+            if any(np.ptp(d[k][fra:til]) != 0 for k in ("v_row", "v_col")):
+                raise ValueError("Sjekk v_row og v_col. Ruten skal være den samme under hele stoppet.")
+            if any(np.ptp(d[k][fra:til]) > 1 for k in ("B_deg", "C_deg")):
+                raise ValueError("Vogna eller arket beveget seg under avlesningen.")
+        siste = vinduer[:, 1] - 1
+        if not np.isin(siste, indeks).all():
+            raise ValueError("Sjekk at de tre siste avlesningene i hvert målevindu er stabile.")
+        indeks = siste
     if len(indeks) != 121:
         raise ValueError(f"Fant {len(indeks)} stabile stopp. Sjekk alle 121.")
     pos = np.column_stack([d[m][indeks] for m in ("B_deg", "C_deg")])
@@ -99,9 +125,13 @@ def lysflate(kilde, filer, null, forhold, alfa, beta, prove=None, maal=None, *, 
                     or not np.isin(d["p1_pressed"], [0, 1]).all()
                     or tuple(forhold) != (-3, 5)
                     or tuple(referanse) != (d["C_deg"][0]-195, d["B_deg"][0])
-                    or abs(d["C_deg"][-1]-d["C_deg"][0]+15) > 2
-                    or abs(d["B_deg"][-1]-d["B_deg"][0]) > 2):
+                    or np.any(abs(d["C_deg"][-2:]-d["C_deg"][0]+15) > 2)
+                    or np.any(abs(d["B_deg"][-2:]-d["B_deg"][0]) > 2)):
                 raise ValueError("Sjekk kontakt, nullpar, utveksling og retur for " + navn)
+            if np.any(np.diff(d["p1_pressed"]) > 0):
+                raise ValueError(f"Bryter 1 fikk ny kontakt i {navn}. Sjekk returen og mål på nytt.")
+            if np.any((d["v_ready"] == 1) & (d["v_ferdig"] != 0)):
+                raise ValueError(f"Sjekk målevinduene og avslutningen i {navn}.")
         valg = stopp(d, ["C_deg", "B_deg"], "p3_ambient_pct")
         if len(valg) != len(retninger):
             raise ValueError(f"{navn} har {len(valg)} stabile stopp. Sjekk planen.")

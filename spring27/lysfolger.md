@@ -42,23 +42,19 @@ Før det automatiske sveipet sjekker dere at kabelen kan følge hodet hele veien
 
 **Hvilke filer trenger dere?**
 
-Velg omgivelseslys på 3 og motorgrader på C og B. Prøv 50 ms mellom målingene og minst tre stabile avlesninger per stopp. Sett `kilde = "egen"` og legg filnavnene inn i `filer` etter hvert.
+Med `A2.py` følger dere [startrekkefølgen for lysfølgeren](utstyr/dreiefot.md). Velg bryter 1, omgivelseslys på 3, motorgrader på C og B og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser. Sjekk minst tre stabile avlesninger per stopp. Sett `kilde = "egen"` i kodevinduet og legg filnavnene inn i `filer` etter hvert.
 
 | Uke | Opptak | Navn i `filer` |
 | --- | --- | --- |
-| 1 | Ett opptak per sveip, ett i hver retning | `sveip1` og `sveip2` |
-| 2 | Alle vinkelparene i ett opptak | `nett` |
-| 3 | Én bevegelse | `steg` |
+| 1 | `forsok = 1` og deretter `forsok = 2` i hver sin fil | `sveip1` og `sveip2` |
+| 2 | `forsok = 3` med alle 63 vinkelparene i én fil | `nett` |
+| 3 | `forsok = 4` med én bevegelse og nettet fra uke 2 | `steg` og `nett` |
 
-La filnavnet for nettet stå tomt til uke 2. I uke 3 oppgir dere også planlagt start og slutt i `maal` som to par med sving og vipp.
+I uke 3 setter dere `a0` og `b0` til det indre nettpunktet dere valgte med `i, j`. Sett `a1` og `b1` til målet i `A2.py`. Minst én vinkel må endres mer enn 2°. Bruk de samme vinkelparene i `maal` når dere [leser filene](#opptak).
 
 **Fra motorgrader til retning**
 
-Mål tellerverdiene ved null og antall motorgrader per grad sensoren dreier. Oppgi `null` og `forhold` som par i rekkefølgen C, B, med fortegn. Sjekk vinkelrekkene mot stasjonens plan.
-
-**Slik finner dere nullpunktet på lysfølgeren med nullbryter**
-
-Velg også bryter 1, `ready` og `ferdig`. Sjekk første kontakt med vannrett hode i hver fil. De første tellerverdiene $C_0,B_0$ gir nullparet $(C_0-195,B_0)$. Kontroller mot gradskiva.
+Sjekk første kontakt med vannrett hode i hver fil. Les `C_deg` og `B_deg` fra raden ved 0 ms. De første tellerverdiene $C_0,B_0$ gir nullparet $(C_0-195,B_0)$. Hvis C viser 30 og B viser 80, blir paret `(-165, 80)`. Kontroller mot gradskiva.
 
 Gi programmet et eget nullpar per fil. Bytt ut eksempeltallene og legg til `"steg"` når dere kommer til kontrollen.
 
@@ -70,7 +66,7 @@ null = {
 }
 ~~~
 
-Med denne ordboka velger programmet −3 og +5 motorgrader per grad, sving fra −60° til 60° i steg på 15° og sju vippevinkler fra −40° til 40°. Behold returen og begge sluttradene med `v_ferdig = 1`. Simuleringen har andre vinkler og motsatte fortegn.
+Med denne ordboka velger programmet −3 og +5 motorgrader per grad, sving fra −60° til 60° i steg på 15° og sju vippevinkler fra −40° til 40°. Sjekk at bryteren forblir ute etter at den slipper. Behold returen og minst to sluttrader med `v_ferdig = 1`. Simuleringen har andre vinkler og motsatte fortegn.
 
 Hvis automatisk sveip mangler eller lyskurven er ubrukelig, bevar originalene og fortsett på samme sted med `kilde = "sim"`. Merk hvilke målinger som er simulerte.
 

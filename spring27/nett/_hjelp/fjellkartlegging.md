@@ -4,11 +4,11 @@
 Velg **Filer → Åpne filer** i kodevinduet for uka. Sett `kilde = "egen"` og bytt ut linjen som begynner med `kart =` med eksemplet under. Bruk navnet som står i fillista og deres egne mål fra [skanneren](/utstyr/skanner.md).
 
 ~~~python
-kart = les_kart(kilde, fil="kart.csv", null=(25, 80),
-                trinn=(32, -21), graatrapp=[6, 24, 43, 61, 80])
+kart = les_kart(kilde, fil="kart.csv", null=(24, 512),
+                trinn=(102.3, 102.3), graatrapp=[6, 24, 43, 61, 80])
 ~~~
 
-- `null` og `trinn` har motor B først og C sist. Ta med fortegnene.
+- Skriv B først og C sist. Hent `null` fra første stabile stopp i (0,0) med `v_ready = 1`. Bruk endringen per rute med fortegn som `trinn`. En endring på +1023° over ti ruter gir 102,3° per rute.
 - Skriv de fem lysverdiene i `graatrapp` fra 0 til 400 m.
 - I uke 3 setter dere inn `, kontroll=kontroll` før siste parentes. Da kan dere fortsatt velge når dere vil åpne kontrollmålingene.
 

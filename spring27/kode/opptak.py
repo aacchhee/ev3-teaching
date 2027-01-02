@@ -18,6 +18,19 @@ def filsti(fil):
     return sti
 
 
+def ulike_filer(*filer):
+    """En ny kopi av et opptak teller ikke som et nytt forsøk."""
+    from hashlib import sha256
+    sett = set()
+    for fil in filer:
+        if not fil:
+            continue
+        innhold = sha256(filsti(fil).read_bytes()).digest()
+        if innhold in sett:
+            raise ValueError("Bruk forskjellige opptak. To av filene har samme innhold.")
+        sett.add(innhold)
+
+
 def les_opptak(fil):
     """Behold CTMs prøver og tidsordnede markører hver for seg."""
     try:

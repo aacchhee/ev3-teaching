@@ -67,7 +67,9 @@ def vis_lys(kilde, i, j, prove=None, kontroll=False, *, filer=None, null=None, f
         valg = k["forsok"] == prove
         if valg.sum() != 2:
             raise ValueError("Velg et steg med én rad før og én etter.")
-        if (k["alfa_grad"][valg][0], k["beta_grad"][valg][0]) != (alfa[i], beta[j]):
+        # A2 bruker 40/3° per vippesteg. Nettet viser vinklene med to desimaler.
+        start = (k["alfa_grad"][valg][0], k["beta_grad"][valg][0])
+        if not np.allclose(start, (alfa[i], beta[j]), rtol=0, atol=0.01):
             raise ValueError("Velg samme startpunkt i lysnettet som i kontrollfila.")
         print("Sving (°), vipp (°) og lys (%) – først før, så etter")
         for rad in zip(k["alfa_grad"][valg], k["beta_grad"][valg], k["lys_pct"][valg]):

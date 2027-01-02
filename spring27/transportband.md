@@ -44,17 +44,17 @@ Mål samme svarte og hvite felt med begge sensorene. I `kalibrering` skriver der
 
 **Ta ett opptak per fart**
 
-Velg reflektert lys på 3 og 4 samtidig. Grader på C kan brukes til å sjekke matingen. Ingen hendelser trengs. Prøv 25 ms mellom avlesningene. Dere trenger minst tre faktiske målinger over hvert svart merke. Ved for få målinger, prøv lavere fart.
+Bruk [C1_kurs.py](kode/C1_kurs.py) i Brick Studio. Dette er [C1](https://github.com/aacchhee/ev3-models/blob/61e1cef5/robots/paper-conveyor/C1.py) med et ekstra signal etter siste kontroll og 0,3 s til å lese det av ([GPLv3](GPL-3.0.txt)). Start med `fart = 10` for A. Legg inn samme ark på nytt og gjenta med `fart = 20` for B.
 
-Bruk to jevne hastigheter A og B. Behold begge sensorene i samme originalfil for hver fart. Sett `kilde = "egen"` og legg filnavnene i `filer`.
+Velg **Kjør kode og registrer**. Ta med reflektert lys på 3 og 4, grader på C og variablene `fart`, `vei` og `godkjent`. Bruk 25 ms og 60 s uten hendelser. Kontroller at `v_godkjent` er 1 i minst de to siste radene. Ved feil eller manglende sluttfelt fra eldre opptak, behold fila og ta forsøket på nytt.
 
-**Velg tidsvindu uten å flytte tidsnull**
+Velg **Oppdater → Lagre CSV** etter hver tur. Sett `kilde = "egen"` og legg begge navnene i `filer`. Bruk samme tidsnull for begge sensorene.
 
-For hver fart fyller dere inn `vindu` med tre tider i sekunder i denne rekkefølgen.
+**Velg tidsvindu uten å røpe kontrollmålingen**
 
-1. Felles start på hvitt papir, etter at farten er jevn og før første merke.
-2. Siste tid på hvitt etter gråfeltet, før arkkanten passerer sensor 3.
-3. Tilsvarende sluttid for sensor 4.
+Programmet finner tidene fra `v_vei` etter at dere har bekreftet papirkanten. Det starter ved 6 mm og avslutter ved 102 mm for sensor 3 og ved 102 mm pluss sensoravstanden for 4. Det sjekker at begge sporene har to svarte merker, grått og hvitt igjen. Vent til uke 9 med å vise spor 4.
+
+Vil dere velge selv, oppgi `vindu` med tre tider i sekunder fra samme fil. Bruk posisjonene over til å finne felles start, slutt for 3 og slutt for 4. Velg på nytt ved bytte av fart.
 
 Arkkanten passerer sensorene til ulik tid. Behold samme klokke gjennom hele opptaket. Ved ujevn mating eller manglende sensor, bevar filene og fortsett med `kilde = "sim"`. Merk kilden.
 
@@ -149,7 +149,7 @@ La radene for sensor 4 stå tomme. Halver så `dt` fra 0.0125 til 0.00625. Senso
 
 ### Fyll inn de tomme radene
 
-Sett `kontroll = True` for å vise [sensor 4](kode/sim_transportband_kontroll.csv). Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8.
+Sett `kontroll = True` for å vise [sensor 4](kode/sim_transportband_kontroll.csv). Kjør med både `forsok = "A"` og `forsok = "B"`. Bruk samme breddegrense som i uke 8. Hvis en topp ikke når grensen, oppgi at bredden ikke kan måles ved denne grensen.
 
 ::: {#python-9 .ukekode prosjekt="transportband" program="utlop"}
 [Last ned utlop.py](kode/utlop.py){download="utlop.py"}

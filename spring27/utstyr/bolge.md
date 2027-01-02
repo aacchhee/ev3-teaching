@@ -4,7 +4,18 @@
 
 ## Bygg og første måling
 
-Fest alle tre føttene til en stiv plate. Spenn fast plata og det andre snorfestet hver for seg. Legg målestokker ved A og B i lokal snorhøyde uten å berøre snora. Sjekk målestokken også ved knutene. Bruk kjente avstander fra venstre feste. Hvis perspektivet gir ulike skalaer, flytt kameraet lenger unna og sjekk på nytt. Still kameraet vinkelrett på planet. Sjekk at begge merkene og veiva er synlige samtidig. Bruk 16 mm slag. Drei håndhjulet selv. Motoren er bare en støtte og skal stå uten ledning. La `motorfil` stå tom. Stopp ved glidning, skrapelyd eller flytting av akslingene. Film også noen sekunder før og etter bevegelsen. Bruk det svarte håndhjulet på 8L-akslingen. Spenn fast plata ved en kant slik at snora går fritt over et åpent spenn. Fest endene i samme høyde med 2,4 m mellom dem. Juster nedhenget midt på til 120 ±4 mm. La den myke snora på 1–2 mm gå fritt gjennom sporet med sentrum 29 mm over plata. Kontroller klaringen med lukket deksel. Stopp ved berøring. Merk A og B 0,45 og 1,05 m fra øyet. Start helt til høyre og drei én runde på ca. 0,3 s. Stopp og film returen. Behold strekket. Start langsomt og prøv rundt 2,6 runder i sekundet for å se en knute inne på snora og den faste enden. Ikke press opp farten. Sett en tydelig prikk oppå det røde øyet. Tell intervallene mellom ytterstillinger helt til høyre. Elleve slike bilder gir ti runder. Bruk film eller simulerte tabeller dersom riggen ikke kan brukes trygt.
+Følg byggeveiledningen i Brick Studio. Bruk det svarte håndhjulet på 8L-akslingen. Motoren er bare en støtte og skal stå uten ledning. La `motorfil` stå tom.
+
+1. Fest alle tre føttene til en stiv plate. Spenn fast plata ved en kant slik at snora går fritt over et åpent spenn. Spenn fast det andre snorfestet for seg. Fest endene i samme høyde med 2,4 m mellom dem. Juster nedhenget midt på til 120 ±4 mm.
+2. La den myke snora på 1–2 mm gå fritt gjennom sporet med sentrum 29 mm over plata. Sett en tydelig prikk oppå det røde øyet. Lukk dekselet og drei hjulet sakte. Sjekk klaringen og at slaget er 16 mm. Stopp ved berøring, glidning, skrapelyd eller flytting av akslingene.
+3. Merk A og B 0,45 og 1,05 m fra øyet. Legg målestokker ved merkene i lokal snorhøyde uten å berøre snora. Film rett ovenfra med 120 bilder/s. Sjekk at begge merkene og prikken er synlige samtidig. Kontroller målestokken ved A, B og knutene. Hvis perspektivet gir ulike skalaer, flytt kameraet lenger unna og sjekk på nytt.
+
+Ta vare på to filmer med samme strekk i snora. Film noen sekunder før og etter bevegelsen.
+
+- **Puls.** Start med prikken helt til høyre. Drei én runde på ca. 0,3 s. Stopp og film returen.
+- **Stående bølge.** Start langsomt og prøv rundt 2,6 runder i sekundet. Se etter en knute inne på snora og den faste enden. Få med begge i bildet. Ikke press opp farten. Tell hver gang prikken snur helt til høyre. Fra første til ellevte vending går det ti runder.
+
+Hvis dere mangler en egnet film eller riggen ikke kan brukes trygt, velger dere `kilde = "sim"` i [bølgeoppgaven](../bolger.md).
 
 ## Oppsett
 
@@ -16,8 +27,6 @@ skyvestang ↕  ─────┼───────────┼───�
               0    linjal i samme plan               L
                    kamera rett mot planet
 ~~~
-
-Bygg riggen etter veiledningen. Bruk video eller observasjonstabellene hvis dere mangler et eget opptak. Velg opptak med samme frie snorlengde og samme strekk i begge forsøkene. Da har dere et grunnlag for å sammenligne bølgefartene.
 
 ## Hvor lang tid går det mellom bildene?
 
@@ -35,7 +44,7 @@ Hvis kameraet tar 120 bilder i sekundet, varer seks bildeintervaller 0,05 s, ogs
 
 La $x$ øke mot høyre og regn utslag opp fra hvilelinja som positive. Noter bildenummer, posisjon og utslag når **samme topp** passerer A og B. Skill mellom hvor langt toppen har kommet langs snora og hvor langt et bestemt punkt har beveget seg opp eller ned.
 
-Legg observasjonene fra returen i en egen fil. Vent med å se på dem til dere har forutsagt når pulsen kommer tilbake.
+Vent med å se på returen til dere har forutsagt når pulsen kommer tilbake. Bruk samme tidsnull i filmen og samme pikselposisjon for merke B begge veier. Legg returmålingene i lista `retur` i uke 8.
 
 ### Finn knutene
 

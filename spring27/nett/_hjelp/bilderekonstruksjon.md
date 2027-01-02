@@ -1,11 +1,23 @@
 <details>
 <summary>Slik bruker dere egne målinger</summary>
 
-Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I linjen med funksjonskallet legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
+Velg **Filer → Åpne filer** i kodevinduet for uka. Åpne begge originalfilene. Sett `kilde = "egen"` og skriv disse linjene rett før `resultat = vis_bilde(...)`. Bytt ut filnavn og tall med deres egne.
 
-Legg til `, filer={"ark1": "forste.csv", "ark2": "andre.csv"}, null=(25, 80), trinn=(32, -21)`.
+~~~python
+filer = {"ark1": "forste.csv", "ark2": "andre.csv"}
+null = {"ark1": (24, 512), "ark2": (27, 1535)}
+trinn = (102.3, 102.3)
+~~~
 
-Skriv motor B først og motor C sist i begge parene. Bruk avlesningene i første rute som `null` og endringen per kolonne og rad som `trinn`. Ta med fortegnene.
+Skriv motor B først og C sist. Hent `null` fra første stabile stopp i (0,0) i hver fil og `trinn` fra endringen per rute. Hvis trinnene varierer mellom skanningene, kan dere skrive dem som to par på samme måte som `null`.
+
+Legg til `, filer=filer, null=null, trinn=trinn` før siste parentes i linjen med `vis_bilde`. I uke 4 blir det da
+
+~~~python
+resultat = vis_bilde(kilde, forsok, venstre, filer=filer, null=null, trinn=trinn)
+~~~
+
+I uke 5 og 6 beholder dere også argumentene som står i koden for uka. Bytt mellom `forsok = "ark1"` og `forsok = "ark2"` og sjekk filnavnet i utskriften. Hent kontrollpunktene fra samme skanning som randen.
 
 Lagre koden før dere forlater siden. Ved ny innlasting må dere velge filene på nytt.
 

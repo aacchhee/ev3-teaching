@@ -32,26 +32,29 @@ Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + E
 <details>
 <summary>Egne skanninger · fra 121 stopp til en ramme rundt hvert hull</summary>
 
-Følg [skissen for skanneren](utstyr/skanner.md). Sjekk at dere kan skille mørkt, grått og lyst før dere skanner arket to ganger. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
+Følg [skissen for skanneren](utstyr/skanner.md). Sjekk at dere kan skille mørkt, grått og lyst med sensor 3. Skann samme bilde to ganger. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
 
 **Hvilke avlesninger hører til bildet?**
 
-Velg motorgrader på B og C og reflektert lys på 3. Prøv et intervall på 25 ms. Ta vare på originalfila.
+Åpne `A1_B2.py` i Brick Studio og velg **Kjør kode og registrer**. Velg motorgrader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`. Bruk 25 ms og 300 s uten hendelser.
 
-- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`. Kontroller at `v_ready` blir 2 til slutt.
-- Uten disse feltene må opptaket bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
+- Behold begge originalfilene. I første rad er programvariablene tomme. Bare avlesninger med `v_ready = 1` hører til en piksel. De to siste radene skal begge ha `v_ready = 2`.
+- Vogna stanser i rute (10,10). Før neste skanning må dere stille den tilbake til startposisjonen 4 mm fra bryterkontakten som vist på [skissen](utstyr/skanner.md). Legg inn arket på nytt. Noter hvilket filnavn som hører til hver skanning.
+- Har dere manuelle opptak uten programvariabler, skal hver fil bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
 
 **Hvor ligger et stopp?**
 
-Les av begge motortellerne ved (0,0). Mål så hvor mange grader de endrer seg per rute, med fortegn. Fyll inn `null` og `trinn` i rekkefølgen B, C. Sjekk for eksempel at $(B-B_0)/\text{trinn}_B$ er omtrent 1 i kolonne 1, også når hodet går tilbake. Kolonnen følger stedet på arket.
+Finn første stabile stopp med `v_ready = 1`, `v_col = 0` og `v_row = 0` i **hver fil**. Skriv ned `B_deg` og `C_deg` der som `null`. Tellerne kan ha ulike startverdier de to gangene.
+
+Finn endringen i B fra (0,0) til (10,0) og endringen i C fra (0,0) til (0,10). Del begge på ti. Da har dere `trinn` i grader per rute med fortegn. På denne skanneren venter vi omtrent +102° på begge motorene.
 
 **Er det én verdi i hver rute?**
 
-Ved et stopp må minst tre påfølgende vinkelpar være like. De siste tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
+De tre siste vinkelparene ved hvert automatisk stopp skal være like. De tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
 
 **To opptak av samme bilde**
 
-Velg `kilde = "egen"`, skriv to ulike filnavn i `filer` og velg `forsok` før hver kjøring. Sjekk at hver skanning har 103 synlige og 18 skjulte punkter. Hvis arket glir eller riggen er opptatt, ta vare på filene og fortsett med `kilde = "sim"`. Merk hvilken kilde dere bruker.
+Følg [eksemplet med to CSV-filer](#opptak). Velg `forsok` før hver kjøring. Sjekk at hver skanning har 103 synlige og 18 skjulte punkter. Hvis arket glir eller riggen er opptatt, ta vare på filene og fortsett med `kilde = "sim"`. Merk hvilken kilde dere bruker.
 
 </details>
 

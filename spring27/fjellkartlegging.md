@@ -13,9 +13,9 @@ Dere har et trykt kart der lyse felt ligger høyt og mørke felt lavt. En LEGO-s
 
 ## Før dere begynner
 
-**Målingen.** Skanneren lyser på papiret og måler hvor mye lys som kommer tilbake, i prosent. På en **gråtrapp** kjenner vi høyden for fem felt. Der svarer 43 % til 200 m og 61 % til 300 m. En rute på 52 % ligger midt mellom og får høyden 250 m. Kartet har 11 rader og 11 kolonner. Fra én rute til den neste er det 1 cm på arket og 100 m i terrenget.
+**Målingen.** Skanneren lyser på papiret og måler hvor mye lys som kommer tilbake, i prosent. På en **gråtrapp** kjenner vi høyden for fem felt. I eksemplet svarer 43 % til 200 m og 61 % til 300 m. En rute på 52 % ligger midt mellom og får høyden 250 m. Kartet har 11 rader og 11 kolonner. Fra én rute til den neste er det 1 cm på arket og 100 m i terrenget.
 
-**Matematikken.** Høyden er en funksjon av to variabler, $H(x,y)$. Stiger bakken 20 m på 100 m, er stigningen 0,20 eller 20 %. Men stigningen avhenger av hvilken vei dere går. Rett opp er det brattest, og på skrå blir det slakere. **Gradienten** består av stigningen i $x$-retning og stigningen i $y$-retning. Fra de to tallene kan dere regne ut hvor bratt det er langs en sti, uansett hvilken vei den går.
+**Matematikken.** Høyden er en funksjon av to variabler, $H(x,y)$. Stiger bakken 20 m på 100 m vannrett, er stigningen 0,20 eller 20 %. Men stigningen avhenger av hvilken vei dere går. **Gradienten** består av stigningen i $x$-retning og stigningen i $y$-retning. Der bakken heller, peker gradienten i den bratteste retningen oppover. Fra de to tallene kan dere regne ut hvor bratt det er langs en sti, uansett hvilken vei den går.
 
 | Uke | Spørsmål | Matematikk |
 | ---- | ----------- | ------------ |
@@ -30,22 +30,22 @@ Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + E
 <details>
 <summary>Har dere et eget opptak? Slik går dere fra skanningen til 118 høyder</summary>
 
-Følg [skissen for skanneren](utstyr/skanner.md) og bruk kartarket uten streker. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
+Følg [skissen for skanneren](utstyr/skanner.md). Mål de fem feltene på en løs kopi av gråtrappa med sensor 3 i samme høyde som under skanningen. Skriv målingene i rekkefølge fra 0 til 400 m. Skann kartarket uten påtegninger. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
 
 **Hvilke avlesninger hører til kartet?**
 
-Velg motorgrader på B og C og reflektert lys på 3. Prøv et intervall på 25 ms. Ta vare på originalfila.
+Åpne `A1_B2.py` i Brick Studio og velg **Kjør kode og registrer**. Velg motorgrader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`. Bruk 25 ms og 300 s uten hendelser. Noter filnavnet ved siden av de fem lysverdiene.
 
-- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`. Kontroller at `v_ready` blir 2 til slutt.
-- Uten disse feltene må opptaket bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
+- Behold hele originalfila. I første rad er programvariablene tomme. Bare avlesninger med `v_ready = 1` hører til et målepunkt. De to siste radene skal begge ha `v_ready = 2`. Vogna stanser i rute (10,10).
+- Har dere et manuelt opptak uten programvariabler, må det bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
 
 **Hvor ligger et stopp?**
 
-Les av begge motortellerne ved (0,0). Mål så hvor mange grader de endrer seg per rute, med fortegn. Fyll inn `null` og `trinn` i rekkefølgen B, C. Sjekk for eksempel at $(B-B_0)/\text{trinn}_B$ er omtrent 1 i kolonne 1, også når hodet går tilbake. Kolonnen følger stedet på arket.
+Finn første stabile stopp med `v_ready = 1`, `v_col = 0` og `v_row = 0`. Bruk `B_deg` og `C_deg` der som `null`. Finn endringen i B fra (0,0) til (10,0) og endringen i C fra (0,0) til (0,10). Del begge på ti. Da har dere `trinn` i grader per rute med fortegn. På denne skanneren venter vi omtrent +102° på begge motorene.
 
 **Er det én verdi i hver rute?**
 
-Ved et stopp må minst tre påfølgende vinkelpar være like. De siste tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
+De tre siste vinkelparene ved hvert automatisk stopp skal være like. De tre lysmålingene kan variere med høyst fire prosentpoeng. Programmet bruker den siste verdien én gang. Mangler et punkt, sjekk nullstilling, stopp og mating.
 
 Følg [eksemplet med egen CSV-fil](#opptak). Bruk fem målte lysverdier i rekkefølge fra 0 til 400 m. Etter at programmet har lagt tre punkter til side, skal dere ha 118 synlige punkter. Hvis skanningen svikter eller utstyret mangler, kan dere fortsette med `kilde = "sim"` og [den ferdige kartfila](kode/sim_fjellkartlegging.csv). Merk hvilken kilde dere bruker.
 

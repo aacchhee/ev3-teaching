@@ -1,7 +1,9 @@
 """Sorteringskarusell · Papirforsøk. Feilregelen skal aldri styre en motor."""
-from les import les, np
+from itertools import zip_longest
 
+from les import les, np
 from diskret import skive
+from opptak import ulike_filer
 
 
 def vis_karusell(kilde, forslag=None, kontroll=False, *, farger=None, grader=None, runder=()):
@@ -12,8 +14,8 @@ def vis_karusell(kilde, forslag=None, kontroll=False, *, farger=None, grader=Non
     if kilde == "sim":
         d = les(kilde, "sorteringskarusell_kontroll" if kontroll else "sorteringskarusell")
     else:
-        if kilde == "egen" and kontroll and runder[0][0] == runder[1][0]:
-            raise ValueError("Bruk en ny kalibreringsrunde.")
+        if kilde == "egen" and kontroll:
+            ulike_filer(runder[0][0], runder[1][0])
         d = skive(kilde, kontroll, runder[int(kontroll)], farger, grader)
     print("Rad   Motorgrader   Plass   Farge")
     for i, farge in enumerate(d["farge"]):
@@ -31,9 +33,11 @@ def vis_rute(kilde, rute, sperret, *, rutefil="", observerte=(), farger=None, gr
     print("Start", plass, "Sperrede plasser", sperret)
     if kilde == "egen":
         logg = skive(kilde, False, (rutefil, observerte), farger, grader, hel=False)
-        if not np.array_equal(np.rint(np.diff(logg["motor_grad"])/grader), rute):
-            raise ValueError("Målte hopp avviker fra ruta.")
         print("Avleste plasser", logg["plass"], "Motorgrader", logg["motor_grad"])
+        maalte = np.rint(np.diff(logg["motor_grad"]) / grader).astype(int)
+        for nr, (plan, maalt) in enumerate(zip_longest(rute, maalte, fillvalue="mangler"), 1):
+            if plan != maalt:
+                raise ValueError(f"Første avvik ved hopp {nr}. Planlagt lengde {plan}, målt lengde {maalt}.")
     for lengde in rute:
         neste = (plass + lengde) % 12
         if lengde not in (2, 5) or neste in sperret:

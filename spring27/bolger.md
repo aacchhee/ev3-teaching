@@ -13,9 +13,9 @@ En snor er festet i den ene enden, og en mekanisme med veiv beveger den andre. E
 
 ## Før dere begynner
 
-**Målingen.** Dere måler i en film. Eksempeldataene har 120 bilder i sekundet. Da svarer 6 bilder til 6/120 = 0,05 s. Stedet langs snora leser dere av i piksler og regner om til meter. Flytter pulsen seg 0,15 m på 6 bilder, er farten 3 m/s.
+**Målingen.** Dere måler i en film. Eksempeldataene har 120 bilder i sekundet. Fra bilde 12 til bilde 18 går det seks bildeintervaller, altså 6/120 = 0,05 s. Stedet langs snora leser dere av i piksler og regner om til meter. Flytter pulsen seg 0,15 m på den tiden, er farten 3 m/s.
 
-**Matematikken.** Snoras utslag $u(x,t)$ er avstanden fra hvilestillingen. Både pulsen og den stående bølgen følger **bølgeligningen**
+**Matematikken.** Snoras utslag $u(x,t)$ har fortegn. Det er positivt over hvilelinja i bildet og negativt under den. Både pulsen og den stående bølgen følger **bølgeligningen**
 
 $$
 u_{tt}=c^2u_{xx},
@@ -35,7 +35,7 @@ I en stående bølge er det noen punkter som nesten ikke beveger seg. De heter *
 
 Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-Bygg bølgemaskinen med håndhjul. La motoren stå uten kabel. Film forsøket, tell veivrunder og la `motorfil` stå tom. Bruk video eller simulerte observasjoner hvis forsøket ikke lar seg gjennomføre.
+Bygg bølgemaskinen med håndhjul. La motoren stå uten kabel. Film forsøket, tell veivrunder og la `motorfil` stå tom. På denne riggen er avstanden mellom festene 2,4 m. Har dere ingen egnet film, bruker dere de simulerte observasjonene i alle tre ukene. De gjelder en annen snor på 1,1 m.
 
 <details>
 <summary>Egen video · fra bildenummer og piksler til observasjoner i Python</summary>
@@ -46,13 +46,13 @@ Bruk [skissen og veiledningen for bildetelling](utstyr/bolge.md). Sett `kilde = 
 
 Skriv inn `bilder_s` i bilder per sekund, `skala` i piksler per meter og snorlengden `lengde_m` i meter. Legg null ved venstre ende og bruk positivt utslag opp fra hvilelinja.
 
-Skriv én rad i `utreise` per bilde dere har valgt. Hver rad er et tallsett med bildenummer, sted i piksler fra null og utslag i piksler. Begynn ved A og avslutt ved B. Vent med den separate lista `retur` til dere har laget anslaget i uke 8. Bruk samme video og tidsnull begge veier.
+Skriv én rad i `utreise` per bilde dere har valgt. Hver rad er et tallsett med bildenummer, sted i piksler fra null og utslag i piksler. Begynn ved A og avslutt ved B. Vent med den separate lista `retur` til dere har laget anslaget i uke 8. Bruk samme video og tidsnull begge veier. Før radene i tidsrekkefølge. Ved passeringen på vei tilbake bruker dere samme pikselposisjon for merke B som på vei ut.
 
 **Den stående bølgen**
 
 Finn et annet opptak med samme snorlengde og strekk. Mål skalaen på nytt og skriv den i `knuteskala`. Legg posisjonene til naboknutene i `knuter_px` fra venstre mot høyre.
 
-Fyll inn `telling` med første bildenummer, siste bildenummer, bilder per sekund og antall veivrunder i intervallet. Bruk hele bildenummer. Hvis mønsteret er utydelig eller en del av opptaket mangler, bevar observasjonene og bruk `kilde = "sim"` for den delen. Merk kilden.
+Fyll inn `telling` med første bildenummer, siste bildenummer, bilder per sekund og antall veivrunder i intervallet. Bruk hele bildenummer. Hvis mønsteret er utydelig eller en del av opptaket mangler, bevar observasjonene. Velger dere `kilde = "sim"`, må dere også hente pulsfarten fra den simulerte serien før dere sammenligner. Merk kilden.
 
 </details>
 
@@ -119,7 +119,7 @@ Gang med `fps` og rund av til nærmeste bildenummer. Skisser det forventede utsl
 
 ### Finn B på vei tilbake
 
-Sett nå `kontroll = True` og les [returen](kode/sim_bolger_kontroll.csv). Finn raden med samme **sted** som B på vei ut. Sjekk at dere følger samme del av pulsen etter refleksjonen.
+Sett nå `kontroll = True` og les returen fra egen film eller [den simulerte tabellen](kode/sim_bolger_kontroll.csv). Finn raden med samme **sted** som B på vei ut. Sjekk at dere følger samme del av pulsen etter refleksjonen.
 
 ::: {#python-8 .ukekode prosjekt="bolger" program="returpuls"}
 [Last ned returpuls.py](kode/returpuls.py){download="returpuls.py"}
@@ -131,7 +131,7 @@ Stemmer fortegnet? Finn forskjellen mellom observert og forventet bildenummer, o
 
 Sett `vis_modell = True`. Programmet løser bølgeligningen $u_{tt}=c^2u_{xx}$ med to faste ender og $c\Delta t/\Delta x=1$. To startprofiler som er forskjøvet én rute fra hverandre, sender en trekantpuls mot høyre.
 
-Den nye grafen viser utslaget ved B. Finn midten av den første pulsen som kommer tilbake, og les av tidspunkt og fortegn. Hvilken av skissene fra uke 7 passer til denne grafen?
+Den nye grafen viser relativt utslag ved B. Startpulsen har samme fortegn som dere målte ved B på vei ut. Finn midten av den første pulsen som kommer tilbake, og les av tidspunkt og fortegn. Hvilken av skissene fra uke 7 passer til denne grafen?
 
 **Legg anslaget, opptaket og modellen ved siden av hverandre.** Hvor godt stemmer de? Hva kan være forskjellig ved en ideell fast ende og en ende med en mekanisme?
 
@@ -143,9 +143,9 @@ Se på «Stående bølger og drevet ende» i PDE. Har dere opptak ved flere frek
 
 ### Hvor mange svingninger per sekund?
 
-Én veivrunde gir én svingning. Bruk [bildetellingen](kode/sim_bolger_telling.csv) til å finne antall veivrunder i det valgte tidsrommet. Tallet i tabellen er antall runder siden tellingen begynte. Del endringen på antall sekunder.
+Én veivrunde gir én svingning. Fra første til ellevte gang prikken på øyet snur helt til høyre går det ti runder. Del antall runder på antall sekunder. I [den simulerte bildetellingen](kode/sim_bolger_telling.csv) står det hvor mange runder som har gått siden tellingen begynte.
 
-Sjekk resultatet mot [motorvinklene](kode/sim_bolger_motor.csv) i simuleringen, eller mot en logg fra samme tidsrom i videoen deres.
+**Med håndhjul** bruker dere frekvensen fra videoen og går rett til kodevinduet. **Med simulering eller eldre motorisert opptak** kan dere sjekke resultatet mot [motorvinklene](kode/sim_bolger_motor.csv) eller en logg fra samme tidsrom som bildetellingen.
 
 1. Trekk første motorvinkel fra siste og del absoluttverdien på 360°.
 2. Gang antall motorrunder med målt antall veivrunder per motorrunde.
@@ -157,7 +157,7 @@ Sjekk resultatet mot [motorvinklene](kode/sim_bolger_motor.csv) i simuleringen, 
 
 ### Hvor lang er en bølge?
 
-Tegn [knutene](kode/sim_bolger_knuter.csv) på en tallinje i meter. Mål avstanden mellom hvert par av **naboknuter**. Hvis avstandene spriker litt, hvilken verdi vil dere bruke for $d$? Begrunn valget.
+Tegn knutene fra filmen eller [den simulerte tabellen](kode/sim_bolger_knuter.csv) på en tallinje i meter. Mål avstanden mellom hvert par av **naboknuter**. Hvis avstandene spriker litt, hvilken verdi vil dere bruke for $d$? Begrunn valget.
 
 Bruk $\lambda=2d$ og regn ut bølgefarten $f\lambda$. Finn avviket fra $c$ i uke 7 i m/s. Hvilken av de to metodene stoler dere mest på, og hvorfor?
 

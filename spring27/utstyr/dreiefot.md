@@ -6,10 +6,25 @@
 
 Legg like 2 mm tykke pappbiter under alle åtte røde føtter. Før et papir under den loddrette akslingen. Den skal gå fri gjennom hele bevegelsen. Sjekk med motorene frakoblet.
 
-- **Lysfølger.** Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Kontroller i Bare registrer at bryter 1 har sluppet etter 5° og at C da viser en endring på −15°. Stopp ellers. Åpne `A2.py`. Start vannrett ved første kontakt. Drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midt innen 22 s og slipp innen 24 s. Velg trykk 1, omgivelseslys 3, grader på B og C og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser. Velg `forsok` 1 og 2 for hvert sitt sveip, 3 for nettet og 4 for ett kontrollsteg. Noter et eget nullpar (C, B) for hver fil. For kontrollsteget setter dere a0 og b0 til nettpunktet og a1 og b1 til målet i grader i A2.py. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
-- **Karusell.** Skriv ut skiva i 100 %. Kontrollstreken må være 100 mm på sorteringskarusell.pdf og 50 mm på disc.svg. Fest den med 0 mot EV3 og kontroller at den går fritt tre runder med brikkene på. Bruk Bare registrer. Drei fra 0 til 1 for hånd. Åpne `D1.py`. Sett `fortegn = 1` for +90° på C eller `fortegn = -1` for −90°. Stopp ved andre utslag. Velg farge-ID 3, grader C og variablene `place`, `ready` og `ferdig`. Bruk 50 ms og 270 s med hendelser. Velg `forsok = 1` for en runde, 2 for faste hopp og 3 for en rute. Sjekk at alle tomme felt gir samme kode 6 eller 7. Sett `tom` til denne koden. Ved behov dekker dere de tomme feltene med matt hvitt papir og måler på nytt. Noter plassene dere ser, også ved retur til 0. Still inn 0 fra 11. Bekreft med midtknappen innen 12 s og slipp innen 14 s. For hopp = 2 bruker dere ganger = 6. Sett sperre = 10 bare for ruten med sperret felt.
+Velg programmet under **Modellfiler** i Brick Studio og trykk **Åpne kode**. Kontroller portene. Bruk **Tilbake** på EV3 for å avbryte.
 
-Velg programmet under **Modellfiler** og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+### Start lysfølgeren med `A2.py`
+
+1. Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Velg **Bare registrer** og sjekk at bryter 1 har sluppet etter 5° og at C da viser en endring på −15°. Stopp ellers.
+2. Sett `forsok` til 1 eller 2 for hvert sitt sveip, 3 for nettet eller 4 for ett kontrollsteg. For kontrollsteget setter dere `a0` og `b0` til nettpunktet og `a1` og `b1` til målet i grader. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
+3. Velg trykk 1, omgivelseslys 3, grader på B og C og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser.
+4. Start med vannrett hode ved første kontakt med bryteren. Velg **Kjør kode og registrer**. Når lyset blir oransje, drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midtknappen innen 22 s fra programstart og slipp innen 24 s.
+5. Vent til hodet har kommet tilbake og programmet er ferdig. Lagre hele CSV-fila uendret. Noter [et eget nullpar for hver fil](../lysfolger.md#opptak).
+
+### Start karusellen med `D1.py`
+
+1. Skriv ut skiva i 100 %. Kontrollstreken må være 100 mm på `sorteringskarusell.pdf` og 50 mm på `disc.svg`. Fest skiva med 0 mot EV3 og kontroller at den går fritt tre runder med brikkene på.
+2. Velg **Bare registrer**. Drei fra 0 til 1 for hånd. Sett `fortegn = 1` for +90° på C eller `fortegn = -1` for −90°. Stopp ved andre utslag. Sjekk at alle tomme felt gir samme kode 6 eller 7. Sett `tom` til denne koden. Ved behov dekker dere de tomme feltene med matt hvitt papir og måler på nytt.
+3. Sett `forsok = 1` for en kalibreringsrunde. For faste hopp bruker dere `forsok = 2` med hopplengden i `hopp` og antallet i `ganger`. For en egen rute bruker dere `forsok = 3` og legger hopplengdene i `rute`. Behold `sperre = -1` unntatt når dere prøver ruta med plass 10 stengt. Da setter dere `sperre = 10`.
+4. Velg farge-ID på 3, grader på C og variablene `place`, `ready` og `ferdig`. Bruk 50 ms og 270 s med hendelser.
+5. Still inn 0 fra 11. Velg **Kjør kode og registrer**. Når lyset blir oransje, bekreft med midtknappen innen 12 s fra programstart og slipp innen 14 s. Noter plassene dere ser, også ved retur til 0. Lagre hele CSV-fila uendret etter hver runde eller rute.
+
+Følg [måleveiledningen](../data.md) for å åpne filene i kodevinduet. Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
 
 ## Oppsett
 
@@ -77,8 +92,8 @@ Velg **farge-ID på 3**. Noter hvilken kode dere får for hver farge og for de f
 
 Begge oppsettene bygger på Robot Arm H25 fra LEGO Education. Følg byggeveiledningen for deres prosjekt.
 
-- **Lysfølgeren** bruker ett 45544-sett, to motorer, én fargesensor, én trykksensor og fire ledninger. Festet med vippeledd bruker i tillegg tre vinkelbjelker 32526 og fire tannhjul 3649 med 40 tenner. Andre fester må gi samme to vinkler. For kontrollsteget setter dere a0 og b0 til nettpunktet og a1 og b1 til målet i grader i A2.py. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
-- **Karusellen** bruker dreiefoten fra ett 45544-sett, én motor, én fargesensor, én trykksensor uten kabel som støtte og to ledninger. Bygg åtte brikker etter veiledningen og la fire plasser stå tomme. Still inn 0 fra 11. Bekreft med midtknappen innen 12 s og slipp innen 14 s. For hopp = 2 bruker dere ganger = 6. Sett sperre = 10 bare for ruten med sperret felt.
+- **Lysfølgeren** bruker ett 45544-sett, to motorer, én fargesensor, én trykksensor og fire ledninger. Festet med vippeledd bruker i tillegg tre vinkelbjelker 32526 og fire tannhjul 3649 med 40 tenner. Andre fester må gi samme to vinkler.
+- **Karusellen** bruker dreiefoten fra ett 45544-sett, én motor, én fargesensor, én trykksensor uten kabel som støtte og to ledninger. Bygg åtte brikker etter veiledningen og la fire plasser stå tomme.
 
 </details>
 

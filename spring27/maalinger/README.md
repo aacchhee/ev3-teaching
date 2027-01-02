@@ -13,15 +13,15 @@ Bruk én original CSV per forsøk. Behold filnavnet fra nedlastingen. Skriv ned 
 
 | Prosjekt | Velg i opptaket | Suppler i forsøket |
 | --- | --- | --- |
-| Fjellkartlegging og bilderekonstruksjon | Reflektert lys, vogn- og matevinkel, eventuell nullbryter | Kalibrer posisjonene. Finn stabile stopp, skanneretning og radskift før dere lager rutenettet. Bruk høydekalibrering i Fjellkartlegging. |
-| Lysfølger | Omgivelseslys, begge motorvinklene, eventuell nullbryter | Finn nullpunkter og utveksling. Les av mens hodet står stille. |
+| Fjellkartlegging og bilderekonstruksjon | B°, C°, reflektert lys 3, `row, col, ready` · 25 ms, 300 s | Tre filer med hvert sitt nullpar, 121 stopp per fil. Sjekk at `v_ready` ender med to 2-tall. |
+| Lysfølger | Trykk 1, omgivelseslys 3, B°, C°, `ready, ferdig` · 50 ms, 330 s | Fire filer med egne nullpar. Behold returen. |
 | Kjørelengde | Ultralydavstand og begge hjulvinklene | Noter pådrag, kjøretid, stoppmåte og målebåndavstand for hver tur. |
 | Merker og smuss | Reflektert lys og begge hjulvinklene | Knytt lyset til kjørelengde og lag jevne avstandsintervaller. |
 | Robotens fart | Ultralydavstand og begge hjulvinklene | Mål hjulomkrets. Undersøk manglende ekko og tidssteg før dere beregner fart. |
-| Transportbånd | Reflektert lys fra begge sensorene i samme opptak, matevinkel | Mål avstand mellom sensorene og test om nok avlesninger treffer hvert merke. |
-| Bølgepuls og stående bølger | Motorvinkel | Bruk også video, opptaksfrekvens, lengdeskala og målt utveksling. |
-| Sorteringskarusell | Fargekode og motorvinkel | Noter startfelt, sperrede stopp og godkjent eller avvist valg. |
-| Ferje | Begge trykksensorene, fargekode og eventuelt hjulvinklene | Noter last, side og beslutning. Tell én ankomst når riktig bryter går fra 0 til 1. Skill mellom tomt og ukjent. |
+| Transportbånd | Reflektert lys 3 og 4, C°, `fart, vei, godkjent` · 25 ms, 60 s | Bruk [C1_kurs.py](../kode/C1_kurs.py). Ta én fil per fart. Vent med spor 4 til kontrollen. |
+| Bølgepuls og stående bølger | Film håndhjulet og snora. La motoren stå uten kabel. | Noter opptaksfrekvens, målestokk, toppene ved A og B, retur, knuter og ti runder. |
+| Sorteringskarusell | Farge-ID 3, C°, `place, ready, ferdig`, hendelser · 50 ms, 270 s | Noter fortegn, plassnumre og sperrer. |
+| Ferje | Trykk 1 og 2, farge-ID 3, B°, C° | Velg variabler og hendelser etter [typen tur](../utstyr/ferje.md). Skill mellom tomt og ukjent. |
 
 [Opptaksformatet](https://github.com/aacchhee/ev3-libs/blob/38ce01c76bef76bb4656650c05bfa3a154b5de54/CAPTURE.md) bruker komma mellom kolonnene. `elapsed_ms` angir slutten på en avlesningsrunde. Et valgt intervall er et ønske. Sensorene avleses etter tur. Endring i motorvinkel regnes fra første måling. Loggen lagrer avlesninger. Valg i et program, avviste trekk og forsøksbetingelser krever egne notater.
 

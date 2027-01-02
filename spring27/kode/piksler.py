@@ -1,23 +1,31 @@
 """Bilderekonstruksjon · Et utsnitt i hver av to skanninger. Rad før kolonne."""
 from les import les, np, plt, vis, ruter
-
+from opptak import ulike_filer
 from stopp import skann
 
 
 def vis_bilde(kilde, forsok, venstre, steg=None, nabosnitt=None, kontroll=False,
               *, filer=None, null=None, trinn=None):
-    if filer is None:
-        filer = {"ark1": "", "ark2": ""}
+    if venstre not in (0, 6) or forsok not in ("ark1", "ark2"):
+        raise ValueError("Velg ark1 eller ark2 og venstre 0 eller 6.")
+    filer = {"ark1": "", "ark2": "", **(filer or {})}
+    if kilde == "egen":
+        if not filer[forsok]:
+            raise ValueError(f"Velg CSV-fila fra {forsok}.")
+        if filer["ark1"] and filer["ark2"]:
+            ulike_filer(filer["ark1"], filer["ark2"])
+        # Motortellerne kan starte på nye verdier når arket legges inn igjen.
+        if isinstance(null, dict):
+            null = null.get(forsok)
+        if isinstance(trinn, dict):
+            trinn = trinn.get(forsok)
 
     def utsnitt(navn):
-        if venstre not in (0, 6) or forsok not in ("ark1", "ark2"):
-            raise ValueError("Velg ark1 eller ark2 og venstre 0 eller 6.")
         if kilde == "sim":
             ark = ruter(les(kilde, navn), forsok)
         else:
-            if kilde == "egen" and filer["ark1"] == filer["ark2"]:
-                raise ValueError("Velg to forskjellige skanninger.")
-            ark = skann(kilde, "bilderekonstruksjon", forsok, filer[forsok], null, trinn, navn == "bilderekonstruksjon_kontroll")
+            ark = skann(kilde, "bilderekonstruksjon", forsok, filer[forsok],
+                        null, trinn, navn == "bilderekonstruksjon_kontroll")
         return ark[3:8, venstre:venstre+5].copy()
 
     if steg is not None and steg < 1:

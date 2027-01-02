@@ -3,7 +3,13 @@
 
 Velg **Filer → Åpne filer** i kodevinduet for uka. Bruk navnene fra fillista. Sett `kilde = "egen"`. I kallet til `vis_logg` eller `vis_rutetabell` legger dere til argumentene for uka rett før den siste parentesen. Bytt ut eksemplene med deres egne målinger.
 
-Skriv `farger` fra oppgaven over funksjonskallet. I uke 10 og 11 skriver dere også en liste med filnavn og hendelser. I uke 11 skal selve kallet fortsatt stå innrykket under `if kontroll:`.
+Skriv `farger` med egne målte koder over funksjonskallet. I uke 10 og 11 skriver dere også en liste med filnavn og hendelser. Bruk ett eget opptak per prøve. Eksemplet viser to opptak fra `D3.py` der hendelsene allerede ligger i filene.
+
+~~~python
+proever = [("prøve 1.csv", []), ("prøve 2.csv", [])]
+~~~
+
+Med egne notater erstatter dere hver tomme liste med hendelsene for den prøven. I uke 11 kaller dere lista med de nye opptakene `kontrollproever`. Sett `kontroll = True` etter forutsigelsen. Selve funksjonskallet skal fortsatt stå innrykket under `if kontroll:`.
 
 - **Uke 10** bruker `, farger=farger, proever=proever`.
 - **Uke 11** bruker `, farger=farger, kontrollproever=kontrollproever`.

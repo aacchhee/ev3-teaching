@@ -8,9 +8,12 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
     def video(navn, observasjoner):
         if kilde in ("sim", "raa"):
             d = les("sim", navn)
-        elif kilde == "egen" and observasjoner:
+        elif kilde == "egen":
+            rader = np.asarray(observasjoner, dtype=float)
+            if rader.ndim != 2 or rader.shape[1] != 3 or not len(rader):
+                raise ValueError(f"Fyll inn bilde, sted og utslag for hver rad i {navn}.")
             print("EGEN VIDEO", navn)
-            bilde, sted, utslag = np.array(observasjoner, dtype=float).T
+            bilde, sted, utslag = rader.T
             en = np.ones(len(bilde))
             d = dict(bilde=bilde, x_px=sted, utslag_px=utslag,
                      fps=en*maal(bilder_s, "bilder/s"), px_per_m=en*maal(skala, "skala"),
@@ -18,19 +21,30 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
         else:
             raise ValueError("Velg kilde og fyll inn observasjonene fra videoen.")
         if (not np.isfinite([d["bilde"], d["x_px"], d["utslag_px"]]).all()
-                or np.any(d["bilde"] % 1) or np.any(np.diff(d["bilde"]) <= 0)):
-            raise ValueError("Sjekk pikselverdier og hele bildenummer i stigende rekkefølge.")
+                or np.any(d["bilde"] < 0) or np.any(d["bilde"] % 1) or np.any(np.diff(d["bilde"]) <= 0)):
+            raise ValueError("Sjekk pikselverdier og hele, stigende bildenummer fra 0 og oppover.")
+        if np.any(d["x_px"] < 0) or np.any(d["x_px"] > d["lengde_m"] * d["px_per_m"]):
+            raise ValueError("Stedet må være på snora. Sjekk nullpunkt, målestokk og lengde.")
         return d
 
     d = video("bolger", utreise)
     fps = d["fps"][0]
-    if fps <= 0 or not np.all(d["fps"] == fps) or np.any(np.diff(d["bilde"]) <= 0):
-        raise ValueError("Sjekk opptaksfrekvens og bilderekkefølge.")
+    if fps <= 0 or not np.all(d["fps"] == fps):
+        raise ValueError("Sjekk opptaksfrekvensen.")
     if len(d["bilde"]) < 2 or np.any(d["px_per_m"] <= 0):
         raise ValueError("Bruk minst to bilder og positiv lengdeskala.")
     x = d["x_px"]/d["px_per_m"]
     t = d["bilde"]/fps
     L = d["lengde_m"][0]
+    if x[0] >= x[-1] or np.any(np.diff(x) < 0):
+        raise ValueError("Følg samme topp fra A mot B på vei ut.")
+    if kontroll:
+        k = video("bolger_kontroll", retur)
+        if not np.all(k["fps"] == fps) or k["bilde"][0] <= d["bilde"][-1]:
+            raise ValueError("Bruk samme opptak på vei ut og tilbake.")
+        tilbake = k["x_px"]/k["px_per_m"]
+        if np.any(np.diff(tilbake) > 0) or not np.isclose(tilbake, x[-1]).any():
+            raise ValueError("Følg returen mot venstre og ta med passeringen ved samme merke B.")
 
     def vis_bilder(serie):
         print("Bilde   Tid (s)   Sted (m)   Utslag (piksler)")
@@ -42,17 +56,14 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
     plt.figure()
     plt.plot(t, x, "o-", label="Ut")
     if kontroll:
-        k = video("bolger_kontroll", retur)
-        if not np.all(k["fps"] == fps) or k["bilde"][0] <= d["bilde"][-1]:
-            raise ValueError("Bruk samme opptak på vei ut og tilbake.")
-        plt.plot(k["bilde"]/k["fps"], k["x_px"]/k["px_per_m"], "x", label="Retur")
+        plt.plot(k["bilde"]/k["fps"], tilbake, "x", label="Retur")
         print("Retur")
         vis_bilder(k)
     plt.xlabel("Tid i opptaket (s)")
     plt.ylabel("Sted langs snora (m)")
     plt.legend()
 
-    def puls(c, L, merke, bredde):
+    def puls(c, L, merke, bredde, fortegn):
         """Kort puls mot høyre. Faste ender og Couranttall 1."""
         if c <= 0 or not 0 < bredde < min(merke, L-merke):
             raise ValueError("Sjekk fart, lengde, merke og pulsbredde.")
@@ -61,8 +72,8 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
         dt = dx/c
         j = np.argmin(abs(sted-merke))
         # To profiler med én rutes forskyvning gir starthastigheten.
-        u = np.maximum(0, 1-abs(sted-merke)/bredde)
-        forrige = np.maximum(0, 1-abs(sted-merke+dx)/bredde)
+        u = fortegn * np.maximum(0, 1-abs(sted-merke)/bredde)
+        forrige = fortegn * np.maximum(0, 1-abs(sted-merke+dx)/bredde)
         tider = np.arange(0, 2*L/c, dt)
         ved_merke = []
         for tid in tider:
@@ -74,7 +85,10 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
 
     if vis_modell:
         c = (x[-1]-x[0])/(t[-1]-t[0])
-        tid, signal = puls(c, L, x[-1], 0.08)
+        fortegn = np.sign(d["utslag_px"][-1])
+        if not fortegn:
+            raise ValueError("Modellen trenger et målbart utslag ved B på vei ut.")
+        tid, signal = puls(c, L, x[-1], 0.08, fortegn)
         plt.figure()
         plt.plot(t[-1]+tid, signal)
         plt.axhline(0, color="grey", linewidth=0.7)
@@ -91,15 +105,19 @@ def vis_bolger(kilde, kontroll=False, vis_modell=False, *, bilder_s=None, skala=
 def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="",
                port="A_deg", veiv_per_runde=None, motortider=None, bekreftet=False):
     if kilde == "egen":
-        if len(knuter_px) < 2 or telling is None or np.any(np.diff(knuter_px) <= 0):
-            raise ValueError("Oppgi naboknuter i rekkefølge og telling fra video.")
-        steder = np.array(knuter_px) / maal(knuteskala, "knuteskala")
+        knuter = np.asarray(knuter_px, dtype=float)
+        if (knuter.ndim != 1 or len(knuter) < 2 or not np.isfinite(knuter).all()
+                or np.any(knuter < 0) or np.any(np.diff(knuter) <= 0)):
+            raise ValueError("Oppgi minst to naboknuter fra venstre mot høyre, målt fra nullpunktet.")
+        steder = knuter / maal(knuteskala, "knuteskala")
+        if telling is None or len(telling) != 4:
+            raise ValueError("Oppgi første og siste bilde, bilder per sekund og antall veivrunder.")
         start, slutt, frekvens, antall = telling
-        if start % 1 or slutt % 1:
-            raise ValueError("Bruk hele bildenummer.")
+        if start < 0 or start % 1 or slutt % 1:
+            raise ValueError("Bruk hele bildenummer fra 0 og oppover.")
         varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")
         f_video = maal(antall, "veivrunder") / varighet
-    else:
+    elif kilde in ("raa", "sim"):
         knuter = les("sim", "bolger_knuter")
         steder = knuter["x_px"]/knuter["px_per_m"]
         notat = les("sim", "bolger_telling")
@@ -108,6 +126,8 @@ def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="
         motortider = notat["tid_s"]
         veiv_per_runde = notat["veiv_per_motorrunde"][0]
         bekreftet = True
+    else:
+        raise ValueError('Velg "egen", "raa" eller "sim".')
     print("Knuter (m)", steder, "Frekvens fra video (Hz)", f_video)
     if kilde != "egen" or motorfil:
         if not bekreftet or motortider is None:

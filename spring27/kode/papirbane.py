@@ -10,22 +10,76 @@ def flytt(u, inn, nu):
     return ny
 
 
+def sjekk_mating(d, forsok):
+    """Kontroller kursprogrammet før vi viser noen av lysmålingene."""
+    for felt in ("C_deg", "v_fart", "v_godkjent"):
+        if felt not in d:
+            raise ValueError(f"Mangler {felt}. Bruk C1_kurs.py med grader på C, fart og godkjent.")
+    tid = d["elapsed_ms"]
+    status = d["v_godkjent"]
+    fart = d["v_fart"]
+    ventet = {"A": 10, "B": 20}[forsok]
+    if (len(tid) < 4 or tid[0] != 0 or not np.isnan(status[0]) or not np.isnan(fart[0])
+            or not np.all(status[-2:] == 1)):
+        raise ValueError("Mangler start eller godkjent slutt. Ta vare på hele opptaket.")
+    kjent = status[~np.isnan(status)]
+    if (kjent[0] != 0 or not np.isin(kjent, [0, 1]).all() or np.any(np.diff(kjent) < 0)
+            or np.isnan(status[np.flatnonzero(np.isfinite(status))[0]:]).any()):
+        raise ValueError("Ugyldig rekkefølge i godkjent. Sjekk originalfila.")
+    if not np.all(fart[np.isfinite(status)] == ventet):
+        raise ValueError(f"Forsøk {forsok} krever fart = {ventet}. Sjekk filnavnet.")
+    grader = d["C_deg"]
+    slutt = grader[tid >= tid[-1] - 300]
+    if (not np.isfinite(grader).all() or grader[-1] - grader[0] < 225 * 9
+            or len(slutt) < 3 or np.ptp(slutt) > 2):
+        raise ValueError("Mangler full mating og sluttstopp. Behold hele opptaket.")
+
+
+def maalevindu(d, avstand):
+    """Bruk siste mating etter bekreftelsen, uten å se på kontrollsporet."""
+    if "v_vei" not in d:
+        raise ValueError("Velg også vei i opptaket eller oppgi vindu i sekunder.")
+    vei = d["v_vei"]
+    forste = np.flatnonzero(vei < 6)
+    if not len(forste):
+        raise ValueError("Finner ikke starten på matingen.")
+    start = forste[-1] + 1
+    tider = [start]
+    # 178 mm under sensor 3 ved start. Gråfeltet slutter ved 274 mm.
+    for mm in (102, 102 + avstand):
+        treff = np.flatnonzero(vei[start:] >= mm)
+        if not len(treff):
+            raise ValueError("Finner ikke slutten på matingen. Sjekk sensoravstanden.")
+        tider.append(start + treff[0])
+    return d["tid_s"][tider]
+
+
 def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0.35,
                   flytt=flytt, kontroll=False, *, filer=None, avstand_mm=None,
                   kalibrering=None, vindu=None):
     filer = {"A": "", "B": "", **(filer or {})}
+
+    opptak = {}
 
     def opptaksprofil(port):
         if forsok not in ("A", "B"):
             raise ValueError("Velg A eller B.")
         if kilde == "egen" and filer["A"] and filer["A"] == filer["B"]:
             raise ValueError("Bruk egne opptak for de to hastighetene.")
-        d = hent(kilde, "transportband_" + forsok, filer[forsok], "p3_light_pct", "p4_light_pct")
+        if not opptak:
+            opptak.update(hent(kilde, "transportband_" + forsok, filer[forsok], "p3_light_pct", "p4_light_pct"))
+            if kilde == "egen":
+                sjekk_mating(opptak, forsok)
+        d = opptak
         felt, ref, lengde = vindu, kalibrering, avstand_mm
         if kilde == "raa":
             felt = (0, 2.875 if forsok == "A" else 1.925, d["tid_s"][-1])
             ref, lengde = ((7, 80), (9, 74)), 72
-        if felt is None or ref is None:
+        if kilde == "egen" and felt is None:
+            felt = maalevindu(d, maal(lengde, "sensoravstand i mm"))
+        if (np.shape(felt) != (3,) or np.shape(ref) != (2, 2)
+                or not np.isfinite(felt).all() or not np.isfinite(ref).all()
+                or not felt[0] < felt[1] < felt[2]):
             raise ValueError("Fyll inn tidsvindu og begge kalibreringene.")
         svart, hvit = ref[port-3]
         print("Forsøk", forsok, "sensor", port, "svart og hvitt (%)", svart, hvit)
@@ -43,12 +97,8 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
         signal = (hvit - lys)/(hvit - svart)
         if kilde == "egen":
             # Sjekk også kontrollsporet uten å vise svaret før prediksjonen.
-            if "C_deg" in d:
-                grader = d["C_deg"]
-                slutt = grader[t >= t[-1] - 0.3]
-                if (not np.isfinite(grader).all() or grader[-1] - grader[0] < 225 * 9
-                        or len(slutt) < 3 or np.ptp(slutt) > 2):
-                    raise ValueError("Mangler full mating og sluttstopp. Behold hele opptaket.")
+            if not np.isfinite(lys).all() or min(lys) < 0 or max(lys) > 100:
+                raise ValueError("Ugyldig lysmåling. Sjekk begge spor.")
             merker(t[valgt], signal, stille=True)
         return t[valgt], signal, maal(lengde, "sensoravstand i mm")
 
@@ -73,9 +123,11 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
         if signal[0] > 0.2 or signal[-1] > 0.2:
             raise ValueError("Sjekk at målingen begynner og slutter på hvitt.")
         if stille:
-            etter = signal[grupper[1][-1]+1:]
+            # Unngå å telle den fallende kanten av merke 2 som en grå topp.
+            avstand_tid = np.mean(tid[grupper[1]]) - np.mean(tid[grupper[0]])
+            etter = signal[tid >= np.mean(tid[grupper[1]]) + avstand_tid / 3]
             hvitt = np.flatnonzero(etter <= 0.2)
-            if (len(hvitt) < 2 or np.count_nonzero(etter[hvitt[0]+1:hvitt[-1]] > breddegrense) < 2):
+            if (len(hvitt) < 2 or np.count_nonzero(etter[hvitt[0]+1:hvitt[-1]] > 0.2) < 2):
                 raise ValueError("Begge spor må vise to svarte merker, hvitt, en grå topp og hvitt igjen.")
         else:
             print("Antall målinger på hvert referansemerke", *map(len, grupper))
@@ -83,7 +135,7 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
 
     t, s1, L = profil("transportband")
     if kilde == "egen":
-        profil("transportband_kontroll")
+        kontrollspor = profil("transportband_kontroll")
     t1, t2 = merker(t, s1)
     c = 30/(t2-t1)  # mm/s
     print("Senter av de svarte merkene (s)", round(t1, 4), round(t2, 4))
@@ -148,7 +200,7 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
     les_topp("Tidsforskyvning", tid, forskjovet, fra)
     les_topp("Oppstrøms", tid, ut, fra)
     if kontroll:
-        tk, s2, _ = profil("transportband_kontroll")
+        tk, s2, _ = kontrollspor if kilde == "egen" else profil("transportband_kontroll")
         merker(tk, s2)
         utlop.plot(tk, s2, ".", label="Sensor 4")
         les_topp("Sensor 4", tk, s2, fra)

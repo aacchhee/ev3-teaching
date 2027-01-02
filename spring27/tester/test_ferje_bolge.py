@@ -1,0 +1,90 @@
+"""Fra egne filer eller bildetellinger til målingene i ukeprogrammene."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from test_bil import np, start, unittest
+from bolgemaling import vis_knuter
+
+FARGER = {6: "tom", 5: "ulv", 4: "geit", 2: "kaal"}
+FELT = ("elapsed_ms,event,event_seq,p1_pressed,p2_pressed,p3_color_id,B_deg,C_deg,"
+        "v_b,v_u,v_g,v_k,v_cargo,v_feilkode,v_ferdig\n")
+TUR = FELT + """0,0,0,0,1,4,0,0,,,,,,,
+20,0,0,0,1,4,0,0,0,0,0,0,2,0,0
+21,1,1,,,,,,0,0,0,0,2,0,0
+21,3,2,,,,,,0,0,0,0,2,0,0
+40,0,0,0,0,4,1,1,0,0,0,0,2,0,0
+60,0,0,1,0,4,2,2,0,0,0,0,2,0,0
+80,0,0,1,0,4,2,2,0,0,0,0,2,0,0
+92,4,3,,,,,,0,0,0,0,2,0,0
+100,0,0,1,0,4,2,2,1,0,1,0,2,0,0
+120,0,0,1,0,6,2,2,1,0,1,0,2,0,1
+140,0,0,1,0,6,2,2,1,0,1,0,2,0,1
+"""
+AVVIST = FELT + """0,0,0,0,1,5,0,0,,,,,,,
+20,0,0,0,1,5,0,0,0,0,0,0,1,0,0
+22,1,1,,,,,,0,0,0,0,1,0,0
+22,2,2,,,,,,0,0,0,0,1,0,2
+40,0,0,0,1,5,0,0,0,0,0,0,1,0,2
+60,0,0,0,1,5,0,0,0,0,0,0,1,0,2
+"""
+
+
+class Ferje(unittest.TestCase):
+    def test_flere_opptak_med_merkede_hendelser(self):
+        with TemporaryDirectory() as mappe:
+            a = Path(mappe) / "prøve 1.csv"
+            b = Path(mappe) / "prøve 2.csv"
+            valg = dict(kilde="egen", kontroll=True, farger=FARGER, kontrollproever=[(str(a), []), (str(b), [])])
+            a.write_text(AVVIST)
+            b.write_text(TUR)
+            svar, _ = start("avgang", **valg)
+            self.assertEqual(list(svar["d"]["hendelse"]), ["valg", "avvist", "valg", "avgang", "ankomst"])
+            b.write_text(TUR.replace("40,0,0,0,0,4,", "40,0,0,0,0,6,"))
+            with self.assertRaisesRegex(ValueError, "prøve 2.*Lasten.*0000"):
+                start("avgang", **valg)
+            b.write_text(AVVIST.replace("60,0,0,0,1,5,", "60,0,0,1,0,5,"))
+            with self.assertRaisesRegex(ValueError, "prøve 2.*avvisning"):
+                start("avgang", **valg)
+            b.write_text(AVVIST)
+            with self.assertRaisesRegex(ValueError, "samme innhold"):
+                start("avgang", **valg)
+
+    def test_egne_notater(self):
+        fil = "raadata/sim_ferje_proeve2.csv"
+        valg = dict(kilde="egen", kontroll=True, farger={6: "tom", 2: "geit"})
+        notat = [(200, 1, "0000", "geit"), (400, 3, "0000", "geit"), (3800, 4, "0000", "geit")]
+        svar, _ = start("avgang", kontrollproever=[(fil, notat)], **valg)
+        self.assertEqual(svar["d"]["hendelse"][-1], "ankomst")
+        avvist = [notat[0], (3800, 2, "0000", "geit")]
+        with self.assertRaisesRegex(ValueError, "avgangskaia"):
+            start("avgang", kontrollproever=[(fil, avvist)], **valg)
+
+
+class Bolge(unittest.TestCase):
+    def test_modell_folger_fortegnet_paa_vei_ut(self):
+        valg = dict(kilde="egen", bilder_s=120, skala=1000, lengde_m=2.4, vis_modell=True)
+        for fortegn in (1, -1):
+            ut = [(19, 450, 8*fortegn), (31, 1050, 8*fortegn)]
+            svar, _ = start("returpuls", utreise=ut, kontroll=True, retur=[(85, 1050, -7*fortegn)], **valg)
+            signal = np.asarray(svar["signal"]) * fortegn
+            self.assertGreater(signal[0], 0.9)
+            self.assertLess(signal.min(), -0.9)
+            # c = 6 m/s. Modellens tidssteg er dx/c.
+            self.assertAlmostEqual(31 + signal.argmin() * 2.4 / 220 / 6 * 120, 85, delta=0.5)
+
+    def test_vent_med_retur_og_sjekk_merke_b(self):
+        valg = dict(kilde="egen", bilder_s=120, skala=1000, lengde_m=2.4, utreise=[(19, 450, 8), (31, 1050, 8)])
+        for retur in [[(85, 2550, 7)], [(85, 450, 7)], [(30, 1050, 7)]]:
+            _, tekst = start("returpuls", retur=retur, **valg)
+            self.assertNotIn("Retur", tekst)
+            with self.assertRaises(ValueError):
+                start("returpuls", kontroll=True, retur=retur, **valg)
+
+    def test_haandhjul_uten_motor(self):
+        valg = dict(kilde="egen", knuteskala=1000, telling=(36, 498, 120, 10))
+        svar, _ = start("staende_bolger", knuter_px=[1200, 2400], **valg)
+        self.assertNotIn("f_motor", svar)
+        self.assertAlmostEqual(svar["f_video"], 1200/462)
+        for knuter in [[np.nan, 2400], [-1, 2400], [1200, 1200]]:
+            with self.assertRaises(ValueError):
+                vis_knuter(knuter_px=knuter, **valg)
