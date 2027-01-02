@@ -1,5 +1,18 @@
 # Én dreiefot, to måter å måle på
 
+[Lysfølger i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb) · [Sorteringskarusell i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=sorting-carousel&lang=nb)
+
+## Bygg og første måling
+
+Legg like 2 mm tykke pappbiter under alle åtte røde føtter. Før et papir under den loddrette akslingen. Den skal gå fri gjennom hele bevegelsen. Sjekk med motorene frakoblet.
+
+- **Lysfølger.** Hold løkken på B utenfor tannhjulene. Prøv begge aksene for hånd. Kontroller i Bare registrer at bryter 1 har sluppet etter 5° og at C da viser en endring på −15°. Stopp ellers. Åpne `A2.py`. Start vannrett ved første kontakt. Drei bort fra bryteren innen 10 s. Still øverste tall (C) mellom −18 og −15 og nederste (B) på 0 ±1. Slipp mekanismen, trykk midt innen 22 s og slipp innen 24 s. Velg trykk 1, omgivelseslys 3, grader på B og C og variablene `ready` og `ferdig`. Bruk 50 ms og 330 s uten hendelser. Velg `forsok` 1 og 2 for hvert sitt sveip, 3 for nettet og 4 for ett kontrollsteg. Noter et eget nullpar (C, B) for hver fil. For kontrollsteget setter dere a0 og b0 til nettpunktet og a1 og b1 til målet i grader i A2.py. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
+- **Karusell.** Skriv ut skiva i 100 %. Kontrollstreken må være 100 mm på sorteringskarusell.pdf og 50 mm på disc.svg. Fest den med 0 mot EV3 og kontroller at den går fritt tre runder med brikkene på. Bruk Bare registrer. Drei fra 0 til 1 for hånd. Åpne `D1.py`. Sett `fortegn = 1` for +90° på C eller `fortegn = -1` for −90°. Stopp ved andre utslag. Velg farge-ID 3, grader C og variablene `place`, `ready` og `ferdig`. Bruk 50 ms og 270 s med hendelser. Velg `forsok = 1` for en runde, 2 for faste hopp og 3 for en rute. Sjekk at alle tomme felt gir samme kode 6 eller 7. Sett `tom` til denne koden. Ved behov dekker dere de tomme feltene med matt hvitt papir og måler på nytt. Noter plassene dere ser, også ved retur til 0. Still inn 0 fra 11. Bekreft med midtknappen innen 12 s og slipp innen 14 s. For hopp = 2 bruker dere ganger = 6. Sett sperre = 10 bare for ruten med sperret felt.
+
+Velg programmet under **Modellfiler** og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+
+## Oppsett
+
 [Prosjektvalg](../valg.md) · [Opptak og CSV](../data.md)
 
 På [lysfølgeren](../lysfolger.md) sitter sensoren på den bevegelige armen. På [sorteringskarusellen](../sorteringskarusell.md) står sensoren stille mens brikkene dreier forbi. Velg oppsettet som passer til det dere vil måle.
@@ -15,13 +28,13 @@ På [lysfølgeren](../lysfolger.md) sitter sensoren på den bevegelige armen. P�
          ─────────────────    klossen står i ro
 ~~~
 
-Finn fram en bordlampe, en gradskive og tape. Sett fargesensoren på 3 til **omgivelseslys**. Dreiefoten på C svinger mot høyre og venstre. Vippeleddet på B retter sensoren opp eller ned.
+Finn fram en bordlampe, to gradskiver, to visere og tape. Sett fargesensoren på 3 til **omgivelseslys**. Dreiefoten på C svinger mot høyre og venstre. Vippeleddet på B retter sensoren opp eller ned.
 
 ### Finn null og mål forholdet mellom vinklene
 
-1. Merk av rett fram og vannrett. Nullbryteren på 1 gir et fast punkt hver gang foten svinger tilbake. Mål hvor langt det er fra bryteren til rett fram.
+1. Sett gradskiva på den faste ramma rundt svingaksen og viseren på den roterende foten. Merk første kontakt på 1 som 0°. Ved 5°, 65° (rett fram) og 125° er α lik −60°, 0° og +60°. C avtar når α øker. På vippaksen fester dere skiva på støtten og viseren på hodet. Merk vannrett som 0°. Vipp litt for hånd og merk retningen som øker B med +.
 2. Les av begge motortellerne når sensoren peker rett fram og ligger vannrett. Skriv ned disse nullverdiene.
-3. Prøv én akse om gangen. Bruk gradskiva til å finne hvor mange motorgrader som svarer til én grad på armen. Øker eller minker telleren i den retningen dere har valgt som positiv?
+3. Prøv én akse om gangen. Bruk gradskiva til å finne hvor mange motorgrader som svarer til én grad på armen. Sjekk −3° på C per grad sving og +5° på B per grad positiv vipp.
 
 For å finne vinkelen på armen trekker dere nullverdien fra motortelleren og deler på forholdet dere målte. Ta med fortegnet. Prøv regnestykket på en vinkel dere kan lese av på gradskiva.
 
@@ -62,9 +75,11 @@ Velg **farge-ID på 3**. Noter hvilken kode dere får for hver farge og for de f
 <details>
 <summary>Deler og byggeveiledninger for lysfølgeren og karusellen</summary>
 
-Begge oppsettene bygger på [Robot Arm H25, trinn 1–78](https://github.com/aacchhee/ev3-models/blob/main/cad/education/geometry/models/robot-arm/BUILD.md) fra LEGO Education, tegnet av Brick Studio med LDraw. Sammenlign trinn 27–30 og nullprøven i trinn 78 med skissen for deres prosjekt.
+Begge oppsettene bygger på Robot Arm H25 fra LEGO Education. Følg byggeveiledningen for deres prosjekt.
 
-- **Lysfølgeren** bruker ett 45544-sett, to motorer, én fargesensor, én trykksensor og fire ledninger. Festet med vippeledd bruker i tillegg tre vinkelbjelker 32526 og fire tannhjul 3649 med 40 tenner. Andre fester må gi samme to vinkler.
-- **Karusellen** bruker dreiefoten fra ett 45544-sett, én motor, én fargesensor og to ledninger. Bygg åtte brikker etter LEGO Educations [Color Sorter, trinn 1–8](https://github.com/aacchhee/ev3-models/blob/main/cad/rovers/geometry/models/color-sorter/BUILD.md). Til tolv brikker trenger dere åtte ekstra bjelker 32523.
+- **Lysfølgeren** bruker ett 45544-sett, to motorer, én fargesensor, én trykksensor og fire ledninger. Festet med vippeledd bruker i tillegg tre vinkelbjelker 32526 og fire tannhjul 3649 med 40 tenner. Andre fester må gi samme to vinkler. For kontrollsteget setter dere a0 og b0 til nettpunktet og a1 og b1 til målet i grader i A2.py. Prøv først (0, 0) til (15, 0). Minst én vinkel må endres mer enn 2°.
+- **Karusellen** bruker dreiefoten fra ett 45544-sett, én motor, én fargesensor, én trykksensor uten kabel som støtte og to ledninger. Bygg åtte brikker etter veiledningen og la fire plasser stå tomme. Still inn 0 fra 11. Bekreft med midtknappen innen 12 s og slipp innen 14 s. For hopp = 2 bruker dere ganger = 6. Sett sperre = 10 bare for ruten med sperret felt.
 
 </details>
+
+Dreiefoten bygger på [Robot Arm H25](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt1462fd6a67d57cc5/5f8801e9722f2a15c7ba2511/ev3-model-core-set-robot-arm-h25.pdf?locale=en-us). Brikkene bygger på [Color Sorter](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltc07cd1e69ab4c867/5f8801f31e95ad78fa1e8bac/ev3-model-core-set-color-sorter.pdf?locale=en-us). Skiva og sensorbrua er tilpasset dette forsøket.

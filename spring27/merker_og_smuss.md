@@ -1,5 +1,7 @@
 # Merker og smuss
 
+[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
+
 **Hvordan kan bilen skille et ekte merke fra en flekk på papiret?**
 
 En LEGO-bil kjører over en papirstripe og teller brede, svarte merker. En smal strek av smuss kan være like mørk som et merke, og da teller bilen én for mye. Dere skal lage en regel som overser smusset uten å miste noen merker. Til slutt prøver dere regelen på et nytt ark.

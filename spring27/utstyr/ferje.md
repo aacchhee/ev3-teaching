@@ -1,5 +1,20 @@
 # Ferja mellom to kaier
 
+[Ferje i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=farmers-ferry&lang=nb)
+
+## Bygg og første måling
+
+Til en tur på 700 mm trenger dere to glatte lister på 957 × 12 × 30 mm. Fest dem parallelt med 166 mm mellom innsiden av listene. Mål i begge ender og på midten. Fest bakre kai midt på banen og fremre kai 56 mm til venstre sett bakfra. Start med 933 mm mellom kaiflatene. Bruk malene i byggeveiledningen og sjekk at bryterne treffer før nedre sensorstøtte foran eller kulehjulstøtten bak treffer stoppklossen. Stopp før knappen går i bunn.
+
+Trill 100 mm mot 1 med Bare registrer. B og C skal begge øke ca. 205°. Synker begge tilsvarende, sett `mot_h = -1` i `D3.py`. Stopp hvis de er uenige. Åpne `D3.py`. Bruk `forsok = 0` til å lese hver farge. Fyll inn fire ulike koder. Prøv hver bryter både inne og ute før drift. Velg trykk 1 og 2, farge-ID 3 og grader på B og C. Erstatt nullene i tom, ulv, geit og kaal med de fire målte kodene (1–7). Oransje lys betyr at dere skal trykke og slippe midtknappen innen 15 s.
+
+- Én overfart med `forsok = 1` bruker 20 ms og 80 s med hendelser og `b, u, g, k, cargo, feilkode, ferdig`. Bruk siste bekreftede side for hver brikke. La b, u, g og k angi siste side for bonde, ulv, geit og kål (V = 0, H = 1). Legg inn geita på første tur. Bekreft ved kai, vent på oransje lys etter ankomst før dere losser og bekreft tom lomme.
+- Seks rundturer uten last med `forsok = 2` bruker 50 ms og 510 s uten hendelser og med `feilkode, ferdig`. Begynn med begge bryterne ute og skyv ferja inn til V før dere bekrefter. Gjenta ved manglende ankomst.
+
+Velg programmet under **Modellfiler** og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+
+## Oppsett
+
 Hvordan vet dere at ferja har kommet fram? I [ferjeoppgaven](../ferje.md) trenger dere en observasjon som skiller en fullført tur fra et forsøk som stanset på veien. På [papirferja](../ark/ferje.pdf) kan dere spille gjennom hele turen med brikker.
 
 ~~~text

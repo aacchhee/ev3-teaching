@@ -40,7 +40,17 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
         if max(dt_ms) > 2 * np.median(dt_ms):
             raise ValueError("Tidshull i opptaket. Velg et komplett forsøk.")
         lys = d[f"p{port}_light_pct"][valgt]
-        return t[valgt], (hvit - lys)/(hvit - svart), maal(lengde, "sensoravstand i mm")
+        signal = (hvit - lys)/(hvit - svart)
+        if kilde == "egen":
+            # Sjekk også kontrollsporet uten å vise svaret før prediksjonen.
+            if "C_deg" in d:
+                grader = d["C_deg"]
+                slutt = grader[t >= t[-1] - 0.3]
+                if (not np.isfinite(grader).all() or grader[-1] - grader[0] < 225 * 9
+                        or len(slutt) < 3 or np.ptp(slutt) > 2):
+                    raise ValueError("Mangler full mating og sluttstopp. Behold hele opptaket.")
+            merker(t[valgt], signal, stille=True)
+        return t[valgt], signal, maal(lengde, "sensoravstand i mm")
 
     def profil(navn):
         if kilde != "sim":
@@ -54,18 +64,26 @@ def vis_transport(kilde, forsok, merkegrense=0.90, dt=None, n=72, breddegrense=0
         u = (hvit - d["lys_pct"][velg])/(hvit - svart)
         return t, u, d["avstand_mm"][velg][0]
 
-    t, s1, L = profil("transportband")
     # Finn midttiden for hvert svart merke, uten å ta med den grå toppen.
-    def merker(tid, signal):
+    def merker(tid, signal, stille=False):
         svart = np.where(signal > merkegrense)[0]
         grupper = np.split(svart, np.where(np.diff(svart) > 1)[0]+1)
         if len(grupper) != 2 or min(map(len, grupper)) < 3:
             raise ValueError("Finn to tydelige referanser med minst tre målinger hver.")
         if signal[0] > 0.2 or signal[-1] > 0.2:
             raise ValueError("Sjekk at målingen begynner og slutter på hvitt.")
-        print("Antall målinger på hvert referansemerke", *map(len, grupper))
+        if stille:
+            etter = signal[grupper[1][-1]+1:]
+            hvitt = np.flatnonzero(etter <= 0.2)
+            if (len(hvitt) < 2 or np.count_nonzero(etter[hvitt[0]+1:hvitt[-1]] > breddegrense) < 2):
+                raise ValueError("Begge spor må vise to svarte merker, hvitt, en grå topp og hvitt igjen.")
+        else:
+            print("Antall målinger på hvert referansemerke", *map(len, grupper))
         return [np.mean(tid[g]) for g in grupper]
 
+    t, s1, L = profil("transportband")
+    if kilde == "egen":
+        profil("transportband_kontroll")
     t1, t2 = merker(t, s1)
     c = 30/(t2-t1)  # mm/s
     print("Senter av de svarte merkene (s)", round(t1, 4), round(t2, 4))

@@ -1,5 +1,13 @@
 # Les en bølge fra et opptak
 
+[Bølgemaskin i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=wave-driver&lang=nb)
+
+## Bygg og første måling
+
+Fest alle tre føttene til en stiv plate. Spenn fast plata og det andre snorfestet hver for seg. Legg målestokker ved A og B i lokal snorhøyde uten å berøre snora. Sjekk målestokken også ved knutene. Bruk kjente avstander fra venstre feste. Hvis perspektivet gir ulike skalaer, flytt kameraet lenger unna og sjekk på nytt. Still kameraet vinkelrett på planet. Sjekk at begge merkene og veiva er synlige samtidig. Bruk 16 mm slag. Drei håndhjulet selv. Motoren er bare en støtte og skal stå uten ledning. La `motorfil` stå tom. Stopp ved glidning, skrapelyd eller flytting av akslingene. Film også noen sekunder før og etter bevegelsen. Bruk det svarte håndhjulet på 8L-akslingen. Spenn fast plata ved en kant slik at snora går fritt over et åpent spenn. Fest endene i samme høyde med 2,4 m mellom dem. Juster nedhenget midt på til 120 ±4 mm. La den myke snora på 1–2 mm gå fritt gjennom sporet med sentrum 29 mm over plata. Kontroller klaringen med lukket deksel. Stopp ved berøring. Merk A og B 0,45 og 1,05 m fra øyet. Start helt til høyre og drei én runde på ca. 0,3 s. Stopp og film returen. Behold strekket. Start langsomt og prøv rundt 2,6 runder i sekundet for å se en knute inne på snora og den faste enden. Ikke press opp farten. Sett en tydelig prikk oppå det røde øyet. Tell intervallene mellom ytterstillinger helt til høyre. Elleve slike bilder gir ti runder. Bruk film eller simulerte tabeller dersom riggen ikke kan brukes trygt.
+
+## Oppsett
+
 I [bølgeoppgaven](../bolger.md) følger dere først en puls langs ei snor. Deretter skal dere finne punktene som nesten står stille i en stående bølge. Hvor må kameraet stå for at avstandene på skjermen skal stemme med avstandene langs snora?
 
 ~~~text
@@ -9,7 +17,7 @@ skyvestang ↕  ─────┼───────────┼───�
                    kamera rett mot planet
 ~~~
 
-Arbeid med video eller observasjonstabellene. La riggen stå frakoblet. Velg opptak med samme frie snorlengde og samme strekk i begge forsøkene. Da har dere et grunnlag for å sammenligne bølgefartene.
+Bygg riggen etter veiledningen. Bruk video eller observasjonstabellene hvis dere mangler et eget opptak. Velg opptak med samme frie snorlengde og samme strekk i begge forsøkene. Da har dere et grunnlag for å sammenligne bølgefartene.
 
 ## Hvor lang tid går det mellom bildene?
 
@@ -37,7 +45,7 @@ Hvis knutene er uklare, strekket endrer seg eller bildefrekvensen er ukjent, beh
 
 ## Når dere har en motorlogg
 
-Veiva gjør en rotasjon om til en bevegelse på tvers av snora. I modellen sitter en mellomstor motor på A. Én motorrunde gir tre veivrunder i motsatt retning.
+Veiva gjør en rotasjon om til en bevegelse på tvers av snora. I eldre motoriserte opptak kan det være en mellomstor motor på A. Én motorrunde gir tre veivrunder i motsatt retning.
 
 Finn start og slutt for **samme tidsrom** i filmen og [vinkelloggen](../data.md). Bruk synlige merker i opptaket. Et tidsmerke i en CSV-fil kan ikke alene fortelle hvilket bilde det svarer til.
 
@@ -48,8 +56,8 @@ Tell hele veivrunder, sammenlign med motorvinkelen og sjekk om én veivrunde gir
 <details>
 <summary>Om modellen og kilden</summary>
 
-Prinsippet kommer fra [Dragon Builders, 2020](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution). Hullet for veivpinnen bestemmer slaglengden. De tre hullene i tegningen svarer til 16, 32 og 48 mm.
+Prinsippet kommer fra [Dragon Builders, 2020](https://liga.robotika.sk/?id-assignment=74&id-team=213&page=solution). Hullet for veivpinnen bestemmer slaglengden. Bruk første hull ved akslingen for 16 mm slag.
 
-Modellen har ett 45544, motor og ledning, et solid underlag med sikring og skjerming, lett elastisk snor og fast endefeste. I opptaket brukes linjal, to merker og kamera på stativ.
+Modellen har ett 45544, håndhjul, et solid underlag med sikring og skjerming, lett elastisk snor og fast endefeste. I opptaket brukes linjal, to merker og kamera på stativ.
 
 </details>

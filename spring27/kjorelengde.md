@@ -1,5 +1,7 @@
 # Kjørelengde
 
+[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
+
 **Bilen stopper litt før merket på gulvet. Bør motorene jobbe hardere eller litt lenger?**
 
 En LEGO-bil rygger bort fra en vegg og stopper. Dere bestemmer hvor hardt motorene jobber og hvor lenge. Etter tre uker skal dere kunne velge en innstilling dere aldri har prøvd, og si på forhånd hvor mange millimeter bilen kommer til å kjøre.

@@ -1,5 +1,7 @@
 # Ferje
 
+[Ferje i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=farmers-ferry&lang=nb)
+
 **Hvor få turer trenger bonden for å få ulven, geita og kålen trygt over elva?**
 
 Bonden har plass til én av dem om gangen. Blir ulven og geita igjen på samme bredd uten bonden, går det galt. Det samme gjelder geita og kålen. Dere skal løse gåten slik en datamaskin kan gjøre det, med en regel for hva som er trygt og et kart over alle mulige turer. Underveis undersøker dere også om to ferjer med ulike rutetider kan dele én kai.

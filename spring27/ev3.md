@@ -1,5 +1,7 @@
 # EV3 med Python
 
+[Lysfølger i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb)
+
 Hvilken vei svinger lysfølgeren når motoren går framover? Det kommer an på hvordan dere har bygd den. Prøv koden på en virtuell EV3 mens dere bygger. Etterpå kan dere sjekke hva som skjer på bordet.
 
 ## Les av lyset
@@ -16,7 +18,7 @@ print(lys)
 
 Ser dere 58 på skjermen? Les første linje fra høyre. `robot.ambient(3)` spør fargesensoren på port 3 hvor mye lys den får. Med `=` gir vi svaret navnet `lys`. Det er en **variabel**. `print` viser verdien på skjermen.
 
-Prøv med 65 under **Sensorverdier**. På den ferdige lysfølgeren kan dere skygge for sensoren med hånda.
+Prøv med 65 under **Sensorverdier**. Når dere har bygd lysfølgeren, kan dere skygge for sensoren med hånda.
 
 ## Gjenta og velg
 
@@ -52,7 +54,7 @@ print(slutt - start)
 
 Vi ber motoren dreie 30 grader med farten satt til 15 %. Telleren øker med 30 i simulatoren. Hva får dere hvis dere bytter `15` med `-15`?
 
-**På den ferdige lysfølgeren** kan dere prøve én kort bevegelse. Pek først ut hvilken vei dere tror hodet vil gå.
+**Når dere har bygd lysfølgeren,** kan dere prøve én kort bevegelse. Pek først ut hvilken vei dere tror hodet vil gå.
 
 1. Slå av EV3 før dere kobler til motoren på C. Sjekk at hodet har plass til å svinge begge veier, og at ledningene ligger fritt.
 2. Slå på EV3. Velg **Koble til EV3** i Brick Studio. Sett farten tilbake til 15 og velg **Sjekk**. Da blir programmet kontrollert uten at motoren starter.

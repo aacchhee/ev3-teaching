@@ -1,5 +1,18 @@
 # Robot Educator på gulvet
 
+[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
+
+## Bygg og første måling
+
+Bruk den samme kjørebasen med venstre motor på B og høyre på C. Trill bilen for hånd. Se etter kabel ved støttehjulet. Lad batteriet før dere monterer sensorene.
+
+- Med ultralyd på 4 rygger bilen bort fra veggen. Hold 1,2 m fri bak bilen. Begge tellerne skal gå ned. Velg millimeter på 4 og grader på B og C, 50 ms og 12 s. Bruk `A3.py` én gang per kombinasjon av pådrag og tid, og `B1b.py` to ganger fra samme merke.
+- Med fargesensoren ned på 3 kjører bilen framover. Begge tellerne skal øke. Sjekk omtrent 8 mm klaring under sensorhuset og samme høyde over begge arkene. Begynn med lysflekken 12 mm før null. Bruk `B1a.py` med reflektert lys på 3 og grader på B og C, 25 ms og 25 s. Lagre ett rent og ett tilsmusset spor per ark.
+
+Last ned [A3.py](../kode/A3.py), [B1a.py](../kode/B1a.py) eller [B1b.py](../kode/B1b.py) og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+
+## Oppsett
+
 Hvor langt går bilen når et hjul dreier én gang rundt? Svaret gir dere en målestokk dere kan bruke både langs en papirstripe og på vei bort fra en vegg.
 
 - I [Kjørelengde](../kjorelengde.md) og [Robotens fart](../robotens_fart.md) sammenligner dere hjulene med en ultralydsensor.

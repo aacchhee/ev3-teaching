@@ -1,5 +1,7 @@
 # Fjellkartlegging
 
+[Papirskanner i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb)
+
 **En i turfølget vil helst unngå bratte motbakker. Hvilken sti til hytta vil dere anbefale?**
 
 Dere har et trykt kart der lyse felt ligger høyt og mørke felt lavt. En LEGO-skanner leser kartet rute for rute, og dere gjør gråtonene om til høyder. To stier går til samme hytte. Etter tre uker skal dere kunne si hvilken av dem som har den slakeste brattbakken, og anslå høyden i et punkt vi har holdt skjult.
@@ -34,7 +36,7 @@ Følg [skissen for skanneren](utstyr/skanner.md) og bruk kartarket uten streker.
 
 Velg motorgrader på B og C og reflektert lys på 3. Prøv et intervall på 25 ms. Ta vare på originalfila.
 
-- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`.
+- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`. Kontroller at `v_ready` blir 2 til slutt.
 - Uten disse feltene må opptaket bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
 
 **Hvor ligger et stopp?**

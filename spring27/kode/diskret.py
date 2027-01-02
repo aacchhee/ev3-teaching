@@ -33,7 +33,7 @@ def skive(kilde, kontroll, opptak, koder, grader, hel=True):
     maal(abs(grader) if grader is not None else None, "antall grader per plass")
     if any(k in d for k in ("v_ferdig", "v_place", "v_ready")):
         avsluttet(d)
-        if "v_ready" not in d or "v_place" not in d or grader != -90 or not d["merker"]:
+        if "v_ready" not in d or "v_place" not in d or abs(grader) != 90 or not d["merker"]:
             raise ValueError("Kontroller retning, målevinduer og stoppmerker for skiva.")
     valg = stopp(d, ["C_deg"], "p3_color_id")
     if not len(valg) or len(valg) != len(sett) or not np.isin(sett, range(12)).all():

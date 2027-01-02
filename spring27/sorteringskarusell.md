@@ -1,5 +1,7 @@
 # Sorteringskarusell
 
+[Sorteringskarusell i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=sorting-carousel&lang=nb)
+
 **Hvor få hopp trenger karusellen for å komme fra plass 0 til plass 3 hvis den ikke får stoppe på plass 10?**
 
 En rund skive har tolv plasser med fargede brikker, nummerert fra 0 til 11. En motor dreier skiva, og en fast sensor leser fargen på brikken foran seg. Først skal dere lage en regel for hvilke brikker som skal godkjennes. Så skal dere finne den korteste ruta når skiva bare kan hoppe 2 eller 5 plasser fram om gangen, og én plass er stengt.
@@ -44,7 +46,7 @@ Skriv de målte kodene i `farger`. Eksemplet `{5: "rod", 6: "tom"}` passer hvis 
 
 **Hvor langt er ett felt?**
 
-Mål motorgrader per felt og skriv verdien med fortegn i `grader`. På den ombygde stasjonen skal dere sjekke at −90° på C gir ett felt fram. Simuleringen bruker motsatt fortegn.
+Mål motorgrader per felt og skriv verdien med fortegn i `grader`. Drei for hånd fra 0 til 1 med Bare registrering. For omtrent +90° på C bruker dere fortegn = 1 i D1.py og grader = 90 her. For −90° bruker dere fortegn = −1 og grader = −90. Stopp ved andre utslag. Still 0 fra 11 igjen før start.
 
 Sett `kilde = "egen"`. I `runder` skriver dere ett par for første runde. Legg til et nytt par når dere skal sjekke regelen i uke 11. Et par består av filnavnet og lista over plasser dere faktisk leste av. Begynn ved 0, gå gjennom de elleve andre plassene og avslutt ved 0.
 

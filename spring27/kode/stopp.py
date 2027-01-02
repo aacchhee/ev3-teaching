@@ -36,6 +36,11 @@ def skann(kilde, prosjekt, ark, fil, null, trinn, kontroll):
         null, trinn = (25, 80), (32, -21)
     if null is None or trinn is None or not np.isfinite([null, trinn]).all() or 0 in trinn:
         raise ValueError("Mål null og trinn med fortegn for B og C.")
+    if kilde == "egen" and any(k in d for k in ("v_ready", "v_row", "v_col")):
+        klar = d.get("v_ready")
+        if (klar is None or len(klar) < 3 or not np.all(klar[-2:] == 2)
+                or np.any(klar[np.flatnonzero(klar == 2)[0]:] != 2)):
+            raise ValueError("Skanningen ble ikke ferdig. Behold hele opptaket til ready viser 2.")
     indeks = stopp(d, ["B_deg", "C_deg"], "p3_light_pct")
     if len(indeks) != 121:
         raise ValueError(f"Fant {len(indeks)} stabile stopp. Sjekk alle 121.")

@@ -1,5 +1,7 @@
 # Transportbånd
 
+[Transportbånd i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-conveyor&lang=nb)
+
 **Sensor 3 har nettopp sett et grått felt på et ark som glir forbi. Når kommer feltet til sensor 4, og hvor lenge vil det være synlig der?**
 
 En LEGO-maskin trekker et papirark forbi to lyssensorer med jevn fart. Sensorene har navn etter inngangene de er koblet til, 3 og 4. Det sensor 3 ser nå, ser sensor 4 litt senere. Dere skal bruke målingene fra sensor 3 til å forutsi hele kurven fra sensor 4.

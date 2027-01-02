@@ -1,5 +1,22 @@
 # Papir i bevegelse
 
+[Papirskanner i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb) · [Transportbånd i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-conveyor&lang=nb)
+
+## Bygg og første måling
+
+Bruk fire like 1 mm tykke pappbiter under beina. Før vogna og valsene gjennom hele bevegelsen for hånd med motorene frakoblet. Prøv bryteren. Ingen kabel skal strammes. Legg forkanten på arket inntil begge dekkene med trykksiden opp. La sensor 2 være fri. Etter trinn 68 legger dere stiv glatt kartong på 210 × 254 × 0,5 mm midt over begge rampene. Legg den korte kanten 48 mm før valseakselen. Støtt den ytre kanten på to faste stabler på ca. 97 mm. Fest kartongen til støttene. Sjekk 7–8 mm mellom linsa og arket gjennom hele bevegelsen. Stopp hvis arket bøyer seg eller hekter.
+
+Mål arklengden og trekk fra 50 mm. Merk av denne avstanden fra akselen på begge sider av kartongen. For 297 mm blir det 247 mm fra akselen eller 55 mm fra ytterkanten. Sammenlign **begge bakhjørnene** med merkene når arket stopper. Slik kan dere sjekke matingen selv om føringen dekker en strek på arket.
+
+På skanneren må dere før hvert forsøk, også etter Tilbake, stille B for hånd 4 mm fra første elektriske kontakt med 1. Kontroller at bryteren er ute. På transportbåndet forblir vogna låst. Prøv to ganger med automatisk innmating. Trykk Tilbake ved spørsmålet om 50 mm. Ved jevnt avvik øker dere `tillegg` med antall mm som mangler, eller trekker fra det som er for mye. Hold dere innenfor 3–20 mm. Legg inn arket på nytt og sjekk igjen. Stopp ved sluring eller skjevhet. Bekreft med høyre knapp innen 10 s bare hvis begge hjørnene treffer innen 1 mm.
+
+- **Kart og bilde.** Skyv vogna til bryter 1 akkurat slår inn, og trekk den 4 mm tilbake. Åpne `A1_B2.py`. Velg grader på B og C, reflektert lys på 3 og variablene `row`, `col` og `ready`, 25 ms og 300 s. La hendelser stå av. Skann kartet én gang og samme bilde to ganger. Legg inn arket på nytt før hver skanning og behold tre ulike filer. Finn nullparet fra første stabile stopp og mål endringen i grader per 10 mm. Les fila med `les_kart` eller `vis_bilde` med `kilde="egen"`. Gjenta ved manglende eller doble stopp. Dere trenger 121 ulike ruter og minst to avsluttende målinger med `v_ready = 2`.
+- **Transportbånd.** Koble fra B i begge ender. Sett på begge låsene og bruk kabelen fra B på 4. Åpne `C1.py` og velg lys på 3 og 4 og grader på C, 25 ms og 60 s. Ta én fil med `fart = 10` og én med `fart = 20`. Sjekk to svarte merker, så en grå topp og hvitt igjen på begge sporene. Ta av sensor 4 og festet og fjern begge låsene før dere kobler til B igjen.
+
+Velg programmet under **Modellfiler** og trykk **Åpne kode**. Kontroller portene. Velg **Kjør kode og registrer**. Start med midtknappen og avbryt med Tilbake. Lagre hele CSV-fila uendret. Velg egen fil i [måleveiledningen](../data.md). Gjenta ved manglende avlesninger. Bruk simulerte data hvis forsøket stopper.
+
+## Oppsett
+
 I [Fjellkartlegging](../fjellkartlegging.md) og [Bilderekonstruksjon](../bilderekonstruksjon.md) leser skanneren ett punkt om gangen. På [transportbåndet](../transportband.md) sitter målehodet i ro mens arket passerer to sensorer. Se på skissen ovenfra. Hvordan må arket ligge for at begge sensorene skal lese det samme sporet?
 
 ~~~text
@@ -13,7 +30,7 @@ bryterside     ↑ forkant inn først           høyre kant
 
 ## Før arket går inn
 
-Bruk den ferdig monterte papirskanneren. Skriv ut [kartet](../ark/fjellkartlegging.pdf), [bildet](../ark/bilderekonstruksjon.pdf) eller [mønsteret](../ark/transportband.pdf) på matt A4, én side om gangen ved 100 %. Mål kontrollstreken. Den skal være 100 mm.
+Bygg papirskanneren etter veiledningen. Skriv ut [kartet](../ark/fjellkartlegging.pdf), [bildet](../ark/bilderekonstruksjon.pdf) eller [mønsteret](../ark/transportband.pdf) på matt A4, én side om gangen ved 100 %. Mål kontrollstreken. Den skal være 100 mm.
 
 Legg arket rett under føringene over begge dekkene. Se at verken ledningen eller papirkanten løfter målehodet. Hold fingrene unna valsene. Stans ved skjev mating, fastkjøring eller strekk i kabelen.
 
@@ -33,7 +50,7 @@ Legg arket rett under føringene over begge dekkene. Se at verken ledningen elle
 
 | Hva ser dere etter? | Hvor skal det være? |
 | --- | --- |
-| Begge 50 mm-merkene | Ved valseakselen når arket er på plass |
+| Begge bakhjørner | Ved merkene på kartongen etter 50 mm mating |
 | Midten av første rad | 178 mm fra forkanten |
 | Midten av første kolonne | 12,4 mm fra brytersiden |
 | Midtsporet | 62,4 mm fra brytersiden |

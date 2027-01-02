@@ -1,5 +1,7 @@
 # Bølgepuls og stående bølger
 
+[Bølgemaskin i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=wave-driver&lang=nb)
+
 **Hvordan måler dere farten til en bølge som ser ut til å stå stille?**
 
 En snor er festet i den ene enden, og en mekanisme med veiv beveger den andre. Ett enkelt rykk sender en **puls** bortover snora. Går veiva jevnt rundt, kan snora svinge fram og tilbake uten at bølgen ser ut til å flytte seg. Det er en **stående bølge**. Dere skal finne bølgefarten på begge måter og se om svarene stemmer.
@@ -33,7 +35,7 @@ I en stående bølge er det noen punkter som nesten ikke beveger seg. De heter *
 
 Hver uke har et eget kodevindu her på siden. Klikk i koden og trykk **Shift + Enter**. Dere kan gå rett til uka dere jobber med. Ta med egne valg fra forrige uke ved å skrive dem inn i det nye vinduet.
 
-**Arbeid med video eller simulerte observasjoner. La riggen stå frakoblet.**
+Bygg bølgemaskinen med håndhjul. La motoren stå uten kabel. Film forsøket, tell veivrunder og la `motorfil` stå tom. Bruk video eller simulerte observasjoner hvis forsøket ikke lar seg gjennomføre.
 
 <details>
 <summary>Egen video · fra bildenummer og piksler til observasjoner i Python</summary>

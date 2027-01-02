@@ -1,5 +1,7 @@
 # Robotens fart
 
+[Robot Educator i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=driving-base&lang=nb)
+
 **Hvor fort rygger bilen idet den begynner å bremse?**
 
 En LEGO-bil rygger bort fra en vegg og bremser. En sensor måler avstanden til veggen 20 ganger i sekundet, og fra avstandene skal dere finne farten. Små målefeil gjør fartskurven hakkete. Etter tre uker skal dere kunne dempe hakkene uten at bremsingen forsvinner.

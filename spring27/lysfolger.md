@@ -1,5 +1,7 @@
 # Lysfølger
 
+[Lysfølger i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=light-follower&lang=nb)
+
 **Hvor bør sensoren peke for å få mer lys?**
 
 Et solcellepanel gir mest strøm når det peker mot sola. Her er sola en bordlampe, og panelet er en lyssensor som to motorer kan dreie. Etter tre uker skal dere kunne velge én liten bevegelse og si på forhånd hvor mye mer lys den gir.

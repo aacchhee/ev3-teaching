@@ -1,5 +1,7 @@
 # Bilderekonstruksjon
 
+[Papirskanner i Brick Studio](https://aacchhee.github.io/brickstudio/?view=guides&robot=paper-scanner&lang=nb)
+
 **Ni piksler midt i et bilde er borte. Kan dere tegne dem inn igjen hvis dere bare får se rammen rundt?**
 
 En LEGO-skanner leser et gråtonebilde rute for rute. Så skjuler vi ni ruter, og dere regner dere fram til dem ut fra de 16 rutene rundt. På samme måte kan man reparere en ripe i et gammelt fotografi. Dere prøver på to steder. Det ene har en jevn overgang fra mørkt til lyst, det andre en skarp kant. Hvilket tror dere blir lettest?
@@ -36,7 +38,7 @@ Følg [skissen for skanneren](utstyr/skanner.md). Sjekk at dere kan skille mørk
 
 Velg motorgrader på B og C og reflektert lys på 3. Prøv et intervall på 25 ms. Ta vare på originalfila.
 
-- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`.
+- Ved automatisk skanning velger dere også `row`, `col` og `ready`. Behold hele opptaket med nullstilling og retur. Programmet bruker bare stopp med `v_ready = 1`. Kontroller at `v_ready` blir 2 til slutt.
 - Uten disse feltene må opptaket bare inneholde de 121 stoppene. Første rad starter øverst til venstre. Retningen skifter for hver rad.
 
 **Hvor ligger et stopp?**
