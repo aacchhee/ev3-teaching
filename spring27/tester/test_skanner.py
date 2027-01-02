@@ -81,6 +81,13 @@ class Skanner(unittest.TestCase):
             with self.subTest(i=i, felt=felt), self.assertRaises(ValueError):
                 self.kart(feil)
 
+    def test_mangler_kontrast(self):
+        rader = skanning(self.null["ark1"])
+        for rad in rader[1:]:
+            rad[1] = 42
+        with self.assertRaisesRegex(ValueError, "samme lysverdi"):
+            self.kart(rader)
+
     def test_manuell(self):
         fil = KODE / "raadata/sim_fjellkartlegging_ark1.csv"
         kart = les_kart("egen", fil=fil, null=(25, 80), trinn=(32, -21),

@@ -59,6 +59,24 @@ class Ferje(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "avgangskaia"):
             start("avgang", kontrollproever=[(fil, avvist)], **valg)
 
+    def test_seks_rundturer(self):
+        rader = ["elapsed_ms,p1_pressed,p2_pressed,p3_color_id,v_feilkode,v_ferdig", "0,0,0,6,,"]
+        for i in range(1, 128):
+            etappe, fase = divmod(i-1, 10)
+            kai = etappe % 2
+            foran, bak = (kai, 1-kai) if fase < 3 or etappe == 12 else (0, 0)
+            rader.append(f"{50*i},{foran},{bak},6,0,{int(i >= 126)}")
+        with TemporaryDirectory() as mappe:
+            fil = Path(mappe) / "tomtur.csv"
+            valg = dict(kilde="egen", farger=FARGER, tomtur=str(fil), rundturer=6)
+            fil.write_text("\n".join(rader))
+            svar, _ = start("rutetabell", **valg)
+            self.assertEqual(sum(svar["d"]["hendelse"] == "ankomst"), 13)
+            self.assertEqual(sum(svar["d"]["hendelse"] == "avgang"), 12)
+            fil.write_text("\n".join(rader[:40] + rader[43:]))
+            with self.assertRaisesRegex(ValueError, "Tidshull"):
+                start("rutetabell", **valg)
+
 
 class Bolge(unittest.TestCase):
     def test_modell_folger_fortegnet_paa_vei_ut(self):

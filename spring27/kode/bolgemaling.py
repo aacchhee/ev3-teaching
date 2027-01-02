@@ -110,13 +110,14 @@ def vis_knuter(kilde, *, knuter_px=(), knuteskala=None, telling=None, motorfil="
                 or np.any(knuter < 0) or np.any(np.diff(knuter) <= 0)):
             raise ValueError("Oppgi minst to naboknuter fra venstre mot høyre, målt fra nullpunktet.")
         steder = knuter / maal(knuteskala, "knuteskala")
-        if telling is None or len(telling) != 4:
+        if np.shape(telling) != (4,):
             raise ValueError("Oppgi første og siste bilde, bilder per sekund og antall veivrunder.")
         start, slutt, frekvens, antall = telling
         if start < 0 or start % 1 or slutt % 1:
             raise ValueError("Bruk hele bildenummer fra 0 og oppover.")
         varighet = maal(slutt-start, "bildeintervaller") / maal(frekvens, "bilder/s")
         f_video = maal(antall, "veivrunder") / varighet
+        print("EGEN VIDEO", antall, "veivrunder på", round(varighet, 4), "s")
     elif kilde in ("raa", "sim"):
         knuter = les("sim", "bolger_knuter")
         steder = knuter["x_px"]/knuter["px_per_m"]

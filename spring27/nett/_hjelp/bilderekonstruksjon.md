@@ -11,7 +11,7 @@ trinn = (102.3, 102.3)
 
 Skriv motor B først og C sist. Hent `null` fra første stabile stopp i (0,0) i hver fil og `trinn` fra endringen per rute. Hvis trinnene varierer mellom skanningene, kan dere skrive dem som to par på samme måte som `null`.
 
-Legg til `, filer=filer, null=null, trinn=trinn` før siste parentes i linjen med `vis_bilde`. I uke 4 blir det da
+Legg til `, filer=filer, null=null, trinn=trinn` før siste parentes i linjen med `vis_bilde`. Sammenlign med den ferdige linjen for uke 4.
 
 ~~~python
 resultat = vis_bilde(kilde, forsok, venstre, filer=filer, null=null, trinn=trinn)
